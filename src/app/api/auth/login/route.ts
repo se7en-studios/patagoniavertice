@@ -27,10 +27,11 @@ async function firebaseSignIn(
 export async function POST(request: Request) {
   try {
     const { password, email } = await request.json();
-    const MASTER_PIN = process.env.ADMIN_MASTER_PIN || "altum2026";
+    // Sin PIN configurado no hay login por PIN (no hay valor por defecto: el repo es público).
+    const MASTER_PIN = process.env.ADMIN_MASTER_PIN;
 
     const ok =
-      (password && String(password).trim() === MASTER_PIN) ||
+      (MASTER_PIN && password && String(password).trim() === MASTER_PIN) ||
       (email && password && (await firebaseSignIn(email, password)));
 
     if (!ok) {

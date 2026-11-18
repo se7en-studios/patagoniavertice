@@ -11,8 +11,8 @@ export const ADMIN_COOKIE_OPTIONS = {
 export async function adminToken(): Promise<string> {
   const secret =
     process.env.ADMIN_SESSION_SECRET ||
-    process.env.ADMIN_MASTER_PIN ||
-    "altum2026";
+    process.env.ADMIN_MASTER_PIN;
+  if (!secret) throw new Error("Falta ADMIN_SESSION_SECRET o ADMIN_MASTER_PIN");
   const hash = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(`altum-admin:${secret}`),

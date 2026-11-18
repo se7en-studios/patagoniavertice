@@ -138,11 +138,6 @@ export default function LoginPage() {
               placeholder="••••••••"
               className="w-full bg-navy-900/90 border border-crema/20 px-4 py-3 text-crema font-body text-sm placeholder:text-crema/25 focus:outline-none focus:border-dorado transition-colors"
             />
-            {!useEmail && (
-              <p className="font-body text-[10px] text-crema/35 mt-1">
-                Clave por defecto: <code className="text-dorado/80">altum2026</code>
-              </p>
-            )}
           </div>
 
           <button

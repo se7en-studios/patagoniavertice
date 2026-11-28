@@ -7,6 +7,9 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { guardarLeadAltum } from "@/app/actions/leads-altum";
 import { track } from "@/lib/analytics";
+import { getUtmAttribution } from "@/lib/utm";
+import { downloadAgendaIcs } from "@/lib/ics";
+import { Calendar, Download, Video, MapPin } from "lucide-react";
 
 const schema = z.object({
   nombre: z.string().min(2, "Ingresá tu nombre completo").max(100),
@@ -77,11 +80,36 @@ function Toast({ toast, onClose }: { toast: ToastState; onClose: () => void }) {
   );
 }
 
+function nextWeekdayISO(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 2);
+  if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+  return d.toISOString().slice(0, 10);
+}
+
 export default function FormularioContacto() {
   const [toast, setToast] = useState<ToastState>(null);
   const [renderedAt] = useState(() => Date.now());
+  const [quiereAgendar, setQuiereAgendar] = useState(false);
+  const [modalidad, setModalidad] = useState<"videollamada" | "presencial">(
+    "videollamada",
+  );
+  const [fechaCita, setFechaCita] = useState(() => nextWeekdayISO());
+  const [franja, setFranja] = useState<"manana" | "tarde">("manana");
+  const [citaConfirmada, setCitaConfirmada] = useState<{
+    fechaISO: string;
+    franja: "manana" | "tarde";
+    modalidad: "videollamada" | "presencial";
+  } | null>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#agendar") {
+      setQuiereAgendar(true);
+    }
+  }, []);
 
   const {
     register,
@@ -113,13 +141,31 @@ export default function FormularioContacto() {
   const tipoSeleccionado = watch("tipo_consulta");
 
   const onSubmit = async (data: FormValues) => {
+    const agendaDetalle: Record<string, string> = quiereAgendar
+      ? {
+          agenda_modalidad: modalidad,
+          agenda_fecha: fechaCita,
+          agenda_franja: franja === "manana" ? "Mañana (10:30 hs)" : "Tarde (16:30 hs)",
+        }
+      : {};
+
     const result = await guardarLeadAltum({
       nombre: data.nombre,
       email: data.email,
       telefono: data.telefono || undefined,
       tipo_consulta: data.tipo_consulta,
-      mensaje: data.mensaje,
-      origen: propiedadQuery ? "contacto_propiedad" : "contacto",
+      mensaje: quiereAgendar
+        ? `${data.mensaje}\n[Solicitud de reunión ${modalidad} · ${fechaCita} · ${franja === "manana" ? "Mañana" : "Tarde"}]`
+        : data.mensaje,
+      origen: propiedadQuery
+        ? "contacto_propiedad"
+        : quiereAgendar
+          ? "agenda_privada"
+          : "contacto",
+      detalle: {
+        ...getUtmAttribution(),
+        ...agendaDetalle,
+      },
       empresa_web: honeypotRef.current?.value,
       renderedAt,
     });
@@ -129,6 +175,9 @@ export default function FormularioContacto() {
         origen: propiedadQuery ? "contacto_propiedad" : "contacto",
         tipo_consulta: data.tipo_consulta,
       });
+      if (quiereAgendar) {
+        setCitaConfirmada({ fechaISO: fechaCita, franja, modalidad });
+      }
       setToast({
         type: "success",
         message:
@@ -279,13 +328,154 @@ export default function FormularioContacto() {
           )}
         </div>
 
+        {/* Agenda Privada opcional (#agendar) */}
+        <div
+          id="agendar"
+          className="rounded-2xl border border-[#161513]/[0.1] bg-[#F7F4EE] p-5 space-y-4"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Calendar className="h-4 w-4 text-[#9A783C]" />
+              <span className="font-body text-xs font-medium text-[#161513]">
+                ¿Querés proponer día y horario para una reunión privada?
+              </span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={quiereAgendar}
+              onClick={() => setQuiereAgendar((v) => !v)}
+              className={`rounded-full px-3.5 py-1.5 font-body text-[10px] uppercase tracking-[0.18em] transition-colors ${
+                quiereAgendar
+                  ? "bg-[#161513] text-[#F7F4EE]"
+                  : "border border-[#161513]/20 bg-[#FCFBF8] text-[#4E4A43] hover:border-[#9A783C]"
+              }`}
+            >
+              {quiereAgendar ? "Activado" : "Agendar"}
+            </button>
+          </div>
+
+          {quiereAgendar && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-[#161513]/10">
+              <div>
+                <span className={labelBase}>Modalidad</span>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setModalidad("videollamada")}
+                    className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 px-2.5 font-body text-[10.5px] transition-colors ${
+                      modalidad === "videollamada"
+                        ? "border-[#161513] bg-[#161513] text-[#F7F4EE]"
+                        : "border-[#161513]/15 bg-[#FCFBF8] text-[#4E4A43]"
+                    }`}
+                  >
+                    <Video className="h-3.5 w-3.5" />
+                    Video
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModalidad("presencial")}
+                    className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 px-2.5 font-body text-[10.5px] transition-colors ${
+                      modalidad === "presencial"
+                        ? "border-[#161513] bg-[#161513] text-[#F7F4EE]"
+                        : "border-[#161513]/15 bg-[#FCFBF8] text-[#4E4A43]"
+                    }`}
+                  >
+                    <MapPin className="h-3.5 w-3.5" />
+                    Presencial
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="agenda-fecha" className={labelBase}>
+                  Fecha preferida
+                </label>
+                <input
+                  id="agenda-fecha"
+                  type="date"
+                  value={fechaCita}
+                  onChange={(e) => setFechaCita(e.target.value)}
+                  className="w-full rounded-xl border border-[#161513]/15 bg-[#FCFBF8] px-3 py-2 font-body text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <span className={labelBase}>Franja horaria</span>
+                <div className="flex gap-2">
+                  {(
+                    [
+                      { id: "manana", label: "Mañana" },
+                      { id: "tarde", label: "Tarde" },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setFranja(f.id)}
+                      className={`flex-1 rounded-xl border py-2 font-body text-[10.5px] transition-colors ${
+                        franja === f.id
+                          ? "border-[#161513] bg-[#161513] text-[#F7F4EE]"
+                          : "border-[#161513]/15 bg-[#FCFBF8] text-[#4E4A43]"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
         <button
           type="submit"
           disabled={isSubmitting}
           className="btn-shimmer-ink mt-2 w-full sm:w-auto px-12 py-4 rounded-full text-[#F7F4EE] font-body text-[11px] tracking-[0.22em] font-medium uppercase disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2.5"
         >
-          {isSubmitting ? "Enviando..." : "Enviar Consulta Privada"}
+          {isSubmitting
+            ? "Enviando..."
+            : quiereAgendar
+              ? "Solicitar Reunión Privada"
+              : "Enviar Consulta Privada"}
         </button>
+
+        {citaConfirmada && (
+          <div className="rounded-2xl border border-[#9A783C]/40 bg-[#EFEAE0] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="font-body text-[10px] uppercase tracking-[0.22em] text-[#9A783C]">
+                Solicitud de reunión registrada
+              </p>
+              <p className="font-body text-xs text-[#161513] mt-1">
+                {citaConfirmada.modalidad === "videollamada"
+                  ? "Videollamada privada"
+                  : "Reunión presencial en Río Negro"}{" "}
+                · {citaConfirmada.fechaISO} (
+                {citaConfirmada.franja === "manana" ? "10:30 hs" : "16:30 hs"})
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                downloadAgendaIcs({
+                  titulo: "Reunión Privada · ALTUM SCI (Estela Mari Rojas)",
+                  descripcion:
+                    "Reunión patrimonial confidencial con ALTUM SCI — Provincia de Río Negro (Mat. 35 RP 2026).",
+                  ubicacion:
+                    citaConfirmada.modalidad === "videollamada"
+                      ? "Videollamada privada (enlace a confirmar por WhatsApp/Email)"
+                      : "Oficina Cipolletti, Provincia de Río Negro",
+                  fechaISO: citaConfirmada.fechaISO,
+                  franja: citaConfirmada.franja,
+                })
+              }
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#161513] px-5 py-2.5 font-body text-[10px] uppercase tracking-[0.2em] text-[#F7F4EE] hover:bg-[#9A783C] transition-colors shrink-0"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Agregar a calendario (.ics)</span>
+            </button>
+          </div>
+        )}
       </form>
 
       <Toast toast={toast} onClose={() => setToast(null)} />

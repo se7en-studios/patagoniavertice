@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { LazyMotion } from "framer-motion";
 import Navbar from "@/components/marketing/Navbar";
@@ -10,6 +11,10 @@ import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import CommandPalette from "@/components/ui/CommandPalette";
+import AltumToast from "@/components/ui/AltumToast";
+import CarpetaPrivadaDrawer from "@/components/catalogo/CarpetaPrivadaDrawer";
+import { captureUtmAttribution } from "@/lib/utm";
 
 const loadMotionFeatures = () =>
   import("@/lib/motion-features").then((mod) => mod.default);
@@ -18,6 +23,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminOrAuth =
     pathname?.startsWith("/admin") || pathname?.startsWith("/auth");
+
+  useEffect(() => {
+    if (!isAdminOrAuth) captureUtmAttribution();
+  }, [isAdminOrAuth, pathname]);
 
   if (isAdminOrAuth) {
     return (
@@ -33,16 +42,27 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <LazyMotion features={loadMotionFeatures}>
       <SmoothScroll>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#161513] focus:px-5 focus:py-2.5 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-[#F7F4EE] focus:shadow-lg"
+        >
+          Saltar al contenido principal
+        </a>
         <GoogleAnalytics />
         <ScrollProgress />
         <CustomCursor />
         <Navbar />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
+          {children}
+        </main>
         <Footer />
         {/* Espacio para que la barra fija móvil no tape el final de la página */}
         <div className="h-16 lg:hidden" aria-hidden="true" />
         <FloatingDock />
         <MobileCtaBar />
+        <CommandPalette />
+        <CarpetaPrivadaDrawer />
+        <AltumToast />
       </SmoothScroll>
     </LazyMotion>
   );

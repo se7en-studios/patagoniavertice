@@ -5,9 +5,10 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Bookmark, Search } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { LUX_EASE } from "@/lib/animation-config";
+import { useFavorites } from "@/lib/favorites";
 
 const links = [
   { href: "/", label: "Inicio" },
@@ -21,6 +22,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { ids: favIds } = useFavorites();
 
   useEffect(() => {
     const onScroll = () => {
@@ -105,8 +107,36 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* ── Right: Private Consultation CTA ── */}
-        <div className="hidden lg:flex items-center gap-5">
+        {/* ── Right: Private Office Actions & Consultation CTA ── */}
+        <div className="hidden lg:flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("altum:open-command"))}
+            aria-label="Abrir buscador rápido (Ctrl+K)"
+            title="Buscador rápido (⌘K)"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#161513]/[0.12] bg-[#FCFBF8]/85 px-3.5 text-[#4E4A43] transition-colors hover:border-[#9A783C]/55 hover:text-[#161513]"
+          >
+            <Search className="h-3.5 w-3.5 text-[#9A783C]" />
+            <kbd className="font-mono text-[10px] tracking-[0.12em] text-[#5E584F]">
+              ⌘K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("altum:open-carpeta"))}
+            aria-label={`Abrir Mi Carpeta Privada (${favIds.length} guardadas)`}
+            title="Mi Carpeta Privada"
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#161513]/[0.12] bg-[#FCFBF8]/85 text-[#4E4A43] transition-colors hover:border-[#9A783C]/55 hover:text-[#161513]"
+          >
+            <Bookmark className="h-3.5 w-3.5 text-[#9A783C]" />
+            {favIds.length > 0 && (
+              <span className="absolute -top-1 -right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#9A783C] px-1 font-mono text-[9px] font-semibold text-[#FCFBF8]">
+                {favIds.length}
+              </span>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={() =>
@@ -116,13 +146,13 @@ export default function Navbar() {
                 }),
               )
             }
-            className={`lux-btn ${"lux-btn-outline-light"} !h-10 !pl-5 !pr-1.5 !text-[10.5px]`}
+            className="lux-btn lux-btn-outline-light !h-10 !pl-5 !pr-1.5 !text-[10.5px]"
           >
             <span className="rd-roll">
               <span>Consulta Privada</span>
               <span aria-hidden="true">Consulta Privada</span>
             </span>
-            <span className={`rd-btn__icon !h-7 !w-7 ${""}`} aria-hidden="true">
+            <span className="rd-btn__icon !h-7 !w-7" aria-hidden="true">
               <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
           </button>

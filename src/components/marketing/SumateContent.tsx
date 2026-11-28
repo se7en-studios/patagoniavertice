@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { guardarLeadAltum } from "@/app/actions/leads-altum";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
+import { getUtmAttribution } from "@/lib/utm";
 import { TrendingUp, MapPin, BookOpen, Users, Building2, Clock } from "lucide-react";
 
 const beneficios = [
@@ -79,6 +80,7 @@ function PostulacionForm() {
         origen: "sumate",
         mensaje: `Postulación · ${area}${mensaje ? ` — ${mensaje}` : ""}`,
         detalle: {
+          ...getUtmAttribution(),
           area,
           ...(cvName ? { cv_adjunto: cvName.slice(0, 200) } : {}),
         },

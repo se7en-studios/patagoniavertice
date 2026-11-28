@@ -63,6 +63,12 @@ async function run() {
       `Expected 200 image/png on /opengraph-image, got ${ogRes.status}`,
     );
 
+    const manifestRes = await fetch(`${BASE}/manifest.webmanifest`);
+    assert(
+      manifestRes.status === 200,
+      `Expected 200 on /manifest.webmanifest, got ${manifestRes.status}`,
+    );
+
     // 2. Both reducedMotion modes on desktop 1440x900
     for (const reducedMotion of ["no-preference", "reduce"]) {
       const ctx = await browser.newContext({
@@ -89,7 +95,12 @@ async function run() {
       const subset =
         reducedMotion === "reduce"
           ? ["/", "/proyectos", "/contacto", "/inmobiliaria-bariloche"]
-          : ROUTES;
+          : [
+              ...ROUTES,
+              "/guias/invertir-costa-atlantica-rio-negro-viedma-las-grutas",
+              "/guias/chacras-propiedades-rurales-alto-valle-derecho-riego",
+              "/guias/venta-confidencial-off-market-propiedades-rio-negro",
+            ];
 
       for (const route of subset) {
         const res = await page.goto(`${BASE}${route}`, {
@@ -100,7 +111,12 @@ async function run() {
           res && res.status() === 200,
           `[${reducedMotion}] ${route} returned ${res?.status()}`,
         );
-        await page.waitForTimeout(350);
+        await page.waitForTimeout(300);
+        const h1Count = await page.locator("h1").count();
+        assert(
+          h1Count >= 1,
+          `[${reducedMotion}] ${route} missing <h1>`,
+        );
       }
 
       // Interactive smoke tests on "/"
@@ -108,11 +124,50 @@ async function run() {
         await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
         await page.waitForTimeout(500);
 
+        // Skip to content link present
+        assert(
+          (await page.locator("a[href='#main-content']").count()) === 1,
+          "Missing Skip-to-content link",
+        );
+
         // EditorialSelect opens and closes on Escape
         const selectBtn = page.locator("button[aria-haspopup='listbox']").first();
         await selectBtn.click();
         await page.locator("[role='listbox']").waitFor({ state: "visible" });
         await page.keyboard.press("Escape");
+
+        // CommandPalette opens via Ctrl+K, filters, and closes on Escape
+        await page.keyboard.press("Control+k");
+        const cmdDialog = page.locator("[role='dialog'][aria-label*='Buscador']");
+        await cmdDialog.waitFor({ state: "visible" });
+        await cmdDialog.locator("input").fill("Bariloche");
+        assert(
+          (await cmdDialog.locator("[role='option']").count()) >= 1,
+          "CommandPalette did not match Bariloche",
+        );
+        await page.keyboard.press("Escape");
+
+        // Mi Carpeta Privada drawer opens and closes
+        await page
+          .locator("button[aria-label*='Mi Carpeta Privada']")
+          .first()
+          .click();
+        const carpetaDialog = page.locator(
+          "[role='dialog'][aria-label='Mi Carpeta Privada']",
+        );
+        await carpetaDialog.waitFor({ state: "visible" });
+        await page.keyboard.press("Escape");
+
+        // Hoja de Ruta simulator switches tabs
+        const venderTab = page.locator(
+          "#sec-hoja-ruta button[role='tab']:has-text('Vender off-market')",
+        );
+        await venderTab.scrollIntoViewIfNeeded();
+        await venderTab.click();
+        assert(
+          (await venderTab.getAttribute("aria-selected")) === "true",
+          "Hoja de Ruta tab did not activate",
+        );
 
         // FAQ accordion expands (index 0 starts open by default)
         const faqBtn = page.locator("#sec-faq button[aria-expanded]").nth(1);
@@ -121,6 +176,16 @@ async function run() {
         assert(
           (await faqBtn.getAttribute("aria-expanded")) === "true",
           "FAQ accordion did not expand",
+        );
+
+        // Verify /contacto#agendar auto-activates Agenda Privada switch
+        await page.goto(`${BASE}/contacto#agendar`, {
+          waitUntil: "networkidle",
+        });
+        const agendaSwitch = page.locator("#agendar button[role='switch']");
+        assert(
+          (await agendaSwitch.getAttribute("aria-checked")) === "true",
+          "Agenda Privada switch did not auto-enable on #agendar",
         );
 
         // Verify ?zona=bariloche preselects city when catalog has listings

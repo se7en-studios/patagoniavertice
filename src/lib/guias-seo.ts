@@ -16,7 +16,13 @@ export interface GuiaTablaFila {
 
 export interface GuiaSeoArticle {
   slug: string;
-  tipo: "Comparativa" | "Guía Práctica" | "Patrimonio";
+  tipo:
+    | "Comparativa"
+    | "Guía Práctica"
+    | "Patrimonio"
+    | "Territorio"
+    | "Marco Legal"
+    | "Estrategia";
   titulo: string;
   subtitulo: string;
   fechaPublicacion: string;
@@ -186,6 +192,129 @@ export const GUIAS_SEO: GuiaSeoArticle[] = [
         pregunta: "¿Cuánto tiempo demora la entrega del dictamen?",
         respuesta:
           "Una vez realizado el relevamiento y revisada la documentación del inmueble en Río Negro, entregamos el informe técnico firmado en 24 a 48 horas hábiles.",
+      },
+    ],
+  },
+  {
+    slug: "invertir-costa-atlantica-rio-negro-viedma-las-grutas",
+    tipo: "Territorio",
+    titulo:
+      "Invertir en la Costa Atlántica de Río Negro: claves patrimoniales de Viedma y Las Grutas",
+    subtitulo:
+      "Demanda turística estacional, renta residencial permanente y criterios dominiales en el corredor costero rionegrino.",
+    fechaPublicacion: "2026-11-10",
+    fechaActualizacion: "2026-11-26",
+    tiempoLectura: "4 min",
+    respuestaDirecta:
+      "Viedma y Las Grutas conforman el corredor costero más dinámico de la Provincia de Río Negro: mientras Viedma y el Balneario El Cóndor ofrecen estabilidad administrativa y demanda residencial todo el año, Las Grutas lidera la renta turística patagónica de verano con fuerte proyección en infraestructura portuaria y energética.",
+    keywords: [
+      "invertir las grutas rio negro",
+      "propiedades viedma el condor",
+      "costa atlantica rio negro inmobiliaria",
+    ],
+    secciones: [
+      {
+        titulo: "1. Dos perfiles complementarios sobre el Atlántico",
+        contenido: [
+          "Viedma concentra actividad institucional, universitaria y residencial sobre la ribera del Río Negro, con vacancia históricamente baja. Las Grutas, en cambio, tracciona inversores que priorizan renta temporaria en temporada estival y valorización de suelo cercano a las bajadas centrales y Piedras Coloradas.",
+        ],
+      },
+      {
+        titulo: "2. Verificación previa de infraestructura y títulos",
+        contenido: [
+          "En zonas costeras resulta esencial auditar factibilidad de servicios, estado parcelario y planos aprobados antes de reservar. En ALTUM SCI realizamos esa verificación previa bajo matrícula colegiada provincial (Mat. 35 RP 2026).",
+        ],
+      },
+    ],
+    ctaTexto: "Explorar Viedma y Las Grutas",
+    ctaHref: "/inmobiliaria-viedma-las-grutas",
+    faqs: [
+      {
+        pregunta: "¿Se puede administrar una propiedad en Las Grutas residiendo en otra ciudad?",
+        respuesta:
+          "Sí. Asesoramos en la selección del inmueble con documentación regularizada y coordinamos la operación completa a distancia con escribanía local.",
+      },
+    ],
+  },
+  {
+    slug: "chacras-propiedades-rurales-alto-valle-derecho-riego",
+    tipo: "Marco Legal",
+    titulo:
+      "Chacras y activos rurales en el Alto Valle de Río Negro: derecho de riego y documentación",
+    subtitulo:
+      "Qué auditar antes de adquirir una chacra residencial o productiva en General Roca, Cipolletti y localidades vecinas.",
+    fechaPublicacion: "2026-11-15",
+    fechaActualizacion: "2026-11-26",
+    tiempoLectura: "4 min",
+    respuestaDirecta:
+      "Al comprar una chacra en el Alto Valle de Río Negro es imprescindible verificar el título de propiedad, la mensura actualizada, el empadronamiento y libre deuda ante el Departamento Provincial de Aguas (DPA) / consorcio de riego, y la zonificación municipal vigente según el destino residencial o productivo.",
+    keywords: [
+      "chacras en venta alto valle rio negro",
+      "chacras general roca cipolletti",
+      "derecho de riego dpa rio negro",
+    ],
+    secciones: [
+      {
+        titulo: "1. Derecho de riego y estado del consorcio",
+        contenido: [
+          "El acceso efectivo al agua de riego define gran parte del valor patrimonial de una chacra en el Alto Valle. Revisamos la situación ante el consorcio de regantes, canales de ingreso, compuertas y eventuales deudas de canon.",
+        ],
+      },
+      {
+        titulo: "2. Uso de suelo, subdivisión y acceso",
+        contenido: [
+          "Cada municipio rionegrino regula con precisión la unidad económica mínima y la posibilidad de subdivisión o desarrollo residencial. Un diagnóstico urbanístico previo evita sorpresas al proyectar vivienda o emprendimiento.",
+        ],
+      },
+    ],
+    ctaTexto: "Ver asesoramiento en General Roca",
+    ctaHref: "/inmobiliaria-general-roca",
+    faqs: [
+      {
+        pregunta: "¿Todas las chacras del Alto Valle admiten subdivisión en lotes?",
+        respuesta:
+          "No. Depende del código de planeamiento del municipio y de la preservación del área productiva. Siempre verificamos la factibilidad oficial antes de recomendar la compra.",
+      },
+    ],
+  },
+  {
+    slug: "venta-confidencial-off-market-propiedades-rio-negro",
+    tipo: "Estrategia",
+    titulo:
+      "Venta confidencial (off-market): cómo comercializar una propiedad de categoría sin sobreexponerla",
+    subtitulo:
+      "Por qué los propietarios de inmuebles singulares en Río Negro eligen difusión reservada y valores privados.",
+    fechaPublicacion: "2026-11-20",
+    fechaActualizacion: "2026-11-28",
+    tiempoLectura: "3 min",
+    respuestaDirecta:
+      "La venta off-market permite comercializar residencias exclusivas, chacras y activos de alto valor en Río Negro sin publicar direcciones exactas ni precios en portales masivos. En ALTUM SCI presentamos cada dossier solo a compradores previamente calificados, preservando la privacidad familiar y el valor de negociación.",
+    keywords: [
+      "venta off market propiedades patagonia",
+      "vender casa con discrecion cipolletti bariloche",
+      "inmobiliaria boutique rio negro",
+    ],
+    secciones: [
+      {
+        titulo: "1. Evitar el desgaste de exposición pública",
+        contenido: [
+          "Cuando una propiedad de categoría permanece meses replicada en múltiples portales con precios visibles, pierde atractivo percibido y atrae consultas no calificadas. El circuito privado mantiene la escasez y protege la seguridad del propietario.",
+        ],
+      },
+      {
+        titulo: "2. Calificación previa y negociación directa",
+        contenido: [
+          "Cada interesado pasa por una entrevista inicial con la dirección titular antes de conocer el valor privado o coordinar visita presencial, optimizando tiempos y resguardando el entorno del inmueble.",
+        ],
+      },
+    ],
+    ctaTexto: "Consultar plan de venta reservada",
+    ctaHref: "/#sec-hoja-ruta",
+    faqs: [
+      {
+        pregunta: "¿Se puede vender una propiedad sin publicar fotos del frente ni el precio?",
+        respuesta:
+          "Sí. Preparamos un dossier confidencial que se comparte únicamente de manera directa con compradores verificados.",
       },
     ],
   },

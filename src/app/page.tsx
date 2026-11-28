@@ -46,6 +46,9 @@ const ZonasInteractivas = dynamic(
   () => import("@/components/marketing/ZonasInteractivas"),
 );
 const Nosotros = dynamic(() => import("@/components/marketing/Nosotros"));
+const HojaDeRutaInteractiva = dynamic(
+  () => import("@/components/marketing/HojaDeRutaInteractiva"),
+);
 const TasadorExpress = dynamic(
   () => import("@/components/marketing/TasadorExpress"),
 );
@@ -96,10 +99,13 @@ export default async function HomePage() {
         <Nosotros perfil={siteConfig.perfil} />
       </div>
 
-      {/* 06 · Tasación Pericial Confidencial Express (Travertino) */}
+      {/* 06 · Simulador de Hoja de Ruta Operativa (Caliza) */}
+      <HojaDeRutaInteractiva />
+
+      {/* 07 · Tasación Pericial Confidencial Express (Travertino) */}
       <TasadorExpress />
 
-      {/* 07 · Consultas Habituales sincronizadas con FaqJsonLd (Caliza) */}
+      {/* 08 · Consultas Habituales sincronizadas con FaqJsonLd (Caliza) */}
       <FAQ faqsCustom={siteConfig.faqs} />
 
       <FaqJsonLd />

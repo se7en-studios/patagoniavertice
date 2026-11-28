@@ -2,6 +2,8 @@
 
 import { track } from "@/lib/analytics";
 import { useFavorites } from "@/lib/favorites";
+import { saveFavoriteTitle } from "./CarpetaPrivadaDrawer";
+import { showAltumToast } from "@/components/ui/AltumToast";
 import { focusRing } from "./ui";
 
 interface Props {
@@ -32,6 +34,13 @@ export default function FavoriteButton({
       }
       onClick={() => {
         const activo = toggle(id);
+        if (activo) saveFavoriteTitle(id, titulo);
+        showAltumToast(
+          activo
+            ? "Guardada en Mi Carpeta Privada"
+            : "Quitada de Mi Carpeta Privada",
+          titulo,
+        );
         track("favorite_toggle", { id, activo });
       }}
       className={`inline-flex items-center justify-center gap-2 transition-colors ${focusRing} ${className}`}

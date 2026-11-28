@@ -6,6 +6,7 @@ import { GUIAS_SEO, getGuiaBySlug } from "@/lib/guias-seo";
 import { pageMeta, breadcrumbJsonLd, siteUrl, siteName } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
+import GuiaIndiceVivo from "@/components/marketing/GuiaIndiceVivo";
 
 export function generateStaticParams() {
   return GUIAS_SEO.map((g) => ({ slug: g.slug }));
@@ -181,15 +182,26 @@ export default async function GuiaDetailPage({
           </section>
         )}
 
+        <GuiaIndiceVivo
+          secciones={guia.secciones.map((sec, idx) => ({
+            id: `sec-guia-${idx + 1}`,
+            titulo: sec.titulo,
+          }))}
+        />
+
         <div className="space-y-10 mb-14">
-          {guia.secciones.map((sec) => (
-            <section key={sec.titulo} className="space-y-4">
+          {guia.secciones.map((sec, idx) => (
+            <section
+              key={sec.titulo}
+              id={`sec-guia-${idx + 1}`}
+              className="space-y-4 scroll-mt-28"
+            >
               <h2 className="font-display text-2xl sm:text-3xl text-[#161513]">
                 {sec.titulo}
               </h2>
-              {sec.contenido.map((p, idx) => (
+              {sec.contenido.map((p, pIdx) => (
                 <p
-                  key={idx}
+                  key={pIdx}
                   className="font-body text-[#4E4A43] text-sm sm:text-base leading-relaxed font-light"
                 >
                   {p}

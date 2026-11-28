@@ -15,8 +15,18 @@ import {
   X,
   Eye,
   EyeOff,
+  Copy,
+  ExternalLink,
+  Upload,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Propiedad } from "@/lib/supabase/types";
+import {
+  AdminConfirmModal,
+  AdminErrorBanner,
+  compressImageToDataUrl,
+} from "@/components/admin/AdminUI";
 
 const IMAGENES_DISPONIBLES = [
   { url: "/luxury/cipolletti-villa.jpg", label: "Residencia Cipolletti" },
@@ -27,18 +37,38 @@ const IMAGENES_DISPONIBLES = [
   { url: "/bosque.avif", label: "Cordillera / Campo" },
 ];
 
+const CARACTERISTICAS_SUGERIDAS = [
+  "Escritura inmediata",
+  "Barrio cerrado · Seguridad 24 hs",
+  "Vista panorámica",
+  "Piscina climatizada",
+  "Quincho / Parrilla",
+  "Cochera doble",
+  "Calefacción central",
+  "Derecho de riego (DPA)",
+];
+
 function AdminPropiedadesContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const [propiedades, setPropiedades] = useState<Propiedad[]>([]);
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [filtroTipo, setFiltroTipo] = useState("todos");
   const [busqueda, setBusqueda] = useState("");
   const [notification, setNotification] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<{
+    id: string;
+    titulo: string;
+  } | null>(null);
+  const [nuevaCaract, setNuevaCaract] = useState("");
+  const [nuevaUrlFoto, setNuevaUrlFoto] = useState("");
+  const [subiendoFoto, setSubiendoFoto] = useState(false);
 
   // Form State
   const [form, setForm] = useState({
@@ -49,24 +79,34 @@ function AdminPropiedadesContent() {
     precio: "",
     moneda: "USD",
     superficie_m2: "",
+    ambientes: "",
+    dormitorios: "",
+    banos: "",
+    caracteristicas: [] as string[],
     ciudad: "Cipolletti",
     barrio: "",
     ubicacion: "Provincia de Río Negro",
-    imagenes: ["/casa.avif"],
+    imagenes: ["/luxury/cipolletti-villa.jpg"],
     destacado: true,
     publicado: true,
   });
 
   const cargarPropiedades = async () => {
     setLoading(true);
+    setApiError(null);
     try {
       const res = await fetch("/api/admin/propiedades");
       const data = await res.json();
-      if (data.success && Array.isArray(data.data)) {
+      if (res.ok && data.success && Array.isArray(data.data)) {
         setPropiedades(data.data);
+      } else {
+        setApiError(
+          data.error ||
+            "No se pudieron cargar las propiedades. Verificá la conexión a Firestore.",
+        );
       }
-    } catch (err) {
-      console.error("Error al cargar propiedades", err);
+    } catch {
+      setApiError("No se pudo conectar con /api/admin/propiedades.");
     } finally {
       setLoading(false);
     }
@@ -94,6 +134,9 @@ function AdminPropiedadesContent() {
 
   const resetForm = () => {
     setEditingId(null);
+    setFormError(null);
+    setNuevaCaract("");
+    setNuevaUrlFoto("");
     setForm({
       titulo: "",
       descripcion: "",
@@ -102,25 +145,38 @@ function AdminPropiedadesContent() {
       precio: "",
       moneda: "USD",
       superficie_m2: "",
+      ambientes: "",
+      dormitorios: "",
+      banos: "",
+      caracteristicas: [],
       ciudad: "Cipolletti",
       barrio: "",
       ubicacion: "Provincia de Río Negro",
-      imagenes: ["/casa.avif"],
+      imagenes: ["/luxury/cipolletti-villa.jpg"],
       destacado: false,
       publicado: true,
     });
   };
 
-  const prefillForm = (p: Propiedad) => {
-    setEditingId(p.id);
+  const prefillForm = (p: Propiedad, asDuplicate = false) => {
+    setEditingId(asDuplicate ? null : p.id);
+    setFormError(null);
+    setNuevaCaract("");
+    setNuevaUrlFoto("");
     setForm({
-      titulo: p.titulo || "",
+      titulo: asDuplicate ? `${p.titulo} (Copia)` : p.titulo || "",
       descripcion: p.descripcion || "",
       tipo: p.tipo || "lote",
       estado: p.estado || "disponible",
       precio: p.precio ? String(p.precio) : "",
       moneda: p.moneda || "USD",
       superficie_m2: p.superficie_m2 ? String(p.superficie_m2) : "",
+      ambientes: p.ambientes || "",
+      dormitorios: p.dormitorios != null ? String(p.dormitorios) : "",
+      banos: p.banos != null ? String(p.banos) : "",
+      caracteristicas: Array.isArray(p.caracteristicas)
+        ? p.caracteristicas
+        : [],
       ciudad: p.ciudad || "Cipolletti",
       barrio: p.barrio || "",
       ubicacion: p.ubicacion || "",
@@ -128,8 +184,8 @@ function AdminPropiedadesContent() {
         p.imagenes && p.imagenes.length > 0
           ? p.imagenes
           : ["/luxury/cipolletti-villa.jpg"],
-      destacado: Boolean(p.destacado),
-      publicado: p.publicado !== false,
+      destacado: asDuplicate ? false : Boolean(p.destacado),
+      publicado: asDuplicate ? false : p.publicado !== false,
     });
   };
 
@@ -138,9 +194,53 @@ function AdminPropiedadesContent() {
     setTimeout(() => setNotification(null), 4000);
   };
 
+  const agregarCaracteristica = (raw: string) => {
+    const clean = raw.trim();
+    if (!clean || form.caracteristicas.includes(clean)) return;
+    setForm((prev) => ({
+      ...prev,
+      caracteristicas: [...prev.caracteristicas, clean],
+    }));
+  };
+
+  const handleSubirFotos = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setSubiendoFoto(true);
+    setFormError(null);
+    try {
+      const added: string[] = [];
+      for (const file of Array.from(files).slice(0, 6)) {
+        if (!file.type.startsWith("image/")) continue;
+        const dataUrl = await compressImageToDataUrl(file);
+        added.push(dataUrl);
+      }
+      if (added.length > 0) {
+        setForm((prev) => ({
+          ...prev,
+          imagenes: [...prev.imagenes, ...added].slice(0, 15),
+        }));
+      }
+    } catch {
+      setFormError("No se pudo procesar alguna imagen. Probá con JPG o PNG.");
+    } finally {
+      setSubiendoFoto(false);
+    }
+  };
+
+  const moverFoto = (idx: number, dir: -1 | 1) => {
+    const target = idx + dir;
+    if (target < 0 || target >= form.imagenes.length) return;
+    setForm((prev) => {
+      const next = [...prev.imagenes];
+      [next[idx], next[target]] = [next[target], next[idx]];
+      return { ...prev, imagenes: next };
+    });
+  };
+
   const handleGuardar = async (e: React.FormEvent) => {
     e.preventDefault();
     setGuardando(true);
+    setFormError(null);
 
     try {
       const body = {
@@ -152,10 +252,17 @@ function AdminPropiedadesContent() {
         precio: form.precio ? parseFloat(form.precio) : null,
         moneda: form.moneda,
         superficie_m2: form.superficie_m2 ? parseFloat(form.superficie_m2) : null,
+        ambientes: form.ambientes.trim() || null,
+        dormitorios: form.dormitorios ? parseInt(form.dormitorios, 10) : null,
+        banos: form.banos ? parseInt(form.banos, 10) : null,
+        caracteristicas: form.caracteristicas,
         ciudad: form.ciudad,
         barrio: form.barrio.trim() || null,
         ubicacion: form.ubicacion.trim() || null,
-        imagenes: form.imagenes,
+        imagenes:
+          form.imagenes.length > 0
+            ? form.imagenes
+            : ["/luxury/cipolletti-villa.jpg"],
         destacado: form.destacado,
         publicado: form.publicado,
       };
@@ -167,21 +274,21 @@ function AdminPropiedadesContent() {
       });
 
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         notify(
           editingId
             ? "Propiedad actualizada correctamente"
-            : "Propiedad creada y publicada con éxito"
+            : "Propiedad creada con éxito",
         );
         setModalOpen(false);
         resetForm();
         cargarPropiedades();
         router.replace("/admin/propiedades");
       } else {
-        alert(data.error || "Ocurrió un error al guardar");
+        setFormError(data.error || "Ocurrió un error al guardar");
       }
     } catch {
-      alert("Error al conectar con el servidor");
+      setFormError("Error al conectar con el servidor");
     } finally {
       setGuardando(false);
     }
@@ -191,8 +298,8 @@ function AdminPropiedadesContent() {
     const nuevoDestacado = !p.destacado;
     setPropiedades((prev) =>
       prev.map((item) =>
-        item.id === p.id ? { ...item, destacado: nuevoDestacado } : item
-      )
+        item.id === p.id ? { ...item, destacado: nuevoDestacado } : item,
+      ),
     );
 
     try {
@@ -202,12 +309,14 @@ function AdminPropiedadesContent() {
         body: JSON.stringify({ id: p.id, destacado: nuevoDestacado }),
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         notify(
           nuevoDestacado
             ? `"${p.titulo}" ahora aparece en Portada`
-            : `"${p.titulo}" quitada de Portada`
+            : `"${p.titulo}" quitada de Portada`,
         );
+      } else {
+        throw new Error(data.error);
       }
     } catch {
       cargarPropiedades();
@@ -218,8 +327,8 @@ function AdminPropiedadesContent() {
     const nuevoPublicado = !p.publicado;
     setPropiedades((prev) =>
       prev.map((item) =>
-        item.id === p.id ? { ...item, publicado: nuevoPublicado } : item
-      )
+        item.id === p.id ? { ...item, publicado: nuevoPublicado } : item,
+      ),
     );
 
     try {
@@ -229,27 +338,24 @@ function AdminPropiedadesContent() {
         body: JSON.stringify({ id: p.id, publicado: nuevoPublicado }),
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         notify(
           nuevoPublicado
             ? `"${p.titulo}" ahora es pública en el sitio`
-            : `"${p.titulo}" pausada (oculta del sitio)`
+            : `"${p.titulo}" pausada (oculta del sitio)`,
         );
+      } else {
+        throw new Error(data.error);
       }
     } catch {
       cargarPropiedades();
     }
   };
 
-  const handleEliminar = async (id: string, titulo: string) => {
-    if (
-      !confirm(
-        `¿Confirmás la eliminación permanente de "${titulo}"? Esta acción no se puede deshacer.`
-      )
-    ) {
-      return;
-    }
-
+  const ejecutarEliminar = async () => {
+    if (!confirmDelete) return;
+    const { id, titulo } = confirmDelete;
+    setConfirmDelete(null);
     setPropiedades((prev) => prev.filter((p) => p.id !== id));
 
     try {
@@ -257,14 +363,14 @@ function AdminPropiedadesContent() {
         method: "DELETE",
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         notify(`"${titulo}" fue eliminada.`);
       } else {
-        alert(data.error || "No se pudo eliminar");
+        setApiError(data.error || "No se pudo eliminar la propiedad");
         cargarPropiedades();
       }
     } catch {
-      alert("Error al eliminar");
+      setApiError("Error de conexión al eliminar la propiedad");
       cargarPropiedades();
     }
   };
@@ -318,6 +424,8 @@ function AdminPropiedadesContent() {
           <span>{notification}</span>
         </div>
       )}
+
+      <AdminErrorBanner message={apiError} onRetry={cargarPropiedades} />
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#0A1020] p-2">
@@ -489,8 +597,31 @@ function AdminPropiedadesContent() {
                     <span>{p.destacado ? "En portada" : "Destacar"}</span>
                   </button>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
+                    {p.publicado && (
+                      <a
+                        href={`/proyectos/${p.id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-xl border border-white/10 p-1.5 text-crema/60 hover:border-dorado hover:text-dorado transition-colors"
+                        title="Ver ficha pública"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                     <button
+                      type="button"
+                      onClick={() => {
+                        prefillForm(p, true);
+                        setModalOpen(true);
+                      }}
+                      className="rounded-xl border border-white/10 p-1.5 text-crema/60 hover:border-dorado hover:text-dorado transition-colors"
+                      title="Duplicar propiedad"
+                    >
+                      <Copy className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => {
                         prefillForm(p);
                         setModalOpen(true);
@@ -501,7 +632,10 @@ function AdminPropiedadesContent() {
                       <span>Editar</span>
                     </button>
                     <button
-                      onClick={() => handleEliminar(p.id, p.titulo)}
+                      type="button"
+                      onClick={() =>
+                        setConfirmDelete({ id: p.id, titulo: p.titulo })
+                      }
                       className="rounded-xl border border-transparent p-1.5 text-red-400/60 hover:text-red-300 hover:bg-red-500/10 transition-colors"
                       title="Eliminar propiedad"
                     >
@@ -666,34 +800,288 @@ function AdminPropiedadesContent() {
                 </div>
               </div>
 
-              {/* Selector de Fotografía */}
-              <div>
-                <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1.5">
-                  Fotografía de Portada
+              {/* Ambientes, Dormitorios, Baños */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                    Ambientes
+                  </label>
+                  <input
+                    type="text"
+                    name="ambientes"
+                    value={form.ambientes}
+                    onChange={(e) =>
+                      setForm({ ...form, ambientes: e.target.value })
+                    }
+                    placeholder="Ej: 5 ambientes"
+                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                    Dormitorios
+                  </label>
+                  <input
+                    type="number"
+                    name="dormitorios"
+                    min={0}
+                    max={50}
+                    value={form.dormitorios}
+                    onChange={(e) =>
+                      setForm({ ...form, dormitorios: e.target.value })
+                    }
+                    placeholder="Ej: 3"
+                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                    Baños
+                  </label>
+                  <input
+                    type="number"
+                    name="banos"
+                    min={0}
+                    max={50}
+                    value={form.banos}
+                    onChange={(e) =>
+                      setForm({ ...form, banos: e.target.value })
+                    }
+                    placeholder="Ej: 2"
+                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Atributos & Características */}
+              <div className="space-y-2.5">
+                <label className="block text-[10px] uppercase tracking-wider text-crema/50">
+                  Atributos &amp; Prestaciones ({form.caracteristicas.length})
                 </label>
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                  {IMAGENES_DISPONIBLES.map((img) => {
-                    const isSelected = form.imagenes.includes(img.url);
-                    return (
-                      <button
-                        key={img.url}
-                        type="button"
-                        onClick={() => setForm({ ...form, imagenes: [img.url] })}
-                        className={`relative aspect-video rounded-xl overflow-hidden border-2 transition-all ${
-                          isSelected
-                            ? "border-dorado ring-2 ring-dorado/40 scale-105"
-                            : "border-white/10 opacity-60 hover:opacity-100"
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    name="nueva_caracteristica"
+                    value={nuevaCaract}
+                    onChange={(e) => setNuevaCaract(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        agregarCaracteristica(nuevaCaract);
+                        setNuevaCaract("");
+                      }
+                    }}
+                    placeholder="Ej: Piscina climatizada, Quincho, Seguridad 24 hs..."
+                    className="flex-1 rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      agregarCaracteristica(nuevaCaract);
+                      setNuevaCaract("");
+                    }}
+                    className="rounded-xl border border-dorado/40 bg-dorado/15 px-3.5 py-2 text-xs font-medium text-dorado hover:bg-dorado/25 transition-colors"
+                  >
+                    + Agregar
+                  </button>
+                </div>
+
+                {/* Sugerencias rápidas */}
+                <div className="flex flex-wrap gap-1.5">
+                  {CARACTERISTICAS_SUGERIDAS.filter(
+                    (c) => !form.caracteristicas.includes(c),
+                  ).map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => agregarCaracteristica(c)}
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] text-crema/60 hover:border-dorado/40 hover:text-dorado transition-colors"
+                    >
+                      + {c}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Chips activos */}
+                {form.caracteristicas.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {form.caracteristicas.map((c) => (
+                      <span
+                        key={c}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-dorado/35 bg-dorado/15 px-3 py-1 text-[11px] text-dorado"
+                      >
+                        <span>✦ {c}</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setForm((prev) => ({
+                              ...prev,
+                              caracteristicas: prev.caracteristicas.filter(
+                                (item) => item !== c,
+                              ),
+                            }))
+                          }
+                          aria-label={`Quitar ${c}`}
+                          className="hover:text-white"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Gestor de Galería Fotográfica */}
+              <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#060913]/70 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="text-[10px] uppercase tracking-wider text-crema/60 font-semibold">
+                    Galería Fotográfica ({form.imagenes.length}) · La 1ª es portada
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-dorado/40 bg-dorado/15 px-3 py-1.5 text-[11px] font-medium text-dorado cursor-pointer hover:bg-dorado/25 transition-colors">
+                    <Upload className="h-3.5 w-3.5" />
+                    <span>{subiendoFoto ? "Procesando..." : "Subir fotos"}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => handleSubirFotos(e.target.files)}
+                    />
+                  </label>
+                </div>
+
+                {/* Fotos actuales con reordenamiento y portada */}
+                {form.imagenes.length > 0 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {form.imagenes.map((url, idx) => (
+                      <div
+                        key={`${url.slice(0, 40)}-${idx}`}
+                        className={`relative aspect-video rounded-xl overflow-hidden border ${
+                          idx === 0
+                            ? "border-dorado ring-1 ring-dorado/50"
+                            : "border-white/15"
                         }`}
                       >
-                        <Image
-                          src={img.url}
-                          alt={img.label}
-                          fill
-                          className="object-cover"
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={url}
+                          alt={`Foto ${idx + 1}`}
+                          className="h-full w-full object-cover"
                         />
-                      </button>
-                    );
-                  })}
+                        {idx === 0 && (
+                          <span className="absolute top-1.5 left-1.5 rounded-md bg-dorado px-1.5 py-0.5 text-[9px] font-bold uppercase text-tierra">
+                            Portada
+                          </span>
+                        )}
+                        <div className="absolute bottom-1 right-1 flex items-center gap-1">
+                          {idx > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => moverFoto(idx, -1)}
+                              title="Mover a la izquierda"
+                              className="rounded-md bg-black/75 p-1 text-crema hover:text-dorado"
+                            >
+                              <ChevronLeft className="h-3 w-3" />
+                            </button>
+                          )}
+                          {idx < form.imagenes.length - 1 && (
+                            <button
+                              type="button"
+                              onClick={() => moverFoto(idx, 1)}
+                              title="Mover a la derecha"
+                              className="rounded-md bg-black/75 p-1 text-crema hover:text-dorado"
+                            >
+                              <ChevronRight className="h-3 w-3" />
+                            </button>
+                          )}
+                          {form.imagenes.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setForm((prev) => ({
+                                  ...prev,
+                                  imagenes: prev.imagenes.filter(
+                                    (_, i) => i !== idx,
+                                  ),
+                                }))
+                              }
+                              title="Quitar foto"
+                              className="rounded-md bg-red-950/90 p-1 text-red-300 hover:text-white"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Pegar URL externa */}
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={nuevaUrlFoto}
+                    onChange={(e) => setNuevaUrlFoto(e.target.value)}
+                    placeholder="O pegar URL externa (https://...)"
+                    className="flex-1 rounded-xl border border-white/[0.08] bg-[#0A1020] px-3 py-1.5 text-[11px] text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const u = nuevaUrlFoto.trim();
+                      if (!u) return;
+                      setForm((prev) => ({
+                        ...prev,
+                        imagenes: [...prev.imagenes, u],
+                      }));
+                      setNuevaUrlFoto("");
+                    }}
+                    className="rounded-xl border border-white/10 px-3 py-1.5 text-[11px] text-crema/75 hover:border-dorado hover:text-dorado transition-colors"
+                  >
+                    + URL
+                  </button>
+                </div>
+
+                {/* Banco editorial predefinido */}
+                <div>
+                  <span className="block text-[9.5px] uppercase tracking-wider text-crema/40 mb-1.5">
+                    Agregar desde banco editorial
+                  </span>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    {IMAGENES_DISPONIBLES.map((img) => {
+                      const isSelected = form.imagenes.includes(img.url);
+                      return (
+                        <button
+                          key={img.url}
+                          type="button"
+                          onClick={() =>
+                            setForm((prev) => ({
+                              ...prev,
+                              imagenes: isSelected
+                                ? prev.imagenes.length > 1
+                                  ? prev.imagenes.filter((u) => u !== img.url)
+                                  : prev.imagenes
+                                : [...prev.imagenes, img.url],
+                            }))
+                          }
+                          className={`relative aspect-video rounded-xl overflow-hidden border-2 transition-all ${
+                            isSelected
+                              ? "border-dorado ring-1 ring-dorado/40"
+                              : "border-white/10 opacity-60 hover:opacity-100"
+                          }`}
+                        >
+                          <Image
+                            src={img.url}
+                            alt={img.label}
+                            fill
+                            className="object-cover"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
@@ -708,10 +1096,19 @@ function AdminPropiedadesContent() {
                   onChange={(e) =>
                     setForm({ ...form, descripcion: e.target.value })
                   }
-                  placeholder="Detalles sobre escrituración, bajada náutica, servicios o comodidades..."
+                  placeholder="Detalles sobre escrituración, orientación, entorno en Río Negro, servicios y comodidades..."
                   className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-3 text-xs text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
                 />
               </div>
+
+              {formError && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-500/35 bg-red-950/60 px-3.5 py-2.5 text-xs text-red-200"
+                >
+                  {formError}
+                </p>
+              )}
 
               {/* Checkboxes: Destacado & Publicado */}
               <div className="flex flex-wrap items-center gap-6 pt-2">
@@ -765,6 +1162,19 @@ function AdminPropiedadesContent() {
           </div>
         </div>
       )}
+
+      <AdminConfirmModal
+        open={Boolean(confirmDelete)}
+        title="Eliminar propiedad"
+        description={
+          confirmDelete
+            ? `¿Confirmás la eliminación permanente de "${confirmDelete.titulo}"? Esta acción no se puede deshacer.`
+            : ""
+        }
+        confirmLabel="Sí, eliminar"
+        onConfirm={ejecutarEliminar}
+        onCancel={() => setConfirmDelete(null)}
+      />
     </div>
   );
 }

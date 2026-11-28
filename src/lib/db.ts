@@ -145,3 +145,15 @@ export async function updateLeadEstado(
   }
   return null;
 }
+
+export async function deleteLead(id: string): Promise<boolean> {
+  const db = getDb();
+  for (const name of ["leads", "leads_altum"] as const) {
+    const ref = db.collection(name).doc(id);
+    if ((await ref.get()).exists) {
+      await ref.delete();
+      return true;
+    }
+  }
+  return false;
+}

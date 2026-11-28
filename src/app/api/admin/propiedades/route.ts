@@ -6,6 +6,10 @@ import {
   eliminarPropiedad,
   listTodas,
 } from "@/lib/db";
+import {
+  propiedadBaseSchema,
+  propiedadUpdateSchema,
+} from "@/lib/admin-schemas";
 
 // Auth: middleware (matcher /api/admin/*)
 const fail = (err: unknown, fallback: string) =>
@@ -13,8 +17,6 @@ const fail = (err: unknown, fallback: string) =>
     { success: false, error: err instanceof Error ? err.message : fallback },
     { status: 500 },
   );
-
-const num = (v: unknown) => (v ? Number(v) : null);
 
 // Toda escritura del admin regenera la landing al instante (home, catálogo, fichas, sitemap)
 const refreshLanding = () => revalidatePath("/", "layout");
@@ -31,26 +33,40 @@ export async function GET() {
 // POST: Create a new property
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const raw = await request.json();
+    const parsed = propiedadBaseSchema.safeParse(raw);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: parsed.error.issues[0]?.message ?? "Datos de propiedad inválidos",
+        },
+        { status: 400 },
+      );
+    }
+
+    const d = parsed.data;
     const now = new Date().toISOString();
 
     const data = await crearPropiedad({
-      titulo: body.titulo,
-      descripcion: body.descripcion || "",
-      tipo: body.tipo || "lote",
-      estado: body.estado || "disponible",
-      precio: num(body.precio),
-      moneda: body.moneda || "USD",
-      superficie_m2: num(body.superficie_m2),
-      ubicacion: body.ubicacion || body.ciudad || "Cipolletti",
-      barrio: body.barrio || null,
-      ciudad: body.ciudad || "Cipolletti",
+      titulo: d.titulo,
+      descripcion: d.descripcion,
+      tipo: d.tipo,
+      estado: d.estado,
+      precio: d.precio,
+      moneda: d.moneda,
+      superficie_m2: d.superficie_m2,
+      ambientes: d.ambientes,
+      dormitorios: d.dormitorios,
+      banos: d.banos,
+      caracteristicas: d.caracteristicas,
+      ubicacion: d.ubicacion || d.ciudad,
+      barrio: d.barrio,
+      ciudad: d.ciudad,
       imagenes:
-        Array.isArray(body.imagenes) && body.imagenes.length > 0
-          ? body.imagenes
-          : ["/luxury/cipolletti-villa.jpg"],
-      destacado: Boolean(body.destacado),
-      publicado: body.publicado !== false,
+        d.imagenes.length > 0 ? d.imagenes : ["/luxury/cipolletti-villa.jpg"],
+      destacado: d.destacado,
+      publicado: d.publicado,
       created_at: now,
       updated_at: now,
     });
@@ -65,30 +81,26 @@ export async function POST(request: Request) {
 // PUT: Update an existing property
 export async function PUT(request: Request) {
   try {
-    const body = await request.json();
-    if (!body.id) {
+    const raw = await request.json();
+    const parsed = propiedadUpdateSchema.safeParse(raw);
+    if (!parsed.success) {
       return NextResponse.json(
-        { success: false, error: "ID de propiedad requerido" },
+        {
+          success: false,
+          error: parsed.error.issues[0]?.message ?? "Datos de propiedad inválidos",
+        },
         { status: 400 },
       );
     }
 
-    const data = await actualizarPropiedad(String(body.id), {
-      titulo: body.titulo,
-      descripcion: body.descripcion,
-      tipo: body.tipo,
-      estado: body.estado,
-      precio: num(body.precio),
-      moneda: body.moneda,
-      superficie_m2: num(body.superficie_m2),
-      ubicacion: body.ubicacion,
-      barrio: body.barrio ?? null,
-      ciudad: body.ciudad,
-      imagenes: body.imagenes,
-      destacado: Boolean(body.destacado),
-      publicado: Boolean(body.publicado),
+    const { id, ...rest } = parsed.data;
+    const patch: Record<string, unknown> = {
       updated_at: new Date().toISOString(),
-    });
+    };
+    for (const [k, v] of Object.entries(rest)) {
+      if (v !== undefined) patch[k] = v;
+    }
+    const data = await actualizarPropiedad(id, patch);
 
     if (!data) {
       return NextResponse.json(

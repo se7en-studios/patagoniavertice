@@ -15,8 +15,10 @@ import {
   Edit2,
   Trash2,
   X,
+  Download,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";
+import { downloadAgendaIcs } from "@/lib/ics";
 import {
   EstadoEvento,
   EventoCalendario,
@@ -487,6 +489,28 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                         </div>
 
                         <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              downloadAgendaIcs({
+                                titulo: ev.titulo,
+                                descripcion:
+                                  ev.notas ||
+                                  `Evento ALTUM SCI · Cliente: ${ev.cliente_nombre || "A confirmar"}`,
+                                ubicacion:
+                                  ev.ubicacion || "Oficina Cipolletti, Río Negro",
+                                fechaISO: ev.fecha,
+                                franja:
+                                  parseInt((ev.hora_inicio || "11").split(":")[0], 10) >= 13
+                                    ? "tarde"
+                                    : "manana",
+                              })
+                            }
+                            title="Exportar a Google / Apple Calendar (.ics)"
+                            className="p-1 text-crema/45 hover:text-dorado"
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                          </button>
                           <button
                             onClick={() => abrirEdicion(ev)}
                             className="p-1 text-crema/45 hover:text-dorado"

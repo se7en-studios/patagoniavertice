@@ -19,8 +19,10 @@ import {
   CalendarDays,
   CheckSquare,
   Globe,
+  Search,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";
+import { AdminCommandPalette } from "@/components/admin/AdminUI";
 
 interface PerfilData {
   nombre: string;
@@ -99,6 +101,18 @@ export default function AdminLayout({
     matricula: "Mat. 35 RP 2026",
     foto: "/estela.jpg",
   });
+  const [firestoreState, setFirestoreState] = useState<
+    "connected" | "unconfigured" | "error" | null
+  >(null);
+
+  useEffect(() => {
+    fetch("/api/admin/health")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && d.data?.firestore) setFirestoreState(d.data.firestore);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     fetch("/api/admin/config")
@@ -326,6 +340,40 @@ export default function AdminLayout({
           </div>
 
           <div className="flex items-center gap-2.5">
+            {firestoreState && (
+              <span
+                title={
+                  firestoreState === "connected"
+                    ? "Conectado a Cloud Firestore"
+                    : "Sin credenciales FIREBASE_* (modo respaldo local)"
+                }
+                className={`hidden xl:inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium ${
+                  firestoreState === "connected"
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                    : "border-amber-500/30 bg-amber-500/10 text-amber-200"
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    firestoreState === "connected"
+                      ? "bg-emerald-400"
+                      : "bg-amber-400"
+                  }`}
+                />
+                {firestoreState === "connected" ? "Firestore" : "Modo local"}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("altum:admin-command"))
+              }
+              aria-label="Abrir buscador rápido Admin (Ctrl+K)"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-crema/75 text-[11px] hover:border-dorado/50 hover:text-dorado transition-colors"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <kbd className="font-mono text-[10px] text-crema/45">⌘K</kbd>
+            </button>
             <Link
               href="/admin/tareas?action=new"
               className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-crema/80 text-[11px] font-medium hover:border-dorado/50 hover:text-dorado transition-colors"
@@ -352,6 +400,7 @@ export default function AdminLayout({
 
         <main className="flex-1 p-6 lg:p-10">{children}</main>
       </div>
+      <AdminCommandPalette />
     </div>
   );
 }

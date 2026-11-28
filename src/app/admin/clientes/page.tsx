@@ -24,6 +24,7 @@ import {
   NotaCliente,
   TipoCliente,
 } from "@/lib/crm-types";
+import { exportCsv } from "@/components/admin/AdminUI";
 
 const TIPOS_CLIENTE: { id: TipoCliente; label: string; badge: string }[] = [
   {
@@ -281,13 +282,47 @@ function ClientesCRMContent() {
           </p>
         </div>
 
-        <button
-          onClick={abrirNuevo}
-          className="inline-flex items-center gap-2 self-start md:self-auto rounded-xl bg-dorado px-5 py-3 text-[12px] font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-dorado-light transition-all hover:-translate-y-px"
-        >
-          <Plus className="h-4 w-4" strokeWidth={2.2} />
-          <span>Nuevo cliente</span>
-        </button>
+        <div className="flex items-center gap-2.5 self-start md:self-auto">
+          <button
+            type="button"
+            onClick={() =>
+              exportCsv(
+                `altum-clientes-${new Date().toISOString().slice(0, 10)}.csv`,
+                [
+                  "Nombre",
+                  "Teléfono",
+                  "Email",
+                  "Tipo",
+                  "Estado",
+                  "Zona",
+                  "Origen",
+                  "Prioridad",
+                ],
+                clientes.map((c) => [
+                  c.nombre,
+                  c.telefono,
+                  c.email ?? "",
+                  c.tipo,
+                  c.estado,
+                  c.zona_interes,
+                  c.origen ?? "",
+                  c.prioridad,
+                ]),
+              )
+            }
+            disabled={clientes.length === 0}
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[12px] text-crema/80 hover:border-dorado hover:text-dorado transition-colors disabled:opacity-40"
+          >
+            <span>Exportar CSV</span>
+          </button>
+          <button
+            onClick={abrirNuevo}
+            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-5 py-3 text-[12px] font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-dorado-light transition-all hover:-translate-y-px"
+          >
+            <Plus className="h-4 w-4" strokeWidth={2.2} />
+            <span>Nuevo cliente</span>
+          </button>
+        </div>
       </div>
 
       {/* KPIs de Cartera */}

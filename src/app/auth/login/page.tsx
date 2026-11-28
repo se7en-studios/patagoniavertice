@@ -28,7 +28,11 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        window.location.href = "/admin";
+        const sp = new URLSearchParams(window.location.search);
+        const next = sp.get("next") || "/admin";
+        const safeNext =
+          next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin";
+        window.location.href = safeNext;
       } else {
         setError(data.error || "Clave o credenciales incorrectas");
       }

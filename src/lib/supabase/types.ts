@@ -2,11 +2,15 @@ export type Propiedad = {
   id: string
   titulo: string
   descripcion: string | null
-  tipo: 'venta' | 'alquiler' | 'desarrollo' | 'lote' | null
+  tipo: 'venta' | 'alquiler' | 'desarrollo' | 'lote' | 'chacra' | null
   estado: 'disponible' | 'reservado' | 'vendido' | 'en_construccion' | null
   precio: number | null
   moneda: string
   superficie_m2: number | null
+  ambientes?: string | null
+  dormitorios?: number | null
+  banos?: number | null
+  caracteristicas?: string[] | null
   ubicacion: string | null
   barrio: string | null
   ciudad: string

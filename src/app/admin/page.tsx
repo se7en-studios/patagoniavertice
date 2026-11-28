@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Propiedad } from "@/lib/supabase/types";
 import { useCRM } from "@/lib/use-crm";
+import SystemHealthCard from "@/components/admin/SystemHealthCard";
 
 interface LeadItem {
   id: string;
@@ -732,6 +733,8 @@ export default function AdminDashboardPage() {
           </div>
         </div>
       </section>
+
+      <SystemHealthCard />
     </div>
   );
 }

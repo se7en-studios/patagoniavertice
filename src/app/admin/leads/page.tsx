@@ -15,8 +15,16 @@ import {
   LayoutGrid,
   List,
   Check,
+  Download,
+  Trash2,
+  Calendar,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";
+import {
+  AdminConfirmModal,
+  AdminErrorBanner,
+  exportCsv,
+} from "@/components/admin/AdminUI";
 
 interface LeadItem {
   id: string;
@@ -26,6 +34,8 @@ interface LeadItem {
   mensaje: string | null;
   propiedad_id?: string | null;
   origen?: string | null;
+  tipo_consulta?: string | null;
+  detalle?: Record<string, string | number> | null;
   estado: "nuevo" | "contactado" | "en_seguimiento" | "cerrado";
   created_at: string;
 }
@@ -87,10 +97,15 @@ export default function AdminLeadsPage() {
 
   const [leads, setLeads] = useState<LeadItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState<string | null>(null);
   const [vista, setVista] = useState<"lista" | "kanban">("lista");
   const [filtroEstado, setFiltroEstado] = useState("todos");
   const [busqueda, setBusqueda] = useState("");
   const [notificacion, setNotificacion] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<{
+    id: string;
+    nombre: string;
+  } | null>(null);
 
   const notify = (msg: string) => {
     setNotificacion(msg);
@@ -99,14 +114,20 @@ export default function AdminLeadsPage() {
 
   const cargarLeads = async () => {
     setLoading(true);
+    setApiError(null);
     try {
       const res = await fetch("/api/admin/leads");
       const data = await res.json();
-      if (data.success && Array.isArray(data.data)) {
+      if (res.ok && data.success && Array.isArray(data.data)) {
         setLeads(data.data);
+      } else {
+        setApiError(
+          data.error ||
+            "No se pudieron cargar las consultas. Verificá la conexión a Firestore.",
+        );
       }
-    } catch (err) {
-      console.error("Error al cargar leads", err);
+    } catch {
+      setApiError("Error al conectar con /api/admin/leads.");
     } finally {
       setLoading(false);
     }
@@ -130,9 +151,33 @@ export default function AdminLeadsPage() {
         body: JSON.stringify({ id, estado: nuevoEstado }),
       });
       const data = await res.json();
-      if (!data.success) throw new Error();
+      if (!res.ok || !data.success) throw new Error();
     } catch {
       setLeads(previo);
+      setApiError("No se pudo actualizar el estado del lead.");
+    }
+  };
+
+  const ejecutarEliminarLead = async () => {
+    if (!confirmDelete) return;
+    const { id, nombre } = confirmDelete;
+    setConfirmDelete(null);
+    const previo = leads;
+    setLeads((prev) => prev.filter((l) => l.id !== id));
+    try {
+      const res = await fetch(`/api/admin/leads?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        notify(`Consulta de "${nombre}" eliminada.`);
+      } else {
+        setLeads(previo);
+        setApiError(data.error || "No se pudo eliminar la consulta.");
+      }
+    } catch {
+      setLeads(previo);
+      setApiError("Error de conexión al eliminar la consulta.");
     }
   };
 
@@ -140,17 +185,25 @@ export default function AdminLeadsPage() {
     const esTasacion =
       l.origen === "tasador" ||
       (l.mensaje || "").toLowerCase().includes("tasac");
+    const zona =
+      (l.detalle?.localidad as string) ||
+      (l.detalle?.ciudad as string) ||
+      "Cipolletti";
     await guardarCliente({
       nombre: l.nombre,
       telefono: l.telefono || "+54 9 299",
       email: l.email || "",
       tipo: esTasacion ? "vendedor" : "comprador",
       estado: "activo",
-      zona_interes: "Cipolletti",
+      zona_interes: zona,
       propiedad_interes: l.mensaje || "Consulta desde la web",
       origen: l.origen || "Formulario Web",
       prioridad: "alta",
-      etiquetas: ["Lead Web", l.origen || "Landing"].filter(Boolean),
+      etiquetas: [
+        "Lead Web",
+        l.origen || "Landing",
+        l.detalle?.utm_campaign ? String(l.detalle.utm_campaign) : "",
+      ].filter(Boolean),
       notas: l.mensaje
         ? [
             {
@@ -173,20 +226,32 @@ export default function AdminLeadsPage() {
   const handleAgendarVisitaRapida = async (l: LeadItem) => {
     const manana = new Date();
     manana.setDate(manana.getDate() + 1);
-    const fechaISO = manana.toISOString().split("T")[0];
+    const fechaISO =
+      (typeof l.detalle?.agenda_fecha === "string" && l.detalle.agenda_fecha) ||
+      manana.toISOString().split("T")[0];
+    const esTarde = String(l.detalle?.agenda_franja || "")
+      .toLowerCase()
+      .includes("tarde");
+    const modalidad = String(l.detalle?.agenda_modalidad || "");
     await guardarEvento({
-      titulo: `Seguimiento / Visita · ${l.nombre}`,
-      tipo: "visita",
-      estado: "programado",
+      titulo:
+        modalidad === "videollamada"
+          ? `Videollamada Privada · ${l.nombre}`
+          : `Seguimiento / Visita · ${l.nombre}`,
+      tipo: modalidad === "videollamada" ? "reunion" : "visita",
+      estado: "confirmado",
       fecha: fechaISO,
-      hora_inicio: "11:00",
-      hora_fin: "12:00",
-      ubicacion: "A coordinar con el cliente",
+      hora_inicio: esTarde ? "16:30" : "10:30",
+      hora_fin: esTarde ? "17:15" : "11:15",
+      ubicacion:
+        modalidad === "videollamada"
+          ? "Videollamada privada"
+          : "Oficina Cipolletti / A coordinar",
       cliente_nombre: l.nombre,
       cliente_telefono: l.telefono || undefined,
       notas: l.mensaje || undefined,
     });
-    notify(`Compromiso agendado para mañana (${fechaISO}) en el Calendario.`);
+    notify(`Reunión agendada para ${fechaISO} en el Calendario.`);
   };
 
   const conteo = useMemo(() => {
@@ -201,12 +266,46 @@ export default function AdminLeadsPage() {
       return false;
     if (busqueda) {
       const q = busqueda.toLowerCase();
-      return [l.nombre, l.email, l.telefono, l.mensaje]
+      const detStr = l.detalle ? Object.values(l.detalle).join(" ") : "";
+      return [l.nombre, l.email, l.telefono, l.mensaje, l.origen, detStr]
         .filter(Boolean)
-        .some((v) => v!.toLowerCase().includes(q));
+        .some((v) => String(v).toLowerCase().includes(q));
     }
     return true;
   });
+
+  const handleExportarCsv = () => {
+    exportCsv(
+      `altum-leads-${new Date().toISOString().slice(0, 10)}.csv`,
+      [
+        "Fecha",
+        "Nombre",
+        "Email",
+        "Teléfono",
+        "Estado",
+        "Origen",
+        "UTM Source",
+        "UTM Campaign",
+        "Agenda",
+        "Mensaje",
+      ],
+      leadsFiltrados.map((l) => [
+        l.created_at,
+        l.nombre,
+        l.email,
+        l.telefono ?? "",
+        l.estado,
+        l.origen ?? "",
+        String(l.detalle?.utm_source ?? ""),
+        String(l.detalle?.utm_campaign ?? ""),
+        l.detalle?.agenda_fecha
+          ? `${l.detalle.agenda_fecha} (${l.detalle.agenda_franja ?? ""})`
+          : "",
+        l.mensaje ?? "",
+      ]),
+    );
+    notify(`Exportados ${leadsFiltrados.length} leads a CSV.`);
+  };
 
   return (
     <div className="space-y-6 max-w-[1400px]">
@@ -252,6 +351,16 @@ export default function AdminLeadsPage() {
           </div>
 
           <button
+            type="button"
+            onClick={handleExportarCsv}
+            disabled={leadsFiltrados.length === 0}
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-[12px] text-crema/80 hover:border-dorado hover:text-dorado transition-colors disabled:opacity-40"
+          >
+            <Download className="h-4 w-4" />
+            CSV
+          </button>
+
+          <button
             onClick={cargarLeads}
             className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-[12px] text-crema/80 hover:border-dorado hover:text-dorado transition-colors"
           >
@@ -275,6 +384,8 @@ export default function AdminLeadsPage() {
           </button>
         </div>
       )}
+
+      <AdminErrorBanner message={apiError} onRetry={cargarLeads} />
 
       {/* Filtros */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#0A1020] p-2">
@@ -515,6 +626,44 @@ export default function AdminLeadsPage() {
                           className="flex-1 rounded-xl border border-white/[0.06] bg-[#060913] px-3 py-1.5 text-xs text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
                         />
                       </div>
+
+                      {/* Datos estructurados: Agenda Privada, UTM, Tasador o Sumate */}
+                      {l.detalle && Object.keys(l.detalle).length > 0 && (
+                        <div className="space-y-2 pt-1">
+                          {l.detalle.agenda_fecha && (
+                            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dorado/35 bg-dorado/10 px-3 py-2 text-[11px] text-dorado">
+                              <Calendar className="h-3.5 w-3.5 shrink-0" />
+                              <span className="font-semibold">
+                                Reunión solicitada:
+                              </span>
+                              <span>
+                                {String(l.detalle.agenda_modalidad || "Reunión")}{" "}
+                                · {String(l.detalle.agenda_fecha)} ·{" "}
+                                {String(l.detalle.agenda_franja || "")}
+                              </span>
+                            </div>
+                          )}
+                          <div className="flex flex-wrap gap-1.5">
+                            {Object.entries(l.detalle)
+                              .filter(
+                                ([k, v]) =>
+                                  Boolean(v) &&
+                                  !k.startsWith("agenda_"),
+                              )
+                              .map(([k, v]) => (
+                                <span
+                                  key={k}
+                                  className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-[10px] text-crema/65"
+                                >
+                                  <strong className="text-dorado/80 font-medium">
+                                    {k}:
+                                  </strong>{" "}
+                                  {String(v)}
+                                </span>
+                              ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -547,14 +696,29 @@ export default function AdminLeadsPage() {
                         className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-2 text-[11px] text-crema/80 hover:border-dorado hover:text-dorado transition-colors"
                       >
                         <CalendarPlus className="h-3.5 w-3.5" />
-                        <span>Agendar</span>
+                        <span>
+                          {l.detalle?.agenda_fecha ? "Confirmar cita" : "Agendar"}
+                        </span>
                       </button>
                     </div>
 
                     <div>
-                      <p className="mb-1 text-[10px] uppercase tracking-[0.18em] text-crema/35">
-                        Etapa del Pipeline
-                      </p>
+                      <div className="mb-1 flex items-center justify-between">
+                        <p className="text-[10px] uppercase tracking-[0.18em] text-crema/35">
+                          Etapa del Pipeline
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setConfirmDelete({ id: l.id, nombre: l.nombre })
+                          }
+                          title="Eliminar consulta"
+                          className="inline-flex items-center gap-1 text-[10px] text-red-400/60 hover:text-red-300 transition-colors"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                          <span>Eliminar</span>
+                        </button>
+                      </div>
                       <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.07] bg-[#060913] p-1">
                         {ESTADOS.map((e) => (
                           <button
@@ -580,6 +744,19 @@ export default function AdminLeadsPage() {
           })}
         </div>
       )}
+
+      <AdminConfirmModal
+        open={Boolean(confirmDelete)}
+        title="Eliminar consulta"
+        description={
+          confirmDelete
+            ? `¿Confirmás eliminar permanentemente la consulta de "${confirmDelete.nombre}"?`
+            : ""
+        }
+        confirmLabel="Sí, eliminar"
+        onConfirm={ejecutarEliminarLead}
+        onCancel={() => setConfirmDelete(null)}
+      />
     </div>
   );
 }

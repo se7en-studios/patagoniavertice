@@ -394,13 +394,13 @@ function AdminPropiedadesContent() {
       {/* Header bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-dorado">
+          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
             Catálogo &amp; Lotes
           </span>
-          <h1 className="font-display text-3xl lg:text-4xl font-medium text-crema mt-1">
+          <h1 className="font-display text-3xl lg:text-4xl font-medium text-[#161513] mt-1">
             Gestión de propiedades
           </h1>
-          <p className="text-sm text-crema/45 mt-1">
+          <p className="text-sm text-[#5E584F] mt-1">
             Publicá, editá precios, características y visibilidad en la landing.
           </p>
         </div>
@@ -410,7 +410,7 @@ function AdminPropiedadesContent() {
             resetForm();
             setModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 self-start md:self-auto rounded-xl bg-dorado px-5 py-3 text-[12px] font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-dorado-light transition-all hover:-translate-y-px"
+          className="inline-flex items-center gap-2 self-start md:self-auto rounded-xl bg-dorado px-5 py-3 text-[12px] font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-[#9A783C] transition-all hover:-translate-y-px"
         >
           <Plus className="h-4 w-4" strokeWidth={2.2} />
           <span>Nueva propiedad</span>
@@ -419,7 +419,7 @@ function AdminPropiedadesContent() {
 
       {/* Notification Toast */}
       {notification && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-950/70 p-4 text-xs font-medium text-emerald-200">
+        <div className="flex items-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-50 p-4 text-xs font-medium text-emerald-900">
           <Check className="h-4 w-4 text-emerald-400" />
           <span>{notification}</span>
         </div>
@@ -428,7 +428,7 @@ function AdminPropiedadesContent() {
       <AdminErrorBanner message={apiError} onRetry={cargarPropiedades} />
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#0A1020] p-2">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-2">
         <div className="flex flex-wrap items-center gap-1">
           {[
             { id: "todos", label: "Todas" },
@@ -444,8 +444,8 @@ function AdminPropiedadesContent() {
                 onClick={() => setFiltroTipo(tab.id)}
                 className={`rounded-xl px-4 py-2 text-[12px] transition-colors ${
                   active
-                    ? "bg-white/[0.08] text-crema font-medium"
-                    : "text-crema/50 hover:text-crema hover:bg-white/[0.03]"
+                    ? "bg-[#EAE3D6] text-[#161513] font-medium"
+                    : "text-[#5E584F] hover:text-[#161513] hover:bg-[#F7F4EE]"
                 }`}
               >
                 {tab.label}
@@ -455,13 +455,13 @@ function AdminPropiedadesContent() {
         </div>
 
         <label className="relative block lg:w-80">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-crema/30" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E584F]" />
           <input
             type="text"
             placeholder="Buscar por título, ciudad o barrio..."
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
-            className="w-full rounded-xl border border-white/[0.07] bg-[#060913] py-2.5 pl-9 pr-3 text-[13px] text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+            className="w-full rounded-xl border border-[#161513]/[0.09] bg-[#F7F4EE] py-2.5 pl-9 pr-3 text-[13px] text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
           />
         </label>
       </div>
@@ -472,14 +472,14 @@ function AdminPropiedadesContent() {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="h-96 rounded-3xl bg-white/[0.03] animate-pulse"
+              className="h-96 rounded-3xl bg-[#F7F4EE] animate-pulse"
             />
           ))}
         </div>
       ) : propiedadesFiltradas.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-white/10 py-20 text-center">
-          <Building2 className="mx-auto h-9 w-9 text-crema/25" strokeWidth={1.5} />
-          <p className="mt-3 text-sm text-crema/50">
+        <div className="rounded-3xl border border-dashed border-[#161513]/[0.12] py-20 text-center">
+          <Building2 className="mx-auto h-9 w-9 text-[#161513]/25" strokeWidth={1.5} />
+          <p className="mt-3 text-sm text-[#5E584F]">
             No se encontraron propiedades con el filtro actual.
           </p>
         </div>
@@ -494,7 +494,7 @@ function AdminPropiedadesContent() {
             return (
               <article
                 key={p.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0A1020] hover:border-dorado/40 transition-all duration-300 shadow-lg"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] hover:border-[#9A783C]/45 transition-all duration-300 shadow-lg"
               >
                 <div>
                   {/* Photo & Badges */}
@@ -514,8 +514,8 @@ function AdminPropiedadesContent() {
                         {p.tipo || "lote"}
                       </span>
                       {p.destacado && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-black/75 backdrop-blur-md px-2 py-1 text-[10px] font-medium tracking-wider text-dorado border border-dorado/40">
-                          <Star className="h-3 w-3 fill-dorado" />
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#161513]/50 backdrop-blur-md px-2 py-1 text-[10px] font-medium tracking-wider text-[#9A783C] border border-[#9A783C]/45">
+                          <Star className="h-3 w-3 fill-[#9A783C]" />
                           Portada
                         </span>
                       )}
@@ -528,8 +528,8 @@ function AdminPropiedadesContent() {
                       title={p.publicado ? "Visible en la web" : "Oculta de la web"}
                       className={`absolute top-3 right-3 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium backdrop-blur-md transition-colors ${
                         p.publicado
-                          ? "bg-emerald-950/80 text-emerald-300 border border-emerald-500/40"
-                          : "bg-black/80 text-crema/40 border border-white/10"
+                          ? "bg-emerald-50 text-emerald-800 border border-emerald-500/40"
+                          : "bg-black/80 text-[#5E584F] border border-[#161513]/[0.12]"
                       }`}
                     >
                       {p.publicado ? (
@@ -547,13 +547,13 @@ function AdminPropiedadesContent() {
 
                     {/* Price bottom */}
                     <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
-                      <span className="font-display text-2xl font-bold text-crema drop-shadow-md">
+                      <span className="font-display text-2xl font-bold text-[#161513] drop-shadow-md">
                         {p.precio
                           ? `${p.moneda || "USD"} ${p.precio.toLocaleString("es-AR")}`
                           : "Consultar"}
                       </span>
                       {p.superficie_m2 && (
-                        <span className="text-[11px] font-medium text-crema/70 backdrop-blur-sm bg-black/40 px-2 py-0.5 rounded-md">
+                        <span className="text-[11px] font-medium text-[#4E4A43] backdrop-blur-sm bg-black/40 px-2 py-0.5 rounded-md">
                           {p.superficie_m2} m²
                         </span>
                       )}
@@ -562,37 +562,37 @@ function AdminPropiedadesContent() {
 
                   {/* Info Content */}
                   <div className="p-5 space-y-2">
-                    <div className="flex items-center gap-1.5 text-[11px] text-crema/45">
-                      <MapPin className="h-3.5 w-3.5 text-dorado/70 shrink-0" />
+                    <div className="flex items-center gap-1.5 text-[11px] text-[#5E584F]">
+                      <MapPin className="h-3.5 w-3.5 text-[#9A783C] shrink-0" />
                       <span className="truncate">
                         {p.barrio ? `${p.barrio}, ` : ""}
                         {p.ciudad}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-base font-semibold text-crema group-hover:text-dorado transition-colors line-clamp-1">
+                    <h3 className="font-display text-base font-semibold text-[#161513] group-hover:text-[#9A783C] transition-colors line-clamp-1">
                       {p.titulo}
                     </h3>
 
-                    <p className="text-xs text-crema/55 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-[#4E4A43] line-clamp-2 leading-relaxed">
                       {p.descripcion || "Sin descripción cargada."}
                     </p>
                   </div>
                 </div>
 
                 {/* Card Action Footer */}
-                <div className="p-4 border-t border-white/[0.06] bg-white/[0.02] flex items-center justify-between text-xs">
+                <div className="p-4 border-t border-[#161513]/[0.08] bg-[#F7F4EE]/80 flex items-center justify-between text-xs">
                   <button
                     type="button"
                     onClick={() => handleToggleDestacado(p)}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 transition-colors ${
                       p.destacado
-                        ? "bg-dorado/20 text-dorado border border-dorado/40"
-                        : "text-crema/40 hover:text-crema hover:bg-white/[0.04]"
+                        ? "bg-[#9A783C]/15 text-[#9A783C] border border-[#9A783C]/45"
+                        : "text-[#5E584F] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
                     }`}
                   >
                     <Star
-                      className={`h-3.5 w-3.5 ${p.destacado ? "fill-dorado" : ""}`}
+                      className={`h-3.5 w-3.5 ${p.destacado ? "fill-[#9A783C]" : ""}`}
                     />
                     <span>{p.destacado ? "En portada" : "Destacar"}</span>
                   </button>
@@ -603,7 +603,7 @@ function AdminPropiedadesContent() {
                         href={`/proyectos/${p.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-xl border border-white/10 p-1.5 text-crema/60 hover:border-dorado hover:text-dorado transition-colors"
+                        className="rounded-xl border border-[#161513]/[0.12] p-1.5 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                         title="Ver ficha pública"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -615,7 +615,7 @@ function AdminPropiedadesContent() {
                         prefillForm(p, true);
                         setModalOpen(true);
                       }}
-                      className="rounded-xl border border-white/10 p-1.5 text-crema/60 hover:border-dorado hover:text-dorado transition-colors"
+                      className="rounded-xl border border-[#161513]/[0.12] p-1.5 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                       title="Duplicar propiedad"
                     >
                       <Copy className="h-3.5 w-3.5" />
@@ -626,7 +626,7 @@ function AdminPropiedadesContent() {
                         prefillForm(p);
                         setModalOpen(true);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-1.5 text-crema/80 hover:border-dorado hover:text-dorado transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#161513]/[0.12] px-3 py-1.5 text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
                       <span>Editar</span>
@@ -636,7 +636,7 @@ function AdminPropiedadesContent() {
                       onClick={() =>
                         setConfirmDelete({ id: p.id, titulo: p.titulo })
                       }
-                      className="rounded-xl border border-transparent p-1.5 text-red-400/60 hover:text-red-300 hover:bg-red-500/10 transition-colors"
+                      className="rounded-xl border border-transparent p-1.5 text-red-600/75 hover:text-red-700 hover:bg-red-500/10 transition-colors"
                       title="Eliminar propiedad"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -651,20 +651,20 @@ function AdminPropiedadesContent() {
 
       {/* ── Modal Formulario Crear / Editar ── */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-          <div className="w-full max-w-2xl rounded-3xl border border-white/[0.1] bg-[#0A1020] p-6 md:p-8 my-8 shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-6">
+        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 bg-[#161513]/55 backdrop-blur-md overflow-y-auto">
+          <div className="w-full max-w-2xl rounded-3xl border border-[#161513]/[0.12] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 md:p-8 my-8 shadow-2xl relative">
+            <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4 mb-6">
               <div>
-                <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-dorado">
+                <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
                   {editingId ? "Actualizar Inmueble" : "Nueva Publicación"}
                 </span>
-                <h2 className="font-display text-2xl text-crema font-medium mt-1">
+                <h2 className="font-display text-2xl text-[#161513] font-medium mt-1">
                   {editingId ? "Editar Propiedad" : "Publicar Propiedad"}
                 </h2>
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="rounded-full p-2 text-crema/40 hover:text-crema hover:bg-white/[0.06]"
+                className="rounded-full p-2 text-[#5E584F] hover:text-[#161513] hover:bg-[#EFEAE0]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -673,7 +673,7 @@ function AdminPropiedadesContent() {
             <form onSubmit={handleGuardar} className="space-y-5">
               {/* Título */}
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1.5">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1.5">
                   Título de la Propiedad *
                 </label>
                 <input
@@ -682,20 +682,20 @@ function AdminPropiedadesContent() {
                   value={form.titulo}
                   onChange={(e) => setForm({ ...form, titulo: e.target.value })}
                   placeholder="Ej: Residencia Contemporánea en El Manzanar"
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-4 py-2.5 text-sm text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-4 py-2.5 text-sm text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
               {/* Grid Tipo, Estado, Moneda, Precio */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Tipo
                   </label>
                   <select
                     value={form.tipo}
                     onChange={(e) => setForm({ ...form, tipo: e.target.value })}
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     <option value="venta">Casa / Residencia</option>
                     <option value="lote">Lote / Terreno</option>
@@ -706,13 +706,13 @@ function AdminPropiedadesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Estado
                   </label>
                   <select
                     value={form.estado}
                     onChange={(e) => setForm({ ...form, estado: e.target.value })}
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     <option value="disponible">Disponible</option>
                     <option value="reservado">Reservado</option>
@@ -722,13 +722,13 @@ function AdminPropiedadesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Moneda (interno)
                   </label>
                   <select
                     value={form.moneda}
                     onChange={(e) => setForm({ ...form, moneda: e.target.value })}
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     <option value="USD">USD</option>
                     <option value="ARS">ARS</option>
@@ -736,7 +736,7 @@ function AdminPropiedadesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Precio (solo interno)
                   </label>
                   <input
@@ -744,7 +744,7 @@ function AdminPropiedadesContent() {
                     value={form.precio}
                     onChange={(e) => setForm({ ...form, precio: e.target.value })}
                     placeholder="No visible en la web"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -752,7 +752,7 @@ function AdminPropiedadesContent() {
               {/* Superficie, Ciudad, Barrio */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Superficie m²
                   </label>
                   <input
@@ -762,18 +762,18 @@ function AdminPropiedadesContent() {
                       setForm({ ...form, superficie_m2: e.target.value })
                     }
                     placeholder="Ej: 450"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Ciudad (Río Negro)
                   </label>
                   <select
                     value={form.ciudad}
                     onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     <option value="Cipolletti">Cipolletti</option>
                     <option value="San Carlos de Bariloche">
@@ -787,7 +787,7 @@ function AdminPropiedadesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Barrio / Sector
                   </label>
                   <input
@@ -795,7 +795,7 @@ function AdminPropiedadesContent() {
                     value={form.barrio}
                     onChange={(e) => setForm({ ...form, barrio: e.target.value })}
                     placeholder="Ej: El Manzanar"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -803,7 +803,7 @@ function AdminPropiedadesContent() {
               {/* Ambientes, Dormitorios, Baños */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Ambientes
                   </label>
                   <input
@@ -814,11 +814,11 @@ function AdminPropiedadesContent() {
                       setForm({ ...form, ambientes: e.target.value })
                     }
                     placeholder="Ej: 5 ambientes"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Dormitorios
                   </label>
                   <input
@@ -831,11 +831,11 @@ function AdminPropiedadesContent() {
                       setForm({ ...form, dormitorios: e.target.value })
                     }
                     placeholder="Ej: 3"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Baños
                   </label>
                   <input
@@ -848,14 +848,14 @@ function AdminPropiedadesContent() {
                       setForm({ ...form, banos: e.target.value })
                     }
                     placeholder="Ej: 2"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Atributos & Características */}
               <div className="space-y-2.5">
-                <label className="block text-[10px] uppercase tracking-wider text-crema/50">
+                <label className="block text-[10px] uppercase tracking-wider text-[#5E584F]">
                   Atributos &amp; Prestaciones ({form.caracteristicas.length})
                 </label>
                 <div className="flex gap-2">
@@ -872,7 +872,7 @@ function AdminPropiedadesContent() {
                       }
                     }}
                     placeholder="Ej: Piscina climatizada, Quincho, Seguridad 24 hs..."
-                    className="flex-1 rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+                    className="flex-1 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -880,7 +880,7 @@ function AdminPropiedadesContent() {
                       agregarCaracteristica(nuevaCaract);
                       setNuevaCaract("");
                     }}
-                    className="rounded-xl border border-dorado/40 bg-dorado/15 px-3.5 py-2 text-xs font-medium text-dorado hover:bg-dorado/25 transition-colors"
+                    className="rounded-xl border border-[#9A783C]/45 bg-[#9A783C]/[0.12] px-3.5 py-2 text-xs font-medium text-[#9A783C] hover:bg-dorado/25 transition-colors"
                   >
                     + Agregar
                   </button>
@@ -895,7 +895,7 @@ function AdminPropiedadesContent() {
                       key={c}
                       type="button"
                       onClick={() => agregarCaracteristica(c)}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] text-crema/60 hover:border-dorado/40 hover:text-dorado transition-colors"
+                      className="rounded-full border border-[#161513]/[0.12] bg-[#F7F4EE] px-2.5 py-1 text-[10px] text-[#4E4A43] hover:border-[#9A783C]/45 hover:text-[#9A783C] transition-colors"
                     >
                       + {c}
                     </button>
@@ -908,7 +908,7 @@ function AdminPropiedadesContent() {
                     {form.caracteristicas.map((c) => (
                       <span
                         key={c}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-dorado/35 bg-dorado/15 px-3 py-1 text-[11px] text-dorado"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#9A783C]/40 bg-[#9A783C]/[0.12] px-3 py-1 text-[11px] text-[#9A783C]"
                       >
                         <span>✦ {c}</span>
                         <button
@@ -933,12 +933,12 @@ function AdminPropiedadesContent() {
               </div>
 
               {/* Gestor de Galería Fotográfica */}
-              <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#060913]/70 p-4">
+              <div className="space-y-3 rounded-2xl border border-[#161513]/[0.12] bg-[#EFEAE0]/70 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="text-[10px] uppercase tracking-wider text-crema/60 font-semibold">
+                  <label className="text-[10px] uppercase tracking-wider text-[#4E4A43] font-semibold">
                     Galería Fotográfica ({form.imagenes.length}) · La 1ª es portada
                   </label>
-                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-dorado/40 bg-dorado/15 px-3 py-1.5 text-[11px] font-medium text-dorado cursor-pointer hover:bg-dorado/25 transition-colors">
+                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#9A783C]/45 bg-[#9A783C]/[0.12] px-3 py-1.5 text-[11px] font-medium text-[#9A783C] cursor-pointer hover:bg-dorado/25 transition-colors">
                     <Upload className="h-3.5 w-3.5" />
                     <span>{subiendoFoto ? "Procesando..." : "Subir fotos"}</span>
                     <input
@@ -959,8 +959,8 @@ function AdminPropiedadesContent() {
                         key={`${url.slice(0, 40)}-${idx}`}
                         className={`relative aspect-video rounded-xl overflow-hidden border ${
                           idx === 0
-                            ? "border-dorado ring-1 ring-dorado/50"
-                            : "border-white/15"
+                            ? "border-[#9A783C] ring-1 ring-dorado/50"
+                            : "border-[#161513]/15"
                         }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -980,7 +980,7 @@ function AdminPropiedadesContent() {
                               type="button"
                               onClick={() => moverFoto(idx, -1)}
                               title="Mover a la izquierda"
-                              className="rounded-md bg-black/75 p-1 text-crema hover:text-dorado"
+                              className="rounded-md bg-[#161513]/50 p-1 text-[#161513] hover:text-[#9A783C]"
                             >
                               <ChevronLeft className="h-3 w-3" />
                             </button>
@@ -990,7 +990,7 @@ function AdminPropiedadesContent() {
                               type="button"
                               onClick={() => moverFoto(idx, 1)}
                               title="Mover a la derecha"
-                              className="rounded-md bg-black/75 p-1 text-crema hover:text-dorado"
+                              className="rounded-md bg-[#161513]/50 p-1 text-[#161513] hover:text-[#9A783C]"
                             >
                               <ChevronRight className="h-3 w-3" />
                             </button>
@@ -1007,7 +1007,7 @@ function AdminPropiedadesContent() {
                                 }))
                               }
                               title="Quitar foto"
-                              className="rounded-md bg-red-950/90 p-1 text-red-300 hover:text-white"
+                              className="rounded-md bg-red-600 p-1 text-red-700 hover:text-white"
                             >
                               <X className="h-3 w-3" />
                             </button>
@@ -1025,7 +1025,7 @@ function AdminPropiedadesContent() {
                     value={nuevaUrlFoto}
                     onChange={(e) => setNuevaUrlFoto(e.target.value)}
                     placeholder="O pegar URL externa (https://...)"
-                    className="flex-1 rounded-xl border border-white/[0.08] bg-[#0A1020] px-3 py-1.5 text-[11px] text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+                    className="flex-1 rounded-xl border border-[#161513]/[0.12] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] px-3 py-1.5 text-[11px] text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -1038,7 +1038,7 @@ function AdminPropiedadesContent() {
                       }));
                       setNuevaUrlFoto("");
                     }}
-                    className="rounded-xl border border-white/10 px-3 py-1.5 text-[11px] text-crema/75 hover:border-dorado hover:text-dorado transition-colors"
+                    className="rounded-xl border border-[#161513]/[0.12] px-3 py-1.5 text-[11px] text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                   >
                     + URL
                   </button>
@@ -1046,7 +1046,7 @@ function AdminPropiedadesContent() {
 
                 {/* Banco editorial predefinido */}
                 <div>
-                  <span className="block text-[9.5px] uppercase tracking-wider text-crema/40 mb-1.5">
+                  <span className="block text-[9.5px] uppercase tracking-wider text-[#5E584F] mb-1.5">
                     Agregar desde banco editorial
                   </span>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -1068,8 +1068,8 @@ function AdminPropiedadesContent() {
                           }
                           className={`relative aspect-video rounded-xl overflow-hidden border-2 transition-all ${
                             isSelected
-                              ? "border-dorado ring-1 ring-dorado/40"
-                              : "border-white/10 opacity-60 hover:opacity-100"
+                              ? "border-[#9A783C] ring-1 ring-dorado/40"
+                              : "border-[#161513]/[0.12] opacity-60 hover:opacity-100"
                           }`}
                         >
                           <Image
@@ -1087,7 +1087,7 @@ function AdminPropiedadesContent() {
 
               {/* Descripción */}
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                   Descripción
                 </label>
                 <textarea
@@ -1097,14 +1097,14 @@ function AdminPropiedadesContent() {
                     setForm({ ...form, descripcion: e.target.value })
                   }
                   placeholder="Detalles sobre escrituración, orientación, entorno en Río Negro, servicios y comodidades..."
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-3 text-xs text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
               {formError && (
                 <p
                   role="alert"
-                  className="rounded-xl border border-red-500/35 bg-red-950/60 px-3.5 py-2.5 text-xs text-red-200"
+                  className="rounded-xl border border-red-500/35 bg-red-50 px-3.5 py-2.5 text-xs text-red-800"
                 >
                   {formError}
                 </p>
@@ -1112,7 +1112,7 @@ function AdminPropiedadesContent() {
 
               {/* Checkboxes: Destacado & Publicado */}
               <div className="flex flex-wrap items-center gap-6 pt-2">
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-crema/80">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#161513]">
                   <input
                     type="checkbox"
                     checked={form.destacado}
@@ -1124,7 +1124,7 @@ function AdminPropiedadesContent() {
                   <span>Destacar en Portada (Home)</span>
                 </label>
 
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-crema/80">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-[#161513]">
                   <input
                     type="checkbox"
                     checked={form.publicado}
@@ -1138,18 +1138,18 @@ function AdminPropiedadesContent() {
               </div>
 
               {/* Botones de acción */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/[0.08]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#161513]/[0.12]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl px-4 py-2.5 text-xs text-crema/60 hover:text-crema"
+                  className="rounded-xl px-4 py-2.5 text-xs text-[#4E4A43] hover:text-[#161513]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={guardando}
-                  className="rounded-xl bg-dorado px-6 py-2.5 text-xs font-semibold text-tierra hover:bg-dorado-light transition-all disabled:opacity-50"
+                  className="rounded-xl bg-dorado px-6 py-2.5 text-xs font-semibold text-tierra hover:bg-[#9A783C] transition-all disabled:opacity-50"
                 >
                   {guardando
                     ? "Guardando..."
@@ -1183,7 +1183,7 @@ export default function AdminPropiedadesPage() {
   return (
     <Suspense
       fallback={
-        <div className="py-20 text-center text-crema/40 text-sm">
+        <div className="py-20 text-center text-[#5E584F] text-sm">
           Cargando catálogo...
         </div>
       }

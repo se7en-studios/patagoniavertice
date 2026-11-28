@@ -31,7 +31,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   if (isAdminOrAuth) {
     return (
       <LazyMotion features={loadMotionFeatures}>
-        <main className="min-h-screen bg-[#060913] text-[#F5EFE6] cursor-default">
+        <main className="min-h-screen bg-[#F7F4EE] text-[#161513] cursor-default">
           <CustomCursor />
           {children}
         </main>

@@ -50,7 +50,7 @@ const ESTADOS: {
     id: "nuevo",
     label: "Nuevo",
     dot: "bg-dorado",
-    active: "bg-dorado text-tierra",
+    active: "bg-[#161513] text-[#F7F4EE]",
   },
   {
     id: "contactado",
@@ -312,26 +312,26 @@ export default function AdminLeadsPage() {
       {/* Encabezado */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-dorado">
+          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
             Pipeline Comercial &amp; Web
           </span>
-          <h1 className="font-display text-3xl lg:text-4xl font-medium text-crema mt-1">
+          <h1 className="font-display text-3xl lg:text-4xl font-medium text-[#161513] mt-1">
             Consultas, Tasaciones &amp; Leads
           </h1>
-          <p className="text-sm text-crema/45 mt-1">
+          <p className="text-sm text-[#5E584F] mt-1">
             Gestioná cada consulta entrante, agregá notas y convertila en
             cliente o visita agendada con un clic.
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 self-start md:self-auto">
-          <div className="flex rounded-xl border border-white/10 bg-[#0A1020] p-1">
+          <div className="flex rounded-xl border border-[#161513]/[0.12] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-1">
             <button
               onClick={() => setVista("lista")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-colors ${
                 vista === "lista"
-                  ? "bg-dorado text-tierra font-semibold"
-                  : "text-crema/55 hover:text-crema"
+                  ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+                  : "text-[#4E4A43] hover:text-[#161513]"
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -341,8 +341,8 @@ export default function AdminLeadsPage() {
               onClick={() => setVista("kanban")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-colors ${
                 vista === "kanban"
-                  ? "bg-dorado text-tierra font-semibold"
-                  : "text-crema/55 hover:text-crema"
+                  ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+                  : "text-[#4E4A43] hover:text-[#161513]"
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -354,7 +354,7 @@ export default function AdminLeadsPage() {
             type="button"
             onClick={handleExportarCsv}
             disabled={leadsFiltrados.length === 0}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-[12px] text-crema/80 hover:border-dorado hover:text-dorado transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#161513]/[0.12] px-4 py-2.5 text-[12px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors disabled:opacity-40"
           >
             <Download className="h-4 w-4" />
             CSV
@@ -362,7 +362,7 @@ export default function AdminLeadsPage() {
 
           <button
             onClick={cargarLeads}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-[12px] text-crema/80 hover:border-dorado hover:text-dorado transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#161513]/[0.12] px-4 py-2.5 text-[12px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Actualizar
@@ -371,14 +371,14 @@ export default function AdminLeadsPage() {
       </div>
 
       {notificacion && (
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-950/70 p-4 text-xs font-medium text-emerald-200">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-50 p-4 text-xs font-medium text-emerald-900">
           <div className="flex items-center gap-2">
             <Check className="h-4 w-4 text-emerald-400" />
             <span>{notificacion}</span>
           </div>
           <button
             onClick={() => router.push("/admin/clientes")}
-            className="text-dorado underline text-xs"
+            className="text-[#9A783C] underline text-xs"
           >
             Ir a Clientes →
           </button>
@@ -388,7 +388,7 @@ export default function AdminLeadsPage() {
       <AdminErrorBanner message={apiError} onRetry={cargarLeads} />
 
       {/* Filtros */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#0A1020] p-2">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-2">
         <div className="flex flex-wrap items-center gap-1">
           {[
             { id: "todos", label: "Todos", dot: "bg-crema/50" },
@@ -401,8 +401,8 @@ export default function AdminLeadsPage() {
                 onClick={() => setFiltroEstado(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[12px] transition-colors ${
                   active
-                    ? "bg-white/[0.08] text-crema"
-                    : "text-crema/50 hover:text-crema hover:bg-white/[0.03]"
+                    ? "bg-[#EAE3D6] text-[#161513]"
+                    : "text-[#5E584F] hover:text-[#161513] hover:bg-[#F7F4EE]"
                 }`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${tab.dot}`} />
@@ -410,8 +410,8 @@ export default function AdminLeadsPage() {
                 <span
                   className={`rounded-md px-1.5 text-[10px] tabular-nums ${
                     active
-                      ? "bg-dorado/20 text-dorado"
-                      : "bg-white/[0.05] text-crema/40"
+                      ? "bg-[#9A783C]/15 text-[#9A783C]"
+                      : "bg-[#EFEAE0] text-[#5E584F]"
                   }`}
                 >
                   {conteo[tab.id] ?? 0}
@@ -422,12 +422,12 @@ export default function AdminLeadsPage() {
         </div>
 
         <label className="relative block lg:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-crema/30" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E584F]" />
           <input
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             placeholder="Buscar por nombre, mail o mensaje…"
-            className="w-full rounded-xl border border-white/[0.07] bg-[#060913] py-2.5 pl-9 pr-3 text-[13px] text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+            className="w-full rounded-xl border border-[#161513]/[0.09] bg-[#F7F4EE] py-2.5 pl-9 pr-3 text-[13px] text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
           />
         </label>
       </div>
@@ -438,14 +438,14 @@ export default function AdminLeadsPage() {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="h-40 rounded-2xl bg-white/[0.03] animate-pulse"
+              className="h-40 rounded-2xl bg-[#F7F4EE] animate-pulse"
             />
           ))}
         </div>
       ) : leadsFiltrados.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-white/10 py-20 text-center">
-          <Inbox className="mx-auto h-9 w-9 text-crema/25" strokeWidth={1.5} />
-          <p className="mt-3 text-sm text-crema/50">
+        <div className="rounded-3xl border border-dashed border-[#161513]/[0.12] py-20 text-center">
+          <Inbox className="mx-auto h-9 w-9 text-[#161513]/25" strokeWidth={1.5} />
+          <p className="mt-3 text-sm text-[#5E584F]">
             {busqueda
               ? "Ninguna consulta coincide con la búsqueda."
               : "No hay consultas en esta categoría."}
@@ -460,22 +460,22 @@ export default function AdminLeadsPage() {
             return (
               <div
                 key={col.id}
-                className="rounded-3xl border border-white/[0.07] bg-[#080D1A] p-4 space-y-3"
+                className="rounded-3xl border border-[#161513]/[0.09] bg-[#EFEAE0]/80 p-4 space-y-3"
               >
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
+                <div className="flex items-center justify-between border-b border-[#161513]/[0.08] pb-2.5">
                   <div className="flex items-center gap-2">
                     <span className={`h-2.5 w-2.5 rounded-full ${col.dot}`} />
-                    <h2 className="font-display text-sm font-semibold text-crema">
+                    <h2 className="font-display text-sm font-semibold text-[#161513]">
                       {col.label}
                     </h2>
                   </div>
-                  <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] font-semibold text-crema/65">
+                  <span className="rounded-full bg-[#EFEAE0] px-2 py-0.5 text-[11px] font-semibold text-[#4E4A43]">
                     {items.length}
                   </span>
                 </div>
 
                 {items.length === 0 ? (
-                  <p className="py-10 text-center text-xs text-crema/30">
+                  <p className="py-10 text-center text-xs text-[#5E584F]">
                     Sin consultas
                   </p>
                 ) : (
@@ -487,26 +487,26 @@ export default function AdminLeadsPage() {
                       return (
                         <div
                           key={l.id}
-                          className="rounded-2xl border border-white/[0.07] bg-[#0A1020] p-4 space-y-2.5"
+                          className="rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-4 space-y-2.5"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-display text-sm font-semibold text-crema truncate">
+                            <span className="font-display text-sm font-semibold text-[#161513] truncate">
                               {l.nombre}
                             </span>
-                            <span className="text-[10px] text-crema/35 shrink-0">
+                            <span className="text-[10px] text-[#5E584F] shrink-0">
                               {hace(l.created_at)}
                             </span>
                           </div>
-                          <p className="text-xs text-crema/60 line-clamp-3">
+                          <p className="text-xs text-[#4E4A43] line-clamp-3">
                             {l.mensaje || "Sin mensaje."}
                           </p>
-                          <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06]">
+                          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#161513]/[0.08]">
                             {cleanPhone ? (
                               <a
                                 href={`https://wa.me/${cleanPhone}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[11px] text-emerald-300 font-semibold"
+                                className="inline-flex items-center gap-1 text-[11px] text-emerald-800 font-semibold"
                               >
                                 <MessageCircle className="h-3.5 w-3.5" />
                                 WhatsApp
@@ -516,7 +516,7 @@ export default function AdminLeadsPage() {
                             )}
                             <button
                               onClick={() => handleConvertirACliente(l)}
-                              className="inline-flex items-center gap-1 text-[11px] text-dorado hover:underline"
+                              className="inline-flex items-center gap-1 text-[11px] text-[#9A783C] hover:underline"
                             >
                               <UserPlus className="h-3 w-3" />A Cartera
                             </button>
@@ -548,10 +548,10 @@ export default function AdminLeadsPage() {
             return (
               <article
                 key={l.id}
-                className={`relative overflow-hidden rounded-2xl border bg-[#0A1020] p-5 lg:p-6 transition-colors ${
+                className={`relative overflow-hidden rounded-2xl border bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-5 lg:p-6 transition-colors ${
                   esNuevo
-                    ? "border-dorado/30"
-                    : "border-white/[0.07] hover:border-white/15"
+                    ? "border-[#9A783C]/35"
+                    : "border-[#161513]/[0.09] hover:border-[#161513]/15"
                 }`}
               >
                 {esNuevo && (
@@ -563,27 +563,27 @@ export default function AdminLeadsPage() {
 
                 <div className="flex flex-col lg:flex-row gap-5">
                   <div className="flex gap-4 min-w-0 flex-1">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-dorado/35 to-dorado/10 text-[13px] font-semibold text-dorado">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-dorado/35 to-dorado/10 text-[13px] font-semibold text-[#9A783C]">
                       {iniciales(l.nombre) || "?"}
                     </span>
 
                     <div className="min-w-0 flex-1 space-y-2.5">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <h3 className="font-display text-lg font-semibold text-crema">
+                        <h3 className="font-display text-lg font-semibold text-[#161513]">
                           {l.nombre}
                         </h3>
                         {l.origen && (
-                          <span className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[10px] uppercase tracking-wider text-crema/55">
+                          <span className="rounded-md bg-[#EFEAE0] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#4E4A43]">
                             {l.origen}
                           </span>
                         )}
                         {meta?.convertido_cliente_id && (
-                          <span className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                          <span className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
                             ✓ En Cartera CRM
                           </span>
                         )}
                         <span
-                          className="inline-flex items-center gap-1 text-[11px] text-crema/35"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#5E584F]"
                           title={new Date(l.created_at).toLocaleString("es-AR")}
                         >
                           <Clock className="h-3 w-3" />
@@ -591,11 +591,11 @@ export default function AdminLeadsPage() {
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-crema/55">
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#4E4A43]">
                         {l.email && (
                           <a
                             href={`mailto:${l.email}`}
-                            className="inline-flex items-center gap-1.5 hover:text-dorado"
+                            className="inline-flex items-center gap-1.5 hover:text-[#9A783C]"
                           >
                             <Mail className="h-3.5 w-3.5" /> {l.email}
                           </a>
@@ -603,14 +603,14 @@ export default function AdminLeadsPage() {
                         {l.telefono && (
                           <a
                             href={`tel:${l.telefono}`}
-                            className="inline-flex items-center gap-1.5 hover:text-dorado"
+                            className="inline-flex items-center gap-1.5 hover:text-[#9A783C]"
                           >
                             <Phone className="h-3.5 w-3.5" /> {l.telefono}
                           </a>
                         )}
                       </div>
 
-                      <p className="rounded-xl border border-white/[0.05] bg-white/[0.02] px-4 py-3 text-[13px] leading-relaxed text-crema/75 whitespace-pre-line">
+                      <p className="rounded-xl border border-[#161513]/[0.07] bg-[#F7F4EE]/80 px-4 py-3 text-[13px] leading-relaxed text-[#4E4A43] whitespace-pre-line">
                         {l.mensaje || "Sin mensaje adicional."}
                       </p>
 
@@ -623,7 +623,7 @@ export default function AdminLeadsPage() {
                             guardarLeadMeta(l.id, { notas: e.target.value })
                           }
                           placeholder="Agregar nota interna sobre esta consulta..."
-                          className="flex-1 rounded-xl border border-white/[0.06] bg-[#060913] px-3 py-1.5 text-xs text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+                          className="flex-1 rounded-xl border border-[#161513]/[0.08] bg-[#F7F4EE] px-3 py-1.5 text-xs text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
 
@@ -631,7 +631,7 @@ export default function AdminLeadsPage() {
                       {l.detalle && Object.keys(l.detalle).length > 0 && (
                         <div className="space-y-2 pt-1">
                           {l.detalle.agenda_fecha && (
-                            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dorado/35 bg-dorado/10 px-3 py-2 text-[11px] text-dorado">
+                            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#9A783C]/40 bg-[#9A783C]/10 px-3 py-2 text-[11px] text-[#9A783C]">
                               <Calendar className="h-3.5 w-3.5 shrink-0" />
                               <span className="font-semibold">
                                 Reunión solicitada:
@@ -653,9 +653,9 @@ export default function AdminLeadsPage() {
                               .map(([k, v]) => (
                                 <span
                                   key={k}
-                                  className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-[10px] text-crema/65"
+                                  className="rounded-lg border border-[#161513]/[0.12] bg-[#F7F4EE] px-2.5 py-0.5 text-[10px] text-[#4E4A43]"
                                 >
-                                  <strong className="text-dorado/80 font-medium">
+                                  <strong className="text-[#9A783C] font-medium">
                                     {k}:
                                   </strong>{" "}
                                   {String(v)}
@@ -685,7 +685,7 @@ export default function AdminLeadsPage() {
                       <button
                         type="button"
                         onClick={() => handleConvertirACliente(l)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dorado/35 bg-dorado/10 px-2.5 py-2 text-[11px] font-semibold text-dorado hover:bg-dorado hover:text-tierra transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#9A783C]/40 bg-[#9A783C]/10 px-2.5 py-2 text-[11px] font-semibold text-[#9A783C] hover:bg-[#161513] hover:text-[#F7F4EE] transition-colors"
                       >
                         <UserPlus className="h-3.5 w-3.5" />
                         <span>Sumar Cliente</span>
@@ -693,7 +693,7 @@ export default function AdminLeadsPage() {
                       <button
                         type="button"
                         onClick={() => handleAgendarVisitaRapida(l)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-2 text-[11px] text-crema/80 hover:border-dorado hover:text-dorado transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-2.5 py-2 text-[11px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                       >
                         <CalendarPlus className="h-3.5 w-3.5" />
                         <span>
@@ -704,7 +704,7 @@ export default function AdminLeadsPage() {
 
                     <div>
                       <div className="mb-1 flex items-center justify-between">
-                        <p className="text-[10px] uppercase tracking-[0.18em] text-crema/35">
+                        <p className="text-[10px] uppercase tracking-[0.18em] text-[#5E584F]">
                           Etapa del Pipeline
                         </p>
                         <button
@@ -713,13 +713,13 @@ export default function AdminLeadsPage() {
                             setConfirmDelete({ id: l.id, nombre: l.nombre })
                           }
                           title="Eliminar consulta"
-                          className="inline-flex items-center gap-1 text-[10px] text-red-400/60 hover:text-red-300 transition-colors"
+                          className="inline-flex items-center gap-1 text-[10px] text-red-600/75 hover:text-red-700 transition-colors"
                         >
                           <Trash2 className="h-3 w-3" />
                           <span>Eliminar</span>
                         </button>
                       </div>
-                      <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.07] bg-[#060913] p-1">
+                      <div className="grid grid-cols-2 gap-1 rounded-xl border border-[#161513]/[0.09] bg-[#F7F4EE] p-1">
                         {ESTADOS.map((e) => (
                           <button
                             key={e.id}
@@ -729,7 +729,7 @@ export default function AdminLeadsPage() {
                             className={`rounded-lg px-2 py-1.5 text-[11px] transition-colors ${
                               estado === e.id
                                 ? `${e.active} font-semibold`
-                                : "text-crema/50 hover:text-crema hover:bg-white/[0.04]"
+                                : "text-[#5E584F] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
                             }`}
                           >
                             {e.label}

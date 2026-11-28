@@ -34,47 +34,47 @@ const TIPOS_EVENTO: {
   {
     id: "visita",
     label: "Visita a Propiedad / Lote",
-    badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    badge: "bg-emerald-500/15 text-emerald-800 border-emerald-500/30",
     dot: "bg-emerald-400",
   },
   {
     id: "tasacion",
     label: "Tasación Pericial",
-    badge: "bg-dorado/15 text-dorado border-dorado/35",
+    badge: "bg-[#9A783C]/[0.12] text-[#9A783C] border-[#9A783C]/40",
     dot: "bg-dorado",
   },
   {
     id: "firma_escribania",
     label: "Escribanía / Boleto / Reserva",
-    badge: "bg-violet-500/15 text-violet-300 border-violet-500/30",
+    badge: "bg-violet-500/15 text-violet-800 border-violet-500/30",
     dot: "bg-violet-400",
   },
   {
     id: "reunion",
     label: "Reunión Comercial",
-    badge: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+    badge: "bg-sky-500/15 text-sky-800 border-sky-500/30",
     dot: "bg-sky-400",
   },
   {
     id: "llamada",
     label: "Llamada / Videollamada",
-    badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    badge: "bg-amber-500/15 text-amber-800 border-amber-500/30",
     dot: "bg-amber-400",
   },
   {
     id: "recordatorio",
     label: "Recordatorio Interno",
-    badge: "bg-white/10 text-crema/70 border-white/15",
+    badge: "bg-white/10 text-[#4E4A43] border-[#161513]/15",
     dot: "bg-crema/50",
   },
 ];
 
 const ESTADOS_EVENTO: { id: EstadoEvento; label: string; cls: string }[] = [
-  { id: "programado", label: "Programado", cls: "text-amber-300 bg-amber-500/15" },
-  { id: "confirmado", label: "Confirmado", cls: "text-emerald-300 bg-emerald-500/15" },
-  { id: "realizado", label: "Realizado", cls: "text-sky-300 bg-sky-500/15" },
-  { id: "reprogramado", label: "Reprogramado", cls: "text-violet-300 bg-violet-500/15" },
-  { id: "cancelado", label: "Cancelado", cls: "text-red-300 bg-red-500/15" },
+  { id: "programado", label: "Programado", cls: "text-amber-800 bg-amber-500/15" },
+  { id: "confirmado", label: "Confirmado", cls: "text-emerald-800 bg-emerald-500/15" },
+  { id: "realizado", label: "Realizado", cls: "text-sky-800 bg-sky-500/15" },
+  { id: "reprogramado", label: "Reprogramado", cls: "text-violet-800 bg-violet-500/15" },
+  { id: "cancelado", label: "Cancelado", cls: "text-red-700 bg-red-500/15" },
 ];
 
 const DIAS_SEMANA = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
@@ -269,13 +269,13 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-dorado">
+          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
             Agenda Comercial &amp; Notarial
           </span>
-          <h1 className="font-display text-3xl lg:text-4xl font-medium text-crema mt-1">
+          <h1 className="font-display text-3xl lg:text-4xl font-medium text-[#161513] mt-1">
             Calendario de Visitas &amp; Tasaciones
           </h1>
-          <p className="text-sm text-crema/45 mt-1">
+          <p className="text-sm text-[#5E584F] mt-1">
             Organizá recorridas en Bariloche, visitas en Cipolletti, firmas en
             escribanía y entregas de tasaciones.
           </p>
@@ -283,7 +283,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
 
         <button
           onClick={() => abrirNuevo(fechaSeleccionada)}
-          className="inline-flex items-center gap-2 self-start md:self-auto rounded-xl bg-dorado px-5 py-3 text-[12px] font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-dorado-light transition-all"
+          className="inline-flex items-center gap-2 self-start md:self-auto rounded-xl bg-dorado px-5 py-3 text-[12px] font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-[#9A783C] transition-all"
         >
           <Plus className="h-4 w-4" strokeWidth={2.2} />
           <span>Agendar compromiso</span>
@@ -293,15 +293,15 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
       {/* Layout Principal: Calendario Mensual (7 cols) + Agenda Lateral (5 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Columna Izquierda: Grilla Mensual */}
-        <div className="lg:col-span-7 rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 space-y-5">
+        <div className="lg:col-span-7 rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 space-y-5">
           {/* Controles de Mes */}
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-crema">
+              <h2 className="font-display text-2xl font-semibold text-[#161513]">
                 {MESES[mesActual]}{" "}
-                <span className="text-dorado">{anioActual}</span>
+                <span className="text-[#9A783C]">{anioActual}</span>
               </h2>
-              <p className="text-xs text-crema/40">
+              <p className="text-xs text-[#5E584F]">
                 Seleccioná un día para ver o agregar compromisos
               </p>
             </div>
@@ -313,20 +313,20 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   setAnioActual(hoy.getFullYear());
                   setFechaSeleccionada(hoyISO);
                 }}
-                className="rounded-xl border border-white/10 px-3 py-1.5 text-xs text-crema/70 hover:border-dorado hover:text-dorado transition-colors"
+                className="rounded-xl border border-[#161513]/[0.12] px-3 py-1.5 text-xs text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
               >
                 Hoy
               </button>
               <button
                 onClick={irMesAnterior}
-                className="rounded-xl border border-white/10 p-2 text-crema/70 hover:border-dorado hover:text-dorado transition-colors"
+                className="rounded-xl border border-[#161513]/[0.12] p-2 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                 aria-label="Mes anterior"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 onClick={irMesSiguiente}
-                className="rounded-xl border border-white/10 p-2 text-crema/70 hover:border-dorado hover:text-dorado transition-colors"
+                className="rounded-xl border border-[#161513]/[0.12] p-2 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                 aria-label="Mes siguiente"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -339,7 +339,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
             {DIAS_SEMANA.map((d) => (
               <div
                 key={d}
-                className="py-2 text-[10px] font-semibold uppercase tracking-widest text-crema/40"
+                className="py-2 text-[10px] font-semibold uppercase tracking-widest text-[#5E584F]"
               >
                 {d}
               </div>
@@ -368,26 +368,26 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   onClick={() => setFechaSeleccionada(celda.iso!)}
                   className={`h-20 sm:h-24 rounded-2xl border p-2 flex flex-col justify-between text-left transition-all ${
                     esSeleccionado
-                      ? "border-dorado bg-dorado/15 shadow-[0_0_20px_rgba(201,168,76,0.2)]"
+                      ? "border-[#9A783C] bg-[#9A783C]/[0.12] shadow-[0_0_20px_rgba(201,168,76,0.2)]"
                       : esHoy
-                        ? "border-dorado/40 bg-white/[0.04]"
-                        : "border-white/[0.05] bg-[#060913]/70 hover:border-white/20"
+                        ? "border-[#9A783C]/45 bg-[#EFEAE0]/80"
+                        : "border-[#161513]/[0.07] bg-[#EFEAE0]/70 hover:border-white/20"
                   }`}
                 >
                   <div className="flex items-center justify-between w-full">
                     <span
                       className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${
                         esHoy
-                          ? "bg-dorado text-tierra"
+                          ? "bg-[#161513] text-[#F7F4EE]"
                           : esSeleccionado
-                            ? "text-dorado"
-                            : "text-crema/75"
+                            ? "text-[#9A783C]"
+                            : "text-[#4E4A43]"
                       }`}
                     >
                       {celda.day}
                     </span>
                     {evs.length > 0 && (
-                      <span className="text-[10px] font-mono text-dorado">
+                      <span className="text-[10px] font-mono text-[#9A783C]">
                         {evs.length}
                       </span>
                     )}
@@ -402,7 +402,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                       return (
                         <div
                           key={ev.id}
-                          className="flex items-center gap-1 truncate rounded px-1 py-0.5 bg-white/[0.05] text-[9px] text-crema/85"
+                          className="flex items-center gap-1 truncate rounded px-1 py-0.5 bg-[#EFEAE0] text-[9px] text-[#161513]"
                         >
                           <span
                             className={`h-1.5 w-1.5 shrink-0 rounded-full ${tObj.dot}`}
@@ -418,7 +418,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
           </div>
 
           {/* Leyenda de colores */}
-          <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-white/[0.06] text-[11px] text-crema/55">
+          <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#161513]/[0.08] text-[11px] text-[#4E4A43]">
             {TIPOS_EVENTO.map((t) => (
               <span key={t.id} className="inline-flex items-center gap-1.5">
                 <span className={`h-2 w-2 rounded-full ${t.dot}`} />
@@ -431,13 +431,13 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
         {/* Columna Derecha: Agenda del Día Seleccionado + Próximos Compromisos */}
         <div className="lg:col-span-5 space-y-6">
           {/* Agenda del Día Seleccionado */}
-          <div className="rounded-3xl border border-dorado/30 bg-[#0A1020] p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <div className="rounded-3xl border border-[#9A783C]/35 bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-3">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-dorado font-semibold">
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#9A783C] font-semibold">
                   Agenda del día
                 </span>
-                <h3 className="font-display text-xl font-medium text-crema mt-0.5">
+                <h3 className="font-display text-xl font-medium text-[#161513] mt-0.5">
                   {fechaSeleccionada === hoyISO
                     ? `Hoy (${fechaSeleccionada})`
                     : fechaSeleccionada}
@@ -445,7 +445,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
               </div>
               <button
                 onClick={() => abrirNuevo(fechaSeleccionada)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-dorado/15 border border-dorado/40 px-3 py-1.5 text-xs font-semibold text-dorado hover:bg-dorado hover:text-tierra transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#9A783C]/[0.12] border border-[#9A783C]/45 px-3 py-1.5 text-xs font-semibold text-[#9A783C] hover:bg-[#161513] hover:text-[#F7F4EE] transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Agendar acá</span>
@@ -453,9 +453,9 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
             </div>
 
             {eventosDelDiaSeleccionado.length === 0 ? (
-              <div className="py-10 text-center border border-dashed border-white/10 rounded-2xl">
-                <CalendarDays className="mx-auto h-7 w-7 text-crema/25" />
-                <p className="mt-2 text-xs text-crema/45">
+              <div className="py-10 text-center border border-dashed border-[#161513]/[0.12] rounded-2xl">
+                <CalendarDays className="mx-auto h-7 w-7 text-[#161513]/25" />
+                <p className="mt-2 text-xs text-[#5E584F]">
                   No hay visitas ni reuniones programadas para esta fecha.
                 </p>
               </div>
@@ -472,7 +472,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   return (
                     <article
                       key={ev.id}
-                      className="rounded-2xl border border-white/[0.08] bg-[#060913] p-4 space-y-3"
+                      className="rounded-2xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-4 space-y-3"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -507,19 +507,19 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                               })
                             }
                             title="Exportar a Google / Apple Calendar (.ics)"
-                            className="p-1 text-crema/45 hover:text-dorado"
+                            className="p-1 text-[#5E584F] hover:text-[#9A783C]"
                           >
                             <Download className="h-3.5 w-3.5" />
                           </button>
                           <button
                             onClick={() => abrirEdicion(ev)}
-                            className="p-1 text-crema/45 hover:text-dorado"
+                            className="p-1 text-[#5E584F] hover:text-[#9A783C]"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
                           <button
                             onClick={() => eliminarEvento(ev.id)}
-                            className="p-1 text-crema/35 hover:text-red-400"
+                            className="p-1 text-[#5E584F] hover:text-red-700"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -527,42 +527,42 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                       </div>
 
                       <div>
-                        <h4 className="font-display text-base font-semibold text-crema">
+                        <h4 className="font-display text-base font-semibold text-[#161513]">
                           {ev.titulo}
                         </h4>
-                        <div className="mt-1.5 space-y-1 text-xs text-crema/60">
-                          <p className="flex items-center gap-1.5 text-dorado font-medium">
+                        <div className="mt-1.5 space-y-1 text-xs text-[#4E4A43]">
+                          <p className="flex items-center gap-1.5 text-[#9A783C] font-medium">
                             <Clock className="h-3.5 w-3.5" />
                             {ev.hora_inicio}
                             {ev.hora_fin ? ` a ${ev.hora_fin} hs` : " hs"}
                           </p>
                           {ev.ubicacion && (
                             <p className="flex items-center gap-1.5">
-                              <MapPin className="h-3.5 w-3.5 text-crema/40" />
+                              <MapPin className="h-3.5 w-3.5 text-[#5E584F]" />
                               {ev.ubicacion}
                             </p>
                           )}
                           {ev.cliente_nombre && (
                             <p className="flex items-center gap-1.5">
-                              <User className="h-3.5 w-3.5 text-crema/40" />
+                              <User className="h-3.5 w-3.5 text-[#5E584F]" />
                               {ev.cliente_nombre}
                             </p>
                           )}
                           {ev.propiedad_titulo && (
                             <p className="flex items-center gap-1.5">
-                              <Home className="h-3.5 w-3.5 text-crema/40" />
+                              <Home className="h-3.5 w-3.5 text-[#5E584F]" />
                               {ev.propiedad_titulo}
                             </p>
                           )}
                         </div>
                         {ev.notas && (
-                          <p className="mt-2 rounded-xl bg-white/[0.03] p-2.5 text-xs text-crema/65">
+                          <p className="mt-2 rounded-xl bg-[#F7F4EE] p-2.5 text-xs text-[#4E4A43]">
                             {ev.notas}
                           </p>
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#161513]/[0.08]">
                         <div className="flex items-center gap-1">
                           {(
                             ["confirmado", "realizado", "reprogramado"] as const
@@ -573,8 +573,8 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                               onClick={() => cambiarEstadoEvento(ev.id, st)}
                               className={`rounded-lg px-2 py-1 text-[10px] capitalize transition-colors ${
                                 ev.estado === st
-                                  ? "bg-dorado text-tierra font-semibold"
-                                  : "bg-white/[0.04] text-crema/50 hover:text-crema"
+                                  ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+                                  : "bg-[#EFEAE0]/80 text-[#5E584F] hover:text-[#161513]"
                               }`}
                             >
                               {st}
@@ -602,8 +602,8 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
           </div>
 
           {/* Próximos compromisos de la semana/mes */}
-          <div className="rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 space-y-4">
-            <h3 className="font-display text-lg font-medium text-crema">
+          <div className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 space-y-4">
+            <h3 className="font-display text-lg font-medium text-[#161513]">
               Próximos compromisos en agenda
             </h3>
             <div className="space-y-2.5">
@@ -614,26 +614,26 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   <div
                     key={ev.id}
                     onClick={() => setFechaSeleccionada(ev.fecha)}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.05] bg-[#060913] p-3 hover:border-dorado/40 cursor-pointer transition-colors"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-[#161513]/[0.07] bg-[#F7F4EE] p-3 hover:border-[#9A783C]/45 cursor-pointer transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
                         className={`h-2.5 w-2.5 shrink-0 rounded-full ${tObj.dot}`}
                       />
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-crema truncate">
+                        <p className="text-xs font-semibold text-[#161513] truncate">
                           {ev.titulo}
                         </p>
-                        <p className="text-[11px] text-crema/45 truncate">
+                        <p className="text-[11px] text-[#5E584F] truncate">
                           {ev.cliente_nombre || ev.ubicacion || "ALTUM SCI"}
                         </p>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="block text-[11px] font-mono text-dorado">
+                      <span className="block text-[11px] font-mono text-[#9A783C]">
                         {ev.fecha === hoyISO ? "HOY" : ev.fecha}
                       </span>
-                      <span className="block text-[10px] text-crema/45">
+                      <span className="block text-[10px] text-[#5E584F]">
                         {ev.hora_inicio} hs
                       </span>
                     </div>
@@ -647,20 +647,20 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
 
       {/* Modal Agendar / Editar Evento */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-          <div className="w-full max-w-xl rounded-3xl border border-white/[0.1] bg-[#0A1020] p-6 md:p-8 my-8 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161513]/55 backdrop-blur-md overflow-y-auto">
+          <div className="w-full max-w-xl rounded-3xl border border-[#161513]/[0.12] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 md:p-8 my-8 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4 mb-5">
               <div>
-                <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-dorado">
+                <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
                   Calendario ALTUM SCI
                 </span>
-                <h2 className="font-display text-2xl text-crema font-medium mt-0.5">
+                <h2 className="font-display text-2xl text-[#161513] font-medium mt-0.5">
                   {editingId ? "Editar Compromiso" : "Agendar Visita o Reunión"}
                 </h2>
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="rounded-full p-2 text-crema/40 hover:text-crema"
+                className="rounded-full p-2 text-[#5E584F] hover:text-[#161513]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -668,7 +668,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-dorado font-semibold mb-1">
+                <label className="block text-[10px] uppercase tracking-wider text-[#9A783C] font-semibold mb-1">
                   Título del Compromiso *
                 </label>
                 <input
@@ -677,13 +677,13 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   value={form.titulo}
                   onChange={(e) => setForm({ ...form, titulo: e.target.value })}
                   placeholder="Ej: Visita residencia en Cipolletti con cliente"
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Tipo de Evento
                   </label>
                   <select
@@ -691,7 +691,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     onChange={(e) =>
                       setForm({ ...form, tipo: e.target.value as TipoEvento })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     {TIPOS_EVENTO.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -702,7 +702,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Estado
                   </label>
                   <select
@@ -713,7 +713,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                         estado: e.target.value as EstadoEvento,
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     {ESTADOS_EVENTO.map((est) => (
                       <option key={est.id} value={est.id}>
@@ -726,7 +726,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Fecha *
                   </label>
                   <input
@@ -734,11 +734,11 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     required
                     value={form.fecha}
                     onChange={(e) => setForm({ ...form, fecha: e.target.value })}
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Hora Inicio *
                   </label>
                   <input
@@ -748,11 +748,11 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     onChange={(e) =>
                       setForm({ ...form, hora_inicio: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Hora Fin
                   </label>
                   <input
@@ -761,13 +761,13 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     onChange={(e) =>
                       setForm({ ...form, hora_fin: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                   Ubicación / Punto de Encuentro
                 </label>
                 <input
@@ -777,13 +777,13 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     setForm({ ...form, ubicacion: e.target.value })
                   }
                   placeholder="Ej: Barrio privado en General Roca / Escribanía Cipolletti"
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Seleccionar Cliente de Cartera
                   </label>
                   <select
@@ -800,7 +800,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                         });
                       }
                     }}
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     <option value="">— Autocompletar desde Cartera —</option>
                     {clientes.map((c) => (
@@ -812,7 +812,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Propiedad / Lote
                   </label>
                   <input
@@ -822,14 +822,14 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                       setForm({ ...form, propiedad_titulo: e.target.value })
                     }
                     placeholder="Ej: Lote Frente al Lago"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Nombre del Cliente
                   </label>
                   <input
@@ -839,11 +839,11 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                       setForm({ ...form, cliente_nombre: e.target.value })
                     }
                     placeholder="Nombre completo"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     WhatsApp del Cliente (para recordatorio)
                   </label>
                   <input
@@ -853,13 +853,13 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                       setForm({ ...form, cliente_telefono: e.target.value })
                     }
                     placeholder="+54 9 299 000-0000"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                   Notas o Documentación a Llevar
                 </label>
                 <textarea
@@ -867,21 +867,21 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   value={form.notas}
                   onChange={(e) => setForm({ ...form, notas: e.target.value })}
                   placeholder="Ej: Llevar plano de subdivisión y modelo de reserva..."
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-3 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/[0.08]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#161513]/[0.12]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl px-4 py-2.5 text-xs text-crema/60 hover:text-crema"
+                  className="rounded-xl px-4 py-2.5 text-xs text-[#4E4A43] hover:text-[#161513]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-dorado px-6 py-2.5 text-xs font-semibold text-tierra hover:bg-dorado-light transition-all"
+                  className="rounded-xl bg-dorado px-6 py-2.5 text-xs font-semibold text-tierra hover:bg-[#9A783C] transition-all"
                 >
                   {editingId ? "Guardar Cambios" : "Confirmar en Agenda"}
                 </button>
@@ -898,7 +898,7 @@ export default function AdminCalendarioPage() {
   return (
     <Suspense
       fallback={
-        <div className="py-20 text-center text-crema/40 text-sm">
+        <div className="py-20 text-center text-[#5E584F] text-sm">
           Cargando calendario...
         </div>
       }

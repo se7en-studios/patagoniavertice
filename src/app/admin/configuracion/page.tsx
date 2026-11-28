@@ -196,7 +196,7 @@ export default function AdminConfiguracionPage() {
 
   if (loading || !config) {
     return (
-      <div className="py-20 text-center text-crema/40 text-sm">
+      <div className="py-20 text-center text-[#5E584F] text-sm">
         Cargando editor integral de la landing page...
       </div>
     );
@@ -239,13 +239,13 @@ export default function AdminConfiguracionPage() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-dorado">
+          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
             CMS Inmobiliario · Control Total de Contenidos
           </span>
-          <h1 className="font-display text-3xl lg:text-4xl font-medium text-crema mt-1">
+          <h1 className="font-display text-3xl lg:text-4xl font-medium text-[#161513] mt-1">
             Editor de Landing Page &amp; Identidad
           </h1>
-          <p className="text-sm text-crema/45 mt-1">
+          <p className="text-sm text-[#5E584F] mt-1">
             Administrá todos los textos, cifras, zonas, preguntas frecuentes, servicios y datos de contacto del sitio público.
           </p>
         </div>
@@ -255,7 +255,7 @@ export default function AdminConfiguracionPage() {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-medium text-crema/75 hover:border-dorado/40 hover:text-dorado transition-all"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-4 py-3 text-xs font-medium text-[#4E4A43] hover:border-[#9A783C]/45 hover:text-[#9A783C] transition-all"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Ver Landing en vivo</span>
@@ -264,7 +264,7 @@ export default function AdminConfiguracionPage() {
             type="button"
             onClick={() => handleGuardar()}
             disabled={guardando}
-            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-5 py-3 text-xs font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-dorado-light transition-all hover:-translate-y-px disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-5 py-3 text-xs font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-[#9A783C] transition-all hover:-translate-y-px disabled:opacity-50"
           >
             <Save className="h-4 w-4" />
             <span>{guardando ? "Guardando..." : "Guardar y Publicar Cambios"}</span>
@@ -276,14 +276,14 @@ export default function AdminConfiguracionPage() {
         <div
           className={`flex items-center gap-2.5 rounded-2xl border p-4 text-xs font-medium ${
             mensaje.tipo === "exito"
-              ? "border-emerald-500/40 bg-emerald-950/70 text-emerald-200"
-              : "border-red-500/40 bg-red-950/70 text-red-200"
+              ? "border-emerald-500/40 bg-emerald-50 text-emerald-900"
+              : "border-red-500/40 bg-red-50 text-red-800"
           }`}
         >
           {mensaje.tipo === "exito" ? (
             <Check className="h-4 w-4 text-emerald-400 shrink-0" />
           ) : (
-            <AlertCircle className="h-4 w-4 text-red-400 shrink-0" />
+            <AlertCircle className="h-4 w-4 text-red-700 shrink-0" />
           )}
           <span>{mensaje.texto}</span>
         </div>
@@ -301,22 +301,22 @@ export default function AdminConfiguracionPage() {
               onClick={() => setTab(t.id)}
               className={`flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all ${
                 active
-                  ? "border-dorado/50 bg-dorado/12 text-crema shadow-[0_10px_24px_-14px_rgba(201,168,76,0.45)]"
-                  : "border-white/[0.07] bg-[#0A1020] text-crema/65 hover:border-white/15 hover:text-crema"
+                  ? "border-[#9A783C]/60 bg-[#9A783C]/[0.12] text-[#161513] shadow-[0_10px_24px_-14px_rgba(201,168,76,0.45)]"
+                  : "border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] text-[#4E4A43] hover:border-[#161513]/15 hover:text-[#161513]"
               }`}
             >
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                   active
-                    ? "bg-dorado text-tierra"
-                    : "bg-white/[0.05] text-crema/60"
+                    ? "bg-[#161513] text-[#F7F4EE]"
+                    : "bg-[#EFEAE0] text-[#4E4A43]"
                 }`}
               >
                 <Icon className="h-4 w-4" />
               </span>
               <div className="min-w-0">
                 <div className="text-xs font-semibold truncate">{t.label}</div>
-                <div className="text-[10px] text-crema/40 truncate mt-0.5">
+                <div className="text-[10px] text-[#5E584F] truncate mt-0.5">
                   {t.sub}
                 </div>
               </div>
@@ -331,22 +331,22 @@ export default function AdminConfiguracionPage() {
         ══════════════════════════════════════════════════════════════════ */}
         {tab === "portada" && (
           <div className="space-y-6">
-            <section className="rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 lg:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
+              <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-dorado/15 text-dorado">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
                     <LayoutTemplate className="h-5 w-5" />
                   </span>
                   <div>
-                    <h2 className="font-display text-xl text-crema font-medium">
+                    <h2 className="font-display text-xl text-[#161513] font-medium">
                       Portada Principal (Hero de Inicio)
                     </h2>
-                    <p className="text-xs text-crema/40">
+                    <p className="text-xs text-[#5E584F]">
                       Textos de bienvenida, etiqueta superior, llamada a la acción y lote destacado en portada.
                     </p>
                   </div>
                 </div>
-                <label className="inline-flex items-center gap-2 text-xs text-crema/75 cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs text-[#4E4A43] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={config.hero.mostrarAnuncioTop}
@@ -367,7 +367,7 @@ export default function AdminConfiguracionPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                     Etiqueta / Eyebrow Superior
                   </label>
                   <input
@@ -379,12 +379,12 @@ export default function AdminConfiguracionPage() {
                         hero: { ...config.hero, eyebrow: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                     Texto de Anuncio / Destacado
                   </label>
                   <input
@@ -396,12 +396,12 @@ export default function AdminConfiguracionPage() {
                         hero: { ...config.hero, anuncioTop: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                     Título Principal (Línea 1)
                   </label>
                   <input
@@ -416,12 +416,12 @@ export default function AdminConfiguracionPage() {
                         },
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                     Título en Cursiva Dorada (Línea 2)
                   </label>
                   <input
@@ -433,13 +433,13 @@ export default function AdminConfiguracionPage() {
                         hero: { ...config.hero, tituloCursiva: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                   Subtítulo Descriptivo de Portada
                 </label>
                 <textarea
@@ -451,13 +451,13 @@ export default function AdminConfiguracionPage() {
                       hero: { ...config.hero, subtitulo: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-3 text-xs leading-relaxed text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs leading-relaxed text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-white/[0.06]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-[#161513]/[0.08]">
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E584F] mb-1">
                     Texto Botón Principal
                   </label>
                   <input
@@ -469,11 +469,11 @@ export default function AdminConfiguracionPage() {
                         hero: { ...config.hero, ctaPrimario: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E584F] mb-1">
                     Texto Botón Secundario
                   </label>
                   <input
@@ -485,11 +485,11 @@ export default function AdminConfiguracionPage() {
                         hero: { ...config.hero, ctaSecundario: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E584F] mb-1">
                     Tarjeta Hero · Título
                   </label>
                   <input
@@ -504,11 +504,11 @@ export default function AdminConfiguracionPage() {
                         },
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E584F] mb-1">
                     Tarjeta Hero · Valor / Superficie
                   </label>
                   <input
@@ -523,19 +523,19 @@ export default function AdminConfiguracionPage() {
                         },
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
             </section>
 
             {/* Métricas del Manifiesto */}
-            <section className="rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 lg:p-8 space-y-5">
+            <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-5">
               <div>
-                <h2 className="font-display text-xl text-crema font-medium">
+                <h2 className="font-display text-xl text-[#161513] font-medium">
                   Indicadores de Respaldo (Sección Manifiesto)
                 </h2>
-                <p className="text-xs text-crema/40">
+                <p className="text-xs text-[#5E584F]">
                   Cifras clave que aparecen debajo de la portada para reforzar autoridad institucional.
                 </p>
               </div>
@@ -544,14 +544,14 @@ export default function AdminConfiguracionPage() {
                 {config.statsManifiesto.map((st: StatManifiesto, idx: number) => (
                   <div
                     key={st.id}
-                    className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 space-y-3"
+                    className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/80 p-4 space-y-3"
                   >
-                    <div className="text-[10px] uppercase tracking-wider font-semibold text-dorado">
+                    <div className="text-[10px] uppercase tracking-wider font-semibold text-[#9A783C]">
                       Indicador #{idx + 1}
                     </div>
                     <div className="grid grid-cols-3 gap-2.5">
                       <div>
-                        <label className="block text-[10px] text-crema/45 mb-1">
+                        <label className="block text-[10px] text-[#5E584F] mb-1">
                           Cifra / Valor
                         </label>
                         <input
@@ -562,11 +562,11 @@ export default function AdminConfiguracionPage() {
                             next[idx] = { ...next[idx], valor: e.target.value };
                             setConfig({ ...config, statsManifiesto: next });
                           }}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs font-semibold text-dorado focus:border-dorado/60 focus:outline-none"
+                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs font-semibold text-[#9A783C] focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
                       <div className="col-span-2">
-                        <label className="block text-[10px] text-crema/45 mb-1">
+                        <label className="block text-[10px] text-[#5E584F] mb-1">
                           Etiqueta Principal
                         </label>
                         <input
@@ -580,12 +580,12 @@ export default function AdminConfiguracionPage() {
                             };
                             setConfig({ ...config, statsManifiesto: next });
                           }}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[10px] text-crema/45 mb-1">
+                      <label className="block text-[10px] text-[#5E584F] mb-1">
                         Detalle secundario
                       </label>
                       <input
@@ -596,7 +596,7 @@ export default function AdminConfiguracionPage() {
                           next[idx] = { ...next[idx], detalle: e.target.value };
                           setConfig({ ...config, statsManifiesto: next });
                         }}
-                        className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema/80 focus:border-dorado/60 focus:outline-none"
+                        className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -610,16 +610,16 @@ export default function AdminConfiguracionPage() {
             TAB 3: PERFIL DE ESTELA & CONTACTO
         ══════════════════════════════════════════════════════════════════ */}
         {tab === "perfil" && (
-          <section className="rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 lg:p-8 space-y-6">
-            <div className="flex items-center gap-3 border-b border-white/[0.08] pb-4">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-dorado/15 text-dorado">
+          <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
+            <div className="flex items-center gap-3 border-b border-[#161513]/[0.12] pb-4">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
                 <User className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-xl text-crema font-medium">
+                <h2 className="font-display text-xl text-[#161513] font-medium">
                   Perfil Profesional · Estela Mari Rojas
                 </h2>
-                <p className="text-xs text-crema/40">
+                <p className="text-xs text-[#5E584F]">
                   Se actualiza automáticamente en la sección Nosotros, botones de WhatsApp y pie de página.
                 </p>
               </div>
@@ -627,7 +627,7 @@ export default function AdminConfiguracionPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div className="md:col-span-4 flex flex-col items-center gap-3">
-                <div className="relative w-44 aspect-square rounded-2xl overflow-hidden border border-dorado/40 shadow-xl bg-black/40">
+                <div className="relative w-44 aspect-square rounded-2xl overflow-hidden border border-[#9A783C]/45 shadow-xl bg-black/40">
                   <Image
                     src={config.perfil.foto || "/estela.jpg"}
                     alt={config.perfil.nombre}
@@ -635,8 +635,8 @@ export default function AdminConfiguracionPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="flex items-center gap-2 text-[11px] text-crema/45">
-                  <Sparkles className="h-3 w-3 text-dorado" />
+                <div className="flex items-center gap-2 text-[11px] text-[#5E584F]">
+                  <Sparkles className="h-3 w-3 text-[#9A783C]" />
                   <span>Fotografía institucional</span>
                 </div>
               </div>
@@ -644,7 +644,7 @@ export default function AdminConfiguracionPage() {
               <div className="md:col-span-8 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                       Nombre Completo
                     </label>
                     <input
@@ -656,12 +656,12 @@ export default function AdminConfiguracionPage() {
                           perfil: { ...config.perfil, nombre: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                       Título Profesional
                     </label>
                     <input
@@ -673,14 +673,14 @@ export default function AdminConfiguracionPage() {
                           perfil: { ...config.perfil, titulo: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                       Ruta de Foto
                     </label>
                     <input
@@ -692,11 +692,11 @@ export default function AdminConfiguracionPage() {
                           perfil: { ...config.perfil, foto: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                       Años de Trayectoria
                     </label>
                     <input
@@ -711,11 +711,11 @@ export default function AdminConfiguracionPage() {
                           },
                         })
                       }
-                      className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                       Operaciones / Asesorías
                     </label>
                     <input
@@ -730,16 +730,16 @@ export default function AdminConfiguracionPage() {
                           },
                         })
                       }
-                      className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/[0.06]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#161513]/[0.08]">
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                   Matrícula Oficial
                 </label>
                 <input
@@ -751,12 +751,12 @@ export default function AdminConfiguracionPage() {
                       perfil: { ...config.perfil, matricula: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                   Colegio Profesional / Jurisdicción
                 </label>
                 <input
@@ -768,14 +768,14 @@ export default function AdminConfiguracionPage() {
                       perfil: { ...config.perfil, colegio: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                   WhatsApp Directo (sin +)
                 </label>
                 <input
@@ -788,12 +788,12 @@ export default function AdminConfiguracionPage() {
                     })
                   }
                   placeholder="5492996095742"
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                   Teléfono Visible
                 </label>
                 <input
@@ -805,12 +805,12 @@ export default function AdminConfiguracionPage() {
                       perfil: { ...config.perfil, telefono: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                   Correo Electrónico
                 </label>
                 <input
@@ -822,14 +822,14 @@ export default function AdminConfiguracionPage() {
                       perfil: { ...config.perfil, email: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                   Horario de Atención
                 </label>
                 <input
@@ -844,11 +844,11 @@ export default function AdminConfiguracionPage() {
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                   Dirección / Base Operativa
                 </label>
                 <input
@@ -863,13 +863,13 @@ export default function AdminConfiguracionPage() {
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
                 Biografía Profesional (Sección Nosotros)
               </label>
               <textarea
@@ -881,7 +881,7 @@ export default function AdminConfiguracionPage() {
                     perfil: { ...config.perfil, bio: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-3 text-xs leading-relaxed text-crema focus:border-dorado/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs leading-relaxed text-[#161513] focus:border-[#9A783C] focus:outline-none"
               />
             </div>
           </section>
@@ -893,17 +893,17 @@ export default function AdminConfiguracionPage() {
         {tab === "servicios" && (
           <div className="space-y-6">
             {/* Servicios */}
-            <section className="rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 lg:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
+              <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-dorado/15 text-dorado">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
                     <Briefcase className="h-5 w-5" />
                   </span>
                   <div>
-                    <h2 className="font-display text-xl text-crema font-medium">
+                    <h2 className="font-display text-xl text-[#161513] font-medium">
                       Servicios Inmobiliarios Ofrecidos
                     </h2>
-                    <p className="text-xs text-crema/40">
+                    <p className="text-xs text-[#5E584F]">
                       Podés editar títulos, descripciones, activar/pausar o sumar nuevos servicios.
                     </p>
                   </div>
@@ -912,7 +912,7 @@ export default function AdminConfiguracionPage() {
                 <button
                   type="button"
                   onClick={handleAgregarServicio}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-dorado/40 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-dorado hover:bg-dorado hover:text-tierra transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#9A783C]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] hover:bg-[#161513] hover:text-[#F7F4EE] transition-all"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Nuevo Servicio</span>
@@ -923,14 +923,14 @@ export default function AdminConfiguracionPage() {
                 {config.servicios.map((srv, idx) => (
                   <div
                     key={srv.id}
-                    className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 space-y-3"
+                    className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/80 p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] uppercase tracking-wider font-semibold text-dorado">
+                        <span className="text-[10px] uppercase tracking-wider font-semibold text-[#9A783C]">
                           Servicio #{idx + 1}
                         </span>
-                        <label className="inline-flex items-center gap-1.5 text-[11px] text-crema/65 cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 text-[11px] text-[#4E4A43] cursor-pointer">
                           <input
                             type="checkbox"
                             checked={srv.activo !== false}
@@ -950,7 +950,7 @@ export default function AdminConfiguracionPage() {
                       <button
                         type="button"
                         onClick={() => handleEliminarServicio(srv.id)}
-                        className="inline-flex items-center gap-1 text-[11px] text-red-400/70 hover:text-red-300"
+                        className="inline-flex items-center gap-1 text-[11px] text-red-700/70 hover:text-red-700"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>Eliminar</span>
@@ -959,7 +959,7 @@ export default function AdminConfiguracionPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                       <div className="sm:col-span-4">
-                        <label className="block text-[10px] uppercase tracking-wider text-crema/45 mb-1">
+                        <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                           Título
                         </label>
                         <input
@@ -973,12 +973,12 @@ export default function AdminConfiguracionPage() {
                             };
                             setConfig({ ...config, servicios: nuevos });
                           }}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
 
                       <div className="sm:col-span-8">
-                        <label className="block text-[10px] uppercase tracking-wider text-crema/45 mb-1">
+                        <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                           Descripción
                         </label>
                         <input
@@ -992,7 +992,7 @@ export default function AdminConfiguracionPage() {
                             };
                             setConfig({ ...config, servicios: nuevos });
                           }}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1002,17 +1002,17 @@ export default function AdminConfiguracionPage() {
             </section>
 
             {/* Zonas de cobertura */}
-            <section className="rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 lg:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
+              <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-dorado/15 text-dorado">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
                     <MapPin className="h-5 w-5" />
                   </span>
                   <div>
-                    <h2 className="font-display text-xl text-crema font-medium">
+                    <h2 className="font-display text-xl text-[#161513] font-medium">
                       Zonas Estratégicas de Cobertura
                     </h2>
-                    <p className="text-xs text-crema/40">
+                    <p className="text-xs text-[#5E584F]">
                       Localidades donde opera ALTUM SCI (Cipolletti, Bariloche, General Roca, Catriel, Viedma / Las Grutas).
                     </p>
                   </div>
@@ -1021,7 +1021,7 @@ export default function AdminConfiguracionPage() {
                 <button
                   type="button"
                   onClick={handleAgregarZona}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-dorado/40 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-dorado hover:bg-dorado hover:text-tierra transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#9A783C]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] hover:bg-[#161513] hover:text-[#F7F4EE] transition-all"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Agregar Zona</span>
@@ -1032,16 +1032,16 @@ export default function AdminConfiguracionPage() {
                 {config.zonas.map((z, idx) => (
                   <div
                     key={z.id}
-                    className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 space-y-3"
+                    className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/80 p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase tracking-wider font-semibold text-dorado">
+                      <span className="text-[10px] uppercase tracking-wider font-semibold text-[#9A783C]">
                         Zona #{idx + 1} · {z.nombre}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleEliminarZona(z.id)}
-                        className="inline-flex items-center gap-1 text-[11px] text-red-400/70 hover:text-red-300"
+                        className="inline-flex items-center gap-1 text-[11px] text-red-700/70 hover:text-red-700"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1049,7 +1049,7 @@ export default function AdminConfiguracionPage() {
 
                     <div className="grid grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-[10px] text-crema/45 mb-1">
+                        <label className="block text-[10px] text-[#5E584F] mb-1">
                           Nombre Localidad
                         </label>
                         <input
@@ -1060,11 +1060,11 @@ export default function AdminConfiguracionPage() {
                             next[idx] = { ...next[idx], nombre: e.target.value };
                             setConfig({ ...config, zonas: next });
                           }}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] text-crema/45 mb-1">
+                        <label className="block text-[10px] text-[#5E584F] mb-1">
                           Provincia
                         </label>
                         <input
@@ -1078,13 +1078,13 @@ export default function AdminConfiguracionPage() {
                             };
                             setConfig({ ...config, zonas: next });
                           }}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[10px] text-crema/45 mb-1">
+                      <label className="block text-[10px] text-[#5E584F] mb-1">
                         Descripción de la plaza
                       </label>
                       <textarea
@@ -1098,13 +1098,13 @@ export default function AdminConfiguracionPage() {
                           };
                           setConfig({ ...config, zonas: next });
                         }}
-                        className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                        className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-[10px] text-crema/45 mb-1">
+                        <label className="block text-[10px] text-[#5E584F] mb-1">
                           Diferencial / Destacado
                         </label>
                         <input
@@ -1118,11 +1118,11 @@ export default function AdminConfiguracionPage() {
                             };
                             setConfig({ ...config, zonas: next });
                           }}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-dorado focus:border-dorado/60 focus:outline-none"
+                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#9A783C] focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] text-crema/45 mb-1">
+                        <label className="block text-[10px] text-[#5E584F] mb-1">
                           Tipo de Inversión
                         </label>
                         <input
@@ -1136,7 +1136,7 @@ export default function AdminConfiguracionPage() {
                             };
                             setConfig({ ...config, zonas: next });
                           }}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1151,17 +1151,17 @@ export default function AdminConfiguracionPage() {
             TAB 5: PREGUNTAS FRECUENTES (FAQ)
         ══════════════════════════════════════════════════════════════════ */}
         {tab === "faq" && (
-          <section className="rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 lg:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+          <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-dorado/15 text-dorado">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
                   <HelpCircle className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="font-display text-xl text-crema font-medium">
+                  <h2 className="font-display text-xl text-[#161513] font-medium">
                     Preguntas Frecuentes (FAQ) de la Landing
                   </h2>
-                  <p className="text-xs text-crema/40">
+                  <p className="text-xs text-[#5E584F]">
                     Despejá dudas habituales sobre escrituración, expensas, financiación y visitas en Río Negro.
                   </p>
                 </div>
@@ -1170,7 +1170,7 @@ export default function AdminConfiguracionPage() {
               <button
                 type="button"
                 onClick={handleAgregarFaq}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-dorado/40 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-dorado hover:bg-dorado hover:text-tierra transition-all"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#9A783C]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] hover:bg-[#161513] hover:text-[#F7F4EE] transition-all"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Nueva Pregunta</span>
@@ -1181,16 +1181,16 @@ export default function AdminConfiguracionPage() {
               {config.faqs.map((faq, idx) => (
                 <div
                   key={faq.id}
-                  className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 space-y-3"
+                  className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/80 p-4 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-dorado">
+                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#9A783C]">
                       Pregunta Frecuente #{idx + 1}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleEliminarFaq(faq.id)}
-                      className="inline-flex items-center gap-1 text-[11px] text-red-400/70 hover:text-red-300"
+                      className="inline-flex items-center gap-1 text-[11px] text-red-700/70 hover:text-red-700"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Eliminar</span>
@@ -1198,7 +1198,7 @@ export default function AdminConfiguracionPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase tracking-wider text-crema/45 mb-1">
+                    <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                       Pregunta
                     </label>
                     <input
@@ -1209,12 +1209,12 @@ export default function AdminConfiguracionPage() {
                         next[idx] = { ...next[idx], pregunta: e.target.value };
                         setConfig({ ...config, faqs: next });
                       }}
-                      className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2 text-xs font-medium text-crema focus:border-dorado/60 focus:outline-none"
+                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2 text-xs font-medium text-[#161513] focus:border-[#9A783C] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase tracking-wider text-crema/45 mb-1">
+                    <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                       Respuesta Oficial
                     </label>
                     <textarea
@@ -1225,7 +1225,7 @@ export default function AdminConfiguracionPage() {
                         next[idx] = { ...next[idx], respuesta: e.target.value };
                         setConfig({ ...config, faqs: next });
                       }}
-                      className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-3 text-xs leading-relaxed text-crema/85 focus:border-dorado/60 focus:outline-none"
+                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs leading-relaxed text-[#161513] focus:border-[#9A783C] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1235,14 +1235,14 @@ export default function AdminConfiguracionPage() {
         )}
 
         {/* Submit final */}
-        <div className="flex items-center justify-between rounded-2xl border border-dorado/25 bg-dorado/[0.06] px-5 py-4">
-          <p className="text-xs text-crema/70">
+        <div className="flex items-center justify-between rounded-2xl border border-[#9A783C]/25 bg-dorado/[0.06] px-5 py-4">
+          <p className="text-xs text-[#4E4A43]">
             Recordá guardar tus cambios para que impacten inmediatamente en la web pública.
           </p>
           <button
             type="submit"
             disabled={guardando}
-            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-7 py-3 text-xs font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-dorado-light transition-all disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-7 py-3 text-xs font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-[#9A783C] transition-all disabled:opacity-50"
           >
             <Save className="h-4 w-4" />
             <span>{guardando ? "Guardando..." : "Guardar toda la configuración"}</span>

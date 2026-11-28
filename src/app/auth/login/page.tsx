@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ArrowRight, Lock, ShieldCheck } from "lucide-react";
 
 export default function LoginPage() {
   const [password, setPassword] = useState("");
@@ -44,53 +45,66 @@ export default function LoginPage() {
   };
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden"
-      style={{ background: "#050811" }}
-    >
-      {/* Background ambient lighting */}
+    <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden bg-[#F7F4EE] text-[#161513]">
+      {/* Aura arquitectónica cálida */}
       <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] opacity-15 blur-[140px] pointer-events-none rounded-full"
-        style={{ background: "#C9A84C" }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(880px circle at 50% 10%, rgba(154,120,60,0.12), transparent 62%)",
+        }}
       />
-      <div className="absolute inset-0 grain-overlay opacity-[0.03] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.45]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(22,21,19,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(22,21,19,0.04) 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+          maskImage:
+            "radial-gradient(ellipse at center, black 25%, transparent 72%)",
+        }}
+      />
 
-      <div className="w-full max-w-md bg-[#090E1C] border border-[#C9A84C]/40 p-8 md:p-10 shadow-2xl backdrop-blur-2xl relative z-10">
+      <div className="w-full max-w-md rounded-3xl bg-[#FCFBF8] border border-[#161513]/[0.1] p-8 md:p-10 shadow-[0_32px_90px_-32px_rgba(22,21,19,0.22)] relative z-10">
         {/* Logo & Header */}
         <div className="text-center mb-8">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-2xl bg-white border border-[#C9A84C]/60 px-4 py-2.5 shadow-lg mb-4"
+            className="inline-flex items-center justify-center rounded-2xl bg-[#F7F4EE] border border-[#161513]/[0.1] px-4 py-2.5 shadow-sm mb-5 hover:border-[#9A783C]/50 transition-colors"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-altum-crop.png"
               alt="ALTUM SCI"
-              className="h-12 mx-auto w-auto object-contain"
+              className="h-11 mx-auto w-auto object-contain"
             />
           </Link>
-          <div className="flex items-center justify-center gap-2 mb-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-dorado" />
-            <span className="font-body text-dorado text-[10px] tracking-[0.25em] uppercase font-semibold">
-              Panel de Administración
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <span className="h-px w-6 bg-[#9A783C]/60" />
+            <span className="font-body text-[#9A783C] text-[10px] tracking-[0.26em] uppercase font-semibold">
+              Private Office · CRM
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-dorado" />
+            <span className="h-px w-6 bg-[#9A783C]/60" />
           </div>
-          <h1 className="font-display text-2xl text-crema font-medium">
+          <h1 className="font-display text-3xl text-[#161513] font-medium">
             Acceso Propietaria &amp; Gestión
           </h1>
-          <p className="font-body text-crema/45 text-xs mt-1.5">
-            Ingreso exclusivo para administración de catálogo y contenidos.
+          <p className="font-body text-[#5E584F] text-xs mt-1.5">
+            Administración privada de cartera, leads y contenidos en Río Negro.
           </p>
         </div>
 
         {/* Tab Toggle */}
-        <div className="flex border-b border-crema/10 mb-6 pb-2 text-xs">
+        <div className="grid grid-cols-2 rounded-2xl bg-[#EFEAE0] p-1 mb-6">
           <button
             type="button"
             onClick={() => setUseEmail(false)}
-            className={`flex-1 py-1.5 font-body tracking-wider uppercase transition-colors text-[10px] font-semibold ${
-              !useEmail ? "text-dorado border-b-2 border-dorado" : "text-crema/40 hover:text-crema"
+            className={`py-2 rounded-xl font-body tracking-[0.18em] uppercase transition-all text-[10px] font-semibold ${
+              !useEmail
+                ? "bg-[#FCFBF8] text-[#161513] shadow-sm"
+                : "text-[#5E584F] hover:text-[#161513]"
             }`}
           >
             Clave Maestra
@@ -98,73 +112,81 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setUseEmail(true)}
-            className={`flex-1 py-1.5 font-body tracking-wider uppercase transition-colors text-[10px] font-semibold ${
-              useEmail ? "text-dorado border-b-2 border-dorado" : "text-crema/40 hover:text-crema"
+            className={`py-2 rounded-xl font-body tracking-[0.18em] uppercase transition-all text-[10px] font-semibold ${
+              useEmail
+                ? "bg-[#FCFBF8] text-[#161513] shadow-sm"
+                : "text-[#5E584F] hover:text-[#161513]"
             }`}
           >
-            Correo &amp; Contraseña
+            Email &amp; Clave
           </button>
         </div>
-
-        {error && (
-          <div className="mb-6 p-3 bg-red-950/70 border border-red-500/50 text-red-200 text-xs font-body rounded-sm flex items-center gap-2">
-            <span>⚠️</span>
-            <span>{error}</span>
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {useEmail && (
             <div>
-              <label className="block font-body text-[10px] tracking-[0.18em] uppercase text-dorado mb-1.5">
-                Correo Electrónico
+              <label className="block font-body text-[#9A783C] text-[10px] uppercase tracking-[0.22em] font-semibold mb-1.5">
+                Email Corporativo
               </label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="estela@altumsci.com.ar"
-                className="w-full bg-navy-900/90 border border-crema/20 px-4 py-3 text-crema font-body text-sm placeholder:text-crema/25 focus:outline-none focus:border-dorado transition-colors"
+                placeholder="altumsci@gmail.com"
+                className="w-full rounded-2xl border border-[#161513]/15 bg-[#F7F4EE] px-4 py-3 text-sm text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none transition-colors"
               />
             </div>
           )}
 
           <div>
-            <label className="block font-body text-[10px] tracking-[0.18em] uppercase text-dorado mb-1.5">
-              {useEmail ? "Contraseña" : "Clave de Acceso (PIN)"}
+            <label className="block font-body text-[#9A783C] text-[10px] uppercase tracking-[0.22em] font-semibold mb-1.5">
+              {useEmail ? "Contraseña" : "PIN / Clave Maestra"}
             </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full bg-navy-900/90 border border-crema/20 px-4 py-3 text-crema font-body text-sm placeholder:text-crema/25 focus:outline-none focus:border-dorado transition-colors"
-            />
+            <div className="relative">
+              <Lock className="h-4 w-4 text-[#9A783C]/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••••••"
+                autoComplete="current-password"
+                className="w-full rounded-2xl border border-[#161513]/15 bg-[#F7F4EE] pl-10 pr-4 py-3 text-sm text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none transition-colors"
+              />
+            </div>
           </div>
+
+          {error && (
+            <div
+              role="alert"
+              className="rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800"
+            >
+              {error}
+            </div>
+          )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 bg-dorado text-tierra font-body text-xs font-semibold tracking-[0.18em] uppercase hover:bg-dorado-light transition-all shadow-lg flex items-center justify-center gap-2 active:scale-98 disabled:opacity-50"
+            className="btn-shimmer-ink w-full inline-flex items-center justify-center gap-2.5 rounded-full py-3.5 px-6 text-[#FCFBF8] font-body text-[11px] font-semibold uppercase tracking-[0.22em] disabled:opacity-50"
           >
-            {loading ? (
-              <span>Verificando...</span>
-            ) : (
-              <>
-                <span>Ingresar al Panel</span>
-                <span>→</span>
-              </>
-            )}
+            <span>{loading ? "Verificando..." : "Ingresar al Panel"}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-crema/10 flex items-center justify-between text-xs font-body text-crema/40">
-          <Link href="/" className="hover:text-dorado transition-colors">
-            ← Volver a la Landing
+        <div className="mt-7 pt-5 border-t border-[#161513]/10 flex items-center justify-between text-[11px] text-[#5E584F]">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#9A783C]" />
+            Mat. 35 RP 2026
+          </span>
+          <Link
+            href="/"
+            className="hover:text-[#9A783C] transition-colors font-medium"
+          >
+            ← Volver al sitio
           </Link>
-          <span>Estela Mari Rojas · Mat. 35 RP</span>
         </div>
       </div>
     </div>

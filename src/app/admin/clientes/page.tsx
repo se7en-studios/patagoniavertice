@@ -30,27 +30,27 @@ const TIPOS_CLIENTE: { id: TipoCliente; label: string; badge: string }[] = [
   {
     id: "comprador",
     label: "Comprador",
-    badge: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+    badge: "bg-sky-500/15 text-sky-800 border-sky-500/30",
   },
   {
     id: "inversor",
     label: "Inversor",
-    badge: "bg-dorado/15 text-dorado border-dorado/35",
+    badge: "bg-[#9A783C]/[0.12] text-[#9A783C] border-[#9A783C]/40",
   },
   {
     id: "vendedor",
     label: "Propietario Vendedor",
-    badge: "bg-violet-500/15 text-violet-300 border-violet-500/30",
+    badge: "bg-violet-500/15 text-violet-800 border-violet-500/30",
   },
   {
     id: "inquilino",
     label: "Inquilino / Empresa",
-    badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    badge: "bg-emerald-500/15 text-emerald-800 border-emerald-500/30",
   },
   {
     id: "propietario",
     label: "Propietario Alquiler",
-    badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    badge: "bg-amber-500/15 text-amber-800 border-amber-500/30",
   },
 ];
 
@@ -270,13 +270,13 @@ function ClientesCRMContent() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-dorado">
+          <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
             CRM Inmobiliario · Cartera Activa
           </span>
-          <h1 className="font-display text-3xl lg:text-4xl font-medium text-crema mt-1">
+          <h1 className="font-display text-3xl lg:text-4xl font-medium text-[#161513] mt-1">
             Clientes, Inversores &amp; Propietarios
           </h1>
-          <p className="text-sm text-crema/45 mt-1">
+          <p className="text-sm text-[#5E584F] mt-1">
             Administrá compradores, inversores de lotes, propietarios vendedores
             y seguimiento personalizado.
           </p>
@@ -311,13 +311,13 @@ function ClientesCRMContent() {
               )
             }
             disabled={clientes.length === 0}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[12px] text-crema/80 hover:border-dorado hover:text-dorado transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-4 py-3 text-[12px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors disabled:opacity-40"
           >
             <span>Exportar CSV</span>
           </button>
           <button
             onClick={abrirNuevo}
-            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-5 py-3 text-[12px] font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-dorado-light transition-all hover:-translate-y-px"
+            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-5 py-3 text-[12px] font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-[#9A783C] transition-all hover:-translate-y-px"
           >
             <Plus className="h-4 w-4" strokeWidth={2.2} />
             <span>Nuevo cliente</span>
@@ -327,64 +327,64 @@ function ClientesCRMContent() {
 
       {/* KPIs de Cartera */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-white/[0.07] bg-[#0A1020] p-5">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-crema/45">
+        <div className="rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-5">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-[#5E584F]">
             Total en Cartera
           </span>
-          <p className="mt-2 font-display text-3xl font-semibold text-crema tabular-nums">
+          <p className="mt-2 font-display text-3xl font-semibold text-[#161513] tabular-nums">
             {clientes.length}
           </p>
-          <p className="mt-1 text-xs text-crema/40">
+          <p className="mt-1 text-xs text-[#5E584F]">
             Clientes registrados en seguimiento
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.07] bg-[#0A1020] p-5">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-dorado">
+        <div className="rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-5">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-[#9A783C]">
             En Negociación / Reserva
           </span>
-          <p className="mt-2 font-display text-3xl font-semibold text-dorado tabular-nums">
+          <p className="mt-2 font-display text-3xl font-semibold text-[#9A783C] tabular-nums">
             {enNegociacionCount}
           </p>
-          <p className="mt-1 text-xs text-crema/40">
+          <p className="mt-1 text-xs text-[#5E584F]">
             Operaciones próximas a cierre
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.07] bg-[#0A1020] p-5">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-emerald-300">
+        <div className="rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-5">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-emerald-800">
             Demanda Activa (Compras/Inversión)
           </span>
-          <p className="mt-2 font-display text-3xl font-semibold text-crema tabular-nums">
+          <p className="mt-2 font-display text-3xl font-semibold text-[#161513] tabular-nums">
             USD {totalCarteraUSD.toLocaleString("es-AR")}
           </p>
-          <p className="mt-1 text-xs text-crema/40">
+          <p className="mt-1 text-xs text-[#5E584F]">
             Capital total buscado por inversores
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.07] bg-[#0A1020] p-5">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-amber-300">
+        <div className="rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-5">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-amber-800">
             Prioridad Alta
           </span>
-          <p className="mt-2 font-display text-3xl font-semibold text-crema tabular-nums">
+          <p className="mt-2 font-display text-3xl font-semibold text-[#161513] tabular-nums">
             {altaPrioridadCount}
           </p>
-          <p className="mt-1 text-xs text-crema/40">
+          <p className="mt-1 text-xs text-[#5E584F]">
             Requieren seguimiento prioritario
           </p>
         </div>
       </div>
 
       {/* Barra de Filtros y Búsqueda */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#0A1020] p-3">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-3">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => setFiltroTipo("todos")}
             className={`rounded-xl px-3.5 py-2 text-xs transition-colors ${
               filtroTipo === "todos"
-                ? "bg-dorado text-tierra font-semibold"
-                : "text-crema/55 hover:text-crema hover:bg-white/[0.04]"
+                ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+                : "text-[#4E4A43] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
             }`}
           >
             Todos ({clientes.length})
@@ -395,8 +395,8 @@ function ClientesCRMContent() {
               onClick={() => setFiltroTipo(t.id)}
               className={`rounded-xl px-3.5 py-2 text-xs transition-colors ${
                 filtroTipo === t.id
-                  ? "bg-dorado text-tierra font-semibold"
-                  : "text-crema/55 hover:text-crema hover:bg-white/[0.04]"
+                  ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+                  : "text-[#4E4A43] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
               }`}
             >
               {t.label}
@@ -408,7 +408,7 @@ function ClientesCRMContent() {
           <select
             value={filtroEstado}
             onChange={(e) => setFiltroEstado(e.target.value)}
-            className="rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+            className="rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
           >
             <option value="todos">Todos los estados</option>
             {ESTADOS_CLIENTE.map((est) => (
@@ -419,13 +419,13 @@ function ClientesCRMContent() {
           </select>
 
           <label className="relative block sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-crema/30" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E584F]" />
             <input
               type="text"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar por nombre, zona, etiqueta..."
-              className="w-full rounded-xl border border-white/[0.08] bg-[#060913] py-2.5 pl-9 pr-3 text-xs text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+              className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] py-2.5 pl-9 pr-3 text-xs text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
             />
           </label>
         </div>
@@ -443,14 +443,14 @@ function ClientesCRMContent() {
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="h-32 rounded-2xl bg-white/[0.03] animate-pulse"
+                  className="h-32 rounded-2xl bg-[#F7F4EE] animate-pulse"
                 />
               ))}
             </div>
           ) : clientesFiltrados.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-white/10 py-16 text-center">
-              <Users className="mx-auto h-9 w-9 text-crema/25" />
-              <p className="mt-3 text-sm text-crema/50">
+            <div className="rounded-3xl border border-dashed border-[#161513]/[0.12] py-16 text-center">
+              <Users className="mx-auto h-9 w-9 text-[#161513]/25" />
+              <p className="mt-3 text-sm text-[#5E584F]">
                 No se encontraron clientes con los filtros seleccionados.
               </p>
             </div>
@@ -470,19 +470,19 @@ function ClientesCRMContent() {
                   onClick={() => setClienteActivoId(c.id)}
                   className={`group rounded-2xl border p-5 transition-all cursor-pointer ${
                     isSelected
-                      ? "border-dorado bg-[#101935] shadow-[0_14px_34px_-16px_rgba(201,168,76,0.35)]"
-                      : "border-white/[0.07] bg-[#0A1020] hover:border-dorado/40"
+                      ? "border-[#9A783C] bg-[#101935] shadow-[0_14px_34px_-16px_rgba(201,168,76,0.35)]"
+                      : "border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] hover:border-[#9A783C]/45"
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-start gap-4 min-w-0">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-dorado/30 to-dorado/10 font-display text-sm font-bold text-dorado ring-1 ring-dorado/30">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-dorado/30 to-dorado/10 font-display text-sm font-bold text-[#9A783C] ring-1 ring-dorado/30">
                         {iniciales(c.nombre)}
                       </div>
 
                       <div className="min-w-0 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-display text-lg font-semibold text-crema group-hover:text-dorado transition-colors">
+                          <h3 className="font-display text-lg font-semibold text-[#161513] group-hover:text-[#9A783C] transition-colors">
                             {c.nombre}
                           </h3>
                           <span
@@ -490,7 +490,7 @@ function ClientesCRMContent() {
                           >
                             {tipoObj.label}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[10px] text-crema/70">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFEAE0] px-2.5 py-0.5 text-[10px] text-[#4E4A43]">
                             <span
                               className={`h-1.5 w-1.5 rounded-full ${estadoObj.dot}`}
                             />
@@ -498,19 +498,19 @@ function ClientesCRMContent() {
                           </span>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-crema/55">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#4E4A43]">
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3.5 w-3.5 text-dorado/70" />
+                            <MapPin className="h-3.5 w-3.5 text-[#9A783C]" />
                             {c.zona_interes}
                           </span>
                           {c.presupuesto_usd && (
-                            <span className="inline-flex items-center gap-1 font-semibold text-emerald-300">
+                            <span className="inline-flex items-center gap-1 font-semibold text-emerald-800">
                               <DollarSign className="h-3.5 w-3.5" />
                               USD {c.presupuesto_usd.toLocaleString("es-AR")}
                             </span>
                           )}
                           {c.propiedad_interes && (
-                            <span className="text-crema/45 truncate max-w-xs">
+                            <span className="text-[#5E584F] truncate max-w-xs">
                               · {c.propiedad_interes}
                             </span>
                           )}
@@ -521,7 +521,7 @@ function ClientesCRMContent() {
                             {c.etiquetas.map((tag) => (
                               <span
                                 key={tag}
-                                className="rounded-md bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 text-[10px] text-crema/60"
+                                className="rounded-md bg-[#EFEAE0]/80 border border-[#161513]/[0.08] px-2 py-0.5 text-[10px] text-[#4E4A43]"
                               >
                                 #{tag}
                               </span>
@@ -552,7 +552,7 @@ function ClientesCRMContent() {
                       )}
                       <button
                         onClick={() => abrirEdicion(c)}
-                        className="rounded-xl border border-white/10 p-2 text-crema/70 hover:border-dorado hover:text-dorado transition-colors"
+                        className="rounded-xl border border-[#161513]/[0.12] p-2 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                         title="Editar ficha"
                       >
                         <Edit2 className="h-3.5 w-3.5" />
@@ -567,23 +567,23 @@ function ClientesCRMContent() {
 
         {/* Panel Lateral: Ficha 360° y Bitácora del Cliente */}
         {clienteDetalle && (
-          <div className="lg:col-span-5 lg:sticky lg:top-24 rounded-3xl border border-dorado/35 bg-[#0A1020] p-6 space-y-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 rounded-3xl border border-[#9A783C]/40 bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 space-y-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-3 border-b border-[#161513]/[0.12] pb-4">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.22em] text-dorado font-semibold">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[#9A783C] font-semibold">
                   Ficha 360° del Cliente
                 </span>
-                <h2 className="font-display text-2xl font-semibold text-crema mt-0.5">
+                <h2 className="font-display text-2xl font-semibold text-[#161513] mt-0.5">
                   {clienteDetalle.nombre}
                 </h2>
-                <p className="text-xs text-crema/45">
+                <p className="text-xs text-[#5E584F]">
                   {clienteDetalle.ciudad_origen || "Patagonia"} · Origen:{" "}
                   {clienteDetalle.origen}
                 </p>
               </div>
               <button
                 onClick={() => setClienteActivoId(null)}
-                className="rounded-lg p-1.5 text-crema/40 hover:text-crema hover:bg-white/5"
+                className="rounded-lg p-1.5 text-[#5E584F] hover:text-[#161513] hover:bg-[#EFEAE0]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -604,14 +604,14 @@ function ClientesCRMContent() {
               </a>
               <a
                 href={`tel:${clienteDetalle.telefono}`}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] py-2.5 px-3 text-xs text-crema hover:border-dorado hover:text-dorado transition-colors"
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] py-2.5 px-3 text-xs text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
               >
                 <Phone className="h-3.5 w-3.5" />
                 <span>Llamar</span>
               </a>
               <a
                 href={`mailto:${clienteDetalle.email}`}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] py-2.5 px-3 text-xs text-crema hover:border-dorado hover:text-dorado transition-colors"
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] py-2.5 px-3 text-xs text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>Email</span>
@@ -619,49 +619,49 @@ function ClientesCRMContent() {
             </div>
 
             {/* Datos clave */}
-            <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[#060913] p-4 border border-white/[0.06] text-xs">
+            <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[#F7F4EE] p-4 border border-[#161513]/[0.08] text-xs">
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-crema/40 block">
+                <span className="text-[10px] uppercase tracking-wider text-[#5E584F] block">
                   Presupuesto / Valor
                 </span>
-                <span className="font-display text-base font-bold text-dorado">
+                <span className="font-display text-base font-bold text-[#9A783C]">
                   {clienteDetalle.presupuesto_usd
                     ? `USD ${clienteDetalle.presupuesto_usd.toLocaleString("es-AR")}`
                     : "A definir"}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-crema/40 block">
+                <span className="text-[10px] uppercase tracking-wider text-[#5E584F] block">
                   Zona de Interés
                 </span>
-                <span className="font-medium text-crema">
+                <span className="font-medium text-[#161513]">
                   {clienteDetalle.zona_interes}
                 </span>
               </div>
-              <div className="col-span-2 pt-2 border-t border-white/[0.05]">
-                <span className="text-[10px] uppercase tracking-wider text-crema/40 block">
+              <div className="col-span-2 pt-2 border-t border-[#161513]/[0.07]">
+                <span className="text-[10px] uppercase tracking-wider text-[#5E584F] block">
                   Propiedad / Búsqueda Específica
                 </span>
-                <span className="text-crema/85">
+                <span className="text-[#161513]">
                   {clienteDetalle.propiedad_interes || "Cartera general"}
                 </span>
               </div>
               {clienteDetalle.dni_cuit && (
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-crema/40 block">
+                  <span className="text-[10px] uppercase tracking-wider text-[#5E584F] block">
                     DNI / CUIT
                   </span>
-                  <span className="font-mono text-crema/75">
+                  <span className="font-mono text-[#4E4A43]">
                     {clienteDetalle.dni_cuit}
                   </span>
                 </div>
               )}
               {clienteDetalle.proximo_contacto && (
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-crema/40 block">
+                  <span className="text-[10px] uppercase tracking-wider text-[#5E584F] block">
                     Próximo seguimiento
                   </span>
-                  <span className="inline-flex items-center gap-1 text-amber-300 font-medium">
+                  <span className="inline-flex items-center gap-1 text-amber-800 font-medium">
                     <Clock className="h-3 w-3" />
                     {clienteDetalle.proximo_contacto}
                   </span>
@@ -671,7 +671,7 @@ function ClientesCRMContent() {
 
             {/* Cambio rápido de estado */}
             <div>
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-crema/40 mb-2">
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#5E584F] mb-2">
                 Etapa de la operación
               </span>
               <div className="grid grid-cols-2 gap-1.5">
@@ -687,8 +687,8 @@ function ClientesCRMContent() {
                     }
                     className={`flex items-center gap-2 rounded-xl px-3 py-2 text-[11px] border transition-all ${
                       clienteDetalle.estado === est.id
-                        ? "border-dorado bg-dorado/20 text-crema font-semibold"
-                        : "border-white/[0.06] bg-white/[0.02] text-crema/55 hover:text-crema"
+                        ? "border-[#9A783C] bg-[#9A783C]/15 text-[#161513] font-semibold"
+                        : "border-[#161513]/[0.08] bg-[#F7F4EE]/80 text-[#4E4A43] hover:text-[#161513]"
                     }`}
                   >
                     <span className={`h-2 w-2 rounded-full ${est.dot}`} />
@@ -699,8 +699,8 @@ function ClientesCRMContent() {
             </div>
 
             {/* Bitácora de Seguimiento */}
-            <div className="space-y-3 pt-2 border-t border-white/[0.08]">
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-dorado font-semibold">
+            <div className="space-y-3 pt-2 border-t border-[#161513]/[0.12]">
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#9A783C] font-semibold">
                 Bitácora de Seguimiento ({clienteDetalle.notas?.length || 0})
               </span>
 
@@ -721,8 +721,8 @@ function ClientesCRMContent() {
                       onClick={() => setTipoNota(t.id)}
                       className={`rounded-lg px-2.5 py-1 text-[10px] uppercase tracking-wider transition-colors ${
                         tipoNota === t.id
-                          ? "bg-dorado text-tierra font-semibold"
-                          : "bg-white/[0.04] text-crema/50 hover:text-crema"
+                          ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+                          : "bg-[#EFEAE0]/80 text-[#5E584F] hover:text-[#161513]"
                       }`}
                     >
                       {t.label}
@@ -735,11 +735,11 @@ function ClientesCRMContent() {
                     value={textoNota}
                     onChange={(e) => setTextoNota(e.target.value)}
                     placeholder="Registrar avance, oferta o comentario..."
-                    className="flex-1 rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2 text-xs text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
+                    className="flex-1 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2 text-xs text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center rounded-xl bg-dorado px-3.5 py-2 text-xs font-semibold text-tierra hover:bg-dorado-light"
+                    className="inline-flex items-center justify-center rounded-xl bg-dorado px-3.5 py-2 text-xs font-semibold text-tierra hover:bg-[#9A783C]"
                   >
                     <Send className="h-3.5 w-3.5" />
                   </button>
@@ -748,17 +748,17 @@ function ClientesCRMContent() {
 
               <div className="max-h-60 overflow-y-auto space-y-2 pr-1">
                 {!clienteDetalle.notas || clienteDetalle.notas.length === 0 ? (
-                  <p className="text-xs text-crema/40 py-4 text-center">
+                  <p className="text-xs text-[#5E584F] py-4 text-center">
                     Sin notas registradas todavía.
                   </p>
                 ) : (
                   clienteDetalle.notas.map((n) => (
                     <div
                       key={n.id}
-                      className="rounded-xl border border-white/[0.06] bg-[#060913] p-3 text-xs space-y-1"
+                      className="rounded-xl border border-[#161513]/[0.08] bg-[#F7F4EE] p-3 text-xs space-y-1"
                     >
-                      <div className="flex items-center justify-between text-[10px] text-crema/40">
-                        <span className="uppercase tracking-wider font-semibold text-dorado">
+                      <div className="flex items-center justify-between text-[10px] text-[#5E584F]">
+                        <span className="uppercase tracking-wider font-semibold text-[#9A783C]">
                           {n.tipo || "nota"}
                         </span>
                         <span>
@@ -770,7 +770,7 @@ function ClientesCRMContent() {
                           })}
                         </span>
                       </div>
-                      <p className="text-crema/80 leading-relaxed">{n.texto}</p>
+                      <p className="text-[#161513] leading-relaxed">{n.texto}</p>
                     </div>
                   ))
                 )}
@@ -778,10 +778,10 @@ function ClientesCRMContent() {
             </div>
 
             {/* Footer ficha */}
-            <div className="flex items-center justify-between pt-3 border-t border-white/[0.08] text-xs">
+            <div className="flex items-center justify-between pt-3 border-t border-[#161513]/[0.12] text-xs">
               <button
                 onClick={() => abrirEdicion(clienteDetalle)}
-                className="inline-flex items-center gap-1.5 text-dorado hover:underline"
+                className="inline-flex items-center gap-1.5 text-[#9A783C] hover:underline"
               >
                 <Edit2 className="h-3.5 w-3.5" />
                 <span>Editar todos los datos</span>
@@ -797,7 +797,7 @@ function ClientesCRMContent() {
                     setClienteActivoId(null);
                   }
                 }}
-                className="inline-flex items-center gap-1 text-red-400/70 hover:text-red-300"
+                className="inline-flex items-center gap-1 text-red-700/70 hover:text-red-700"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Eliminar</span>
@@ -809,20 +809,20 @@ function ClientesCRMContent() {
 
       {/* Modal Crear / Editar Cliente */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-          <div className="w-full max-w-2xl rounded-3xl border border-white/[0.1] bg-[#0A1020] p-6 md:p-8 my-8 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161513]/55 backdrop-blur-md overflow-y-auto">
+          <div className="w-full max-w-2xl rounded-3xl border border-[#161513]/[0.12] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 md:p-8 my-8 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4 mb-6">
               <div>
-                <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-dorado">
+                <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
                   CRM ALTUM SCI
                 </span>
-                <h2 className="font-display text-2xl text-crema font-medium mt-0.5">
+                <h2 className="font-display text-2xl text-[#161513] font-medium mt-0.5">
                   {editingId ? "Editar Ficha de Cliente" : "Nuevo Cliente en Cartera"}
                 </h2>
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="rounded-full p-2 text-crema/40 hover:text-crema hover:bg-white/[0.06]"
+                className="rounded-full p-2 text-[#5E584F] hover:text-[#161513] hover:bg-[#EFEAE0]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -831,7 +831,7 @@ function ClientesCRMContent() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-dorado font-semibold mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#9A783C] font-semibold mb-1">
                     Nombre y Apellido / Empresa *
                   </label>
                   <input
@@ -842,11 +842,11 @@ function ClientesCRMContent() {
                       setForm({ ...form, nombre: e.target.value })
                     }
                     placeholder="Ej: Martín Echeverría"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-dorado font-semibold mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#9A783C] font-semibold mb-1">
                     Teléfono / WhatsApp *
                   </label>
                   <input
@@ -857,14 +857,14 @@ function ClientesCRMContent() {
                       setForm({ ...form, telefono: e.target.value })
                     }
                     placeholder="+54 9 299 000-0000"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Email
                   </label>
                   <input
@@ -874,11 +874,11 @@ function ClientesCRMContent() {
                       setForm({ ...form, email: e.target.value })
                     }
                     placeholder="cliente@email.com"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     DNI / CUIT
                   </label>
                   <input
@@ -888,11 +888,11 @@ function ClientesCRMContent() {
                       setForm({ ...form, dni_cuit: e.target.value })
                     }
                     placeholder="20-00000000-0"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Ciudad de Residencia
                   </label>
                   <input
@@ -902,14 +902,14 @@ function ClientesCRMContent() {
                       setForm({ ...form, ciudad_origen: e.target.value })
                     }
                     placeholder="Cipolletti / General Roca"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Perfil
                   </label>
                   <select
@@ -917,7 +917,7 @@ function ClientesCRMContent() {
                     onChange={(e) =>
                       setForm({ ...form, tipo: e.target.value as TipoCliente })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     {TIPOS_CLIENTE.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -928,7 +928,7 @@ function ClientesCRMContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Estado
                   </label>
                   <select
@@ -939,7 +939,7 @@ function ClientesCRMContent() {
                         estado: e.target.value as EstadoCliente,
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     {ESTADOS_CLIENTE.map((est) => (
                       <option key={est.id} value={est.id}>
@@ -950,7 +950,7 @@ function ClientesCRMContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Presupuesto USD
                   </label>
                   <input
@@ -960,12 +960,12 @@ function ClientesCRMContent() {
                       setForm({ ...form, presupuesto_usd: e.target.value })
                     }
                     placeholder="Ej: 65000"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Prioridad
                   </label>
                   <select
@@ -976,7 +976,7 @@ function ClientesCRMContent() {
                         prioridad: e.target.value as "alta" | "media" | "baja",
                       })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     <option value="alta">Alta Prioridad</option>
                     <option value="media">Media</option>
@@ -987,7 +987,7 @@ function ClientesCRMContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Zona de Interés
                   </label>
                   <select
@@ -995,7 +995,7 @@ function ClientesCRMContent() {
                     onChange={(e) =>
                       setForm({ ...form, zona_interes: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
                     {ZONAS.map((z) => (
                       <option key={z} value={z}>
@@ -1006,7 +1006,7 @@ function ClientesCRMContent() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Propiedad o Requerimiento Específico
                   </label>
                   <input
@@ -1016,14 +1016,14 @@ function ClientesCRMContent() {
                       setForm({ ...form, propiedad_interes: e.target.value })
                     }
                     placeholder="Ej: Casa 3 dorm. en Cipolletti / Chacra en General Roca"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Etiquetas (separadas por coma)
                   </label>
                   <input
@@ -1033,11 +1033,11 @@ function ClientesCRMContent() {
                       setForm({ ...form, etiquetasTexto: e.target.value })
                     }
                     placeholder="Contado USD, Bariloche, Escritura inmediata"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Fecha Próximo Contacto
                   </label>
                   <input
@@ -1046,14 +1046,14 @@ function ClientesCRMContent() {
                     onChange={(e) =>
                       setForm({ ...form, proximo_contacto: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               </div>
 
               {!editingId && (
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
                     Nota Inicial de Seguimiento
                   </label>
                   <textarea
@@ -1063,22 +1063,22 @@ function ClientesCRMContent() {
                       setForm({ ...form, notaInicial: e.target.value })
                     }
                     placeholder="Detalles de la primera conversación, horarios disponibles para visita, etc."
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-3 text-xs text-crema focus:border-dorado/60 focus:outline-none"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   />
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/[0.08]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#161513]/[0.12]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl px-4 py-2.5 text-xs text-crema/60 hover:text-crema"
+                  className="rounded-xl px-4 py-2.5 text-xs text-[#4E4A43] hover:text-[#161513]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-dorado px-6 py-2.5 text-xs font-semibold text-tierra hover:bg-dorado-light transition-all"
+                  className="rounded-xl bg-dorado px-6 py-2.5 text-xs font-semibold text-tierra hover:bg-[#9A783C] transition-all"
                 >
                   {editingId ? "Guardar Cambios" : "Registrar Cliente"}
                 </button>
@@ -1095,7 +1095,7 @@ export default function AdminClientesPage() {
   return (
     <Suspense
       fallback={
-        <div className="py-20 text-center text-crema/40 text-sm">
+        <div className="py-20 text-center text-[#5E584F] text-sm">
           Cargando cartera de clientes...
         </div>
       }

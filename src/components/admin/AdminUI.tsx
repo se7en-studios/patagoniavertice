@@ -80,7 +80,7 @@ export function AdminErrorBanner({
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/35 bg-amber-950/50 px-4 py-3.5 text-xs text-amber-200"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/35 bg-amber-50 px-4 py-3.5 text-xs text-amber-900"
     >
       <div className="flex items-center gap-2.5">
         <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
@@ -90,7 +90,7 @@ export function AdminErrorBanner({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-500/15 px-3 py-1.5 text-[11px] font-medium text-amber-100 hover:bg-amber-500/25 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-500/15 px-3 py-1.5 text-[11px] font-medium text-amber-950 hover:bg-amber-500/25 transition-colors"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Reintentar
@@ -137,13 +137,13 @@ export function AdminConfirmModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onCancel();
       }}
-      className="fixed inset-0 z-[95] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[95] flex items-center justify-center bg-[#161513]/45 p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0B1122] p-6 shadow-2xl space-y-5">
+      <div className="w-full max-w-md rounded-3xl border border-[#161513]/[0.12] bg-[#FCFBF8] p-6 shadow-2xl space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1.5">
-            <h3 className="font-display text-xl text-crema">{title}</h3>
-            <p className="font-body text-xs text-crema/65 leading-relaxed">
+            <h3 className="font-display text-xl text-[#161513]">{title}</h3>
+            <p className="font-body text-xs text-[#4E4A43] leading-relaxed">
               {description}
             </p>
           </div>
@@ -151,7 +151,7 @@ export function AdminConfirmModal({
             type="button"
             onClick={onCancel}
             aria-label="Cerrar"
-            className="rounded-lg p-1 text-crema/40 hover:text-crema transition-colors"
+            className="rounded-lg p-1 text-[#5E584F] hover:text-[#161513] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -161,7 +161,7 @@ export function AdminConfirmModal({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-crema/80 hover:bg-white/10 transition-colors"
+            className="rounded-xl border border-[#161513]/[0.12] bg-[#EFEAE0]/80 px-4 py-2 text-xs font-medium text-[#161513] hover:bg-[#EAE3D6] transition-colors"
           >
             Cancelar
           </button>
@@ -327,11 +327,11 @@ export function AdminCommandPalette() {
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
-      className="fixed inset-0 z-[96] flex items-start justify-center bg-black/65 px-4 pt-[14vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[96] flex items-start justify-center bg-[#161513]/45 px-4 pt-[14vh] backdrop-blur-sm"
     >
-      <div className="w-full max-w-xl overflow-hidden rounded-3xl border border-dorado/30 bg-[#0B1122] shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-          <Search className="h-4 w-4 text-dorado shrink-0" />
+      <div className="w-full max-w-xl overflow-hidden rounded-3xl border border-[#9A783C]/35 bg-[#FCFBF8] shadow-2xl">
+        <div className="flex items-center gap-3 border-b border-[#161513]/[0.12] px-5 py-4">
+          <Search className="h-4 w-4 text-[#9A783C] shrink-0" />
           <input
             ref={inputRef}
             type="search"
@@ -352,13 +352,13 @@ export function AdminCommandPalette() {
               }
             }}
             placeholder="Ir a módulo o acción rápida del Admin..."
-            className="w-full bg-transparent text-sm text-crema placeholder:text-crema/40 focus:outline-none"
+            className="w-full bg-transparent text-sm text-[#161513] placeholder:text-[#5E584F]/70 focus:outline-none"
           />
           <button
             type="button"
             onClick={close}
             aria-label="Cerrar"
-            className="rounded-lg p-1 text-crema/45 hover:text-crema"
+            className="rounded-lg p-1 text-[#5E584F] hover:text-[#161513]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -377,17 +377,17 @@ export function AdminCommandPalette() {
                   onMouseEnter={() => setActiveIdx(idx)}
                   onClick={item.run}
                   className={`flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-colors ${
-                    active ? "bg-dorado/15 text-crema" : "text-crema/75 hover:bg-white/5"
+                    active ? "bg-[#9A783C]/[0.12] text-[#161513]" : "text-[#4E4A43] hover:bg-[#EFEAE0]"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <Icon className="h-4 w-4 text-dorado shrink-0" />
+                    <Icon className="h-4 w-4 text-[#9A783C] shrink-0" />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">{item.label}</p>
-                      <p className="truncate text-[11px] text-crema/45">{item.hint}</p>
+                      <p className="truncate text-[11px] text-[#5E584F]">{item.hint}</p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-dorado/70 shrink-0" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#9A783C] shrink-0" />
                 </button>
               </li>
             );

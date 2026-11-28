@@ -8,6 +8,7 @@ import {
   motion,
   AnimatePresence,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import {
@@ -23,6 +24,8 @@ import type { PropiedadDestacada } from "@/components/marketing/PropiedadesDesta
 import { coverImage } from "@/lib/property-images";
 import { tipoLabel } from "@/components/catalogo/ui";
 import { LUX_EASE } from "@/lib/animation-config";
+import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
+import { KineticCard3D, MagneticPull } from "@/components/ui/KineticCard3D";
 
 const WA_HERO =
   "https://wa.me/5492996095742?text=Hola%20Estela%20(ALTUM%20SCI)%2C%20quisiera%20coordinar%20una%20consulta%20privada%20sobre%20propiedades%20en%20la%20Provincia%20de%20R%C3%ADo%20Negro.";
@@ -51,9 +54,8 @@ const ZONAS_RIO_NEGRO = [
 ];
 
 const DEFAULT_TITLE_LINES = [
-  { text: "Patrimonio inmobiliario", cls: "text-[#F4EFE6]" },
-  { text: "exclusivo", cls: "text-[#F4EFE6]" },
-  { text: "en Río Negro.", cls: "rd-serif text-champagne" },
+  { text: "Patrimonio inmobiliario", cls: "text-[#F4EFE6] font-light" },
+  { text: "exclusivo en Río Negro.", cls: "rd-serif text-champagne" },
 ];
 
 export default function Hero({
@@ -70,9 +72,18 @@ export default function Hero({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.15]);
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 26,
+    mass: 0.4,
+  });
+  const bgScale = useTransform(smoothScroll, [0, 1], [1.02, 1.16]);
+  const bgY = useTransform(smoothScroll, [0, 1], ["0%", "14%"]);
+  const contentY = useTransform(smoothScroll, [0, 1], [0, -34]);
+  const leftColX = useTransform(smoothScroll, [0, 1], [0, -72]);
+  const rightColX = useTransform(smoothScroll, [0, 1], [0, 76]);
+  const heroFade = useTransform(smoothScroll, [0, 0.85], [1, 0.35]);
+  const searchScale = useTransform(smoothScroll, [0, 1], [1, 0.96]);
 
   const [operacion, setOperacion] = useState("venta");
   const [tipo, setTipo] = useState("todos");
@@ -164,6 +175,7 @@ export default function Hero({
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#070A10]/94 via-[#070A10]/70 to-[#070A10]/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#070A10] via-[#070A10]/25 to-[#070A10]/55" />
+        <PatagoniaTopographyCanvas className="opacity-70" />
         <div className="grain-overlay absolute inset-0 opacity-[0.045]" />
       </motion.div>
 
@@ -188,8 +200,11 @@ export default function Hero({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-10">
-          {/* Columna Izquierda: Titular Editorial */}
-          <div className="lg:col-span-8">
+          {/* Columna Izquierda: Titular Editorial (desliza a la izquierda al scrollear) */}
+          <motion.div
+            style={{ x: leftColX, opacity: heroFade }}
+            className="lg:col-span-8 will-change-transform"
+          >
             <h1
               className="lux-display mb-6 max-w-4xl"
               style={{
@@ -223,10 +238,14 @@ export default function Hero({
               en Cipolletti, San Carlos de Bariloche, General Roca y Catriel,
               bajo dirección personal colegiada y auditoría dominial previa.
             </p>
-          </div>
+          </motion.div>
 
-          {/* Columna Derecha (Desktop): Propiedad Real del Admin o Private Office Salon Card */}
-          <div className="hidden lg:block lg:col-span-4">
+          {/* Columna Derecha (Desktop): desliza a la derecha al scrollear + tilt 3D */}
+          <motion.div
+            style={{ x: rightColX, opacity: heroFade }}
+            className="hidden lg:block lg:col-span-4 will-change-transform"
+          >
+            <KineticCard3D maxTilt={4} className="rounded-3xl">
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
@@ -354,14 +373,19 @@ export default function Hero({
                 </div>
               )}
             </motion.div>
-          </div>
+            </KineticCard3D>
+          </motion.div>
         </div>
 
         {/* Buscador Arquitectónico Dark Glass */}
-        <div
-          style={{ "--d": "0.78s" } as React.CSSProperties}
-          className="hero-rise [--rise:20px] w-full max-w-5xl rounded-2xl md:rounded-full border border-dorado/25 bg-[#090E18]/86 backdrop-blur-2xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.9)] p-2.5"
+        <motion.div
+          style={{ scale: searchScale }}
+          className="w-full max-w-5xl will-change-transform"
         >
+          <div
+            style={{ "--d": "0.78s" } as React.CSSProperties}
+            className="hero-rise [--rise:20px] rounded-2xl md:rounded-full border border-dorado/25 bg-[#090E18]/86 backdrop-blur-2xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.9)] p-2.5"
+          >
           <div className="grid grid-cols-1 md:grid-cols-12 items-center divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
             <div className="md:col-span-3 px-4 py-2.5">
               <label
@@ -430,22 +454,25 @@ export default function Hero({
             </div>
 
             <div className="md:col-span-2 pt-2.5 md:pt-0 md:pl-2.5">
-              <button
-                type="button"
-                onClick={handleSearch}
-                className="lux-btn w-full justify-between !h-11 !pl-5 !pr-1.5"
-              >
-                <span className="rd-roll">
-                  <span>Explorar</span>
-                  <span aria-hidden="true">Explorar</span>
-                </span>
-                <span className="rd-btn__icon !w-7 !h-7">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </span>
-              </button>
+              <MagneticPull className="w-full" strength={0.18}>
+                <button
+                  type="button"
+                  onClick={handleSearch}
+                  className="lux-btn w-full justify-between !h-11 !pl-5 !pr-1.5"
+                >
+                  <span className="rd-roll">
+                    <span>Explorar</span>
+                    <span aria-hidden="true">Explorar</span>
+                  </span>
+                  <span className="rd-btn__icon !w-7 !h-7">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </button>
+              </MagneticPull>
             </div>
           </div>
-        </div>
+          </div>
+        </motion.div>
 
         {/* Barra Inferior + Indicador de Scroll */}
         <div
@@ -478,26 +505,28 @@ export default function Hero({
               </span>
             </a>
 
-            <a
-              href={WA_HERO}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 text-[#F4EFE6] hover:text-champagne bg-[#090E18]/75 hover:bg-[#090E18] px-4 py-2 rounded-full border border-dorado/30 hover:border-champagne transition-all duration-500 backdrop-blur-md"
-            >
-              <span className="relative w-5 h-5 rounded-full overflow-hidden ring-1 ring-dorado/80 shrink-0">
-                <Image
-                  src="/estela-avatar.jpg"
-                  alt="Estela Mari Rojas"
-                  fill
-                  sizes="20px"
-                  className="object-cover"
-                />
-              </span>
-              <span className="text-[10.5px] uppercase tracking-[0.18em]">
-                {ctaSecundarioText}
-              </span>
-              <ArrowRight className="w-3.5 h-3.5 text-champagne" />
-            </a>
+            <MagneticPull strength={0.18}>
+              <a
+                href={WA_HERO}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-[#F4EFE6] hover:text-champagne bg-[#090E18]/75 hover:bg-[#090E18] px-4 py-2 rounded-full border border-dorado/30 hover:border-champagne transition-all duration-500 backdrop-blur-md"
+              >
+                <span className="relative w-5 h-5 rounded-full overflow-hidden ring-1 ring-dorado/80 shrink-0">
+                  <Image
+                    src="/estela-avatar.jpg"
+                    alt="Estela Mari Rojas"
+                    fill
+                    sizes="20px"
+                    className="object-cover"
+                  />
+                </span>
+                <span className="text-[10.5px] uppercase tracking-[0.18em]">
+                  {ctaSecundarioText}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-champagne" />
+              </a>
+            </MagneticPull>
           </div>
         </div>
       </motion.div>

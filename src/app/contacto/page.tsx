@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { MapPin, Mail, Phone, ShieldCheck } from "lucide-react";
 import FormularioContacto from "@/components/marketing/FormularioContacto";
+import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
 import { WHATSAPP_URL } from "@/lib/constants";
 
 export const metadata: Metadata = pageMeta({
@@ -51,6 +52,7 @@ export default function ContactoPage() {
           className="object-cover opacity-50"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#070A10] via-[#070A10]/70 to-[#070A10]/60" />
+        <PatagoniaTopographyCanvas className="opacity-55" />
         <div className="grain-overlay absolute inset-0 opacity-[0.04]" />
 
         <div className="relative h-full flex flex-col justify-end p-8 sm:p-12 lg:p-16 pt-36">

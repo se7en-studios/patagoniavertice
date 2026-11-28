@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   Building2,
   FileSignature,
@@ -12,7 +12,7 @@ import {
   Award,
   ArrowUpRight,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { LUX_EASE } from "@/lib/animation-config";
@@ -20,6 +20,7 @@ import {
   SplitLineReveal,
   HairlineReveal,
   SpotlightCard,
+  ScrollLateralGlide,
 } from "@/components/ui/LuxuryMotion";
 
 const WA = WHATSAPP_NUMBER;
@@ -129,6 +130,16 @@ export default function Servicios({
   serviciosCustom?: ServicioProp[];
 }) {
   const [pasoActivo, setPasoActivo] = useState(0);
+  const protocolRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: protocolScroll } = useScroll({
+    target: protocolRef,
+    offset: ["start 82%", "end 55%"],
+  });
+  const protocolBeam = useSpring(protocolScroll, {
+    stiffness: 85,
+    damping: 26,
+    mass: 0.4,
+  });
 
   const cleanCustom = (serviciosCustom ?? []).filter((s) => {
     if (s.activo === false) return false;
@@ -241,67 +252,70 @@ export default function Servicios({
           })}
         </div>
 
-        {/* Grilla de Servicios con SpotlightCard */}
+        {/* Grilla de Servicios con convergencia lateral (columna izq desde izquierda, columna der desde derecha) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16">
           {listaServicios.map((s, i) => {
             const Icon = ICONOS[i % ICONOS.length];
             return (
-              <SpotlightCard
+              <ScrollLateralGlide
                 key={s.num}
-                delay={(i % 2) * 0.1}
-                className="rounded-3xl p-8 lg:p-10"
+                direction={i % 2 === 0 ? "left" : "right"}
+                distance={48}
+                className="h-full"
               >
-                <div className="flex flex-col justify-between h-full">
-                  <div>
-                    <div className="flex items-center justify-between mb-8 pb-5 border-b border-white/[0.08]">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.03] border border-dorado/25 text-champagne group-hover:bg-dorado group-hover:text-[#070A10] transition-colors duration-500">
-                        <Icon className="h-5 w-5" strokeWidth={1.5} />
-                      </span>
-                      <span className="font-body text-[10px] uppercase tracking-[0.22em] text-champagne/85">
-                        {s.tag}
-                      </span>
+                <SpotlightCard
+                  delay={(i % 2) * 0.08}
+                  className="rounded-3xl p-8 lg:p-10 h-full"
+                >
+                  <div className="flex flex-col justify-between h-full">
+                    <div>
+                      <div className="flex items-center justify-between mb-8 pb-5 border-b border-white/[0.08]">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.03] border border-dorado/25 text-champagne group-hover:bg-dorado group-hover:text-[#070A10] transition-colors duration-500">
+                          <Icon className="h-5 w-5" strokeWidth={1.5} />
+                        </span>
+                        <span className="font-body text-[10px] uppercase tracking-[0.22em] text-champagne/85">
+                          {s.tag}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-[#F4EFE6] text-2xl lg:text-[1.9rem] leading-snug mb-3.5 group-hover:text-champagne transition-colors duration-500">
+                        {s.titulo}
+                      </h3>
+
+                      <p className="font-body text-sm lg:text-base leading-relaxed text-[#F4EFE6]/62 mb-8 font-light">
+                        {s.descripcion}
+                      </p>
                     </div>
 
-                    <h3 className="font-display text-[#F4EFE6] text-2xl lg:text-[1.9rem] leading-snug mb-3.5 group-hover:text-champagne transition-colors duration-500">
-                      {s.titulo}
-                    </h3>
-
-                    <p className="font-body text-sm lg:text-base leading-relaxed text-[#F4EFE6]/62 mb-8 font-light">
-                      {s.descripcion}
-                    </p>
-                  </div>
-
-                  <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between">
-                    <a
-                      href={`https://wa.me/${WA}?text=${s.waText}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="lux-btn lux-btn-outline !h-10 !pl-5 !pr-1.5 !text-[10px]"
-                    >
-                      <span className="rd-roll">
-                        <span>Solicitar Asesoría</span>
-                        <span aria-hidden="true">Solicitar Asesoría</span>
+                    <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between">
+                      <a
+                        href={`https://wa.me/${WA}?text=${s.waText}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="lux-btn lux-btn-outline !h-10 !pl-5 !pr-1.5 !text-[10px]"
+                      >
+                        <span className="rd-roll">
+                          <span>Solicitar Asesoría</span>
+                          <span aria-hidden="true">Solicitar Asesoría</span>
+                        </span>
+                        <span className="rd-btn__icon !w-7 !h-7">
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </span>
+                      </a>
+                      <span className="font-display text-2xl text-[#F4EFE6]/20">
+                        {s.num}
                       </span>
-                      <span className="rd-btn__icon !w-7 !h-7">
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </span>
-                    </a>
-                    <span className="font-display text-2xl text-[#F4EFE6]/20">
-                      {s.num}
-                    </span>
+                    </div>
                   </div>
-                </div>
-              </SpotlightCard>
+                </SpotlightCard>
+              </ScrollLateralGlide>
             );
           })}
         </div>
 
-        {/* Protocolo Interactivo en 3 Etapas + Video Institucional */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.9, ease: LUX_EASE }}
+        {/* Protocolo Interactivo en 3 Etapas + Haz champán trazado al scroll */}
+        <div
+          ref={protocolRef}
           className="rounded-3xl bg-[#060910] text-[#F4EFE6] border border-dorado/20 p-7 sm:p-11 lg:p-14 shadow-[0_32px_80px_-28px_rgba(0,0,0,0.85)]"
         >
           <div className="mb-12 pb-12 border-b border-white/[0.08]">
@@ -320,13 +334,11 @@ export default function Servicios({
               </span>
             </div>
 
-            {/* Línea de progreso animada */}
-            <div className="hidden md:block relative h-px bg-white/10 mb-6 overflow-hidden">
+            {/* Línea de progreso impulsada directamente por el scroll */}
+            <div className="hidden md:block relative h-[2px] bg-white/10 mb-6 overflow-hidden rounded-full">
               <motion.div
-                className="absolute inset-y-0 left-0 bg-gradient-to-r from-dorado to-champagne origin-left"
-                animate={{ scaleX: (pasoActivo + 1) / PASOS_OPERACION.length }}
-                transition={{ duration: 0.65, ease: LUX_EASE }}
-                style={{ width: "100%" }}
+                className="absolute inset-y-0 left-0 bg-gradient-to-r from-dorado via-champagne to-dorado origin-left w-full will-change-transform"
+                style={{ scaleX: protocolBeam }}
               />
             </div>
 
@@ -407,7 +419,7 @@ export default function Servicios({
               title="Presentación Institucional ALTUM SCI"
             />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

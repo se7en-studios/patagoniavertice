@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "@fontsource-variable/playfair-display";
-import "@fontsource-variable/playfair-display/wght-italic.css";
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/cormorant-garamond/300.css";
+import "@fontsource/cormorant-garamond/300-italic.css";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource-variable/manrope";
 import "./globals.css";
 import "./styles/typography.css";
 import AppShell from "@/components/marketing/AppShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { contact, siteName, siteTagline, siteUrl } from "@/lib/seo";
-
-const instrumentSerif = localFont({
-  src: "./fonts/instrument-serif-italic.woff2",
-  weight: "400",
-  style: "italic",
-  variable: "--font-playfair",
-  display: "swap",
-});
 
 const chivoMono = localFont({
   src: "./fonts/chivo-mono-latin.woff2",
@@ -173,7 +168,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${instrumentSerif.variable} ${chivoMono.variable}`}
+      className={chivoMono.variable}
     >
       <head>
         <link rel="dns-prefetch" href="https://wa.me" />

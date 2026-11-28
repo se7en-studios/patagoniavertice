@@ -4,409 +4,407 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ShieldCheck,
-  Lock,
-  Compass,
-  FileCheck2,
-  ArrowUpRight,
-  Check,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   SplitLineReveal,
   HairlineReveal,
+  ScrollLateralGlide,
+  KineticTypoRibbon,
 } from "@/components/ui/LuxuryMotion";
+import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
+import { KineticCard3D, MagneticPull } from "@/components/ui/KineticCard3D";
+import { GsapApertureReveal } from "@/components/ui/GsapApertureReveal";
+import { RioNegroBlueprintRoute } from "@/components/ui/RioNegroBlueprintRoute";
+import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { LUX_EASE } from "@/lib/animation-config";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
+import type { StatManifiesto } from "@/lib/site-config-types";
 
-interface ValorTab {
+const RIBBON_TOP = [
+  "ALTUM SCI",
+  "Cipolletti",
+  "San Carlos de Bariloche",
+  "General Roca",
+  "Catriel",
+];
+
+const RIBBON_BOTTOM = [
+  "Provincia de Río Negro",
+  "Patrimonio Reservado",
+  "Auditoría Dominial",
+  "Firma Colegiada · Mat. 35 RP",
+];
+
+interface ValorPilar {
   id: string;
   num: string;
   eyebrow: string;
   titulo: string;
-  subtitulo: string;
   descripcion: string;
-  puntos: string[];
+  garantia: string;
   imagen: string;
-  pieFoto: string;
-  Icon: typeof ShieldCheck;
+  pie: string;
 }
 
-const PROPUESTA_TABS: ValorTab[] = [
+const PILARES: ValorPilar[] = [
   {
     id: "discrecion",
     num: "01",
-    eyebrow: "Política de Confidencialidad",
-    titulo: "Privacidad patrimonial sin exposición masiva",
-    subtitulo: "Sus activos, su identidad y sus valores permanecen reservados.",
+    eyebrow: "Discreción Patrimonial",
+    titulo: "Sin exposición masiva ni precios públicos",
     descripcion:
-      "A diferencia de los portales masivos, en ALTUM SCI protegemos cada propiedad bajo criterios de banca privada: no exponemos valores públicos y calificamos previamente a cada interesado antes de coordinar una visita.",
-    puntos: [
-      "Valores comerciales reservados exclusivamente para entrevistas directas",
-      "Cartera off-market para propietarios que priorizan reserva absoluta",
-      "Calificación previa de solvencia y perfil del comprador",
-    ],
+      "Operamos bajo estándar de oficina privada: valores reservados para entrevistas directas, compradores previamente calificados y cartera off-market en toda la Provincia de Río Negro.",
+    garantia: "Reserva absoluta para propietarios e inversores",
     imagen: "/luxury/private-salon.jpg",
-    pieFoto: "Private Office · Atención exclusiva con cita previa",
-    Icon: Lock,
+    pie: "Private Office · Acceso bajo entrevista",
   },
   {
-    id: "certeza",
+    id: "auditoria",
     num: "02",
     eyebrow: "Auditoría Jurídica Previa",
-    titulo: "Certeza notarial antes de la primera visita",
-    subtitulo: "Cada propiedad se audita dominialmente antes de presentarse.",
+    titulo: "Certeza dominial antes de la primera visita",
     descripcion:
-      "Cada operación está dirigida personalmente por Estela Mari Rojas (Martillera y Corredora Pública Colegiada Mat. 35 RP 2026). Revisamos títulos, mensuras y gravámenes antes de comprometer tiempo o capital.",
-    puntos: [
-      "Verificación previa de escritura, planos y libre deuda en Río Negro",
-      "Redacción colegiada de reservas, boletos y cesiones sin ambigüedades",
-      "Coordinación directa con escribanía hasta la entrega de posesión",
-    ],
+      "Cada propiedad se verifica antes de presentarse: escritura, planos, mensuras y libre deuda auditados personalmente por dirección colegiada (Mat. 35 RP 2026).",
+    garantia: "Cero sorpresas jurídicas hasta la escritura",
     imagen: "/luxury/cipolletti-villa.jpg",
-    pieFoto: "Estándar ALTUM · Auditoría dominial integral",
-    Icon: FileCheck2,
+    pie: "Estándar ALTUM · Verificación previa integral",
   },
   {
     id: "territorio",
     num: "03",
-    eyebrow: "Especialización Provincial",
-    titulo: "Dominio exclusivo de la Provincia de Río Negro",
-    subtitulo: "Del Alto Valle a la Cordillera y la Costa Atlántica.",
+    eyebrow: "Dominio Provincial",
+    titulo: "Especialización exclusiva en Río Negro",
     descripcion:
-      "Concentramos nuestra práctica exclusivamente en la Provincia de Río Negro —Cipolletti, San Carlos de Bariloche, General Roca, Catriel y Viedma— para ofrecer conocimiento preciso de cada micro-mercado y escrituras reales.",
-    puntos: [
-      "Especialización profunda en barrios cerrados, cordillera y chacras",
-      "Valuaciones basadas en cierres efectivos reales, no en publicaciones",
-      "Red local de escribanos, agrimensores y estudios de arquitectura",
-    ],
+      "Foco dedicado en Cipolletti, San Carlos de Bariloche, General Roca y Catriel. Valuaciones basadas en escrituras reales, red local de escribanos y lectura fina de cada enclave.",
+    garantia: "Del Alto Valle a la Cordillera rionegrina",
     imagen: "/luxury/bariloche-estate.jpg",
-    pieFoto: "Provincia de Río Negro · Presencia territorial directa",
-    Icon: Compass,
+    pie: "Provincia de Río Negro · Presencia territorial",
   },
   {
-    id: "remoto",
+    id: "direccion",
     num: "04",
-    eyebrow: "Dirección Personal & Remota",
-    titulo: "Trato directo con titular, presencial o a distancia",
-    subtitulo: "Sin intermediarios, sin rotación de agentes ni franquicias.",
+    eyebrow: "Dirección Titular Directa",
+    titulo: "Trato personal con la titular, presencial o remoto",
     descripcion:
-      "Quien recibe su consulta es quien audita la documentación, conduce la negociación y firma junto a usted. Para compradores fuera de la provincia o en el exterior, ejecutamos un protocolo remoto impecable.",
-    puntos: [
-      "Interlocución única y permanente con Estela Mari Rojas",
-      "Recorridos privados en vivo en alta definición para no residentes",
-      "Gestión integral de poderes notariales y seguimiento post-cierre",
-    ],
+      "Sin rotación de agentes ni sub-franquicias. Estela Mari Rojas conduce cada etapa —desde la entrevista inicial o recorrido remoto en vivo hasta la entrega de posesión.",
+    garantia: "Interlocución única con firma matriculada",
     imagen: "/luxury/roca-chacra.jpg",
-    pieFoto: "Representación Titular · Presencial y a distancia",
-    Icon: ShieldCheck,
+    pie: "Estela Mari Rojas · Mat. 35 RP 2026",
   },
 ];
 
-const COMPARATIVA_ESTANDAR = [
+const METRICAS_BASE = [
+  { value: 100, prefix: "", suffix: "%", label: "Provincia de Río Negro" },
+  { value: 12, prefix: "+", suffix: " años", label: "Práctica Colegiada" },
+  { value: 48, prefix: "", suffix: " hs", label: "Dictamen Pericial" },
+  { value: 0, prefix: "", suffix: "", label: "Intermediarios · Trato Directo" },
+];
+
+const DIFERENCIAL_MINIMAL = [
   {
-    criterio: "Interlocutor",
-    altum: "Dirección directa de Martillera Titular (Mat. 35 RP 2026)",
-    tradicional: "Agentes rotativos o sub-franquicias sin matrícula propia",
+    eje: "Dirección",
+    altum: "Titular matriculada en cada etapa (Mat. 35 RP)",
+    convencional: "Agentes rotativos o sub-franquicias",
   },
   {
-    criterio: "Exposición & Valores",
-    altum: "Valores privados, cartera off-market y compradores calificados",
-    tradicional: "Publicación masiva y turismo inmobiliario sin filtro",
+    eje: "Privacidad",
+    altum: "Valores privados y compradores calificados",
+    convencional: "Exposición masiva sin filtro previo",
   },
   {
-    criterio: "Revisión Legal",
-    altum: "Auditoría dominial y técnica previa a la comercialización",
-    tradicional: "Revisión tardía recién al momento de reservar",
-  },
-  {
-    criterio: "Cobertura",
-    altum: "Foco exclusivo y profundo en la Provincia de Río Negro",
-    tradicional: "Catálogo genérico sin conocimiento territorial real",
+    eje: "Seguridad Legal",
+    altum: "Auditoría dominial previa a la visita",
+    convencional: "Revisión recién al momento de reservar",
   },
 ];
 
-export default function PropuestaValor() {
-  const [activeId, setActiveId] = useState(PROPUESTA_TABS[0].id);
-  const current =
-    PROPUESTA_TABS.find((t) => t.id === activeId) ?? PROPUESTA_TABS[0];
+function parseStat(raw: string) {
+  const m = raw.trim().match(/^([^0-9]*)(\d+)(.*)$/);
+  if (!m) return { prefix: "", num: null as number | null, suffix: raw };
+  return { prefix: m[1] || "", num: Number(m[2]), suffix: m[3] || "" };
+}
+
+export default function PropuestaValor({
+  statsCustom,
+}: {
+  statsCustom?: StatManifiesto[];
+}) {
+  const [activeId, setActiveId] = useState(PILARES[0].id);
+  const current = PILARES.find((p) => p.id === activeId) ?? PILARES[0];
+
+  const cleanStats = (statsCustom ?? []).filter((s) => {
+    const t = `${s.valor} ${s.etiqueta} ${s.detalle}`.toLowerCase();
+    return (
+      !t.includes("neuqu") &&
+      !t.includes("menuco") &&
+      !t.includes("usd") &&
+      !t.includes("lago")
+    );
+  });
+
+  const metricas =
+    cleanStats.length >= 4
+      ? cleanStats.slice(0, 4).map((s) => {
+          const parsed = parseStat(s.valor);
+          return {
+            value: parsed.num,
+            raw: s.valor,
+            prefix: parsed.prefix,
+            suffix: parsed.suffix,
+            label: s.etiqueta,
+          };
+        })
+      : METRICAS_BASE.map((m) => ({
+          ...m,
+          raw: `${m.prefix}${m.value}${m.suffix}`,
+        }));
 
   return (
     <section
       id="sec-propuesta"
-      className="relative py-24 lg:py-32 bg-[#070A10] text-[#F4EFE6] overflow-hidden border-t border-white/[0.06]"
+      className="relative bg-[#070A10] text-[#F4EFE6] overflow-hidden"
     >
-      {/* Luz ambiental cálida */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(900px circle at 18% 20%, rgba(201,168,92,0.08), transparent 60%), radial-gradient(700px circle at 88% 80%, rgba(25,37,61,0.28), transparent 60%)",
-        }}
-      />
+      {/* Topografía patagónica interactiva sutil */}
+      <PatagoniaTopographyCanvas className="opacity-45" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Cabecera */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+      {/* Banda tipográfica cinética en direcciones opuestas impulsada por el scroll */}
+      <KineticTypoRibbon topWords={RIBBON_TOP} bottomWords={RIBBON_BOTTOM} />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
+        {/* Cabecera Minimalista · Tesis Central de ALTUM SCI */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
           <div className="lg:col-span-8">
-            <motion.div
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.75, ease: LUX_EASE }}
-              className="flex items-center gap-3 mb-5"
-            >
+            <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8 bg-dorado/75" />
               <span className="lux-eyebrow text-[10px] text-champagne">
-                Por qué ALTUM SCI · Propuesta de Valor
+                Propuesta de Valor · Private Real Estate Office
               </span>
-            </motion.div>
-
+            </div>
             <h2
               className="lux-display text-[#F4EFE6]"
-              style={{ fontSize: "clamp(2.4rem, 4.6vw, 4.1rem)" }}
+              style={{ fontSize: "clamp(2.35rem, 4.4vw, 3.9rem)" }}
             >
-              <SplitLineReveal>El estándar de una</SplitLineReveal>
-              <SplitLineReveal delay={0.12}>
-                <em className="rd-serif text-champagne">
-                  firma inmobiliaria privada.
-                </em>
+              <SplitLineReveal>No gestionamos volumen.</SplitLineReveal>
+              <SplitLineReveal delay={0.1}>
+                Representamos{" "}
+                <em className="rd-serif text-champagne">patrimonio.</em>
               </SplitLineReveal>
             </h2>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.16, ease: LUX_EASE }}
-            className="lg:col-span-4 font-body text-sm lg:text-base text-[#F4EFE6]/60 leading-relaxed font-light"
+          <p className="lg:col-span-4 font-body text-sm lg:text-[15px] text-[#F4EFE6]/60 leading-relaxed font-light">
+            Una oficina inmobiliaria privada en la Provincia de Río Negro:
+            discreción absoluta, auditoría legal previa y dirección directa de
+            su titular.
+          </p>
+        </div>
+
+        <HairlineReveal className="mb-12" />
+
+        {/* Escenario Minimalista en 2 Columnas con Convergencia Lateral al Scroll */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-14">
+          {/* Lista Editorial de 4 Pilares (Izquierda) */}
+          <ScrollLateralGlide
+            direction="left"
+            distance={42}
+            className="lg:col-span-5"
           >
-            No gestionamos volumen: representamos patrimonios seleccionados en
-            la Provincia de Río Negro con método, confidencialidad y respaldo
-            colegiado directo.
-          </motion.p>
-        </div>
-
-        <HairlineReveal className="mb-14" />
-
-        {/* Selector interactivo de los 4 diferenciales */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
-          {PROPUESTA_TABS.map((tab) => {
-            const Icon = tab.Icon;
-            const isActive = tab.id === activeId;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveId(tab.id)}
-                className={`relative text-left p-5 rounded-2xl border transition-all duration-500 overflow-hidden ${
-                  isActive
-                    ? "bg-[#111828] border-champagne/55 shadow-[0_20px_50px_-22px_rgba(0,0,0,0.85)]"
-                    : "bg-white/[0.02] border-white/[0.07] hover:bg-white/[0.04] hover:border-dorado/30"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="propuesta-active-bar"
-                    className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-dorado via-champagne to-dorado/40"
-                    transition={{ duration: 0.6, ease: LUX_EASE }}
-                  />
-                )}
-                <div className="flex items-center justify-between mb-3">
-                  <span
-                    className={`font-display text-lg ${
-                      isActive ? "text-champagne" : "text-[#F4EFE6]/30"
-                    }`}
+            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {PILARES.map((pilar) => {
+                const isActive = pilar.id === activeId;
+                return (
+                  <button
+                    key={pilar.id}
+                    type="button"
+                    onClick={() => setActiveId(pilar.id)}
+                    onMouseEnter={() => setActiveId(pilar.id)}
+                    className="group relative w-full text-left py-5 sm:py-6 flex items-start justify-between gap-4 transition-colors duration-400"
                   >
-                    {tab.num}
-                  </span>
-                  <Icon
-                    className={`w-4 h-4 transition-colors duration-400 ${
-                      isActive ? "text-champagne" : "text-[#F4EFE6]/35"
-                    }`}
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <span
-                  className={`block font-display text-base sm:text-lg leading-snug transition-colors duration-400 ${
-                    isActive ? "text-[#F4EFE6]" : "text-[#F4EFE6]/65"
-                  }`}
-                >
-                  {tab.eyebrow}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Escenario Editorial de la Propuesta Activa */}
-        <div className="lux-surface rounded-3xl overflow-hidden mb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Fotografía con crossfade suave */}
-            <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] bg-[#070A10] overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, scale: 1.07 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.02 }}
-                  transition={{ duration: 0.85, ease: LUX_EASE }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={current.imagen}
-                    alt={current.titulo}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 640px"
-                    className="object-cover"
-                  />
-                </motion.div>
-              </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#090D16] via-[#090D16]/20 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0B101B]/60 hidden lg:block" />
-
-              {/* Pie de foto arquitectónico */}
-              <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between gap-3">
-                <span className="font-body text-[10px] uppercase tracking-[0.22em] text-champagne">
-                  {current.pieFoto}
-                </span>
-                <span className="font-display text-2xl text-[#F4EFE6]/35">
-                  {current.num}
-                </span>
-              </div>
+                    {isActive && (
+                      <motion.span
+                        layoutId="propuesta-hairline"
+                        className="absolute left-0 top-3 bottom-3 w-[2px] bg-champagne"
+                        transition={{ duration: 0.5, ease: LUX_EASE }}
+                      />
+                    )}
+                    <div
+                      className={`transition-all duration-400 ${
+                        isActive ? "pl-5" : "pl-1 group-hover:pl-3"
+                      }`}
+                    >
+                      <span
+                        className={`block font-mono text-[10px] tracking-[0.22em] mb-1.5 ${
+                          isActive ? "text-champagne" : "text-[#F4EFE6]/35"
+                        }`}
+                      >
+                        {pilar.num} · {pilar.eyebrow.toUpperCase()}
+                      </span>
+                      <h3
+                        className={`font-display text-xl sm:text-[1.45rem] leading-snug transition-colors duration-400 ${
+                          isActive
+                            ? "text-[#F4EFE6]"
+                            : "text-[#F4EFE6]/50 group-hover:text-[#F4EFE6]/85"
+                        }`}
+                      >
+                        {pilar.titulo}
+                      </h3>
+                    </div>
+                    <ArrowUpRight
+                      className={`w-4 h-4 shrink-0 mt-1 transition-all duration-400 ${
+                        isActive
+                          ? "text-champagne translate-x-0.5 -translate-y-0.5"
+                          : "text-[#F4EFE6]/20 group-hover:text-champagne"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
+          </ScrollLateralGlide>
 
-            {/* Texto editorial */}
-            <div className="lg:col-span-6 p-8 sm:p-10 lg:p-14 flex flex-col justify-between">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.55, ease: LUX_EASE }}
-                  className="space-y-5"
+          {/* Escenario Visual con Apertura GSAP ScrollTrigger + Tilt 3D (Derecha) */}
+          <div className="lg:col-span-7 space-y-6">
+            <GsapApertureReveal direction="right">
+              <KineticCard3D maxTilt={3} className="rounded-2xl">
+                <div
+                  data-cursor="PRIVATE OFFICE"
+                  className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#0B101B] border border-dorado/25"
                 >
-                  <span className="lux-eyebrow text-[10px] text-champagne block">
-                    {current.num} · {current.eyebrow}
-                  </span>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.id}
+                      initial={{ opacity: 0, scale: 1.05 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 1.01 }}
+                      transition={{ duration: 0.75, ease: LUX_EASE }}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={current.imagen}
+                        alt={current.titulo}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 720px"
+                        className="object-cover"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/85 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+                    <span className="font-body text-[10px] uppercase tracking-[0.22em] text-champagne">
+                      {current.pie}
+                    </span>
+                    <span className="font-mono text-xs text-[#F4EFE6]/55">
+                      {current.num} / 04
+                    </span>
+                  </div>
+                </div>
+              </KineticCard3D>
+            </GsapApertureReveal>
 
-                  <h3 className="font-display text-3xl sm:text-4xl text-[#F4EFE6] leading-[1.1]">
-                    {current.titulo}
-                  </h3>
-
-                  <p className="font-display italic text-xl text-champagne/90">
-                    {current.subtitulo}
-                  </p>
-
-                  <p className="font-body text-sm sm:text-base text-[#F4EFE6]/65 leading-relaxed font-light">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.45, ease: LUX_EASE }}
+                className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-1"
+              >
+                <div className="max-w-xl space-y-2.5">
+                  <p className="font-body text-sm sm:text-[15px] text-[#F4EFE6]/72 leading-relaxed font-light">
                     {current.descripcion}
                   </p>
+                  <p className="font-body text-[11px] uppercase tracking-[0.2em] text-champagne">
+                    ✦ {current.garantia}
+                  </p>
+                </div>
 
-                  <ul className="space-y-3 pt-3 border-t border-white/[0.08]">
-                    {current.puntos.map((punto) => (
-                      <li
-                        key={punto}
-                        className="flex items-start gap-3 font-body text-xs sm:text-sm text-[#F4EFE6]/82"
-                      >
-                        <span className="mt-0.5 w-4 h-4 rounded-full bg-dorado/15 border border-dorado/40 text-champagne flex items-center justify-center shrink-0">
-                          <Check className="w-2.5 h-2.5" strokeWidth={2.5} />
-                        </span>
-                        <span>{punto}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="pt-8 mt-8 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                    `Hola Estela (ALTUM SCI), me interesa conversar sobre ${current.eyebrow} para una operación en Río Negro.`,
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lux-btn !h-11 !pl-6 !pr-2"
-                >
-                  <span className="rd-roll">
-                    <span>Agendar Entrevista Privada</span>
-                    <span aria-hidden="true">Agendar Entrevista Privada</span>
-                  </span>
-                  <span className="rd-btn__icon !w-7 !h-7">
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </a>
-
-                <Link
-                  href="/servicios"
-                  className="font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/55 hover:text-champagne transition-colors"
-                >
-                  Ver metodología →
-                </Link>
-              </div>
-            </div>
+                <MagneticPull className="shrink-0 self-start sm:self-end">
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                      `Hola Estela (ALTUM SCI), quisiera agendar una entrevista privada sobre ${current.eyebrow} en Río Negro.`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lux-btn !h-11 !pl-5 !pr-2"
+                  >
+                    <span className="rd-roll">
+                      <span>Entrevista Privada</span>
+                      <span aria-hidden="true">Entrevista Privada</span>
+                    </span>
+                    <span className="rd-btn__icon !w-7 !h-7">
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </a>
+                </MagneticPull>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
-        {/* Matriz Comparativa: Firma Boutique vs. Modelo Tradicional */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.85, ease: LUX_EASE }}
-          className="rounded-3xl lux-surface overflow-hidden"
-        >
-          <div className="px-7 sm:px-10 py-6 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span className="lux-eyebrow text-[9.5px] text-champagne block">
-                Diferencial Estructural
-              </span>
-              <h3 className="font-display text-2xl sm:text-3xl text-[#F4EFE6] mt-1">
-                ALTUM SCI frente al modelo{" "}
-                <em className="rd-serif text-champagne">convencional</em>
-              </h3>
+        {/* Trazado Arquitectónico SVG de la Provincia de Río Negro (GSAP ScrollTrigger) */}
+        <RioNegroBlueprintRoute className="mb-12" />
+
+        {/* Franja Minimalista de 4 Cifras Clave */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-white/[0.08] divide-y sm:divide-y-0 divide-x divide-white/[0.08] mb-12">
+          {metricas.map((m, i) => (
+            <div key={i} className="py-7 px-5 text-center">
+              <div className="lux-metric text-champagne text-3xl sm:text-4xl lg:text-[2.75rem]">
+                {m.value !== null ? (
+                  <AnimatedNumber
+                    value={m.value}
+                    prefix={m.prefix}
+                    suffix={m.suffix}
+                  />
+                ) : (
+                  m.raw
+                )}
+              </div>
+              <p className="font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/50 mt-2.5">
+                {m.label}
+              </p>
             </div>
-            <span className="font-body text-[10px] uppercase tracking-[0.2em] text-[#F4EFE6]/45">
-              Estándar Mat. 35 RP 2026
-            </span>
+          ))}
+        </div>
+
+        {/* Comparativa Minimalista de 3 Líneas con Convergencia Alternada Izquierda/Derecha */}
+        <div className="divide-y divide-white/[0.07] border-b border-white/[0.07]">
+          <div className="hidden md:grid grid-cols-12 pb-3 font-body text-[9.5px] uppercase tracking-[0.24em] text-[#F4EFE6]/40">
+            <div className="col-span-3">Estándar</div>
+            <div className="col-span-5 text-champagne">ALTUM SCI · Firma Privada</div>
+            <div className="col-span-4">Modelo Tradicional</div>
           </div>
 
-          <div className="divide-y divide-white/[0.07]">
-            <div className="hidden md:grid grid-cols-12 px-10 py-3.5 bg-white/[0.02] font-body text-[9.5px] uppercase tracking-[0.22em] text-[#F4EFE6]/45">
-              <div className="col-span-3">Dimensión</div>
-              <div className="col-span-5 text-champagne">ALTUM SCI · Firma Privada</div>
-              <div className="col-span-4">Inmobiliaria Tradicional</div>
-            </div>
-
-            {COMPARATIVA_ESTANDAR.map((row, idx) => (
-              <motion.div
-                key={row.criterio}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.65,
-                  delay: idx * 0.07,
-                  ease: LUX_EASE,
-                }}
-                className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 px-7 sm:px-10 py-5 hover:bg-white/[0.02] transition-colors duration-400 items-center"
-              >
-                <div className="md:col-span-3 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/55">
-                  {row.criterio}
+          {DIFERENCIAL_MINIMAL.map((row, idx) => (
+            <ScrollLateralGlide
+              key={row.eje}
+              direction={idx % 2 === 0 ? "left" : "right"}
+              distance={32}
+            >
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-4 items-center">
+                <div className="md:col-span-3 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/50">
+                  {row.eje}
                 </div>
-                <div className="md:col-span-5 flex items-start gap-2.5 font-body text-sm text-[#F4EFE6]">
-                  <span className="text-champagne mt-0.5 shrink-0">✦</span>
+                <div className="md:col-span-5 font-body text-sm text-[#F4EFE6] flex items-center gap-2.5">
+                  <span className="text-champagne text-xs">✦</span>
                   <span>{row.altum}</span>
                 </div>
-                <div className="md:col-span-4 font-body text-xs sm:text-sm text-[#F4EFE6]/40 font-light">
-                  {row.tradicional}
+                <div className="md:col-span-4 font-body text-xs sm:text-sm text-[#F4EFE6]/38 font-light">
+                  {row.convencional}
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+              </div>
+            </ScrollLateralGlide>
+          ))}
+        </div>
+
+        <div className="mt-7 flex justify-end">
+          <Link
+            href="/servicios"
+            className="font-body text-[10.5px] uppercase tracking-[0.24em] text-champagne hover:text-[#F4EFE6] transition-colors"
+          >
+            Ver metodología completa →
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -1,18 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useMotionValueEvent,
+  useReducedMotion,
+  type MotionValue,
+} from "framer-motion";
+import { ArrowUpRight, MapPin, MoveHorizontal } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import type { ZonaConfig } from "@/lib/site-config-types";
-import { LUX_EASE } from "@/lib/animation-config";
-import { SplitLineReveal, HairlineReveal } from "@/components/ui/LuxuryMotion";
+import { SplitLineReveal } from "@/components/ui/LuxuryMotion";
+import {
+  KineticCard3D,
+  MagneticPull,
+  VelocitySkew,
+} from "@/components/ui/KineticCard3D";
 
 interface ZonaInfo {
   id: string;
   nombre: string;
+  corto: string;
   region: string;
   coords: string;
   tagline: string;
@@ -27,6 +40,7 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
   {
     id: "cipolletti",
     nombre: "Cipolletti",
+    corto: "Cipolletti",
     region: "Alto Valle · Río Negro",
     coords: "38°56'S · 67°59'W",
     tagline: "Residencias contemporáneas y barrios cerrados consolidados",
@@ -45,6 +59,7 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
   {
     id: "bariloche",
     nombre: "San Carlos de Bariloche",
+    corto: "Bariloche",
     region: "Cordillera · Río Negro",
     coords: "41°08'S · 71°18'W",
     tagline: "Arquitectura andina, lagos y refugios de máxima reserva",
@@ -63,6 +78,7 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
   {
     id: "general-roca",
     nombre: "General Roca",
+    corto: "General Roca",
     region: "Alto Valle · Río Negro",
     coords: "39°01'S · 67°34'W",
     tagline: "Chacras de autor, fincas privadas y desarrollos",
@@ -81,6 +97,7 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
   {
     id: "catriel",
     nombre: "Catriel",
+    corto: "Catriel",
     region: "Norte Rionegrino · Río Negro",
     coords: "37°52'S · 67°47'W",
     tagline: "Activos corporativos y estratégicos en el norte provincial",
@@ -97,6 +114,128 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
     enfoque: "Activos Corporativos & Desarrollo",
   },
 ];
+
+function DesktopTerritorioSlide({
+  zona,
+  index,
+  total,
+  progress,
+}: {
+  zona: ZonaInfo;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+}) {
+  // Contra-parallax horizontal interno de la foto: mientras la tarjeta viaja a izquierda, el paisaje respira dentro del marco
+  const imgX = useTransform(progress, [0, 1], ["-5%", "5%"]);
+
+  return (
+    <VelocitySkew maxSkew={1.8} className="w-[78vw] max-w-[1060px] shrink-0">
+      <KineticCard3D maxTilt={2.5} className="rounded-3xl">
+        <article className="w-full lux-surface rounded-3xl overflow-hidden grid grid-cols-12 min-h-[500px] xl:min-h-[530px] shadow-[0_36px_90px_-30px_rgba(0,0,0,0.92)]">
+          {/* Fotografía panorámica con contra-parallax horizontal */}
+          <div
+            data-cursor="EXPLORAR PLAZA"
+            className="col-span-6 relative overflow-hidden bg-[#070A10]"
+          >
+            <motion.div
+              style={{ x: imgX }}
+              className="absolute -inset-x-10 inset-y-0 will-change-transform"
+            >
+              <Image
+                src={zona.imagen}
+                alt={`${zona.nombre}, Provincia de Río Negro`}
+                fill
+                sizes="(max-width: 1280px) 520px, 640px"
+                className="object-cover"
+              />
+            </motion.div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090D16] via-[#090D16]/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0B101B]/65" />
+
+            {/* Número monumental + Coordenadas */}
+            <div className="absolute top-6 left-6 right-6 flex items-center justify-between gap-3">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#070A10]/75 backdrop-blur-md border border-dorado/30 font-display text-lg text-champagne leading-none">
+                0{index + 1}
+                <span className="text-xs text-[#F4EFE6]/50 ml-1">/ 0{total}</span>
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full bg-[#070A10]/75 backdrop-blur-md border border-dorado/30 font-mono text-[10px] text-champagne">
+                {zona.coords}
+              </span>
+            </div>
+
+            <div className="absolute bottom-6 left-6 right-6">
+              <span className="inline-flex items-center gap-1.5 font-body text-[10px] uppercase tracking-[0.22em] text-champagne mb-1.5">
+                <MapPin className="w-3 h-3" />
+                {zona.region}
+              </span>
+              <h3 className="font-display text-4xl xl:text-[2.75rem] text-[#F4EFE6] leading-tight">
+                {zona.nombre}
+              </h3>
+              <span className="block font-body text-[11px] uppercase tracking-[0.18em] text-[#F4EFE6]/60 mt-1.5">
+                {zona.enfoque}
+              </span>
+            </div>
+          </div>
+
+          {/* Dossier editorial de la plaza */}
+          <div className="col-span-6 p-9 xl:p-11 flex flex-col justify-between bg-[#0B101B]/95">
+            <div className="space-y-5">
+              <span className="lux-eyebrow text-[10px] text-champagne/85 block">
+                Plaza Exclusiva · Provincia de Río Negro
+              </span>
+
+              <p className="font-editorial italic text-2xl xl:text-[1.75rem] text-champagne leading-snug">
+                {zona.tagline}
+              </p>
+
+              <p className="font-body text-sm text-[#F4EFE6]/68 leading-relaxed font-light">
+                {zona.descripcion}
+              </p>
+
+              <div className="grid grid-cols-1 gap-2.5 pt-4 border-t border-white/[0.08]">
+                {zona.destacados.map((d) => (
+                  <div
+                    key={d}
+                    className="flex items-start gap-2.5 text-xs font-body text-[#F4EFE6]/82"
+                  >
+                    <span className="text-champagne mt-0.5 shrink-0">✦</span>
+                    <span>{d}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-6 mt-6 border-t border-white/[0.08] flex items-center justify-between gap-3">
+              <MagneticPull strength={0.18}>
+                <Link href={zona.enlace} className="lux-btn !h-11 !pl-5 !pr-2">
+                  <span className="rd-roll">
+                    <span>Explorar {zona.corto}</span>
+                    <span aria-hidden="true">Explorar {zona.corto}</span>
+                  </span>
+                  <span className="rd-btn__icon !w-7 !h-7">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              </MagneticPull>
+
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                  `Hola Estela (ALTUM SCI), quisiera consultar por propiedades disponibles en ${zona.nombre}, Río Negro.`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-body text-[10.5px] uppercase tracking-[0.22em] text-champagne hover:text-[#F4EFE6] transition-colors"
+              >
+                Consulta directa →
+              </a>
+            </div>
+          </div>
+        </article>
+      </KineticCard3D>
+    </VelocitySkew>
+  );
+}
 
 export default function ZonasInteractivas({
   zonasCustom,
@@ -115,223 +254,268 @@ export default function ZonasInteractivas({
     return matched.length > 0 ? matched : ZONAS_RIO_NEGRO;
   })();
 
-  const [activaId, setActivaId] = useState(zonasFiltradas[0].id);
-  const zonaActiva =
-    zonasFiltradas.find((z) => z.id === activaId) ?? zonasFiltradas[0];
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+
+  const [maxTravel, setMaxTravel] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Medición exacta del recorrido horizontal en desktop para cualquier resolución
+  useEffect(() => {
+    const measure = () => {
+      if (!stageRef.current || !railRef.current) return;
+      const stageW = stageRef.current.clientWidth;
+      const railW = railRef.current.scrollWidth;
+      setMaxTravel(Math.max(0, railW - stageW));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (stageRef.current) ro.observe(stageRef.current);
+    if (railRef.current) ro.observe(railRef.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [zonasFiltradas.length]);
+
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 78,
+    damping: 26,
+    mass: 0.45,
+  });
+
+  // Desplazamiento horizontal de derecha a izquierda mientras se hace scroll vertical
+  const railX = useTransform(smoothProgress, [0, 1], [0, -maxTravel]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const idx = Math.min(
+      zonasFiltradas.length - 1,
+      Math.max(0, Math.round(latest * (zonasFiltradas.length - 1))),
+    );
+    setActiveIndex(idx);
+  });
+
+  const scrollToZona = (index: number) => {
+    if (!trackRef.current) return;
+    const rect = trackRef.current.getBoundingClientRect();
+    const top = window.scrollY + rect.top;
+    const scrollable = Math.max(1, trackRef.current.offsetHeight - window.innerHeight);
+    const ratio =
+      zonasFiltradas.length > 1 ? index / (zonasFiltradas.length - 1) : 0;
+    window.scrollTo({
+      top: top + scrollable * ratio,
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <section className="py-24 lg:py-32 bg-[#070A10] relative overflow-hidden">
+    <section className="relative bg-[#070A10]">
+      {/* ── DESKTOP (lg+): Galería Horizontal Fijada al Scroll ── */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        ref={trackRef}
+        className="hidden lg:block relative"
         style={{
-          background:
-            "radial-gradient(860px circle at 82% 25%, rgba(201,168,92,0.07), transparent 62%)",
+          height: reduced ? "auto" : `${zonasFiltradas.length * 48 + 35}vh`,
         }}
-      />
+      >
+        <div
+          ref={stageRef}
+          className={`${
+            reduced ? "relative py-24" : "sticky top-0 h-screen"
+          } flex flex-col justify-between overflow-hidden pt-24 pb-10`}
+        >
+          {/* Luz ambiental sutil */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(880px circle at 80% 25%, rgba(201,168,92,0.08), transparent 62%)",
+            }}
+          />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        {/* Cabecera */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
-          <div>
-            <motion.div
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.75, ease: LUX_EASE }}
-              className="flex items-center gap-3 mb-4"
-            >
-              <span className="h-px w-8 bg-dorado/75" />
-              <span className="lux-eyebrow text-[10px] text-champagne">
-                Presencia Exclusiva · Provincia de Río Negro
-              </span>
-            </motion.div>
+          {/* HUD Superior */}
+          <div className="relative z-10 max-w-7xl mx-auto w-full px-8 lg:px-12">
+            <div className="flex items-end justify-between gap-8 mb-5">
+              <div>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="h-px w-8 bg-dorado/75" />
+                  <span className="lux-eyebrow text-[10px] text-champagne">
+                    Recorrido Horizontal · Provincia de Río Negro
+                  </span>
+                </div>
+                <h2
+                  className="lux-display text-[#F4EFE6]"
+                  style={{ fontSize: "clamp(2.25rem, 3.8vw, 3.45rem)" }}
+                >
+                  <SplitLineReveal>
+                    Territorios{" "}
+                    <em className="rd-serif text-champagne">rionegrinos</em>
+                  </SplitLineReveal>
+                </h2>
+              </div>
 
-            <h2
-              className="lux-display text-[#F4EFE6]"
-              style={{ fontSize: "clamp(2.4rem, 4.6vw, 4rem)" }}
-            >
-              <SplitLineReveal>
-                Territorios{" "}
-                <em className="rd-serif text-champagne">rionegrinos</em>
-              </SplitLineReveal>
-            </h2>
+              {/* Navegación rápida por localidad + contador vivo */}
+              <div className="flex flex-col items-end gap-3">
+                <div className="flex items-center gap-2">
+                  {zonasFiltradas.map((z, idx) => {
+                    const isAct = idx === activeIndex;
+                    return (
+                      <button
+                        key={z.id}
+                        type="button"
+                        onClick={() => scrollToZona(idx)}
+                        className={`px-3.5 py-1.5 rounded-full font-body text-[10px] uppercase tracking-[0.2em] border transition-all duration-400 ${
+                          isAct
+                            ? "bg-champagne text-[#070A10] border-champagne font-semibold"
+                            : "bg-white/[0.03] text-[#F4EFE6]/60 border-white/10 hover:border-dorado/40 hover:text-[#F4EFE6]"
+                        }`}
+                      >
+                        0{idx + 1} · {z.corto}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-3 text-[10px] font-body uppercase tracking-[0.22em] text-[#F4EFE6]/45">
+                  <MoveHorizontal className="w-3.5 h-3.5 text-champagne" />
+                  <span>Desplazamiento horizontal al hacer scroll</span>
+                  <span className="text-champagne font-mono">
+                    0{activeIndex + 1} / 0{zonasFiltradas.length}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Riel de progreso champán vinculado al scroll */}
+            <div className="relative h-[1.5px] w-full bg-white/[0.08] overflow-hidden rounded-full">
+              <motion.div
+                className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-dorado via-champagne to-dorado origin-left will-change-transform"
+                style={{ scaleX: reduced ? 1 : smoothProgress }}
+              />
+            </div>
           </div>
 
-          <p className="font-body text-[#F4EFE6]/60 text-sm lg:text-base max-w-md font-light leading-relaxed">
-            Conocimiento profundo de cada micro-mercado de la Provincia de Río
-            Negro, del Alto Valle a la Cordillera.
+          {/* Carril Horizontal Deslizante */}
+          <div className="relative z-10 flex-1 flex items-center my-4">
+            <motion.div
+              ref={railRef}
+              style={reduced ? undefined : { x: railX }}
+              className="flex items-stretch gap-8 pl-[max(3rem,calc((100vw-80rem)/2+3rem))] pr-[max(4rem,calc((100vw-80rem)/2+4rem))] will-change-transform"
+            >
+              {zonasFiltradas.map((zona, idx) => (
+                <DesktopTerritorioSlide
+                  key={zona.id}
+                  zona={zona}
+                  index={idx}
+                  total={zonasFiltradas.length}
+                  progress={smoothProgress}
+                />
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── MÓVIL & TABLET (< lg): Carrusel Horizontal Táctil con Snap ── */}
+      <div className="lg:hidden py-20 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="h-px w-8 bg-dorado/75" />
+            <span className="lux-eyebrow text-[10px] text-champagne">
+              Presencia Exclusiva · Río Negro
+            </span>
+          </div>
+          <h2
+            className="lux-display text-[#F4EFE6]"
+            style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)" }}
+          >
+            <SplitLineReveal>
+              Territorios{" "}
+              <em className="rd-serif text-champagne">rionegrinos</em>
+            </SplitLineReveal>
+          </h2>
+          <p className="mt-3 inline-flex items-center gap-2 font-body text-[10.5px] uppercase tracking-[0.22em] text-champagne/80">
+            <MoveHorizontal className="w-3.5 h-3.5" />
+            Deslizá lateralmente para recorrer
           </p>
         </div>
 
-        <HairlineReveal className="mb-12" />
-
-        {/* Selector + Escenario Editorial */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Lista de Zonas con barra activa layoutId */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-3.5">
-            {zonasFiltradas.map((zona, idx) => {
-              const isSelected = zona.id === zonaActiva.id;
-              return (
-                <button
-                  key={zona.id}
-                  type="button"
-                  onClick={() => setActivaId(zona.id)}
-                  className={`group relative text-left p-6 rounded-2xl border transition-all duration-500 overflow-hidden ${
-                    isSelected
-                      ? "bg-[#111828] border-champagne/50 shadow-[0_22px_54px_-22px_rgba(0,0,0,0.9)]"
-                      : "bg-white/[0.02] border-white/[0.07] hover:bg-white/[0.04] hover:border-dorado/25"
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="zona-active-accent"
-                      className="absolute left-0 top-3 bottom-3 w-[2px] rounded-full bg-champagne"
-                      transition={{ duration: 0.55, ease: LUX_EASE }}
-                    />
-                  )}
-                  <div className="flex items-baseline justify-between gap-3 mb-2">
-                    <span className="font-body text-[10px] uppercase tracking-[0.22em] text-champagne/85">
-                      0{idx + 1} · {zona.region}
-                    </span>
-                    <ArrowUpRight
-                      className={`w-4 h-4 transition-all duration-500 ${
-                        isSelected
-                          ? "text-champagne translate-x-0.5 -translate-y-0.5"
-                          : "text-[#F4EFE6]/25 group-hover:text-champagne"
-                      }`}
-                    />
-                  </div>
-                  <h3
-                    className={`font-display text-2xl transition-colors duration-400 ${
-                      isSelected
-                        ? "text-[#F4EFE6]"
-                        : "text-[#F4EFE6]/70 group-hover:text-[#F4EFE6]"
-                    }`}
-                  >
+        <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-6 sm:px-8 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {zonasFiltradas.map((zona, idx) => (
+            <article
+              key={zona.id}
+              className="snap-center shrink-0 w-[86vw] sm:w-[70vw] lux-surface rounded-3xl overflow-hidden flex flex-col"
+            >
+              <div className="relative h-60 bg-[#070A10]">
+                <Image
+                  src={zona.imagen}
+                  alt={`${zona.nombre}, Provincia de Río Negro`}
+                  fill
+                  sizes="86vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B101B] via-[#0B101B]/30 to-transparent" />
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                  <span className="font-display text-xl text-champagne">
+                    0{idx + 1}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-[#070A10]/75 border border-dorado/30 font-mono text-[9.5px] text-champagne">
+                    {zona.coords}
+                  </span>
+                </div>
+                <div className="absolute bottom-4 left-5 right-5">
+                  <span className="font-body text-[9.5px] uppercase tracking-[0.2em] text-champagne">
+                    {zona.region}
+                  </span>
+                  <h3 className="font-display text-2xl text-[#F4EFE6]">
                     {zona.nombre}
                   </h3>
-                  <div className="mt-2 flex items-center justify-between gap-2 text-xs font-body">
-                    <span className="text-[#F4EFE6]/50 line-clamp-1">
-                      {zona.enfoque}
-                    </span>
-                    <span className="font-mono text-[9.5px] text-[#F4EFE6]/30 shrink-0">
-                      {zona.coords}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Panel Visual y Editorial de la Zona Activa */}
-          <div className="lg:col-span-7">
-            <div className="lux-surface rounded-3xl overflow-hidden h-full flex flex-col">
-              <div className="relative h-72 sm:h-88 overflow-hidden bg-[#070A10]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={zonaActiva.id}
-                    initial={{ opacity: 0, scale: 1.07 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.02 }}
-                    transition={{ duration: 0.85, ease: LUX_EASE }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={zonaActiva.imagen}
-                      alt={`${zonaActiva.nombre}, Provincia de Río Negro`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 720px"
-                      className="object-cover"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B101B] via-[#0B101B]/30 to-transparent" />
-
-                <div className="absolute top-5 right-5 px-3.5 py-1.5 rounded-full bg-[#070A10]/75 backdrop-blur-md border border-dorado/30 font-mono text-[10px] text-champagne">
-                  {zonaActiva.coords}
-                </div>
-
-                <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 font-body text-[10px] uppercase tracking-[0.22em] text-champagne mb-1.5">
-                      <MapPin className="w-3 h-3" />
-                      {zonaActiva.region}
-                    </span>
-                    <h3 className="font-display text-3xl sm:text-4xl text-[#F4EFE6]">
-                      {zonaActiva.nombre}
-                    </h3>
-                  </div>
                 </div>
               </div>
 
-              <div className="p-7 sm:p-9 flex-1 flex flex-col justify-between gap-6">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={zonaActiva.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.55, ease: LUX_EASE }}
-                    className="space-y-5"
-                  >
-                    <p className="font-display italic text-xl sm:text-2xl text-champagne">
-                      {zonaActiva.tagline}
-                    </p>
-                    <p className="font-body text-sm text-[#F4EFE6]/68 leading-relaxed font-light">
-                      {zonaActiva.descripcion}
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                      {zonaActiva.destacados.map((d, i) => (
-                        <motion.div
-                          key={d}
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{
-                            duration: 0.45,
-                            delay: i * 0.06,
-                            ease: LUX_EASE,
-                          }}
-                          className="flex items-start gap-2.5 text-xs font-body text-[#F4EFE6]/82"
-                        >
-                          <span className="text-champagne mt-0.5">✦</span>
-                          <span>{d}</span>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+              <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <p className="font-display italic text-lg text-champagne">
+                    {zona.tagline}
+                  </p>
+                  <p className="font-body text-xs text-[#F4EFE6]/68 leading-relaxed font-light">
+                    {zona.descripcion}
+                  </p>
+                </div>
 
-                <div className="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
                   <Link
-                    href={zonaActiva.enlace}
-                    className="lux-btn !h-11 !pl-5 !pr-2"
+                    href={zona.enlace}
+                    className="lux-btn !h-10 !pl-4 !pr-1.5 !text-[10px]"
                   >
-                    <span className="rd-roll">
-                      <span>Explorar {zonaActiva.nombre}</span>
-                      <span aria-hidden="true">
-                        Explorar {zonaActiva.nombre}
-                      </span>
-                    </span>
+                    <span>Explorar {zona.corto}</span>
                     <span className="rd-btn__icon !w-7 !h-7">
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </Link>
-
                   <a
                     href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                      `Hola Estela (ALTUM SCI), quisiera consultar por propiedades disponibles en ${zonaActiva.nombre}, Río Negro.`,
+                      `Hola Estela (ALTUM SCI), quisiera consultar por propiedades disponibles en ${zona.nombre}, Río Negro.`,
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-body text-[10.5px] uppercase tracking-[0.22em] text-champagne hover:text-[#F4EFE6] transition-colors"
+                    className="font-body text-[10px] uppercase tracking-[0.2em] text-champagne"
                   >
-                    Consulta directa →
+                    Consultar →
                   </a>
                 </div>
               </div>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

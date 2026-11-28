@@ -8,10 +8,7 @@ const STOPS = [
   { id: "sec-propuesta", label: "Propuesta" },
   { id: "sec-propiedades", label: "Cartera" },
   { id: "sec-zonas", label: "Río Negro" },
-  { id: "sec-servicios", label: "Servicios" },
-  { id: "sec-tasador", label: "Tasación" },
   { id: "sec-nosotros", label: "Dirección" },
-  { id: "sec-faq", label: "Consultas" },
 ];
 
 export default function SectionRail() {

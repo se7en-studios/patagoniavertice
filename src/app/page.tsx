@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Hero from "@/components/marketing/Hero";
-import Manifiesto from "@/components/marketing/Manifiesto";
 import PropuestaValor from "@/components/marketing/PropuestaValor";
 import SectionRail from "@/components/marketing/SectionRail";
+import ArchitecturalIntroCurtain from "@/components/ui/ArchitecturalIntroCurtain";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { listPublicadas } from "@/lib/db";
 import type { PropiedadDestacada } from "@/components/marketing/PropiedadesDestacadasHome";
@@ -43,12 +43,7 @@ const PropiedadesDestacadasHome = dynamic(
 const ZonasInteractivas = dynamic(
   () => import("@/components/marketing/ZonasInteractivas"),
 );
-const Servicios = dynamic(() => import("@/components/marketing/Servicios"));
-const TasadorExpress = dynamic(
-  () => import("@/components/marketing/TasadorExpress"),
-);
 const Nosotros = dynamic(() => import("@/components/marketing/Nosotros"));
-const FAQ = dynamic(() => import("@/components/marketing/FAQ"));
 
 export const revalidate = 60;
 
@@ -66,42 +61,36 @@ export default async function HomePage() {
 
   return (
     <>
+      <ArchitecturalIntroCurtain />
       <SectionRail />
 
+      {/* 01 · Apertura Arquitectónica */}
       <div id="sec-inicio">
         <Hero
           heroConfig={siteConfig.hero}
           propiedades={propiedadesDestacadas}
         />
-        <Manifiesto statsCustom={siteConfig.statsManifiesto} />
       </div>
 
-      <PropuestaValor />
+      {/* 02 · Propuesta de Valor & Banda Cinética */}
+      <PropuestaValor statsCustom={siteConfig.statsManifiesto} />
 
+      {/* 03 · Cartera Seleccionada (Solo Admin / Off-Market Privado) */}
       <div id="sec-propiedades">
         <PropiedadesDestacadasHome propiedades={propiedadesDestacadas} />
       </div>
 
+      {/* 04 · Territorios Rionegrinos (Recorrido Horizontal al Scroll) */}
       <div id="sec-zonas">
         <ZonasInteractivas zonasCustom={siteConfig.zonas} />
       </div>
 
-      <div id="sec-servicios">
-        <Servicios serviciosCustom={siteConfig.servicios} />
-      </div>
-
-      <div id="sec-tasador">
-        <TasadorExpress />
-      </div>
-
+      {/* 05 · Dirección Titular, Práctica Colegiada & Tasación Privada */}
       <div id="sec-nosotros">
         <Nosotros perfil={siteConfig.perfil} />
       </div>
 
-      <div id="sec-faq">
-        <FAQ faqsCustom={siteConfig.faqs} />
-        <FaqJsonLd />
-      </div>
+      <FaqJsonLd />
     </>
   );
 }

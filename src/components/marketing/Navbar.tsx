@@ -103,10 +103,15 @@ export default function Navbar() {
 
         {/* ── Right: Private Consultation CTA ── */}
         <div className="hidden lg:flex items-center gap-5">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(
+                new CustomEvent("altum:open-concierge", {
+                  detail: { mode: "adquirir" },
+                }),
+              )
+            }
             className="lux-btn lux-btn-outline !h-10 !pl-5 !pr-1.5 !text-[10.5px]"
           >
             <span className="rd-roll">
@@ -119,7 +124,7 @@ export default function Navbar() {
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
-          </a>
+          </button>
         </div>
 
         {/* ── Mobile Toggle ── */}

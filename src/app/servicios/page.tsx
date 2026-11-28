@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
+import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
+import { RioNegroBlueprintRoute } from "@/components/ui/RioNegroBlueprintRoute";
 import { WHATSAPP_URL } from "@/lib/constants";
 
 export const metadata: Metadata = pageMeta({
@@ -87,6 +89,7 @@ export default function ServiciosPage() {
     <main className="bg-[#070A10] text-[#F4EFE6] min-h-screen">
       {/* ── Hero ── */}
       <section className="pt-40 pb-24 relative overflow-hidden border-b border-white/[0.08]">
+        <PatagoniaTopographyCanvas className="opacity-55" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -139,6 +142,7 @@ export default function ServiciosPage() {
       {/* ── Detalle de Servicios ── */}
       <section className="py-24 bg-[#0A0E17]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-10">
+          <RioNegroBlueprintRoute className="mb-4" />
           {serviciosDetallados.map((s) => (
             <div
               key={s.num}

@@ -13,7 +13,10 @@ import {
   SplitLineReveal,
   HairlineReveal,
   ParallaxImageFrame,
+  ScrollLateralGlide,
 } from "@/components/ui/LuxuryMotion";
+import { GsapApertureReveal } from "@/components/ui/GsapApertureReveal";
+import { KineticCard3D, MagneticPull } from "@/components/ui/KineticCard3D";
 
 const tipoLabel: Record<string, string> = {
   venta: "Residencia",
@@ -240,7 +243,7 @@ export default function PropiedadesDestacadasHome({
 
   return (
     <section
-      className="py-20 lg:py-28 relative overflow-hidden bg-[#0A0E17] border-y border-white/[0.06]"
+      className="py-16 lg:py-24 relative overflow-hidden bg-[#0A0E17] border-y border-white/[0.06]"
       id="propiedades-destacadas"
     >
       {/* Luz ambiental sutil */}
@@ -571,123 +574,125 @@ export default function PropiedadesDestacadasHome({
           </>
         ) : (
           /* Estado Editorial Cartera Privada / Off-Market (cuando aún no se publicaron propiedades en el Admin) */
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: LUX_EASE }}
-            className="lux-surface rounded-3xl p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
-          >
-            <div className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-dorado/75" />
-                <span className="lux-eyebrow text-[10px] text-champagne">
-                  Cartera Off-Market · Provincia de Río Negro
-                </span>
-              </div>
+          <div className="lux-surface rounded-3xl p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center overflow-hidden">
+            <ScrollLateralGlide
+              direction="left"
+              distance={46}
+              className="lg:col-span-6 space-y-6"
+            >
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-8 bg-dorado/75" />
+                  <span className="lux-eyebrow text-[10px] text-champagne">
+                    Cartera Off-Market · Provincia de Río Negro
+                  </span>
+                </div>
 
-              {/* Selector interactivo de perfil privado */}
-              <div className="inline-flex p-1 rounded-full bg-[#070A10] border border-white/10">
-                {(
-                  [
-                    { id: "adquirir", label: "Busco adquirir" },
-                    { id: "vender", label: "Deseo vender" },
-                  ] as const
-                ).map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setModoPrivado(m.id)}
-                    className={`relative px-5 py-2 rounded-full font-body text-[10px] uppercase tracking-[0.2em] transition-colors duration-400 ${
-                      modoPrivado === m.id
-                        ? "text-[#070A10] font-semibold"
-                        : "text-[#F4EFE6]/60 hover:text-[#F4EFE6]"
-                    }`}
+                {/* Selector interactivo de perfil privado */}
+                <div className="inline-flex p-1 rounded-full bg-[#070A10] border border-white/10">
+                  {(
+                    [
+                      { id: "adquirir", label: "Busco adquirir" },
+                      { id: "vender", label: "Deseo vender" },
+                    ] as const
+                  ).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setModoPrivado(m.id)}
+                      className={`relative px-5 py-2 rounded-full font-body text-[10px] uppercase tracking-[0.2em] transition-colors duration-400 ${
+                        modoPrivado === m.id
+                          ? "text-[#070A10] font-semibold"
+                          : "text-[#F4EFE6]/60 hover:text-[#F4EFE6]"
+                      }`}
+                    >
+                      {modoPrivado === m.id && (
+                        <motion.span
+                          layoutId="cartera-modo-pill"
+                          className="absolute inset-0 rounded-full bg-champagne"
+                          transition={{ duration: 0.5, ease: LUX_EASE }}
+                        />
+                      )}
+                      <span className="relative z-10">{m.label}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={modoPrivado}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.45, ease: LUX_EASE }}
+                    className="space-y-4"
                   >
-                    {modoPrivado === m.id && (
-                      <motion.span
-                        layoutId="cartera-modo-pill"
-                        className="absolute inset-0 rounded-full bg-champagne"
-                        transition={{ duration: 0.5, ease: LUX_EASE }}
-                      />
-                    )}
-                    <span className="relative z-10">{m.label}</span>
-                  </button>
-                ))}
-              </div>
+                    <h3 className="lux-display text-3xl sm:text-4xl text-[#F4EFE6]">
+                      {modoPrivado === "adquirir" ? (
+                        <>
+                          Propiedades en{" "}
+                          <em className="rd-serif text-champagne">
+                            curaduría reservada.
+                          </em>
+                        </>
+                      ) : (
+                        <>
+                          Comercialización con{" "}
+                          <em className="rd-serif text-champagne">
+                            discreción absoluta.
+                          </em>
+                        </>
+                      )}
+                    </h3>
 
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={modoPrivado}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.45, ease: LUX_EASE }}
-                  className="space-y-4"
-                >
-                  <h3 className="lux-display text-3xl sm:text-4xl text-[#F4EFE6]">
-                    {modoPrivado === "adquirir" ? (
-                      <>
-                        Propiedades en{" "}
-                        <em className="rd-serif text-champagne">
-                          curaduría reservada.
-                        </em>
-                      </>
-                    ) : (
-                      <>
-                        Comercialización con{" "}
-                        <em className="rd-serif text-champagne">
-                          discreción absoluta.
-                        </em>
-                      </>
-                    )}
-                  </h3>
-
-                  <p className="font-body text-sm sm:text-base text-[#F4EFE6]/65 leading-relaxed max-w-xl font-light">
-                    {modoPrivado === "adquirir"
-                      ? "Nuestra cartera pública refleja únicamente activos publicados desde dirección. Gran parte de las residencias, chacras y lotes de categoría en Río Negro se presentan de forma privada a compradores calificados."
-                      : "Representamos propietarios en Río Negro que prefieren no exponer su inmueble en portales masivos. Realizamos auditoría previa, valuación confidencial y presentación directa a nuestra base privada."}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-
-              <HairlineReveal />
-
-              <div className="pt-1 flex flex-wrap items-center gap-4">
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                    modoPrivado === "adquirir"
-                      ? "Hola Estela (ALTUM SCI), quisiera consultar por propiedades disponibles en cartera privada en la Provincia de Río Negro."
-                      : "Hola Estela (ALTUM SCI), deseo conversar de manera confidencial sobre la representación de venta de mi propiedad en Río Negro.",
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lux-btn !h-12 !pl-6 !pr-2"
-                >
-                  <span className="rd-roll">
-                    <span>
+                    <p className="font-body text-sm sm:text-base text-[#F4EFE6]/65 leading-relaxed max-w-xl font-light">
                       {modoPrivado === "adquirir"
-                        ? "Solicitar Cartera Privada"
-                        : "Representar mi Propiedad"}
-                    </span>
-                    <span aria-hidden="true">
-                      {modoPrivado === "adquirir"
-                        ? "Solicitar Cartera Privada"
-                        : "Representar mi Propiedad"}
-                    </span>
-                  </span>
-                  <span className="rd-btn__icon !w-8 !h-8">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </a>
-                <Link
-                  href="/contacto"
-                  className="inline-flex items-center justify-center rounded-full border border-white/15 hover:border-champagne px-6 h-12 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/80 hover:text-champagne transition-colors duration-400"
-                >
-                  Enviar Requerimiento
-                </Link>
+                        ? "Nuestra cartera pública refleja únicamente activos publicados desde dirección. Gran parte de las residencias, chacras y lotes de categoría en Río Negro se presentan de forma privada a compradores calificados."
+                        : "Representamos propietarios en Río Negro que prefieren no exponer su inmueble en portales masivos. Realizamos auditoría previa, valuación confidencial y presentación directa a nuestra base privada."}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+
+                <HairlineReveal />
+
+                <div className="pt-1 flex flex-wrap items-center gap-4">
+                  <MagneticPull strength={0.18}>
+                    <a
+                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                        modoPrivado === "adquirir"
+                          ? "Hola Estela (ALTUM SCI), quisiera consultar por propiedades disponibles en cartera privada en la Provincia de Río Negro."
+                          : "Hola Estela (ALTUM SCI), deseo conversar de manera confidencial sobre la representación de venta de mi propiedad en Río Negro.",
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lux-btn !h-12 !pl-6 !pr-2"
+                    >
+                      <span className="rd-roll">
+                        <span>
+                          {modoPrivado === "adquirir"
+                            ? "Solicitar Cartera Privada"
+                            : "Representar mi Propiedad"}
+                        </span>
+                        <span aria-hidden="true">
+                          {modoPrivado === "adquirir"
+                            ? "Solicitar Cartera Privada"
+                            : "Representar mi Propiedad"}
+                        </span>
+                      </span>
+                      <span className="rd-btn__icon !w-8 !h-8">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </a>
+                  </MagneticPull>
+                  <Link
+                    href="/contacto"
+                    className="inline-flex items-center justify-center rounded-full border border-white/15 hover:border-champagne px-6 h-12 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/80 hover:text-champagne transition-colors duration-400"
+                  >
+                    Enviar Requerimiento
+                  </Link>
+                </div>
               </div>
-            </div>
+            </ScrollLateralGlide>
 
             <div className="lg:col-span-6">
               <div className="relative">
@@ -696,31 +701,36 @@ export default function PropiedadesDestacadasHome({
                   aria-hidden="true"
                   className="hidden sm:block absolute -inset-2.5 rounded-3xl border border-dorado/20 pointer-events-none"
                 />
-                <ParallaxImageFrame
-                  className="aspect-[16/11] rounded-2xl border border-dorado/30 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]"
-                  intensity={16}
-                >
-                  <Image
-                    src="/luxury/cipolletti-villa.jpg"
-                    alt="Residencia contemporánea de alta gama en Río Negro"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 620px"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/90 via-[#070A10]/20 to-transparent" />
-                  <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs font-body text-[#F4EFE6]/85">
-                    <span className="inline-flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-champagne" />
-                      Auditoría Colegiada · Mat. 35 RP 2026
-                    </span>
-                    <span className="font-display italic text-champagne text-base">
-                      Valor privado
-                    </span>
-                  </div>
-                </ParallaxImageFrame>
+                <GsapApertureReveal direction="right">
+                  <KineticCard3D maxTilt={3.5} className="rounded-2xl">
+                    <ParallaxImageFrame
+                      className="aspect-[16/11] rounded-2xl border border-dorado/30 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]"
+                      intensity={16}
+                      horizontalShift={16}
+                    >
+                      <Image
+                        src="/luxury/cipolletti-villa.jpg"
+                        alt="Residencia contemporánea de alta gama en Río Negro"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 620px"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/90 via-[#070A10]/20 to-transparent" />
+                      <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs font-body text-[#F4EFE6]/85">
+                        <span className="inline-flex items-center gap-2">
+                          <ShieldCheck className="w-4 h-4 text-champagne" />
+                          Auditoría Colegiada · Mat. 35 RP 2026
+                        </span>
+                        <span className="font-editorial italic text-champagne text-base">
+                          Valor privado
+                        </span>
+                      </div>
+                    </ParallaxImageFrame>
+                  </KineticCard3D>
+                </GsapApertureReveal>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
       </div>
 

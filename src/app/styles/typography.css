@@ -1,8 +1,7 @@
-/* ── Sistema Tipográfico Editorial de Lujo — ALTUM SCI ─────────────────────
-   1. Editorial Display: Playfair Display Variable (weight 400–500, refined serif)
-   2. Italic Accent:     Instrument Serif Italic / Playfair Italic (champagne accent)
-   3. Reading Body:      Plus Jakarta Sans Variable (light/regular, crisp legibility)
-   4. Micro-Labels:      Plus Jakarta Sans (uppercase, wide tracking 0.22em–0.28em)
+/* ── Sistema Tipográfico Alta Costura Editorial — ALTUM SCI ─────────────────
+   1. Haute Couture Display: Cormorant Garamond (300/400 normal e itálica fina)
+   2. Reading Body & UI:     Manrope Variable (geometría humanista limpia)
+   3. Technical Data:        Chivo Mono (coordenadas y matrícula)
 ──────────────────────────────────────────────────────────────────────────── */
 
 :root {
@@ -28,61 +27,58 @@ p {
   text-wrap: pretty;
 }
 
-/* Titulares Editoriales Serif de Alta Gama */
+/* Titulares Alta Costura (Cormorant Garamond fina) */
 .font-display,
 h1,
 h2 {
-  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-variation-settings: normal;
-  letter-spacing: -0.02em;
-  font-weight: 400;
+  letter-spacing: -0.012em;
+  font-weight: 300;
 }
 
 .rd-display,
 .lux-display {
-  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-variation-settings: normal;
   text-transform: none;
-  letter-spacing: -0.022em;
-  font-weight: 400;
-  line-height: 1.04;
+  letter-spacing: -0.014em;
+  font-weight: 300;
+  line-height: 1.02;
 }
 
 /* Cifras y Métricas Editoriales Refinadas */
 .rd-condensed,
 .lux-metric {
-  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-variation-settings: normal;
   text-transform: none;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   font-weight: 400;
   line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* Contraste Editorial Itálico en Champán */
+/* Contraste Itálico Fino (Cormorant Garamond 300 Italic — armonía exacta) */
 .rd-serif,
 .font-editorial,
 h1 em,
 h2 em,
 h3 em,
-blockquote em,
-blockquote span.italic,
-.hero-line.italic {
-  font-family: var(--font-playfair), "Playfair Display Variable", Georgia, serif !important;
+blockquote em {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
   text-transform: none !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: 0.002em !important;
   font-variation-settings: normal !important;
   font-style: italic !important;
-  font-weight: 400 !important;
-  font-size: 1.06em;
+  font-weight: 300 !important;
   line-height: 1.02;
 }
 
-/* Cuerpo de lectura limpio */
+/* Cuerpo de lectura limpio (Manrope Variable) */
 .font-body,
 .rd-body {
-  font-family: "Plus Jakarta Sans Variable", var(--font-plus-jakarta), system-ui, sans-serif;
+  font-family: "Manrope Variable", system-ui, sans-serif;
   font-variation-settings: normal;
   letter-spacing: 0.005em;
 }
@@ -91,7 +87,7 @@ blockquote span.italic,
 .rd-label,
 .eyebrow,
 .lux-eyebrow {
-  font-family: "Plus Jakarta Sans Variable", var(--font-plus-jakarta), system-ui, sans-serif !important;
+  font-family: "Manrope Variable", system-ui, sans-serif !important;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   font-weight: 500;
@@ -145,7 +141,7 @@ button:focus-visible .rd-roll > span + span {
   background: var(--btn-bg);
   height: 3.1rem;
   color: var(--btn-fg);
-  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font-family: "Manrope Variable", system-ui, sans-serif;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -220,45 +216,45 @@ button:focus-visible .rd-roll > span + span {
 }
 
 .type-h1 {
-  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
-  font-size: clamp(2.6rem, 5.2vw, 4.75rem);
-  font-weight: 400;
-  letter-spacing: -0.022em;
-  line-height: 1.04;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.8rem, 5.4vw, 5.1rem);
+  font-weight: 300;
+  letter-spacing: -0.014em;
+  line-height: 1.02;
 }
 
 .type-h2 {
-  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
-  font-size: clamp(2rem, 3.8vw, 3.35rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 300;
+  letter-spacing: -0.012em;
+  line-height: 1.05;
 }
 
 .type-h3 {
-  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
-  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
 }
 
 .type-body {
-  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font-family: "Manrope Variable", system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.72;
 }
 
 .type-small {
-  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font-family: "Manrope Variable", system-ui, sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.65;
 }
 
 .type-accent {
-  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font-family: "Manrope Variable", system-ui, sans-serif;
   font-weight: 500;
   color: var(--champagne);
 }

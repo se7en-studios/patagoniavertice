@@ -353,6 +353,7 @@ input[type="range"] {
     background-color: #070a10;
     color: #f4efe6;
     color-scheme: dark;
+    overflow-x: clip;
   }
   body {
     background-color: #070a10;
@@ -360,15 +361,20 @@ input[type="range"] {
     font-feature-settings: "ss01", "cv05";
     font-size: var(--text-body);
     letter-spacing: 0.005em;
+    overflow-x: clip;
+  }
+  .lux-outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(223, 194, 125, 0.34);
   }
   h1,
   h2,
   h3,
   h4 {
-    font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.018em;
-    line-height: 1.08;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 300;
+    letter-spacing: -0.012em;
+    line-height: 1.04;
   }
   ::selection {
     background: rgba(201, 168, 92, 0.35);

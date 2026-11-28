@@ -5,10 +5,13 @@ import {
   motion,
   useInView,
   useScroll,
+  useSpring,
   useTransform,
   useReducedMotion,
 } from "framer-motion";
 import { LUX_EASE } from "@/lib/animation-config";
+
+const LUX_SPRING = { stiffness: 90, damping: 26, mass: 0.45 };
 
 /**
  * Revelado de línea editorial con máscara vertical cinematográfica.
@@ -71,15 +74,156 @@ export function HairlineReveal({
   );
 }
 
-/** Contenedor fotográfico con revelado de cortina y parallax vertical sutil en GPU. */
+/**
+ * Deslizamiento lateral vinculado al scroll (izquierda ↔ derecha).
+ * Converge limpiamente en x = 0 en la zona de lectura y se suaviza con física spring.
+ */
+export function ScrollLateralGlide({
+  children,
+  direction = "left",
+  distance = 52,
+  className = "",
+}: {
+  children: React.ReactNode;
+  direction?: "left" | "right";
+  distance?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, LUX_SPRING);
+
+  const sign = direction === "left" ? -1 : 1;
+  // Converge a 0 en el sweet spot [0.28, 0.72] para lectura impecable, y desliza sutilmente al entrar y salir
+  const x = useTransform(
+    smoothProgress,
+    [0, 0.3, 0.72, 1],
+    [sign * distance, 0, 0, -sign * Math.round(distance * 0.45)],
+  );
+  const opacity = useTransform(
+    smoothProgress,
+    [0, 0.2, 0.85, 1],
+    [0.35, 1, 1, 0.78],
+  );
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div
+        style={{ x, opacity }}
+        className="will-change-transform w-full h-full"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Banda tipográfica cinética en direcciones opuestas impulsada por el scroll vertical:
+ * - Línea superior se desplaza de IZQUIERDA a DERECHA al scrollear hacia abajo.
+ * - Línea inferior se desplaza de DERECHA a IZQUIERDA al scrollear hacia abajo.
+ */
+export function KineticTypoRibbon({
+  topWords,
+  bottomWords,
+  className = "",
+}: {
+  topWords: string[];
+  bottomWords: string[];
+  className?: string;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 75,
+    damping: 24,
+    mass: 0.5,
+  });
+
+  // Arriba: se mueve hacia la DERECHA; abajo: se mueve hacia la IZQUIERDA
+  const topX = useTransform(smooth, [0, 1], ["-12%", "8%"]);
+  const bottomX = useTransform(smooth, [0, 1], ["6%", "-16%"]);
+
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className={`relative select-none overflow-hidden py-8 sm:py-11 border-y border-dorado/15 bg-[#090D16]/75 ${className}`}
+    >
+      {/* Veladuras laterales para entrada/salida cinematográfica */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-40 bg-gradient-to-r from-[#070A10] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-40 bg-gradient-to-l from-[#070A10] to-transparent z-10" />
+
+      <div className="space-y-2 sm:space-y-2.5">
+        <motion.div
+          style={reduced ? undefined : { x: topX }}
+          className="flex items-center gap-8 sm:gap-12 whitespace-nowrap will-change-transform"
+        >
+          {[...topWords, ...topWords].map((word, idx) => (
+            <span
+              key={`top-${idx}`}
+              className={`text-3xl sm:text-5xl lg:text-[3.6rem] leading-none ${
+                idx % 2 === 0
+                  ? "font-display font-light tracking-[-0.03em] text-[#F4EFE6]/85"
+                  : "font-editorial italic tracking-[0.01em] text-champagne/95"
+              }`}
+            >
+              {word}
+              <span className="ml-8 sm:ml-12 text-dorado/35 font-body text-xs align-middle">
+                ✦
+              </span>
+            </span>
+          ))}
+        </motion.div>
+
+        <motion.div
+          style={reduced ? undefined : { x: bottomX }}
+          className="flex items-center gap-8 sm:gap-12 whitespace-nowrap will-change-transform"
+        >
+          {[...bottomWords, ...bottomWords].map((word, idx) => (
+            <span
+              key={`bot-${idx}`}
+              className={`text-3xl sm:text-5xl lg:text-[3.6rem] leading-none ${
+                idx % 2 === 0
+                  ? "font-display font-light tracking-[-0.03em] lux-outline-text"
+                  : "font-editorial italic text-[#F4EFE6]/32"
+              }`}
+            >
+              {word}
+              <span className="ml-8 sm:ml-12 text-dorado/30 font-body text-xs align-middle">
+                ·
+              </span>
+            </span>
+          ))}
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/** Contenedor fotográfico con revelado de cortina y parallax vertical/lateral sutil en GPU. */
 export function ParallaxImageFrame({
   children,
   className = "",
   intensity = 18,
+  horizontalShift = 0,
 }: {
   children: React.ReactNode;
   className?: string;
   intensity?: number;
+  horizontalShift?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -88,8 +232,10 @@ export function ParallaxImageFrame({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [-intensity, intensity]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1.03, 1.0]);
+  const smooth = useSpring(scrollYProgress, LUX_SPRING);
+  const y = useTransform(smooth, [0, 1], [-intensity, intensity]);
+  const x = useTransform(smooth, [0, 1], [-horizontalShift, horizontalShift]);
+  const scale = useTransform(smooth, [0, 0.5, 1], [1.1, 1.04, 1.01]);
 
   return (
     <motion.div
@@ -108,7 +254,7 @@ export function ParallaxImageFrame({
       className={`relative overflow-hidden ${className}`}
     >
       <motion.div
-        style={reduced ? undefined : { y, scale }}
+        style={reduced ? undefined : { y, x, scale }}
         className="w-full h-full will-change-transform"
       >
         {children}

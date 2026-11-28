@@ -3,16 +3,23 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
+import { KineticTypoRibbon } from "@/components/ui/LuxuryMotion";
 import type { StatManifiesto } from "@/lib/site-config-types";
 import { LUX_EASE } from "@/lib/animation-config";
 
-const TICKER_ITEMS = [
-  "CIPOLLETTI · RESIDENCIAS & BARRIOS PRIVADOS",
-  "SAN CARLOS DE BARILOCHE · CORDILLERA & LAGO",
-  "GENERAL ROCA · CHACRAS & DESARROLLOS",
-  "CATRIEL · NORTE RIONEGRINO",
-  "PROVINCIA DE RÍO NEGRO · MAT. 35 RP 2026",
-  "DISCRECIÓN PATRIMONIAL & AUDITORÍA NOTARIAL",
+const RIBBON_TOP = [
+  "ALTUM SCI",
+  "Cipolletti",
+  "San Carlos de Bariloche",
+  "General Roca",
+  "Catriel",
+];
+
+const RIBBON_BOTTOM = [
+  "Provincia de Río Negro",
+  "Patrimonio Reservado",
+  "Auditoría Dominial",
+  "Firma Colegiada · Mat. 35 RP",
 ];
 
 const MANIFIESTO_WORDS: { text: string; highlight?: boolean }[] = [
@@ -158,20 +165,12 @@ export default function Manifiesto({
 
   return (
     <section className="relative bg-[#070A10] pb-20 lg:pb-28 overflow-hidden">
-      {/* Cinta editorial lenta en champán y obsidiana */}
-      <div className="relative bg-[#0B101B] border-y border-dorado/15 py-4 overflow-hidden select-none mb-20 lg:mb-28">
-        <div className="marquee-track-slow">
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((text, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-8 px-8 font-body text-[11px] uppercase tracking-[0.28em] text-[#F4EFE6]/65 whitespace-nowrap"
-            >
-              <span className="h-1 w-1 rounded-full bg-champagne/80 shrink-0" />
-              <span>{text}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Banda tipográfica cinética en direcciones opuestas al hacer scroll */}
+      <KineticTypoRibbon
+        topWords={RIBBON_TOP}
+        bottomWords={RIBBON_BOTTOM}
+        className="mb-20 lg:mb-28"
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Manifiesto Editorial con iluminación progresiva al scroll */}

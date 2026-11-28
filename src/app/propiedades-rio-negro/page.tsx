@@ -25,21 +25,21 @@ const ciudades = [
     nombre: "Cipolletti",
     descripcion:
       "Enclave residencial de referencia en el Alto Valle rionegrino, con barrios cerrados y arquitectura contemporánea.",
-    link: "/inmobiliaria-cipoletti",
+    link: "/inmobiliaria-cipolletti",
     etiqueta: "Alto Valle",
   },
   {
     nombre: "San Carlos de Bariloche",
     descripcion:
       "Residencias de montaña, vistas panorámicas y refugios exclusivos en la cordillera de Río Negro.",
-    link: "/proyectos?ciudad=San+Carlos+de+Bariloche",
+    link: "/inmobiliaria-bariloche",
     etiqueta: "Cordillera",
   },
   {
     nombre: "General Roca",
     descripcion:
       "Chacras parquizadas, fincas de descanso y loteos residenciales consolidados en el corazón del Valle.",
-    link: "/proyectos?ciudad=General+Roca",
+    link: "/inmobiliaria-general-roca",
     etiqueta: "Alto Valle",
   },
   {
@@ -53,7 +53,7 @@ const ciudades = [
     nombre: "Viedma & Las Grutas",
     descripcion:
       "Propiedades seleccionadas en la capital provincial y el corredor costero atlántico rionegrino.",
-    link: "/proyectos?ciudad=Viedma",
+    link: "/inmobiliaria-viedma-las-grutas",
     etiqueta: "Costa Atlántica",
   },
   {

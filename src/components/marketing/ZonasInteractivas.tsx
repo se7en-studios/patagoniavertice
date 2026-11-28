@@ -4,14 +4,14 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  motion,
+  m,
   useScroll,
   useSpring,
   useTransform,
   useMotionValueEvent,
-  useReducedMotion,
   type MotionValue,
 } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { ArrowUpRight, MapPin, MoveHorizontal } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import type { ZonaConfig } from "@/lib/site-config-types";
@@ -53,7 +53,7 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
       "Auditoría dominial completa previa a cada operación",
     ],
     imagen: "/luxury/cipolletti-villa.jpg",
-    enlace: "/inmobiliaria-cipoletti",
+    enlace: "/inmobiliaria-cipolletti",
     enfoque: "Residencias & Barrios Privados",
   },
   {
@@ -72,7 +72,7 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
       "Asesoría urbanística y notarial integral",
     ],
     imagen: "/luxury/bariloche-estate.jpg",
-    enlace: "/proyectos?ciudad=San+Carlos+de+Bariloche",
+    enlace: "/inmobiliaria-bariloche",
     enfoque: "Cordillera & Segunda Residencia",
   },
   {
@@ -91,7 +91,7 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
       "Mensuras verificadas y títulos perfectos",
     ],
     imagen: "/luxury/roca-chacra.jpg",
-    enlace: "/propiedades-rio-negro",
+    enlace: "/inmobiliaria-general-roca",
     enfoque: "Chacras, Fincas & Loteos",
   },
   {
@@ -138,7 +138,7 @@ function DesktopTerritorioSlide({
             data-cursor="EXPLORAR PLAZA"
             className="col-span-6 relative overflow-hidden bg-[#EAE3D6]"
           >
-            <motion.div
+            <m.div
               style={{ x: imgX }}
               className="absolute -inset-x-10 inset-y-0 will-change-transform"
             >
@@ -150,7 +150,7 @@ function DesktopTerritorioSlide({
                 sizes="(max-width: 1280px) 520px, 640px"
                 className="object-cover"
               />
-            </motion.div>
+            </m.div>
             <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/80 via-[#161513]/20 to-transparent" />
 
             {/* Número monumental + Coordenadas en cápsulas de marfil esmerilado */}
@@ -260,7 +260,7 @@ export default function ZonasInteractivas({
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
 
   const [maxTravel, setMaxTravel] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -323,12 +323,24 @@ export default function ZonasInteractivas({
   };
 
   useEffect(() => {
-    const onSelectZona = (event: Event) => {
-      const zonaId = (event as CustomEvent<{ zonaId?: string }>).detail
-        ?.zonaId;
-      if (!zonaId) return;
-      const idx = zonasFiltradas.findIndex((z) => z.id === zonaId);
+    const matchZona = (raw: string) => {
+      const norm = raw
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      return zonasFiltradas.findIndex((z) => {
+        const hay = `${z.id} ${z.corto} ${z.nombre}`
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+        return z.id === norm || hay.includes(norm);
+      });
+    };
+
+    const goToIdx = (idx: number) => {
       if (idx === -1) return;
+      setActiveIndex(idx);
       if (window.innerWidth >= 1024) {
         scrollToZona(idx);
       } else {
@@ -337,9 +349,31 @@ export default function ZonasInteractivas({
           ?.scrollIntoView({ behavior: "smooth" });
       }
     };
+
+    const onSelectZona = (event: Event) => {
+      const zonaId = (event as CustomEvent<{ zonaId?: string }>).detail
+        ?.zonaId;
+      if (!zonaId) return;
+      goToIdx(matchZona(zonaId));
+    };
+
     window.addEventListener("altum:select-zona", onSelectZona);
+
+    const urlZona = new URLSearchParams(window.location.search).get("zona");
+    if (urlZona) {
+      const idx = matchZona(urlZona);
+      if (idx !== -1) {
+        const t = window.setTimeout(() => goToIdx(idx), 450);
+        return () => {
+          window.clearTimeout(t);
+          window.removeEventListener("altum:select-zona", onSelectZona);
+        };
+      }
+    }
+
     return () => window.removeEventListener("altum:select-zona", onSelectZona);
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zonasFiltradas.length]);
 
   return (
     <section className="relative bg-[#EFEAE0] text-[#161513]">
@@ -422,7 +456,7 @@ export default function ZonasInteractivas({
 
             {/* Riel de progreso bronce vinculado al scroll */}
             <div className="relative h-[1.5px] w-full bg-[#161513]/[0.1] overflow-hidden rounded-full">
-              <motion.div
+              <m.div
                 className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#9A783C] via-[#C9A85C] to-[#9A783C] origin-left will-change-transform"
                 style={{ scaleX: reduced ? 1 : smoothProgress }}
               />
@@ -431,7 +465,7 @@ export default function ZonasInteractivas({
 
           {/* Carril Horizontal Deslizante */}
           <div className="relative z-10 flex-1 flex items-center my-4">
-            <motion.div
+            <m.div
               ref={railRef}
               style={reduced ? undefined : { x: railX }}
               className="flex items-stretch gap-8 pl-[max(3rem,calc((100vw-80rem)/2+3rem))] pr-[max(4rem,calc((100vw-80rem)/2+4rem))] will-change-transform"
@@ -445,7 +479,7 @@ export default function ZonasInteractivas({
                   progress={smoothProgress}
                 />
               ))}
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </div>

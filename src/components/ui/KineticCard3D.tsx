@@ -8,15 +8,15 @@ import {
   type ReactNode,
 } from "react";
 import {
-  motion,
+  m,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
 } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { cn } from "@/lib/utils";
 
 const TILT_SPRING = { stiffness: 185, damping: 24, mass: 0.55 };
@@ -59,7 +59,7 @@ export function KineticCard3D({
   maxTilt = 4.5,
 }: KineticCard3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useSafeReducedMotion();
   const isCoarsePointer = useIsCoarsePointer();
   const interactive = !reducedMotion && !isCoarsePointer;
 
@@ -108,7 +108,7 @@ export function KineticCard3D({
   }
 
   return (
-    <motion.div
+    <m.div
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -123,7 +123,7 @@ export function KineticCard3D({
       {children}
 
       {/* Champagne specular surface sheen */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{
           background: specularSheen,
@@ -133,7 +133,7 @@ export function KineticCard3D({
       />
 
       {/* Hairline architectural border glow */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{
           background: borderGlow,
@@ -146,7 +146,7 @@ export function KineticCard3D({
         }}
         className="pointer-events-none absolute inset-0 z-20 rounded-[inherit]"
       />
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -165,7 +165,7 @@ export function MagneticPull({
   strength = 0.22,
 }: MagneticPullProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useSafeReducedMotion();
   const isCoarsePointer = useIsCoarsePointer();
   const interactive = !reducedMotion && !isCoarsePointer;
 
@@ -200,7 +200,7 @@ export function MagneticPull({
   }
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -208,7 +208,7 @@ export function MagneticPull({
       className={cn("inline-block will-change-transform", className)}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -227,7 +227,7 @@ export function VelocitySkew({
   className,
   maxSkew = 2.2,
 }: VelocitySkewProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useSafeReducedMotion();
   const clampedMax = Math.min(Math.abs(maxSkew), 2.2);
 
   const { scrollY } = useScroll();
@@ -252,12 +252,12 @@ export function VelocitySkew({
   }
 
   return (
-    <motion.div
+    <m.div
       style={{ skewY, skewX }}
       className={cn("will-change-transform", className)}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

@@ -8,6 +8,7 @@ import { WHATSAPP_NUMBER } from "@/lib/constants";
 import FavoriteButton from "@/components/catalogo/FavoriteButton";
 import ShareButton from "@/components/catalogo/ShareButton";
 import PrintButton from "@/components/catalogo/PrintButton";
+import GaleriaLightbox from "@/components/catalogo/GaleriaLightbox";
 import WhatsAppLink from "@/components/catalogo/WhatsAppLink";
 import PropiedadesSimilares, {
   type SimilarItem,
@@ -181,6 +182,26 @@ export default async function PropiedadDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
+      {/* Encabezado ejecutivo visible solo al imprimir / guardar PDF */}
+      <header className="print-only border-b border-[#161513]/20 px-6 py-4 mb-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="font-display text-xl tracking-[0.12em] uppercase text-[#161513]">
+              ALTUM SCI
+            </p>
+            <p className="font-body text-[10px] uppercase tracking-[0.2em] text-[#5E584F]">
+              Servicios &amp; Consultoría Inmobiliaria · Provincia de Río Negro
+            </p>
+          </div>
+          <div className="text-right font-body text-[10px] text-[#4E4A43]">
+            <p className="font-semibold text-[#161513]">
+              Dossier Privado · Valor confidencial
+            </p>
+            <p>Estela Mari Rojas · Mat. 35 RP 2026</p>
+          </div>
+        </div>
+      </header>
+
       {/* ── Hero Fotográfico Cinematográfico ── */}
       <section className="print-hero relative h-[68vh] md:h-[78vh] bg-[#161513] overflow-hidden">
         <Image
@@ -335,29 +356,11 @@ export default async function PropiedadDetailPage({
                   </div>
                 )}
 
-              {galeria.length > 0 && (
-                <div className="space-y-6 pt-8 border-t border-[#161513]/10">
-                  <h3 className="font-display text-[#161513] text-2xl lg:text-3xl">
-                    Galería Fotográfica
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {galeria.map((img, i) => (
-                      <div
-                        key={i}
-                        className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#161513]/10 bg-[#E6DFD3]"
-                      >
-                        <Image
-                          src={img}
-                          alt={`${propiedad.titulo} — vista ${i + 2}`}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="object-cover hover:scale-105 transition-transform duration-1000 ease-out"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <GaleriaLightbox
+                titulo={propiedad.titulo}
+                imagenes={imagenes}
+                galeria={galeria}
+              />
             </div>
 
             {/* Derecha: Tarjeta Privada Sticky (sin precios públicos) */}

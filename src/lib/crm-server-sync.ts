@@ -207,7 +207,7 @@ export async function registrarWebLeadEnCRM(
     (input.detalle?.localidad as string) ||
     (input.detalle?.zona as string) ||
     (input.detalle?.ciudad as string) ||
-    "Mari Menuco / Alto Valle";
+    "Alto Valle de Río Negro";
 
   const propiedadInteres =
     (input.detalle?.propiedad as string) ||

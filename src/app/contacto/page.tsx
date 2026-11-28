@@ -43,14 +43,16 @@ export default function ContactoPage() {
     <div className="flex flex-col lg:flex-row min-h-screen bg-[#F7F4EE] text-[#161513]">
       {/* ── Panel Izquierdo Editorial Claro ── */}
       <div className="relative lg:w-1/2 lg:sticky lg:top-0 lg:h-screen overflow-hidden border-b lg:border-b-0 lg:border-r border-[#161513]/[0.09] bg-[#EFEAE0]">
-        <Image
-          src="/luxury/private-salon.jpg"
-          alt="ALTUM SCI — Private Office Provincia de Río Negro"
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover opacity-35"
-        />
+        <div className="absolute inset-0">
+          <Image
+            src="/luxury/private-salon.jpg"
+            alt="ALTUM SCI — Private Office Provincia de Río Negro"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover opacity-35"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#F7F4EE] via-[#F7F4EE]/80 to-[#F7F4EE]/65" />
         <PatagoniaTopographyCanvas variant="light" className="opacity-65" />
         <div className="grain-overlay absolute inset-0 opacity-[0.025]" />

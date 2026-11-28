@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, MotionConfig } from "framer-motion";
+import { m, AnimatePresence, MotionConfig } from "framer-motion";
 import {
   Home,
   Building2,
@@ -193,7 +193,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                   <ShieldCheck className="w-4 h-4 text-[#9A783C]" />
                 </div>
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <m.div
                     key={localidad}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -225,7 +225,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                         {perfilZona.modalidad}
                       </span>
                     </div>
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
 
@@ -280,7 +280,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
 
                 <AnimatePresence mode="wait">
                   {enviadoOk ? (
-                    <motion.div
+                    <m.div
                       key="ok"
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -310,9 +310,9 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                       >
                         Nueva consulta
                       </button>
-                    </motion.div>
+                    </m.div>
                   ) : step === 1 ? (
-                    <motion.div
+                    <m.div
                       key="step1"
                       initial={{ opacity: 0, x: -12 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -453,9 +453,9 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                           <ArrowRight className="w-4 h-4 text-[#DFC27D]" />
                         </button>
                       </div>
-                    </motion.div>
+                    </m.div>
                   ) : (
-                    <motion.div
+                    <m.div
                       key="step2"
                       initial={{ opacity: 0, x: 12 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -542,7 +542,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                             : "Solicitar Tasación Confidencial"}
                         </button>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>

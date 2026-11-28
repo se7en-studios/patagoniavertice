@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ReactNode } from "react";
 
 interface AnimateInProps {
@@ -19,7 +19,7 @@ export function AnimateIn({
   className,
 }: AnimateInProps) {
   return (
-    <motion.div
+    <m.div
       initial={{
         opacity: 0,
         y: direction === "up" ? 30 : 0,
@@ -31,6 +31,6 @@ export function AnimateIn({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

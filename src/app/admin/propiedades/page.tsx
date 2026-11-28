@@ -121,13 +121,13 @@ function AdminPropiedadesContent() {
       precio: p.precio ? String(p.precio) : "",
       moneda: p.moneda || "USD",
       superficie_m2: p.superficie_m2 ? String(p.superficie_m2) : "",
-      ciudad: p.ciudad || "Neuquén",
+      ciudad: p.ciudad || "Cipolletti",
       barrio: p.barrio || "",
       ubicacion: p.ubicacion || "",
       imagenes:
         p.imagenes && p.imagenes.length > 0
           ? p.imagenes
-          : ["/mari-menuco/bahia-playas-1.jpg"],
+          : ["/luxury/cipolletti-villa.jpg"],
       destacado: Boolean(p.destacado),
       publicado: p.publicado !== false,
     });
@@ -381,7 +381,7 @@ function AdminPropiedadesContent() {
             const img =
               p.imagenes && p.imagenes.length > 0
                 ? p.imagenes[0]
-                : "/mari-menuco/bahia-playas-1.jpg";
+                : "/luxury/cipolletti-villa.jpg";
 
             return (
               <article

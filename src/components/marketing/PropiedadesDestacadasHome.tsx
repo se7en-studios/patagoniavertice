@@ -4,7 +4,8 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { coverImage } from "@/lib/property-images";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { m, AnimatePresence} from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { ArrowUpRight, MapPin, Maximize2, ShieldCheck, X } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { guardarLeadAltum } from "@/app/actions/leads-altum";
@@ -80,7 +81,7 @@ export default function PropiedadesDestacadasHome({
   const [compararIds, setCompararIds] = useState<string[]>([]);
   const [modalComparador, setModalComparador] = useState(false);
 
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
 
   // Estrictamente las propiedades publicadas desde el panel admin (sin fallback demo)
   const listaBase = useMemo(() => {
@@ -260,7 +261,7 @@ export default function PropiedadesDestacadasHome({
         {/* Cabecera Editorial de Lujo */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 pb-8 border-b border-[#161513]/[0.1]">
           <div>
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -271,7 +272,7 @@ export default function PropiedadesDestacadasHome({
               <span className="lux-eyebrow text-[10px] text-[#9A783C]">
                 Cartera Seleccionada · Provincia de Río Negro
               </span>
-            </motion.div>
+            </m.div>
 
             <h2
               className="lux-display text-[#161513]"
@@ -337,7 +338,7 @@ export default function PropiedadesDestacadasHome({
                     >
                       <span>{tab.label}</span>
                       {isTabActive && (
-                        <motion.span
+                        <m.span
                           layoutId="prop-tab-hairline"
                           className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] bg-[#9A783C]"
                           transition={{
@@ -360,7 +361,7 @@ export default function PropiedadesDestacadasHome({
             </div>
 
             {listaFiltrada.length > 0 ? (
-              <motion.div
+              <m.div
                 layout
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               >
@@ -378,7 +379,7 @@ export default function PropiedadesDestacadasHome({
                       coverImage(p.imagenes);
 
                     return (
-                      <motion.article
+                      <m.article
                         layout
                         key={p.id}
                         initial={
@@ -552,11 +553,11 @@ export default function PropiedadesDestacadasHome({
                             </Link>
                           </div>
                         </div>
-                      </motion.article>
+                      </m.article>
                     );
                   })}
                 </AnimatePresence>
-              </motion.div>
+              </m.div>
             ) : (
               <div className="lux-light-surface rounded-3xl p-12 text-center space-y-4">
                 <p className="font-display text-2xl text-[#161513]">
@@ -595,31 +596,31 @@ export default function PropiedadesDestacadasHome({
                       { id: "adquirir", label: "Busco adquirir" },
                       { id: "vender", label: "Deseo vender" },
                     ] as const
-                  ).map((m) => (
+                  ).map((modo) => (
                     <button
-                      key={m.id}
+                      key={modo.id}
                       type="button"
-                      onClick={() => setModoPrivado(m.id)}
+                      onClick={() => setModoPrivado(modo.id)}
                       className={`relative px-5 py-2 rounded-full font-body text-[10px] uppercase tracking-[0.2em] transition-colors duration-400 ${
-                        modoPrivado === m.id
+                        modoPrivado === modo.id
                           ? "text-[#F7F4EE] font-medium"
                           : "text-[#4E4A43] hover:text-[#161513]"
                       }`}
                     >
-                      {modoPrivado === m.id && (
-                        <motion.span
+                      {modoPrivado === modo.id && (
+                        <m.span
                           layoutId="cartera-modo-pill"
                           className="absolute inset-0 rounded-full bg-[#161513]"
                           transition={{ duration: 0.5, ease: LUX_EASE }}
                         />
                       )}
-                      <span className="relative z-10">{m.label}</span>
+                      <span className="relative z-10">{modo.label}</span>
                     </button>
                   ))}
                 </div>
 
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <m.div
                     key={modoPrivado}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -650,7 +651,7 @@ export default function PropiedadesDestacadasHome({
                         ? "Nuestra cartera pública refleja únicamente activos publicados desde dirección. Gran parte de las residencias, chacras y lotes de categoría en Río Negro se presentan de forma privada a compradores calificados."
                         : "Representamos propietarios en Río Negro que prefieren no exponer su inmueble en portales masivos. Realizamos auditoría previa, valuación confidencial y presentación directa a nuestra base privada."}
                     </p>
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
 
                 <HairlineReveal variant="light" />
@@ -737,7 +738,7 @@ export default function PropiedadesDestacadasHome({
       {/* Barra Flotante de Comparación */}
       <AnimatePresence>
         {compararIds.length > 0 && (
-          <motion.div
+          <m.div
             initial={{ y: 80, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 80, opacity: 0 }}
@@ -784,14 +785,14 @@ export default function PropiedadesDestacadasHome({
                 Comparar →
               </button>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Modal de Vista Privada (Quick-View + Agendar Visita + Dossier PDF sin precios) */}
       <AnimatePresence>
         {quickViewProp && (
-          <motion.div
+          <m.div
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/55 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -799,7 +800,7 @@ export default function PropiedadesDestacadasHome({
             transition={{ duration: 0.35 }}
             onClick={() => setQuickViewProp(null)}
           >
-            <motion.div
+            <m.div
               className="w-full max-w-4xl rounded-3xl bg-[#FCFBF8] border border-[#161513]/[0.12] overflow-hidden shadow-[0_40px_100px_-20px_rgba(22,21,19,0.35)] text-[#161513] my-auto max-h-[92vh] overflow-y-auto"
               initial={{ scale: 0.96, opacity: 0, y: 18 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -1017,22 +1018,22 @@ export default function PropiedadesDestacadasHome({
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Modal Comparador (sin columnas de precio) */}
       <AnimatePresence>
         {modalComparador && propiedadesComparadas.length > 0 && (
-          <motion.div
+          <m.div
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/55 backdrop-blur-md p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setModalComparador(false)}
           >
-            <motion.div
+            <m.div
               className="w-full max-w-4xl rounded-3xl bg-[#FCFBF8] border border-[#161513]/[0.12] p-6 sm:p-8 shadow-2xl text-[#161513] max-h-[88vh] overflow-auto"
               initial={{ scale: 0.96, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -1129,8 +1130,8 @@ export default function PropiedadesDestacadasHome({
                   </tbody>
                 </table>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

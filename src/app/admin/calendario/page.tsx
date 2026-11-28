@@ -122,7 +122,7 @@ function CalendarioCRMContent() {
     fecha: hoyISO,
     hora_inicio: "11:00",
     hora_fin: "12:00",
-    ubicacion: "Bahía de las Playas, Mari Menuco",
+    ubicacion: "Oficina Cipolletti, Río Negro",
     cliente_nombre: "",
     cliente_telefono: "",
     propiedad_titulo: "",
@@ -138,7 +138,7 @@ function CalendarioCRMContent() {
       fecha,
       hora_inicio: "11:00",
       hora_fin: "12:00",
-      ubicacion: "Bahía de las Playas, Mari Menuco",
+      ubicacion: "Oficina Cipolletti, Río Negro",
       cliente_nombre: "",
       cliente_telefono: "",
       propiedad_titulo: "",
@@ -274,7 +274,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
             Calendario de Visitas &amp; Tasaciones
           </h1>
           <p className="text-sm text-crema/45 mt-1">
-            Organizá recorridas en Mari Menuco, visitas en Cipolletti, firmas en
+            Organizá recorridas en Bariloche, visitas en Cipolletti, firmas en
             escribanía y entregas de tasaciones.
           </p>
         </div>
@@ -652,7 +652,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   required
                   value={form.titulo}
                   onChange={(e) => setForm({ ...form, titulo: e.target.value })}
-                  placeholder="Ej: Visita Lote 14 Bahía de las Playas con cliente"
+                  placeholder="Ej: Visita residencia en Cipolletti con cliente"
                   className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                 />
               </div>
@@ -752,7 +752,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   onChange={(e) =>
                     setForm({ ...form, ubicacion: e.target.value })
                   }
-                  placeholder="Ej: Guardia Bahía de las Playas, Mari Menuco / Escribanía Cipolletti"
+                  placeholder="Ej: Barrio privado en General Roca / Escribanía Cipolletti"
                   className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                 />
               </div>

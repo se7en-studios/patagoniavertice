@@ -112,6 +112,7 @@ const organizationSchema = {
     { "@type": "City", name: "General Roca" },
     { "@type": "City", name: "Catriel" },
     { "@type": "City", name: "Viedma" },
+    { "@type": "City", name: "Las Grutas" },
   ],
   founder: {
     "@type": "Person",

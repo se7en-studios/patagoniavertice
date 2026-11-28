@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { m, Variants } from "framer-motion";
 
 type Props = {
   children: React.ReactNode;
@@ -47,7 +47,7 @@ const viewport = { once: true, margin: "-60px" } as const;
 
 export function FadeUp({ children, className, delay = 0 }: Props) {
   return (
-    <motion.div
+    <m.div
       className={className}
       variants={fadeUpVariants}
       initial="hidden"
@@ -56,13 +56,13 @@ export function FadeUp({ children, className, delay = 0 }: Props) {
       custom={delay}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function FadeIn({ children, className, delay = 0 }: Props) {
   return (
-    <motion.div
+    <m.div
       className={className}
       variants={fadeInVariants}
       initial="hidden"
@@ -71,13 +71,13 @@ export function FadeIn({ children, className, delay = 0 }: Props) {
       custom={delay}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function SlideInLeft({ children, className, delay = 0 }: Props) {
   return (
-    <motion.div
+    <m.div
       className={className}
       variants={slideLeftVariants}
       initial="hidden"
@@ -86,13 +86,13 @@ export function SlideInLeft({ children, className, delay = 0 }: Props) {
       custom={delay}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function SlideInRight({ children, className, delay = 0 }: Props) {
   return (
-    <motion.div
+    <m.div
       className={className}
       variants={slideRightVariants}
       initial="hidden"
@@ -101,6 +101,6 @@ export function SlideInRight({ children, className, delay = 0 }: Props) {
       custom={delay}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

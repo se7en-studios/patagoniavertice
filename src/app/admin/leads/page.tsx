@@ -146,7 +146,7 @@ export default function AdminLeadsPage() {
       email: l.email || "",
       tipo: esTasacion ? "vendedor" : "comprador",
       estado: "activo",
-      zona_interes: "Mari Menuco",
+      zona_interes: "Cipolletti",
       propiedad_interes: l.mensaje || "Consulta desde la web",
       origen: l.origen || "Formulario Web",
       prioridad: "alta",

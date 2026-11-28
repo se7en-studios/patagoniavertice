@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, MotionConfig } from "framer-motion";
+import { m, MotionConfig } from "framer-motion";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { guardarLeadAltum } from "@/app/actions/leads-altum";
 import { track } from "@/lib/analytics";
@@ -60,7 +60,7 @@ export default function GuiaInversion() {
     <MotionConfig reducedMotion="user">
       <section className="py-20 lg:py-24 bg-[#EFEAE0] text-[#161513] relative overflow-hidden border-t border-[#161513]/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-          <motion.div
+          <m.div
             className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center p-8 lg:p-14 rounded-3xl lux-surface"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -101,7 +101,7 @@ export default function GuiaInversion() {
 
             <div className="lg:col-span-5 p-6 lg:p-8 rounded-3xl bg-[#F7F4EE] border border-[#161513]/10">
               {solicitado ? (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-8 space-y-4"
@@ -116,7 +116,7 @@ export default function GuiaInversion() {
                     Te redirigimos a WhatsApp para enviarte el dossier
                     confidencial de forma directa.
                   </p>
-                </motion.div>
+                </m.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
@@ -198,7 +198,7 @@ export default function GuiaInversion() {
                 </form>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </MotionConfig>

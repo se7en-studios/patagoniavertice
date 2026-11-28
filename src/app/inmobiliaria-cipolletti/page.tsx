@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMeta({
   title: "Inmobiliaria en Cipolletti | Propiedades Exclusivas en Río Negro",
   description:
     "Residencias en barrios cerrados, lotes seleccionados y tasaciones oficiales en Cipolletti, Provincia de Río Negro. Dirección directa de Estela Mari Rojas (Mat. 35 RP 2026).",
-  path: "/inmobiliaria-cipoletti",
+  path: "/inmobiliaria-cipolletti",
   keywords: [
     "inmobiliaria Cipolletti",
     "propiedades en Cipolletti",
@@ -63,7 +63,7 @@ export default function InmobiliariaCipollettiPage() {
     <main className="bg-[#F7F4EE] text-[#161513] min-h-screen">
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Inmobiliaria Cipolletti", path: "/inmobiliaria-cipoletti" },
+          { name: "Inmobiliaria Cipolletti", path: "/inmobiliaria-cipolletti" },
         ])}
       />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface CTAButtonProps {
   href: string;
@@ -29,7 +29,7 @@ export function CTAButton({
       : "border border-gold-500/60 text-gold-500 hover:bg-gold-500/10 hover:border-gold-500";
 
   return (
-    <motion.a
+    <m.a
       href={href}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.98 }}
@@ -38,6 +38,6 @@ export function CTAButton({
       className={`${base} ${styles} ${className}`}
     >
       {children}
-    </motion.a>
+    </m.a>
   );
 }

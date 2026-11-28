@@ -1,7 +1,7 @@
 // Los archivos de /public no llevan hash en el nombre: 30 días, sin `immutable`.
 const STATIC_CACHE = "public, max-age=2592000";
 
-const staticAssetHeaders = ["/videos/:path*", "/mari-menuco/:path*", "/hero-poster.jpg", "/bg-hero-opt.mp4", "/bg-hero.webm"].map(
+const staticAssetHeaders = ["/videos/:path*", "/luxury/:path*"].map(
   (source) => ({
     source,
     headers: [{ key: "Cache-Control", value: STATIC_CACHE }],
@@ -23,6 +23,15 @@ const nextConfig = {
         hostname: "*.supabase.co",
       },
     ],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/inmobiliaria-cipoletti",
+        destination: "/inmobiliaria-cipolletti",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

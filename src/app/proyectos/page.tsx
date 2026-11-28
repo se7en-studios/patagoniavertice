@@ -4,6 +4,8 @@ import CatalogoInteractivo, {
   ItemPropiedad,
 } from "@/components/marketing/CatalogoInteractivo";
 import GuiaInversion from "@/components/marketing/GuiaInversion";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, siteUrl } from "@/lib/seo";
 
 export const metadata = {
   title: "Cartera de Propiedades en Río Negro | ALTUM SCI",
@@ -22,8 +24,23 @@ export default async function ProyectosPage() {
     /* Firestore no disponible */
   }
 
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Cartera de Propiedades en Río Negro — ALTUM SCI",
+    numberOfItems: propiedades.length,
+    itemListElement: propiedades.slice(0, 24).map((p, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${siteUrl}/proyectos/${p.id}`,
+      name: p.titulo,
+    })),
+  };
+
   return (
     <main className="bg-[#F7F4EE] text-[#161513] min-h-screen">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Propiedades", path: "/proyectos" }])} />
+      {propiedades.length > 0 && <JsonLd data={itemListSchema} />}
       {/* ── Hero Editorial Claro ─────────────────── */}
       <section className="relative pt-36 pb-20 bg-[#F7F4EE] text-[#161513] border-b border-[#161513]/[0.09] overflow-hidden">
         <div

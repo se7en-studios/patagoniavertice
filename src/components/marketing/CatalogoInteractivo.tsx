@@ -4,7 +4,7 @@ import { coverImage } from "@/lib/property-images";
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight, MapPin, Maximize2, Search, ShieldCheck } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
@@ -79,12 +79,28 @@ function num(v: string | null): number | null {
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
 
+function resolverCiudad(raw: string): string {
+  const clean = raw.trim();
+  if (!clean) return "";
+  if ((CIUDADES_RIO_NEGRO as readonly string[]).includes(clean)) return clean;
+  const norm = clean
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+  return (
+    CIUDADES_RIO_NEGRO.find((c) => {
+      const cn = c
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      return cn.includes(norm) || norm.includes(cn);
+    }) ?? ""
+  );
+}
+
 function leerFiltros(sp: URLSearchParams): Filtros {
   const tipo = sp.get("tipo") ?? "";
-  const rawCiudad = sp.get("ciudad") ?? "";
-  const ciudad = (CIUDADES_RIO_NEGRO as readonly string[]).includes(rawCiudad)
-    ? rawCiudad
-    : "";
+  const ciudad = resolverCiudad(sp.get("ciudad") ?? sp.get("zona") ?? "");
   const orden = sp.get("orden") ?? "";
   return {
     q: sp.get("q") ?? "",
@@ -464,7 +480,7 @@ export default function CatalogoInteractivo({
 
       {/* ── Grid de Propiedades ───────────────────────────────────────────── */}
       {propiedadesFiltradas.length > 0 ? (
-        <motion.ul
+        <m.ul
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
@@ -477,7 +493,7 @@ export default function CatalogoInteractivo({
                 !enComparador && comparar.length >= MAX_COMPARE;
 
               return (
-                <motion.li
+                <m.li
                   key={p.id}
                   layout
                   initial={{ opacity: 0, y: 20 }}
@@ -614,11 +630,11 @@ export default function CatalogoInteractivo({
                       </div>
                     </div>
                   </article>
-                </motion.li>
+                </m.li>
               );
             })}
           </AnimatePresence>
-        </motion.ul>
+        </m.ul>
       ) : (
         <div className="lux-surface rounded-3xl p-12 lg:p-16 text-center space-y-5">
           <p className="font-display text-2xl sm:text-3xl text-[#161513]">

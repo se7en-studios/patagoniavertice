@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { track } from "@/lib/analytics";
 import { LUX_EASE } from "@/lib/animation-config";
@@ -30,7 +30,7 @@ export default function MobileCtaBar() {
   }, [isHome]);
 
   return (
-    <motion.nav
+    <m.nav
       aria-label="Contacto rápido"
       aria-hidden={!visible}
       initial={false}
@@ -82,6 +82,6 @@ export default function MobileCtaBar() {
         <span>Tasar</span>
         <span aria-hidden="true">↗</span>
       </Link>
-    </motion.nav>
+    </m.nav>
   );
 }

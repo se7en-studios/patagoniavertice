@@ -42,13 +42,13 @@ export async function POST(request: Request) {
       precio: num(body.precio),
       moneda: body.moneda || "USD",
       superficie_m2: num(body.superficie_m2),
-      ubicacion: body.ubicacion || body.ciudad || "Neuquén",
+      ubicacion: body.ubicacion || body.ciudad || "Cipolletti",
       barrio: body.barrio || null,
-      ciudad: body.ciudad || "Neuquén",
+      ciudad: body.ciudad || "Cipolletti",
       imagenes:
         Array.isArray(body.imagenes) && body.imagenes.length > 0
           ? body.imagenes
-          : ["/mari-menuco/bahia-playas-1.jpg"],
+          : ["/luxury/cipolletti-villa.jpg"],
       destacado: Boolean(body.destacado),
       publicado: body.publicado !== false,
       created_at: now,

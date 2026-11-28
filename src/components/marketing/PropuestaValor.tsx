@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import {
   SplitLineReveal,
@@ -225,7 +225,7 @@ export default function PropuestaValor({
                     className="group relative w-full text-left py-5 sm:py-6 flex items-start justify-between gap-4 transition-colors duration-400"
                   >
                     {isActive && (
-                      <motion.span
+                      <m.span
                         layoutId="propuesta-hairline"
                         className="absolute left-0 top-3 bottom-3 w-[2px] bg-[#9A783C]"
                         transition={{ duration: 0.5, ease: LUX_EASE }}
@@ -275,7 +275,7 @@ export default function PropuestaValor({
                   className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#E5DEC9] border border-[#161513]/[0.1] shadow-[0_28px_70px_-28px_rgba(22,21,19,0.22)]"
                 >
                   <AnimatePresence mode="wait">
-                    <motion.div
+                    <m.div
                       key={current.id}
                       initial={{ opacity: 0, scale: 1.05 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -290,7 +290,7 @@ export default function PropuestaValor({
                         sizes="(max-width: 1024px) 100vw, 720px"
                         className="object-cover"
                       />
-                    </motion.div>
+                    </m.div>
                   </AnimatePresence>
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#161513]/75 via-[#161513]/25 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between">
@@ -306,7 +306,7 @@ export default function PropuestaValor({
             </GsapApertureReveal>
 
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={current.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -341,7 +341,7 @@ export default function PropuestaValor({
                     </span>
                   </a>
                 </MagneticPull>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>

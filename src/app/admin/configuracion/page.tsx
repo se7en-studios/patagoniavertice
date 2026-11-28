@@ -12,7 +12,6 @@ import {
   Save,
   Sparkles,
   LayoutTemplate,
-  Waves,
   MapPin,
   HelpCircle,
   ExternalLink,
@@ -26,7 +25,7 @@ import {
   DEFAULT_SITE_CONFIG,
 } from "@/lib/site-config-types";
 
-type TabConfig = "portada" | "lago" | "perfil" | "servicios" | "faq";
+type TabConfig = "portada" | "perfil" | "servicios" | "faq";
 
 export default function AdminConfiguracionPage() {
   const [config, setConfig] = useState<SiteConfig | null>(null);
@@ -152,8 +151,8 @@ export default function AdminConfiguracionPage() {
     if (!config) return;
     const nuevaZona: ZonaConfig = {
       id: `zona-${Date.now()}`,
-      nombre: "Nueva Zona Patagónica",
-      provincia: "Neuquén",
+      nombre: "Nueva Zona Rionegrina",
+      provincia: "Río Negro",
       descripcion: "Descripción estratégica de la zona de operación.",
       destacado: "Alta proyección",
       tipoInversion: "Lotes y Residencial",
@@ -214,12 +213,6 @@ export default function AdminConfiguracionPage() {
       label: "Portada & Manifiesto",
       sub: "Hero principal y métricas",
       icon: LayoutTemplate,
-    },
-    {
-      id: "lago",
-      label: "Mari Menuco",
-      sub: "Banda Lago y destacados",
-      icon: Waves,
     },
     {
       id: "perfil",
@@ -611,167 +604,6 @@ export default function AdminConfiguracionPage() {
               </div>
             </section>
           </div>
-        )}
-
-        {/* ══════════════════════════════════════════════════════════════════
-            TAB 2: MARI MENUCO (BANDA LAGO)
-        ══════════════════════════════════════════════════════════════════ */}
-        {tab === "lago" && (
-          <section className="rounded-3xl border border-white/[0.07] bg-[#0A1020] p-6 lg:p-8 space-y-6">
-            <div className="flex items-center gap-3 border-b border-white/[0.08] pb-4">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-dorado/15 text-dorado">
-                <Waves className="h-5 w-5" />
-              </span>
-              <div>
-                <h2 className="font-display text-xl text-crema font-medium">
-                  Sección Destacada · Lago Mari Menuco
-                </h2>
-                <p className="text-xs text-crema/40">
-                  Personalizá la sección inmersiva del perilago, precios de referencia y llamada a la acción.
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
-                  Etiqueta Superior
-                </label>
-                <input
-                  type="text"
-                  value={config.bandaLago.etiqueta}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      bandaLago: {
-                        ...config.bandaLago,
-                        etiqueta: e.target.value,
-                      },
-                    })
-                  }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
-                  Título Principal
-                </label>
-                <input
-                  type="text"
-                  value={config.bandaLago.titulo}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      bandaLago: {
-                        ...config.bandaLago,
-                        titulo: e.target.value,
-                      },
-                    })
-                  }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
-                  Destacado en Cursiva
-                </label>
-                <input
-                  type="text"
-                  value={config.bandaLago.tituloCursiva}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      bandaLago: {
-                        ...config.bandaLago,
-                        tituloCursiva: e.target.value,
-                      },
-                    })
-                  }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
-                Descripción Comercial de Mari Menuco
-              </label>
-              <textarea
-                rows={3}
-                value={config.bandaLago.descripcion}
-                onChange={(e) =>
-                  setConfig({
-                    ...config,
-                    bandaLago: {
-                      ...config.bandaLago,
-                      descripcion: e.target.value,
-                    },
-                  })
-                }
-                className="w-full rounded-xl border border-white/[0.08] bg-[#060913] p-3 text-xs leading-relaxed text-crema focus:border-dorado/60 focus:outline-none"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
-                  Precio / Referencia Visible
-                </label>
-                <input
-                  type="text"
-                  value={config.bandaLago.precioDesde}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      bandaLago: {
-                        ...config.bandaLago,
-                        precioDesde: e.target.value,
-                      },
-                    })
-                  }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
-                  Superficie de Referencia
-                </label>
-                <input
-                  type="text"
-                  value={config.bandaLago.superficieRef}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      bandaLago: {
-                        ...config.bandaLago,
-                        superficieRef: e.target.value,
-                      },
-                    })
-                  }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-dorado mb-1">
-                  Distancia / Conectividad
-                </label>
-                <input
-                  type="text"
-                  value={config.bandaLago.distanciaRef}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      bandaLago: {
-                        ...config.bandaLago,
-                        distanciaRef: e.target.value,
-                      },
-                    })
-                  }
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
-                />
-              </div>
-            </div>
-          </section>
         )}
 
         {/* ══════════════════════════════════════════════════════════════════
@@ -1181,7 +1013,7 @@ export default function AdminConfiguracionPage() {
                       Zonas Estratégicas de Cobertura
                     </h2>
                     <p className="text-xs text-crema/40">
-                      Localidades donde opera ALTUM SCI (Mari Menuco, Cipolletti, Catriel, General Roca, etc.).
+                      Localidades donde opera ALTUM SCI (Cipolletti, Bariloche, General Roca, Catriel, Viedma / Las Grutas).
                     </p>
                   </div>
                 </div>
@@ -1330,7 +1162,7 @@ export default function AdminConfiguracionPage() {
                     Preguntas Frecuentes (FAQ) de la Landing
                   </h2>
                   <p className="text-xs text-crema/40">
-                    Despejá dudas habituales sobre escrituración, expensas, financiación y visitas a Mari Menuco.
+                    Despejá dudas habituales sobre escrituración, expensas, financiación y visitas en Río Negro.
                   </p>
                 </div>
               </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 import { LUX_EASE } from "@/lib/animation-config";
 
@@ -94,7 +94,7 @@ export function EditorialSelect({
 
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <m.ul
             id={listboxId}
             role="listbox"
             aria-labelledby={`${id}-label`}
@@ -128,7 +128,7 @@ export function EditorialSelect({
                 </li>
               );
             })}
-          </motion.ul>
+          </m.ul>
         )}
       </AnimatePresence>
     </div>

@@ -788,7 +788,7 @@ function TareasCRMContent() {
                     onChange={(e) =>
                       setForm({ ...form, propiedad_titulo: e.target.value })
                     }
-                    placeholder="Ej: Lote 14 Mari Menuco"
+                    placeholder="Ej: Chacra en General Roca"
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   />
                 </div>

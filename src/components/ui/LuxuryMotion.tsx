@@ -2,13 +2,13 @@
 
 import { useRef } from "react";
 import {
-  motion,
+  m,
   useInView,
   useScroll,
   useSpring,
   useTransform,
-  useReducedMotion,
 } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { LUX_EASE } from "@/lib/animation-config";
 
 const LUX_SPRING = { stiffness: 90, damping: 26, mass: 0.45 };
@@ -27,12 +27,12 @@ export function SplitLineReveal({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const inView = useInView(ref, { once: true, amount: "some" });
 
   return (
     <span ref={ref} className={`block overflow-hidden pb-[0.08em] ${className}`}>
-      <motion.span
+      <m.span
         className="block will-change-transform"
         initial={reduced ? false : { y: "105%", opacity: 0 }}
         animate={
@@ -43,7 +43,7 @@ export function SplitLineReveal({
         transition={{ duration: 0.9, delay, ease: LUX_EASE }}
       >
         {children}
-      </motion.span>
+      </m.span>
     </span>
   );
 }
@@ -59,11 +59,11 @@ export function HairlineReveal({
   variant?: "dark" | "light";
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const inView = useInView(ref, { once: true, amount: "some" });
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       aria-hidden="true"
       initial={reduced ? false : { scaleX: 0, opacity: 0 }}
@@ -96,7 +96,7 @@ export function ScrollLateralGlide({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -118,12 +118,12 @@ export function ScrollLateralGlide({
 
   return (
     <div ref={ref} className={className}>
-      <motion.div
+      <m.div
         style={reduced ? undefined : { x, opacity }}
         className="will-change-transform w-full h-full"
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -145,7 +145,7 @@ export function KineticTypoRibbon({
   variant?: "dark" | "light";
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
@@ -185,7 +185,7 @@ export function KineticTypoRibbon({
       />
 
       <div className="space-y-2 sm:space-y-2.5">
-        <motion.div
+        <m.div
           style={reduced ? undefined : { x: topX }}
           className="flex items-center gap-8 sm:gap-12 whitespace-nowrap will-change-transform"
         >
@@ -212,9 +212,9 @@ export function KineticTypoRibbon({
               </span>
             </span>
           ))}
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           style={reduced ? undefined : { x: bottomX }}
           className="flex items-center gap-8 sm:gap-12 whitespace-nowrap will-change-transform"
         >
@@ -241,7 +241,7 @@ export function KineticTypoRibbon({
               </span>
             </span>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );
@@ -260,7 +260,7 @@ export function ParallaxImageFrame({
   horizontalShift?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const inView = useInView(ref, { once: true, amount: "some" });
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -272,7 +272,7 @@ export function ParallaxImageFrame({
   const scale = useTransform(smooth, [0, 0.5, 1], [1.1, 1.04, 1.01]);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={
         reduced
@@ -287,13 +287,13 @@ export function ParallaxImageFrame({
       transition={{ duration: 1, ease: LUX_EASE }}
       className={`relative overflow-hidden ${className}`}
     >
-      <motion.div
+      <m.div
         style={reduced ? undefined : { y, x, scale }}
-        className="w-full h-full will-change-transform"
+        className="relative w-full h-full will-change-transform"
       >
         {children}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -308,7 +308,7 @@ export function SpotlightCard({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const inView = useInView(ref, { once: true, amount: "some" });
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -319,7 +319,7 @@ export function SpotlightCard({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={reduced ? false : { opacity: 0, y: 24 }}
       animate={reduced || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
@@ -336,6 +336,6 @@ export function SpotlightCard({
         }}
       />
       <div className="relative z-10 h-full">{children}</div>
-    </motion.div>
+    </m.div>
   );
 }

@@ -1,18 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { guardarLeadAltum } from "@/app/actions/leads-altum";
+import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { TrendingUp, MapPin, BookOpen, Users, Building2, Clock } from "lucide-react";
 
 const beneficios = [
   {
     icon: TrendingUp,
     titulo: "Crecimiento real",
-    descripcion: "Trabajá en proyectos que transforman regiones y generan impacto concreto en la Patagonia.",
+    descripcion: "Sumate a una firma boutique en expansión con operaciones de alta gama en toda la Provincia de Río Negro.",
   },
   {
     icon: MapPin,
-    titulo: "Proyectos únicos",
-    descripcion: "Participá en desarrollos exclusivos en la Provincia de Río Negro, del Alto Valle a la Cordillera.",
+    titulo: "Cartera exclusiva",
+    descripcion: "Trabajá con propiedades off-market y clientes inversores, del Alto Valle a la Cordillera rionegrina.",
   },
   {
     icon: BookOpen,
@@ -26,23 +28,22 @@ const beneficios = [
   },
   {
     icon: Building2,
-    titulo: "Proyectos propios",
-    descripcion: "A diferencia de las grandes constructoras, participás en el proceso completo desde la idea hasta la entrega.",
+    titulo: "Dirección titular",
+    descripcion: "Acompañás cada operación de punta a punta junto a una Martillera Pública Colegiada, desde la tasación hasta la escritura.",
   },
   {
     icon: Clock,
     titulo: "Estabilidad",
-    descripcion: "Una empresa con visión de largo plazo y pipeline de proyectos asegurado para los próximos años.",
+    descripcion: "Una firma con visión de largo plazo, red local de escribanos y una cartera en crecimiento sostenido.",
   },
 ];
 
 const areas = [
-  "Arquitectura",
-  "Ingeniería Civil",
-  "Administración",
-  "Ventas y Comercial",
-  "Obra / Terreno",
-  "Logística",
+  "Asesor/a comercial inmobiliario",
+  "Captación de propiedades",
+  "Martillero/a colegiado/a",
+  "Administración y contratos",
+  "Marketing, fotografía y contenido",
   "Otro",
 ];
 
@@ -55,13 +56,47 @@ function PostulacionForm() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [cvName, setCvName] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [nombreEnviado, setNombreEnviado] = useState("");
+  const [areaEnviada, setAreaEnviada] = useState("");
+  const renderedAt = useRef<number>(Date.now());
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setError(null);
+    const fd = new FormData(e.currentTarget);
+    const nombre = String(fd.get("nombre") ?? "").trim();
+    const area = String(fd.get("area") ?? "").trim();
+    const mensaje = String(fd.get("mensaje") ?? "").trim();
+
     setSending(true);
-    await new Promise((r) => setTimeout(r, 800));
-    setSending(false);
-    setSent(true);
+    try {
+      const res = await guardarLeadAltum({
+        nombre,
+        email: String(fd.get("email") ?? ""),
+        telefono: String(fd.get("telefono") ?? ""),
+        tipo_consulta: "consultoria",
+        origen: "sumate",
+        mensaje: `Postulación · ${area}${mensaje ? ` — ${mensaje}` : ""}`,
+        detalle: {
+          area,
+          ...(cvName ? { cv_adjunto: cvName.slice(0, 200) } : {}),
+        },
+        empresa_web: String(fd.get("empresa_web") ?? ""),
+        renderedAt: renderedAt.current,
+      });
+      if (!res.success) {
+        setError(res.error ?? "No pudimos enviar tu postulación. Probá de nuevo.");
+        return;
+      }
+      setNombreEnviado(nombre);
+      setAreaEnviada(area);
+      setSent(true);
+    } catch {
+      setError("No pudimos enviar tu postulación. Probá de nuevo o escribinos por WhatsApp.");
+    } finally {
+      setSending(false);
+    }
   }
 
   if (sent) {
@@ -78,12 +113,33 @@ function PostulacionForm() {
             Gracias por tu interés en ALTUM SCI. Revisaremos tu perfil desde dirección y te contactaremos a la brevedad.
           </p>
         </div>
+        {cvName && (
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              `Hola Estela, soy ${nombreEnviado}. Acabo de postularme en ALTUM SCI (${areaEnviada}) y te envío mi CV por acá.`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#161513]/[0.14] bg-[#FCFBF8] px-5 h-11 text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] transition-colors hover:border-[#9A783C]/55 hover:text-[#9A783C]"
+          >
+            Enviar CV por WhatsApp
+          </a>
+        )}
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="lux-surface rounded-3xl p-8 sm:p-10 flex flex-col gap-6">
+    <form onSubmit={handleSubmit} className="lux-surface rounded-3xl p-8 sm:p-10 flex flex-col gap-6" noValidate={false}>
+      {/* Honeypot anti-bots */}
+      <input
+        type="text"
+        name="empresa_web"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label htmlFor="sumate-nombre" className={LABEL}>
@@ -155,8 +211,7 @@ function PostulacionForm() {
 
       <div>
         <span className={LABEL}>
-          CV <span className="text-bronce">*</span>
-          <span className="text-[#5E584F] normal-case tracking-normal ml-2 text-[10px]">PDF, DOC, DOCX · máx. 5MB</span>
+          CV <span className="text-[#5E584F] normal-case tracking-normal ml-1 text-[10px]">(opcional · PDF, DOC, DOCX · te damos enlace directo a WhatsApp al enviar)</span>
         </span>
         <label className="inline-flex items-center gap-3 rounded-full border border-[#161513]/20 bg-[#F7F4EE] px-5 py-3 cursor-pointer hover:border-bronce transition-colors duration-200 group">
           <svg className="w-4 h-4 text-bronce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,6 +229,12 @@ function PostulacionForm() {
           />
         </label>
       </div>
+
+      {error && (
+        <p role="alert" className="rounded-2xl border border-[#9A783C]/35 bg-[#F7F4EE] px-4 py-3 font-body text-sm text-[#7d5e29]">
+          {error}
+        </p>
+      )}
 
       <button
         type="submit"

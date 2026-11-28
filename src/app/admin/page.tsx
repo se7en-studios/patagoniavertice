@@ -421,7 +421,7 @@ export default function AdminDashboardPage() {
                     <div className="flex items-center justify-between text-[11px] text-crema/50">
                       <span className="inline-flex items-center gap-1 truncate">
                         <MapPin className="h-3 w-3 text-dorado/70 shrink-0" />
-                        {ev.ubicacion || "Mari Menuco / Neuquén"}
+                        {ev.ubicacion || "Río Negro"}
                       </span>
                       {ev.cliente_telefono && (
                         <a
@@ -567,7 +567,7 @@ export default function AdminDashboardPage() {
                 const img =
                   p.imagenes && p.imagenes.length > 0
                     ? p.imagenes[0]
-                    : "/mari-menuco/bahia-playas-1.jpg";
+                    : "/luxury/cipolletti-villa.jpg";
                 const disponible = !p.estado || p.estado === "disponible";
 
                 return (

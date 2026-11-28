@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Play } from "lucide-react";
 
 interface VideoPlayerProps {
@@ -42,7 +42,7 @@ export function VideoPlayer({
       >
         <AnimatePresence>
           {isPlaying ? (
-            <motion.video
+            <m.video
               key="video"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -56,7 +56,7 @@ export function VideoPlayer({
               onLoadedData={() => setIsLoading(false)}
             />
           ) : (
-            <motion.div
+            <m.div
               key="thumbnail"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -79,12 +79,12 @@ export function VideoPlayer({
               <div className="absolute inset-0 bg-navy-900/70" />
 
               {/* Play button con glow pulsante */}
-              <motion.div
+              <m.div
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
                 className="relative z-10 flex items-center justify-center"
               >
-                <motion.div
+                <m.div
                   animate={{
                     boxShadow: [
                       "0 0 20px rgba(201, 168, 76, 0.3)",
@@ -96,8 +96,8 @@ export function VideoPlayer({
                   className="w-16 h-16 rounded-full bg-gold-500 flex items-center justify-center"
                 >
                   <Play className="w-6 h-6 text-navy-900 fill-current ml-1" />
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
 
               {/* Title overlay */}
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy-900 to-transparent p-4">
@@ -105,20 +105,20 @@ export function VideoPlayer({
                   {title}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         {/* Loading bars mientras buffea */}
         {isLoading && (
-          <motion.div
+          <m.div
             className="absolute inset-0 flex items-center justify-center bg-navy-900/50 pointer-events-none"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
             <div className="flex gap-1">
               {[0, 0.1, 0.2].map((delay) => (
-                <motion.div
+                <m.div
                   key={delay}
                   animate={{ scaleY: [0.5, 1, 0.5] }}
                   transition={{ duration: 0.8, repeat: Infinity, delay }}
@@ -126,7 +126,7 @@ export function VideoPlayer({
                 />
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </div>
     </div>

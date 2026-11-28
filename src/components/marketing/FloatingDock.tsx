@@ -2,15 +2,13 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { ArrowUpRight, Check, Phone, ShieldCheck, X } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { track } from "@/lib/analytics";
 import { LUX_EASE } from "@/lib/animation-config";
-import {
-  guardarLeadAltum,
-  type TipoConsulta,
-} from "@/app/actions/leads-altum";
+import { guardarLeadAltum, type TipoConsulta } from "@/app/actions/leads-altum";
 
 export type ConciergeMode = "adquirir" | "vender" | "tasacion";
 
@@ -104,8 +102,7 @@ function buildConfidentialMessage(
 }
 
 export default function FloatingDock() {
-  const isLight = true;
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const mountedAtRef = useRef<number>(Date.now());
 
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -244,9 +241,7 @@ export default function FloatingDock() {
     try {
       const result = await guardarLeadAltum({
         nombre:
-          cleanNombre.length >= 2
-            ? cleanNombre
-            : "Consulta Privada Concierge",
+          cleanNombre.length >= 2 ? cleanNombre : "Consulta Privada Concierge",
         telefono: cleanTelefono,
         tipo_consulta: activeMode.tipoConsulta,
         mensaje: message,
@@ -299,7 +294,7 @@ export default function FloatingDock() {
             : "opacity-0 translate-y-3 pointer-events-none"
         }`}
       >
-        <motion.button
+        <m.button
           type="button"
           onClick={() => {
             setFeedback(null);
@@ -316,16 +311,10 @@ export default function FloatingDock() {
               ? { duration: 0.01 }
               : { duration: 0.35, ease: LUX_EASE }
           }
-          className={`flex items-center gap-3 pl-2 pr-4 py-2 rounded-full backdrop-blur-xl border transition-colors duration-500 ${
-            isLight
-              ? "bg-[#FCFBF8]/95 text-[#161513] border-[#161513]/[0.14] shadow-[0_20px_48px_-16px_rgba(22,21,19,0.22)] hover:border-[#9A783C]/65"
-              : "bg-[#0C121E]/[0.92] text-[#F4EFE6] border-dorado/35 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.85)] hover:border-champagne"
-          }`}
+          className={`flex items-center gap-3 pl-2 pr-4 py-2 rounded-full backdrop-blur-xl border transition-colors duration-500 ${"bg-[#FCFBF8]/95 text-[#161513] border-[#161513]/[0.14] shadow-[0_20px_48px_-16px_rgba(22,21,19,0.22)] hover:border-[#9A783C]/65"}`}
         >
           <div
-            className={`relative w-8 h-8 rounded-full overflow-hidden shrink-0 ${
-              isLight ? "ring-1 ring-[#9A783C]/70" : "ring-1 ring-dorado/75"
-            }`}
+            className={`relative w-8 h-8 rounded-full overflow-hidden shrink-0 ${"ring-1 ring-[#9A783C]/70"}`}
           >
             <Image
               src="/estela-avatar.jpg"
@@ -336,18 +325,12 @@ export default function FloatingDock() {
             />
           </div>
           <span
-            className={`font-body text-[10px] font-medium uppercase tracking-[0.22em] ${
-              isLight ? "text-[#161513]" : "text-[#F4EFE6]/90"
-            }`}
+            className={`font-body text-[10px] font-medium uppercase tracking-[0.22em] ${"text-[#161513]"}`}
           >
             {drawerOpen ? "Cerrar" : "Concierge Privado"}
           </span>
           <span
-            className={`w-6 h-6 rounded-full flex items-center justify-center ${
-              isLight
-                ? "bg-[#161513] text-[#DFC27D]"
-                : "bg-dorado/20 text-champagne"
-            }`}
+            className={`w-6 h-6 rounded-full flex items-center justify-center ${"bg-[#161513] text-[#DFC27D]"}`}
           >
             {drawerOpen ? (
               <X className="w-3 h-3" />
@@ -355,14 +338,14 @@ export default function FloatingDock() {
               <ArrowUpRight className="w-3.5 h-3.5" />
             )}
           </span>
-        </motion.button>
+        </m.button>
       </div>
 
       {/* Slide-Over Private Office Drawer (accessible on all viewports) */}
       <AnimatePresence>
         {drawerOpen && (
           <>
-            <motion.div
+            <m.div
               key="altum-concierge-backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -374,20 +357,16 @@ export default function FloatingDock() {
               }
               onClick={() => setDrawerOpen(false)}
               aria-hidden="true"
-              className={`fixed inset-0 z-[80] backdrop-blur-sm ${
-                isLight ? "bg-[#161513]/45" : "bg-[#04060B]/[0.72]"
-              }`}
+              className={`fixed inset-0 z-[80] backdrop-blur-sm ${"bg-[#161513]/45"}`}
             />
 
-            <motion.aside
+            <m.aside
               ref={drawerRef}
               key="altum-concierge-drawer"
               role="dialog"
               aria-modal="true"
               aria-labelledby="altum-concierge-title"
-              initial={
-                prefersReducedMotion ? { opacity: 0 } : { x: "100%" }
-              }
+              initial={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
               animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
               transition={
@@ -395,33 +374,21 @@ export default function FloatingDock() {
                   ? { duration: 0.01 }
                   : { duration: 0.55, ease: LUX_EASE }
               }
-              className={`fixed inset-y-0 right-0 z-[90] w-full max-w-md backdrop-blur-2xl border-l flex flex-col ${
-                isLight
-                  ? "bg-[#FAF7F1]/[0.98] border-[#161513]/[0.12] text-[#161513] shadow-[-24px_0_80px_rgba(22,21,19,0.2)]"
-                  : "bg-[#080C15]/[0.96] border-dorado/25 text-[#F4EFE6] shadow-[-24px_0_80px_rgba(0,0,0,0.88)]"
-              }`}
+              className={`fixed inset-y-0 right-0 z-[90] w-full max-w-md backdrop-blur-2xl border-l flex flex-col ${"bg-[#FAF7F1]/[0.98] border-[#161513]/[0.12] text-[#161513] shadow-[-24px_0_80px_rgba(22,21,19,0.2)]"}`}
             >
               {/* Architectural top hairline */}
               <div
                 aria-hidden="true"
-                className={`h-px w-full bg-gradient-to-r from-transparent to-transparent shrink-0 ${
-                  isLight ? "via-[#9A783C]/45" : "via-champagne/45"
-                }`}
+                className={`h-px w-full bg-gradient-to-r from-transparent to-transparent shrink-0 ${"via-[#9A783C]/45"}`}
               />
 
               {/* Drawer Header */}
               <div
-                className={`px-6 pt-6 pb-5 border-b flex items-center justify-between gap-3 shrink-0 ${
-                  isLight ? "border-[#161513]/[0.09]" : "border-white/[0.08]"
-                }`}
+                className={`px-6 pt-6 pb-5 border-b flex items-center justify-between gap-3 shrink-0 ${"border-[#161513]/[0.09]"}`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div
-                    className={`relative w-12 h-12 rounded-full overflow-hidden shrink-0 ${
-                      isLight
-                        ? "ring-1 ring-[#9A783C]/70"
-                        : "ring-1 ring-dorado/75"
-                    }`}
+                    className={`relative w-12 h-12 rounded-full overflow-hidden shrink-0 ${"ring-1 ring-[#9A783C]/70"}`}
                   >
                     <Image
                       src="/estela-avatar.jpg"
@@ -433,17 +400,13 @@ export default function FloatingDock() {
                   </div>
                   <div className="min-w-0">
                     <span
-                      className={`block font-body text-[9.5px] font-medium uppercase tracking-[0.24em] truncate ${
-                        isLight ? "text-[#9A783C]" : "text-champagne"
-                      }`}
+                      className={`block font-body text-[9.5px] font-medium uppercase tracking-[0.24em] truncate ${"text-[#9A783C]"}`}
                     >
                       Mat. 35 RP 2026 · Despacho Privado
                     </span>
                     <h2
                       id="altum-concierge-title"
-                      className={`font-display text-2xl leading-tight truncate mt-0.5 ${
-                        isLight ? "text-[#161513]" : "text-[#F4EFE6]"
-                      }`}
+                      className={`font-display text-2xl leading-tight truncate mt-0.5 ${"text-[#161513]"}`}
                     >
                       Estela Mari Rojas
                     </h2>
@@ -454,11 +417,7 @@ export default function FloatingDock() {
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Cerrar despacho privado"
-                  className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors shrink-0 ${
-                    isLight
-                      ? "border-[#161513]/[0.12] bg-[#EFEAE0] hover:bg-[#E5DDD0] text-[#161513]"
-                      : "border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] hover:border-champagne/50 text-[#F4EFE6]/65 hover:text-champagne"
-                  }`}
+                  className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors shrink-0 ${"border-[#161513]/[0.12] bg-[#EFEAE0] hover:bg-[#E5DDD0] text-[#161513]"}`}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -473,11 +432,7 @@ export default function FloatingDock() {
                 <div
                   role="tablist"
                   aria-label="Modalidad de atención privada"
-                  className={`grid grid-cols-3 gap-1 p-1 rounded-full border ${
-                    isLight
-                      ? "bg-[#EFEAE0] border-[#161513]/[0.09]"
-                      : "bg-white/[0.03] border-white/[0.08]"
-                  }`}
+                  className={`grid grid-cols-3 gap-1 p-1 rounded-full border ${"bg-[#EFEAE0] border-[#161513]/[0.09]"}`}
                 >
                   {MODES.map((tab) => {
                     const isActive = tab.id === mode;
@@ -492,28 +447,20 @@ export default function FloatingDock() {
                           setFeedback(null);
                         }}
                         className={`relative py-2 px-2 rounded-full font-body text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 ${
-                          isLight
-                            ? isActive
-                              ? "text-[#F7F4EE] font-medium"
-                              : "text-[#4E4A43] hover:text-[#161513]"
-                            : isActive
-                              ? "text-champagne"
-                              : "text-[#F4EFE6]/55 hover:text-[#F4EFE6]/85"
+                          isActive
+                            ? "text-[#F7F4EE] font-medium"
+                            : "text-[#4E4A43] hover:text-[#161513]"
                         }`}
                       >
                         {isActive && (
-                          <motion.span
+                          <m.span
                             layoutId="drawer-mode"
                             transition={
                               prefersReducedMotion
                                 ? { duration: 0.01 }
                                 : { duration: 0.42, ease: LUX_EASE }
                             }
-                            className={`absolute inset-0 rounded-full ${
-                              isLight
-                                ? "bg-[#161513]"
-                                : "bg-dorado/[0.18] border border-champagne/45 shadow-[inset_0_1px_0_rgba(223,194,125,0.18)]"
-                            }`}
+                            className={`absolute inset-0 rounded-full ${"bg-[#161513]"}`}
                           />
                         )}
                         <span className="relative z-10 block truncate">
@@ -527,16 +474,12 @@ export default function FloatingDock() {
                 {/* Editorial Context Heading */}
                 <div className="space-y-1">
                   <span
-                    className={`block font-body text-[10px] font-medium uppercase tracking-[0.24em] ${
-                      isLight ? "text-[#9A783C]" : "text-dorado"
-                    }`}
+                    className={`block font-body text-[10px] font-medium uppercase tracking-[0.24em] ${"text-[#9A783C]"}`}
                   >
                     {activeMode.eyebrow}
                   </span>
                   <p
-                    className={`font-display text-2xl font-light leading-snug ${
-                      isLight ? "text-[#161513]" : "text-[#F4EFE6]"
-                    }`}
+                    className={`font-display text-2xl font-light leading-snug ${"text-[#161513]"}`}
                   >
                     {activeMode.headline}
                   </p>
@@ -545,9 +488,7 @@ export default function FloatingDock() {
                 {/* Exclusive Provincia de Río Negro Locality Chips */}
                 <fieldset className="space-y-2.5">
                   <legend
-                    className={`font-body text-[10px] font-medium uppercase tracking-[0.22em] ${
-                      isLight ? "text-[#5E584F]" : "text-[#F4EFE6]/55"
-                    }`}
+                    className={`font-body text-[10px] font-medium uppercase tracking-[0.22em] ${"text-[#5E584F]"}`}
                   >
                     Jurisdicción · Provincia de Río Negro
                   </legend>
@@ -561,13 +502,9 @@ export default function FloatingDock() {
                           onClick={() => setLocalidad(loc)}
                           aria-pressed={selected}
                           className={`px-3.5 py-1.5 rounded-full font-body text-xs tracking-[0.02em] border transition-colors duration-300 ${
-                            isLight
-                              ? selected
-                                ? "bg-[#161513] border-[#161513] text-[#F7F4EE]"
-                                : "bg-[#FCFBF8] border-[#161513]/[0.12] text-[#4E4A43] hover:border-[#9A783C] hover:text-[#161513]"
-                              : selected
-                                ? "bg-dorado/[0.18] border-champagne/65 text-champagne"
-                                : "bg-white/[0.02] border-white/[0.09] text-[#F4EFE6]/70 hover:border-dorado/40 hover:text-[#F4EFE6]"
+                            selected
+                              ? "bg-[#161513] border-[#161513] text-[#F7F4EE]"
+                              : "bg-[#FCFBF8] border-[#161513]/[0.12] text-[#4E4A43] hover:border-[#9A783C] hover:text-[#161513]"
                           }`}
                         >
                           {loc}
@@ -580,9 +517,7 @@ export default function FloatingDock() {
                 {/* Property Type Chips */}
                 <fieldset className="space-y-2.5">
                   <legend
-                    className={`font-body text-[10px] font-medium uppercase tracking-[0.22em] ${
-                      isLight ? "text-[#5E584F]" : "text-[#F4EFE6]/55"
-                    }`}
+                    className={`font-body text-[10px] font-medium uppercase tracking-[0.22em] ${"text-[#5E584F]"}`}
                   >
                     Tipología del Activo
                   </legend>
@@ -596,13 +531,9 @@ export default function FloatingDock() {
                           onClick={() => setTipologia(tipo)}
                           aria-pressed={selected}
                           className={`px-3.5 py-2.5 rounded-xl font-body text-xs text-left border transition-colors duration-300 ${
-                            isLight
-                              ? selected
-                                ? "bg-[#161513] border-[#161513] text-[#F7F4EE]"
-                                : "bg-[#FCFBF8] border-[#161513]/[0.12] text-[#4E4A43] hover:border-[#9A783C] hover:text-[#161513]"
-                              : selected
-                                ? "bg-dorado/[0.16] border-champagne/65 text-champagne"
-                                : "bg-white/[0.02] border-white/[0.08] text-[#F4EFE6]/[0.72] hover:border-dorado/40 hover:text-[#F4EFE6]"
+                            selected
+                              ? "bg-[#161513] border-[#161513] text-[#F7F4EE]"
+                              : "bg-[#FCFBF8] border-[#161513]/[0.12] text-[#4E4A43] hover:border-[#9A783C] hover:text-[#161513]"
                           }`}
                         >
                           {tipo}
@@ -616,16 +547,12 @@ export default function FloatingDock() {
                 <div className="space-y-3 pt-1">
                   <div className="flex items-center justify-between">
                     <span
-                      className={`font-body text-[10px] font-medium uppercase tracking-[0.22em] ${
-                        isLight ? "text-[#5E584F]" : "text-[#F4EFE6]/55"
-                      }`}
+                      className={`font-body text-[10px] font-medium uppercase tracking-[0.22em] ${"text-[#5E584F]"}`}
                     >
                       Contacto Directo
                     </span>
                     <span
-                      className={`font-body text-[10px] ${
-                        isLight ? "text-[#5E584F]" : "text-[#F4EFE6]/40"
-                      }`}
+                      className={`font-body text-[10px] ${"text-[#5E584F]"}`}
                     >
                       Opcional · Envío rápido
                     </span>
@@ -652,11 +579,7 @@ export default function FloatingDock() {
                       placeholder="Nombre y apellido"
                       autoComplete="name"
                       maxLength={120}
-                      className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none font-body text-sm transition-colors ${
-                        isLight
-                          ? "bg-[#FCFBF8] border-[#161513]/[0.12] focus:border-[#9A783C] text-[#161513] placeholder:text-[#5E584F]"
-                          : "bg-white/[0.03] border-white/[0.1] focus:border-champagne/65 text-[#F4EFE6] placeholder:text-[#F4EFE6]/35"
-                      }`}
+                      className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none font-body text-sm transition-colors ${"bg-[#FCFBF8] border-[#161513]/[0.12] focus:border-[#9A783C] text-[#161513] placeholder:text-[#5E584F]"}`}
                     />
                     <input
                       type="tel"
@@ -666,11 +589,7 @@ export default function FloatingDock() {
                       placeholder="WhatsApp (ej. +54 9 299 ...)"
                       autoComplete="tel"
                       maxLength={40}
-                      className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none font-body text-sm transition-colors ${
-                        isLight
-                          ? "bg-[#FCFBF8] border-[#161513]/[0.12] focus:border-[#9A783C] text-[#161513] placeholder:text-[#5E584F]"
-                          : "bg-white/[0.03] border-white/[0.1] focus:border-champagne/65 text-[#F4EFE6] placeholder:text-[#F4EFE6]/35"
-                      }`}
+                      className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none font-body text-sm transition-colors ${"bg-[#FCFBF8] border-[#161513]/[0.12] focus:border-[#9A783C] text-[#161513] placeholder:text-[#5E584F]"}`}
                     />
                   </div>
                 </div>
@@ -680,11 +599,7 @@ export default function FloatingDock() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className={`w-full py-3.5 px-5 rounded-full font-body text-[11px] font-medium uppercase tracking-[0.2em] flex items-center justify-center gap-2 disabled:opacity-60 ${
-                      isLight
-                        ? "btn-shimmer-ink text-[#F7F4EE]"
-                        : "btn-shimmer text-[#070A10]"
-                    }`}
+                    className={`w-full py-3.5 px-5 rounded-full font-body text-[11px] font-medium uppercase tracking-[0.2em] flex items-center justify-center gap-2 disabled:opacity-60 ${"btn-shimmer-ink text-[#F7F4EE]"}`}
                   >
                     <span>
                       {submitting
@@ -698,33 +613,23 @@ export default function FloatingDock() {
                     <div
                       role="status"
                       className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl border font-body text-xs ${
-                        isLight
-                          ? feedback.tone === "ok"
-                            ? "bg-[#EFEAE0] border-[#9A783C]/35 text-[#161513]"
-                            : "bg-[#FCFBF8] border-[#161513]/[0.12] text-[#4E4A43]"
-                          : feedback.tone === "ok"
-                            ? "bg-dorado/10 border-champagne/35 text-champagne"
-                            : "bg-white/[0.03] border-white/[0.1] text-[#F4EFE6]/75"
+                        feedback.tone === "ok"
+                          ? "bg-[#EFEAE0] border-[#9A783C]/35 text-[#161513]"
+                          : "bg-[#FCFBF8] border-[#161513]/[0.12] text-[#4E4A43]"
                       }`}
                     >
                       <Check
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          isLight ? "text-[#9A783C]" : "text-champagne"
-                        }`}
+                        className={`w-3.5 h-3.5 shrink-0 ${"text-[#9A783C]"}`}
                       />
                       <span>{feedback.text}</span>
                     </div>
                   )}
 
                   <p
-                    className={`flex items-center gap-2 font-body text-[11px] ${
-                      isLight ? "text-[#5E584F]" : "text-[#F4EFE6]/45"
-                    }`}
+                    className={`flex items-center gap-2 font-body text-[11px] ${"text-[#5E584F]"}`}
                   >
                     <ShieldCheck
-                      className={`w-3.5 h-3.5 shrink-0 ${
-                        isLight ? "text-[#9A783C]" : "text-dorado/80"
-                      }`}
+                      className={`w-3.5 h-3.5 shrink-0 ${"text-[#9A783C]"}`}
                     />
                     <span>
                       Absoluta reserva profesional · Jurisdicción exclusiva
@@ -736,16 +641,10 @@ export default function FloatingDock() {
 
               {/* Drawer Footer: Direct Click-to-Call */}
               <div
-                className={`px-6 py-4 border-t flex items-center justify-between gap-3 shrink-0 ${
-                  isLight
-                    ? "border-[#161513]/[0.09] bg-[#EFEAE0]/90"
-                    : "border-white/[0.08] bg-[#060911]/85"
-                }`}
+                className={`px-6 py-4 border-t flex items-center justify-between gap-3 shrink-0 ${"border-[#161513]/[0.09] bg-[#EFEAE0]/90"}`}
               >
                 <span
-                  className={`font-body text-[10px] uppercase tracking-[0.2em] ${
-                    isLight ? "text-[#5E584F]" : "text-[#F4EFE6]/50"
-                  }`}
+                  className={`font-body text-[10px] uppercase tracking-[0.2em] ${"text-[#5E584F]"}`}
                 >
                   Línea Directa · Río Negro
                 </span>
@@ -757,17 +656,13 @@ export default function FloatingDock() {
                       accion: "llamar",
                     })
                   }
-                  className={`font-body text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
-                    isLight
-                      ? "text-[#9A783C] hover:text-[#161513]"
-                      : "text-champagne hover:text-[#F4EFE6]"
-                  }`}
+                  className={`font-body text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${"text-[#9A783C] hover:text-[#161513]"}`}
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>+54 9 299 609-5742</span>
                 </a>
               </div>
-            </motion.aside>
+            </m.aside>
           </>
         )}
       </AnimatePresence>

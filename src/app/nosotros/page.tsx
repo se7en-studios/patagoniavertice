@@ -124,6 +124,7 @@ export default function NosotrosPage() {
                   src="/estela-avatar.jpg"
                   alt="Estela Mari Rojas — ALTUM SCI"
                   fill
+                  priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-top"
                 />

@@ -455,3 +455,18 @@ input[type="range"] {
   outline: 2px solid #7d5e29;
   outline-offset: 3px;
 }
+
+/* Skeleton shimmer (loading states) */
+@keyframes altum-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.altum-shimmer {
+  background-image: linear-gradient(90deg, rgba(252, 251, 248, 0) 0%, rgba(252, 251, 248, 0.65) 50%, rgba(252, 251, 248, 0) 100%);
+  background-size: 800px 100%;
+  background-repeat: no-repeat;
+  animation: altum-shimmer 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .altum-shimmer { animation: none; }
+}

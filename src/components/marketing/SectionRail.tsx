@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const STOPS = [
   { id: "sec-inicio", label: "Inicio" },
@@ -67,7 +67,7 @@ export default function SectionRail() {
             aria-hidden="true"
             className="absolute bottom-1 left-1/2 -translate-x-1/2 top-1 w-px bg-[#161513]/[0.12]"
           />
-          <motion.span
+          <m.span
             aria-hidden="true"
             initial={false}
             animate={{ scaleY: progressRatio }}

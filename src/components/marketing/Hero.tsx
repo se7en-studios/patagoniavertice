@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
 import {
-  motion,
+  m,
   AnimatePresence,
   useScroll,
   useSpring,
@@ -22,6 +22,7 @@ import {
 import type { HeroLandingConfig } from "@/lib/site-config-types";
 import type { PropiedadDestacada } from "@/components/marketing/PropiedadesDestacadasHome";
 import { coverImage } from "@/lib/property-images";
+import { LUXURY_BLUR_DATA_URL } from "@/lib/luxury-images";
 import { tipoLabel } from "@/components/catalogo/ui";
 import { LUX_EASE } from "@/lib/animation-config";
 import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
@@ -61,7 +62,7 @@ const CURATED_GALLERY = [
     title: "Arquitectura andina frente al paisaje",
     image: "/luxury/bariloche-estate.jpg",
     tag: "Off-Market",
-    href: "/proyectos?ciudad=San+Carlos+de+Bariloche",
+    href: "/inmobiliaria-bariloche",
   },
   {
     id: "cipolletti-curated",
@@ -69,7 +70,7 @@ const CURATED_GALLERY = [
     title: "Residencias contemporáneas en barrios privados",
     image: "/luxury/cipolletti-villa.jpg",
     tag: "Valor privado",
-    href: "/inmobiliaria-cipoletti",
+    href: "/inmobiliaria-cipolletti",
   },
   {
     id: "roca-curated",
@@ -77,7 +78,7 @@ const CURATED_GALLERY = [
     title: "Chacras de autor y alamedas consolidadas",
     image: "/luxury/roca-chacra.jpg",
     tag: "Curaduría",
-    href: "/propiedades-rio-negro",
+    href: "/inmobiliaria-general-roca",
   },
 ];
 
@@ -190,7 +191,7 @@ export default function Hero({
         <div className="grain-overlay absolute inset-0 opacity-[0.025]" />
       </div>
 
-      <motion.div
+      <m.div
         style={{ y: contentY }}
         className="relative z-10 flex-1 flex flex-col justify-between max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full pt-28 md:pt-32 pb-12 md:pb-14 will-change-transform"
       >
@@ -213,7 +214,7 @@ export default function Hero({
         {/* Composición Asimétrica Editorial (Titular + Galería Arquitectónica Viva) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center my-auto pb-9 lg:pb-10">
           {/* Columna Izquierda: Titular Alta Costura & Acciones */}
-          <motion.div
+          <m.div
             style={{ x: leftColX, opacity: heroFade }}
             className="lg:col-span-7 will-change-transform"
           >
@@ -301,10 +302,10 @@ export default function Hero({
                 </a>
               </MagneticPull>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Columna Derecha: Monolito Fotográfico Luminoso + Tarjeta Flotante de Marfil */}
-          <motion.div
+          <m.div
             style={{ x: rightColX, opacity: heroFade }}
             className="lg:col-span-5 will-change-transform"
           >
@@ -316,7 +317,7 @@ export default function Hero({
               />
 
               <KineticCard3D maxTilt={3.5} className="rounded-3xl">
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.95, delay: 0.45, ease: LUX_EASE }}
@@ -324,7 +325,7 @@ export default function Hero({
                 >
                   {/* Barra de progreso editorial en el borde superior */}
                   {slideCount > 1 && (
-                    <motion.div
+                    <m.div
                       key={`bar-${activeIdx}`}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
@@ -339,7 +340,7 @@ export default function Hero({
                     className="relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/4.2] w-full overflow-hidden bg-[#EAE3D6]"
                   >
                     <AnimatePresence mode="wait">
-                      <motion.div
+                      <m.div
                         key={currentProp ? currentProp.id : currentCurated.id}
                         initial={{ opacity: 0, scale: 1.06 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -360,10 +361,12 @@ export default function Hero({
                           }
                           fill
                           priority
+                          placeholder="blur"
+                          blurDataURL={LUXURY_BLUR_DATA_URL}
                           sizes="(max-width: 1024px) 100vw, 520px"
                           className="object-cover"
                         />
-                      </motion.div>
+                      </m.div>
                     </AnimatePresence>
 
                     {/* Sutil veladura inferior para asentar la ficha flotante */}
@@ -399,7 +402,7 @@ export default function Hero({
                     {/* Ficha flotante de Marfil Cálido dentro del marco */}
                     <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10">
                       <AnimatePresence mode="wait">
-                        <motion.div
+                        <m.div
                           key={currentProp ? currentProp.id : currentCurated.id}
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -439,18 +442,18 @@ export default function Hero({
                               </span>
                             </div>
                           </Link>
-                        </motion.div>
+                        </m.div>
                       </AnimatePresence>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               </KineticCard3D>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Buscador Arquitectónico en Marfil Cálido */}
-        <motion.div
+        <m.div
           style={{ scale: searchScale }}
           className="relative z-30 w-full will-change-transform"
         >
@@ -511,7 +514,7 @@ export default function Hero({
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Barra Inferior de Credencial Colegiada + Indicador de Scroll */}
         <div
@@ -531,7 +534,7 @@ export default function Hero({
           >
             <span>Descubrir</span>
             <span className="relative h-5 w-px bg-[#161513]/15 overflow-hidden">
-              <motion.span
+              <m.span
                 animate={{ y: ["-100%", "100%"] }}
                 transition={{
                   duration: 1.9,
@@ -543,7 +546,7 @@ export default function Hero({
             </span>
           </a>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

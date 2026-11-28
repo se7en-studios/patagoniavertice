@@ -63,13 +63,11 @@ const ESTADOS_CLIENTE: { id: EstadoCliente; label: string; dot: string }[] = [
 ];
 
 const ZONAS = [
-  "Mari Menuco",
   "Cipolletti",
-  "Catriel",
+  "San Carlos de Bariloche",
   "General Roca",
-  "Neuquén Capital",
-  "Añelo / Vaca Muerta",
-  "Bariloche & Cordillera",
+  "Catriel",
+  "Viedma / Las Grutas",
 ];
 
 const iniciales = (n: string) =>
@@ -107,11 +105,11 @@ function ClientesCRMContent() {
     telefono: "",
     email: "",
     dni_cuit: "",
-    ciudad_origen: "Neuquén Capital",
+    ciudad_origen: "Cipolletti",
     tipo: "comprador" as TipoCliente,
     estado: "activo" as EstadoCliente,
     presupuesto_usd: "",
-    zona_interes: "Mari Menuco",
+    zona_interes: "Cipolletti",
     propiedad_interes: "",
     origen: "WhatsApp Directo",
     prioridad: "alta" as "alta" | "media" | "baja",
@@ -133,11 +131,11 @@ function ClientesCRMContent() {
       telefono: "",
       email: "",
       dni_cuit: "",
-      ciudad_origen: "Neuquén Capital",
+      ciudad_origen: "Cipolletti",
       tipo: "comprador",
       estado: "activo",
       presupuesto_usd: "",
-      zona_interes: "Mari Menuco",
+      zona_interes: "Cipolletti",
       propiedad_interes: "",
       origen: "WhatsApp Directo",
       prioridad: "alta",
@@ -159,7 +157,7 @@ function ClientesCRMContent() {
       tipo: c.tipo,
       estado: c.estado,
       presupuesto_usd: c.presupuesto_usd ? String(c.presupuesto_usd) : "",
-      zona_interes: c.zona_interes || "Mari Menuco",
+      zona_interes: c.zona_interes || "Cipolletti",
       propiedad_interes: c.propiedad_interes || "",
       origen: c.origen || "WhatsApp Directo",
       prioridad: c.prioridad || "media",
@@ -868,7 +866,7 @@ function ClientesCRMContent() {
                     onChange={(e) =>
                       setForm({ ...form, ciudad_origen: e.target.value })
                     }
-                    placeholder="Neuquén / Cipolletti"
+                    placeholder="Cipolletti / General Roca"
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   />
                 </div>
@@ -982,7 +980,7 @@ function ClientesCRMContent() {
                     onChange={(e) =>
                       setForm({ ...form, propiedad_interes: e.target.value })
                     }
-                    placeholder="Ej: Lote primera línea en Bahía de las Playas / Casa 3 dorm."
+                    placeholder="Ej: Casa 3 dorm. en Cipolletti / Chacra en General Roca"
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   />
                 </div>
@@ -999,7 +997,7 @@ function ClientesCRMContent() {
                     onChange={(e) =>
                       setForm({ ...form, etiquetasTexto: e.target.value })
                     }
-                    placeholder="Contado USD, Mari Menuco, Escritura inmediata"
+                    placeholder="Contado USD, Bariloche, Escritura inmediata"
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3.5 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   />
                 </div>

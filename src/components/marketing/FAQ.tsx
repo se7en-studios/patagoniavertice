@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { faqs } from "@/components/seo/faqData";
 import type { FaqLandingItem } from "@/lib/site-config-types";
 import { LUX_EASE } from "@/lib/animation-config";
@@ -156,7 +156,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                     }`}
                   >
                     {isCatActive && (
-                      <motion.span
+                      <m.span
                         layoutId="faq-cat-pill"
                         className="absolute inset-0 rounded-full bg-[#161513] -z-0"
                         transition={{ duration: 0.45, ease: LUX_EASE }}
@@ -173,7 +173,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                 filtradas.map((faq, i) => {
                   const isOpen = openIndex === i;
                   return (
-                    <motion.div
+                    <m.div
                       key={faq.pregunta}
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -216,7 +216,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
 
                       <AnimatePresence initial={false}>
                         {isOpen && (
-                          <motion.div
+                          <m.div
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
@@ -229,10 +229,10 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                             <p className="pt-4 pl-9 font-body text-sm text-[#4E4A43] leading-relaxed font-normal">
                               {faq.respuesta}
                             </p>
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
-                    </motion.div>
+                    </m.div>
                   );
                 })
               ) : (

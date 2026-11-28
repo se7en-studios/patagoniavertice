@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { m, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
   ArrowUp,
@@ -26,17 +26,14 @@ const navLinks = [
 ];
 
 const zonaLinks = [
-  { href: "/inmobiliaria-cipoletti", label: "Cipolletti" },
-  {
-    href: "/proyectos?ciudad=San+Carlos+de+Bariloche",
-    label: "San Carlos de Bariloche",
-  },
-  { href: "/propiedades-rio-negro", label: "General Roca" },
+  { href: "/inmobiliaria-cipolletti", label: "Cipolletti" },
+  { href: "/inmobiliaria-bariloche", label: "San Carlos de Bariloche" },
+  { href: "/inmobiliaria-general-roca", label: "General Roca" },
   { href: "/inmobiliaria-catriel", label: "Catriel" },
+  { href: "/inmobiliaria-viedma-las-grutas", label: "Viedma & Las Grutas" },
 ];
 
 export default function Footer() {
-  const isLight = true;
   const footerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: footerRef,
@@ -66,24 +63,16 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className={`relative overflow-hidden border-t ${
-        isLight
-          ? "bg-[#EAE3D6] text-[#161513] border-[#161513]/[0.1]"
-          : "bg-[#05080F] text-[#F4EFE6] border-dorado/15"
-      }`}
+      className={`relative overflow-hidden border-t ${"bg-[#EAE3D6] text-[#161513] border-[#161513]/[0.1]"}`}
     >
       {/* Topografía patagónica sutil en el cierre */}
-      <PatagoniaTopographyCanvas
-        variant={isLight ? "light" : "dark"}
-        className={isLight ? "opacity-55" : "opacity-35"}
-      />
+      <PatagoniaTopographyCanvas variant={"light"} className={"opacity-55"} />
 
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background: isLight
-            ? "radial-gradient(760px circle at 20% 0%, rgba(154,120,60,0.1), transparent 62%)"
-            : "radial-gradient(760px circle at 20% 0%, rgba(201,168,92,0.08), transparent 62%)",
+          background:
+            "radial-gradient(760px circle at 20% 0%, rgba(154,120,60,0.1), transparent 62%)",
         }}
         aria-hidden="true"
       />
@@ -93,45 +82,25 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-14">
           <div className="space-y-4 max-w-2xl">
             <div className="flex items-center gap-3">
-              <span
-                className={`h-px w-8 ${
-                  isLight ? "bg-[#9A783C]" : "bg-dorado/75"
-                }`}
-              />
-              <span
-                className={`lux-eyebrow text-[10px] ${
-                  isLight ? "text-[#9A783C]" : "text-champagne"
-                }`}
-              >
+              <span className={`h-px w-8 ${"bg-[#9A783C]"}`} />
+              <span className={`lux-eyebrow text-[10px] ${"text-[#9A783C]"}`}>
                 Private Real Estate Office · Provincia de Río Negro
               </span>
             </div>
 
             <h3
-              className={`lux-display ${
-                isLight ? "text-[#161513]" : "text-[#F4EFE6]"
-              }`}
+              className={`lux-display ${"text-[#161513]"}`}
               style={{ fontSize: "clamp(2.2rem, 4vw, 3.45rem)" }}
             >
               <SplitLineReveal>
                 Conversemos sobre su próxima operación en{" "}
-                <em
-                  className={`rd-serif ${
-                    isLight ? "text-[#9A783C]" : "text-champagne"
-                  }`}
-                >
-                  Río Negro.
-                </em>
+                <em className={`rd-serif ${"text-[#9A783C]"}`}>Río Negro.</em>
               </SplitLineReveal>
             </h3>
 
             <div className="flex items-center gap-3.5 pt-2">
               <div
-                className={`relative w-10 h-10 rounded-full overflow-hidden shrink-0 ${
-                  isLight
-                    ? "ring-1 ring-[#9A783C]/65"
-                    : "ring-1 ring-dorado/60"
-                }`}
+                className={`relative w-10 h-10 rounded-full overflow-hidden shrink-0 ${"ring-1 ring-[#9A783C]/65"}`}
               >
                 <Image
                   src="/estela-avatar.jpg"
@@ -143,17 +112,11 @@ export default function Footer() {
               </div>
               <div>
                 <p
-                  className={`font-display text-lg leading-tight ${
-                    isLight ? "text-[#161513]" : "text-[#F4EFE6]"
-                  }`}
+                  className={`font-display text-lg leading-tight ${"text-[#161513]"}`}
                 >
                   Estela Mari Rojas
                 </p>
-                <p
-                  className={`font-body text-xs ${
-                    isLight ? "text-[#4E4A43]" : "text-[#F4EFE6]/50"
-                  }`}
-                >
+                <p className={`font-body text-xs ${"text-[#4E4A43]"}`}>
                   Martillera y Corredora Pública Colegiada · Mat. 35 RP 2026
                 </p>
               </div>
@@ -165,9 +128,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => triggerConcierge("adquirir")}
-                className={`lux-btn ${
-                  isLight ? "lux-btn-ink" : ""
-                } !h-12 !pl-6 !pr-2`}
+                className={`lux-btn ${"lux-btn-ink"} !h-12 !pl-6 !pr-2`}
               >
                 <span className="rd-roll">
                   <span>Concierge Privado</span>
@@ -184,11 +145,7 @@ export default function Footer() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center rounded-full border px-6 h-12 font-body text-[10.5px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 ${
-                  isLight
-                    ? "border-[#161513]/[0.18] bg-[#FCFBF8]/75 text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C]"
-                    : "border-dorado/25 hover:border-champagne text-[#F4EFE6]/85 hover:text-champagne"
-                }`}
+                className={`inline-flex items-center justify-center rounded-full border px-6 h-12 font-body text-[10.5px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 ${"border-[#161513]/[0.18] bg-[#FCFBF8]/75 text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C]"}`}
               >
                 WhatsApp Directo
               </a>
@@ -196,26 +153,17 @@ export default function Footer() {
           </div>
         </div>
 
-        <HairlineReveal
-          variant={isLight ? "light" : "dark"}
-          className="mb-14"
-        />
+        <HairlineReveal variant={"light"} className="mb-14" />
 
         {/* ── 2. Grilla Minimalista de 3 Columnas ── */}
         <div
-          className={`grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b ${
-            isLight ? "border-[#161513]/[0.1]" : "border-white/[0.08]"
-          }`}
+          className={`grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b ${"border-[#161513]/[0.1]"}`}
         >
           {/* Col 1: Firma & Credencial */}
           <div className="md:col-span-5 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3.5 group">
               <div
-                className={`flex items-center justify-center rounded-xl px-2.5 py-1.5 border ${
-                  isLight
-                    ? "bg-[#FCFBF8] border-[#161513]/[0.1]"
-                    : "bg-[#F4EFE6] border-dorado/40"
-                }`}
+                className={`flex items-center justify-center rounded-xl px-2.5 py-1.5 border ${"bg-[#FCFBF8] border-[#161513]/[0.1]"}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -226,21 +174,12 @@ export default function Footer() {
               </div>
               <div>
                 <span
-                  className={`block font-display text-xl tracking-[0.12em] uppercase ${
-                    isLight ? "text-[#161513]" : "text-[#F4EFE6]"
-                  }`}
+                  className={`block font-display text-xl tracking-[0.12em] uppercase ${"text-[#161513]"}`}
                 >
-                  ALTUM{" "}
-                  <span
-                    className={isLight ? "text-[#9A783C]" : "text-champagne"}
-                  >
-                    SCI
-                  </span>
+                  ALTUM <span className={"text-[#9A783C]"}>SCI</span>
                 </span>
                 <span
-                  className={`block font-body text-[9px] tracking-[0.24em] uppercase mt-0.5 ${
-                    isLight ? "text-[#5E584F]" : "text-[#F4EFE6]/45"
-                  }`}
+                  className={`block font-body text-[9px] tracking-[0.24em] uppercase mt-0.5 ${"text-[#5E584F]"}`}
                 >
                   Servicios &amp; Consultoría Inmobiliaria
                 </span>
@@ -248,37 +187,23 @@ export default function Footer() {
             </Link>
 
             <p
-              className={`font-body text-sm leading-relaxed max-w-sm ${
-                isLight
-                  ? "text-[#4E4A43] font-normal"
-                  : "text-[#F4EFE6]/55 font-light"
-              }`}
+              className={`font-body text-sm leading-relaxed max-w-sm ${"text-[#4E4A43] font-normal"}`}
             >
               Curaduría privada de propiedades, tasaciones oficiales y auditoría
               dominial exclusivamente en la Provincia de Río Negro.
             </p>
 
             <div
-              className={`flex items-center gap-2 text-xs font-body ${
-                isLight ? "text-[#9A783C] font-medium" : "text-champagne/85"
-              }`}
+              className={`flex items-center gap-2 text-xs font-body ${"text-[#9A783C] font-medium"}`}
             >
-              <ShieldCheck
-                className={`w-4 h-4 shrink-0 ${
-                  isLight ? "text-[#9A783C]" : "text-dorado"
-                }`}
-              />
+              <ShieldCheck className={`w-4 h-4 shrink-0 ${"text-[#9A783C]"}`} />
               <span>Colegio de Martilleros de Río Negro · IV Circ.</span>
             </div>
           </div>
 
           {/* Col 2: Navegación & Plazas */}
           <div className="md:col-span-3 space-y-4">
-            <h4
-              className={`lux-eyebrow text-[10px] ${
-                isLight ? "text-[#9A783C]" : "text-champagne/90"
-              }`}
-            >
+            <h4 className={`lux-eyebrow text-[10px] ${"text-[#9A783C]"}`}>
               Navegación
             </h4>
             <ul className="space-y-2.5">
@@ -286,11 +211,7 @@ export default function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className={`footer-link font-body text-sm transition-colors ${
-                      isLight
-                        ? "text-[#4E4A43] hover:text-[#161513]"
-                        : "text-[#F4EFE6]/60 hover:text-[#F4EFE6]"
-                    }`}
+                    className={`footer-link font-body text-sm transition-colors ${"text-[#4E4A43] hover:text-[#161513]"}`}
                   >
                     {l.label}
                   </Link>
@@ -300,11 +221,7 @@ export default function Footer() {
                 <button
                   type="button"
                   onClick={() => triggerConcierge("tasacion")}
-                  className={`footer-link font-body text-sm transition-colors ${
-                    isLight
-                      ? "text-[#9A783C] font-medium hover:text-[#161513]"
-                      : "text-champagne/85 hover:text-champagne"
-                  }`}
+                  className={`footer-link font-body text-sm transition-colors ${"text-[#9A783C] font-medium hover:text-[#161513]"}`}
                 >
                   Tasación Pericial 48 hs
                 </button>
@@ -315,11 +232,7 @@ export default function Footer() {
           {/* Col 3: Plazas & Línea Directa */}
           <div className="md:col-span-4 space-y-6">
             <div className="space-y-3">
-              <h4
-                className={`lux-eyebrow text-[10px] ${
-                  isLight ? "text-[#9A783C]" : "text-champagne/90"
-                }`}
-              >
+              <h4 className={`lux-eyebrow text-[10px] ${"text-[#9A783C]"}`}>
                 Provincia de Río Negro
               </h4>
               <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -327,11 +240,7 @@ export default function Footer() {
                   <Link
                     key={z.label}
                     href={z.href}
-                    className={`footer-link font-body text-sm transition-colors ${
-                      isLight
-                        ? "text-[#4E4A43] hover:text-[#161513]"
-                        : "text-[#F4EFE6]/60 hover:text-[#F4EFE6]"
-                    }`}
+                    className={`footer-link font-body text-sm transition-colors ${"text-[#4E4A43] hover:text-[#161513]"}`}
                   >
                     {z.label}
                   </Link>
@@ -340,44 +249,24 @@ export default function Footer() {
             </div>
 
             <div
-              className={`pt-4 border-t space-y-2 text-xs font-body ${
-                isLight
-                  ? "border-[#161513]/[0.1] text-[#4E4A43]"
-                  : "border-white/[0.08] text-[#F4EFE6]/60"
-              }`}
+              className={`pt-4 border-t space-y-2 text-xs font-body ${"border-[#161513]/[0.1] text-[#4E4A43]"}`}
             >
               <a
                 href="tel:+5492996095742"
-                className={`flex items-center gap-2.5 transition-colors ${
-                  isLight ? "hover:text-[#9A783C]" : "hover:text-champagne"
-                }`}
+                className={`flex items-center gap-2.5 transition-colors ${"hover:text-[#9A783C]"}`}
               >
-                <Phone
-                  className={`w-3.5 h-3.5 ${
-                    isLight ? "text-[#9A783C]" : "text-dorado"
-                  }`}
-                />
+                <Phone className={`w-3.5 h-3.5 ${"text-[#9A783C]"}`} />
                 <span>+54 9 299 609-5742</span>
               </a>
               <a
                 href="mailto:altumsci@gmail.com"
-                className={`flex items-center gap-2.5 transition-colors ${
-                  isLight ? "hover:text-[#9A783C]" : "hover:text-champagne"
-                }`}
+                className={`flex items-center gap-2.5 transition-colors ${"hover:text-[#9A783C]"}`}
               >
-                <Mail
-                  className={`w-3.5 h-3.5 ${
-                    isLight ? "text-[#9A783C]" : "text-dorado"
-                  }`}
-                />
+                <Mail className={`w-3.5 h-3.5 ${"text-[#9A783C]"}`} />
                 <span>altumsci@gmail.com</span>
               </a>
               <div className="flex items-center gap-2.5">
-                <MapPin
-                  className={`w-3.5 h-3.5 ${
-                    isLight ? "text-[#9A783C]" : "text-dorado"
-                  }`}
-                />
+                <MapPin className={`w-3.5 h-3.5 ${"text-[#9A783C]"}`} />
                 <span>Cipolletti · Provincia de Río Negro</span>
               </div>
             </div>
@@ -389,29 +278,23 @@ export default function Footer() {
           aria-hidden="true"
           className="select-none overflow-hidden py-6 sm:py-8 text-center"
         >
-          <motion.div
+          <m.div
             style={{
               y: wordmarkY,
               opacity: wordmarkOpacity,
               letterSpacing: wordmarkSpacing,
             }}
-            className={`font-display font-light uppercase leading-none whitespace-nowrap will-change-transform ${
-              isLight ? "text-[#161513]" : "text-champagne"
-            }`}
+            className={`font-display font-light uppercase leading-none whitespace-nowrap will-change-transform ${"text-[#161513]"}`}
           >
             <span style={{ fontSize: "clamp(3.2rem, 11.5vw, 10.5rem)" }}>
               ALTUM SCI
             </span>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* ── 4. Barra Legal & Volver Arriba ── */}
         <div
-          className={`pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-4 lg:pr-56 text-xs font-body ${
-            isLight
-              ? "border-[#161513]/[0.1] text-[#5E584F]"
-              : "border-white/[0.06] text-[#F4EFE6]/45"
-          }`}
+          className={`pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-4 lg:pr-56 text-xs font-body ${"border-[#161513]/[0.1] text-[#5E584F]"}`}
         >
           <p>
             © {new Date().getFullYear()} ALTUM SCI · Estela Mari Rojas (Mat. 35
@@ -421,9 +304,7 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <Link
               href="/admin"
-              className={`transition-colors text-[10.5px] uppercase tracking-[0.2em] ${
-                isLight ? "hover:text-[#9A783C]" : "hover:text-champagne"
-              }`}
+              className={`transition-colors text-[10.5px] uppercase tracking-[0.2em] ${"hover:text-[#9A783C]"}`}
             >
               Acceso Privado
             </Link>
@@ -432,11 +313,7 @@ export default function Footer() {
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Volver arriba"
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                  isLight
-                    ? "border-[#161513]/[0.18] bg-[#FCFBF8]/75 text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C]"
-                    : "border-dorado/25 hover:border-champagne text-[#F4EFE6]/70 hover:text-champagne"
-                }`}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${"border-[#161513]/[0.18] bg-[#FCFBF8]/75 text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C]"}`}
               >
                 <span>Subir</span>
                 <ArrowUp className="w-3 h-3" />

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Hero from "@/components/marketing/Hero";
-import PropuestaValor from "@/components/marketing/PropuestaValor";
 import SectionRail from "@/components/marketing/SectionRail";
 import ArchitecturalIntroCurtain from "@/components/ui/ArchitecturalIntroCurtain";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
@@ -37,6 +36,9 @@ export const metadata: Metadata = {
   },
 };
 
+const PropuestaValor = dynamic(
+  () => import("@/components/marketing/PropuestaValor"),
+);
 const PropiedadesDestacadasHome = dynamic(
   () => import("@/components/marketing/PropiedadesDestacadasHome"),
 );

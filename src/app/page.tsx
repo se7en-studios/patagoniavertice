@@ -68,12 +68,50 @@ export default async function HomePage() {
     /* Firestore not configured yet */
   }
 
+  const renderSection = (id: string) => {
+    switch (id) {
+      case "propuesta":
+        return (
+          <PropuestaValor
+            key="propuesta"
+            statsCustom={siteConfig.statsManifiesto}
+          />
+        );
+      case "propiedades":
+        return (
+          <div key="propiedades" id="sec-propiedades">
+            <PropiedadesDestacadasHome propiedades={propiedadesDestacadas} />
+          </div>
+        );
+      case "zonas":
+        return (
+          <div key="zonas" id="sec-zonas">
+            <ZonasInteractivas zonasCustom={siteConfig.zonas} />
+          </div>
+        );
+      case "nosotros":
+        return (
+          <div key="nosotros" id="sec-nosotros">
+            <Nosotros perfil={siteConfig.perfil} />
+          </div>
+        );
+      case "hoja_ruta":
+        return <HojaDeRutaInteractiva key="hoja_ruta" />;
+      case "tasador":
+        return <TasadorExpress key="tasador" />;
+      case "faq":
+        return <FAQ key="faq" faqsCustom={siteConfig.faqs} />;
+      default:
+        return null;
+    }
+  };
+
   return (
     <>
-      <ArchitecturalIntroCurtain />
+      {siteConfig.theme.mostrarCortina && <ArchitecturalIntroCurtain />}
       <SectionRail />
 
-      {/* 01 · Apertura Arquitectónica (Caliza) */}
+      {/* 01 · Apertura Arquitectónica (siempre visible arriba) */}
       <div id="sec-inicio">
         <Hero
           heroConfig={siteConfig.hero}
@@ -81,32 +119,10 @@ export default async function HomePage() {
         />
       </div>
 
-      {/* 02 · Propuesta de Valor & Banda Cinética (Travertino) */}
-      <PropuestaValor statsCustom={siteConfig.statsManifiesto} />
-
-      {/* 03 · Cartera Seleccionada (Caliza) */}
-      <div id="sec-propiedades">
-        <PropiedadesDestacadasHome propiedades={propiedadesDestacadas} />
-      </div>
-
-      {/* 04 · Territorios Rionegrinos — Recorrido Horizontal (Travertino) */}
-      <div id="sec-zonas">
-        <ZonasInteractivas zonasCustom={siteConfig.zonas} />
-      </div>
-
-      {/* 05 · Dirección Titular & Práctica Colegiada (Caliza) */}
-      <div id="sec-nosotros">
-        <Nosotros perfil={siteConfig.perfil} />
-      </div>
-
-      {/* 06 · Simulador de Hoja de Ruta Operativa (Caliza) */}
-      <HojaDeRutaInteractiva />
-
-      {/* 07 · Tasación Pericial Confidencial Express (Travertino) */}
-      <TasadorExpress />
-
-      {/* 08 · Consultas Habituales sincronizadas con FaqJsonLd (Caliza) */}
-      <FAQ faqsCustom={siteConfig.faqs} />
+      {/* Capítulos dinámicos: visibilidad y orden editables desde /admin/configuracion */}
+      {siteConfig.secciones
+        .filter((s) => s.visible)
+        .map((s) => renderSection(s.id))}
 
       <FaqJsonLd />
     </>

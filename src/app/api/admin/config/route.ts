@@ -1,6 +1,36 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { getSiteConfig, saveSiteConfig, SiteConfig } from "@/lib/site-config";
+
+const hexColor = z
+  .string()
+  .regex(/^#[0-9A-Fa-f]{6}$/, "Color HEX inválido (ej: #9A783C)");
+
+const themePatchSchema = z
+  .object({
+    preset: z
+      .enum([
+        "caliza-bronce",
+        "marfil-salvia",
+        "piedra-grafito",
+        "arena-terracota",
+        "custom",
+      ])
+      .optional(),
+    bgPrimary: hexColor.optional(),
+    bgSecondary: hexColor.optional(),
+    surfaceCard: hexColor.optional(),
+    inkPrimary: hexColor.optional(),
+    inkSecondary: hexColor.optional(),
+    accent: hexColor.optional(),
+    borderRadius: z.enum(["editorial", "arquitectonico", "organico"]).optional(),
+    fontStyle: z.enum(["clasica", "contemporanea"]).optional(),
+    motionLevel: z.enum(["elegante", "sutil", "ninguna"]).optional(),
+    mostrarCortina: z.boolean().optional(),
+    mostrarGrano: z.boolean().optional(),
+  })
+  .optional();
 
 export async function GET() {
   try {
@@ -26,10 +56,25 @@ export async function POST(request: Request) {
       );
     }
 
+    if (body.theme) {
+      const parsedTheme = themePatchSchema.safeParse(body.theme);
+      if (!parsedTheme.success) {
+        return NextResponse.json(
+          {
+            success: false,
+            error:
+              parsedTheme.error.issues[0]?.message ??
+              "Configuración de estética inválida",
+          },
+          { status: 400 },
+        );
+      }
+    }
+
     const saved = await saveSiteConfig(body);
     if (!saved) {
       return NextResponse.json(
-        { success: false, error: "No se pudo guardar la configuración" },
+        { success: false, error: "No se pudo guardar la configuración en Firestore" },
         { status: 500 },
       );
     }

@@ -1,296 +1,337 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
+  Palette,
+  LayoutTemplate,
+  Layers,
   User,
   Briefcase,
+  HelpCircle,
+  Save,
+  Check,
+  AlertTriangle,
   Plus,
   Trash2,
-  Check,
-  AlertCircle,
-  Save,
-  Sparkles,
-  LayoutTemplate,
-  MapPin,
-  HelpCircle,
+  Eye,
+  EyeOff,
+  ArrowUp,
+  ArrowDown,
+  RotateCcw,
+  Monitor,
+  Smartphone,
   ExternalLink,
+  History,
+  Home,
 } from "lucide-react";
 import {
   SiteConfig,
+  DEFAULT_SITE_CONFIG,
+  THEME_PRESETS,
+  mergeSiteConfig,
   ServicioConfig,
   ZonaConfig,
   FaqLandingItem,
-  StatManifiesto,
-  DEFAULT_SITE_CONFIG,
+  ThemeConfig,
 } from "@/lib/site-config-types";
+import AdminImageField from "@/components/admin/AdminImageField";
+import { AdminConfirmModal } from "@/components/admin/AdminUI";
 
-type TabConfig = "portada" | "perfil" | "servicios" | "faq";
+type TabId =
+  | "estetica"
+  | "portada"
+  | "secciones"
+  | "perfil"
+  | "servicios"
+  | "faq";
+
+interface VersionEntry {
+  id: string;
+  savedAt: string;
+  summary: string;
+  snapshot: SiteConfig;
+}
+
+const STORAGE_KEY = "altum_site_config_v2";
+const HISTORY_KEY = "altum_site_config_history_v1";
+
+/** Contraste WCAG 2.1 entre dos colores HEX (#RRGGBB). */
+function contrastRatio(hexA: string, hexB: string): number {
+  const lum = (hex: string) => {
+    const clean = hex.replace("#", "");
+    if (clean.length !== 6) return 0;
+    const rgb = [0, 2, 4].map((i) => {
+      const c = parseInt(clean.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  };
+  const l1 = lum(hexA);
+  const l2 = lum(hexB);
+  const [bright, dark] = l1 >= l2 ? [l1, l2] : [l2, l1];
+  return (bright + 0.05) / (dark + 0.05);
+}
+
+const INPUT =
+  "w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] placeholder:text-[#5E584F]/60 focus:border-[#9A783C] focus:outline-none transition-colors";
+const LABEL =
+  "block text-[10px] uppercase tracking-[0.2em] font-semibold text-[#5E584F] mb-1.5";
+const CARD =
+  "rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] p-6 shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)]";
 
 export default function AdminConfiguracionPage() {
-  const [config, setConfig] = useState<SiteConfig | null>(null);
-  const [tab, setTab] = useState<TabConfig>("portada");
+  const [config, setConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
   const [loading, setLoading] = useState(true);
-  const [guardando, setGuardando] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [tab, setTab] = useState<TabId>("estetica");
   const [mensaje, setMensaje] = useState<{
-    tipo: "exito" | "error";
+    tipo: "ok" | "warn" | "error";
     texto: string;
   } | null>(null);
+  const [showPreview, setShowPreview] = useState(false);
+  const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">(
+    "desktop",
+  );
+  const [history, setHistory] = useState<VersionEntry[]>([]);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   useEffect(() => {
-    fetch("/api/admin/config")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.data) {
-          setConfig({
-            ...DEFAULT_SITE_CONFIG,
-            ...data.data,
-            hero: { ...DEFAULT_SITE_CONFIG.hero, ...(data.data.hero || {}) },
-            bandaLago: {
-              ...DEFAULT_SITE_CONFIG.bandaLago,
-              ...(data.data.bandaLago || {}),
-            },
-            perfil: {
-              ...DEFAULT_SITE_CONFIG.perfil,
-              ...(data.data.perfil || {}),
-            },
-            statsManifiesto:
-              Array.isArray(data.data.statsManifiesto) &&
-              data.data.statsManifiesto.length > 0
-                ? data.data.statsManifiesto
-                : DEFAULT_SITE_CONFIG.statsManifiesto,
-            servicios:
-              Array.isArray(data.data.servicios) &&
-              data.data.servicios.length > 0
-                ? data.data.servicios
-                : DEFAULT_SITE_CONFIG.servicios,
-            zonas:
-              Array.isArray(data.data.zonas) && data.data.zonas.length > 0
-                ? data.data.zonas
-                : DEFAULT_SITE_CONFIG.zonas,
-            faqs:
-              Array.isArray(data.data.faqs) && data.data.faqs.length > 0
-                ? data.data.faqs
-                : DEFAULT_SITE_CONFIG.faqs,
-          });
+    const load = async () => {
+      try {
+        const res = await fetch("/api/admin/config");
+        const data = await res.json();
+        if (res.ok && data.success && data.data) {
+          setConfig(mergeSiteConfig(data.data));
         } else {
-          setConfig(DEFAULT_SITE_CONFIG);
+          const local = window.localStorage.getItem(STORAGE_KEY);
+          if (local) setConfig(mergeSiteConfig(JSON.parse(local)));
         }
-      })
-      .catch(() => setConfig(DEFAULT_SITE_CONFIG))
-      .finally(() => setLoading(false));
+      } catch {
+        const local = window.localStorage.getItem(STORAGE_KEY);
+        if (local) setConfig(mergeSiteConfig(JSON.parse(local)));
+      } finally {
+        try {
+          const histRaw = window.localStorage.getItem(HISTORY_KEY);
+          if (histRaw) setHistory(JSON.parse(histRaw));
+        } catch {
+          /* ignore */
+        }
+        setLoading(false);
+      }
+    };
+    load();
   }, []);
 
-  const handleGuardar = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!config) return;
+  // Sincronizar cambios de estética en vivo con el iframe de vista previa
+  useEffect(() => {
+    if (!showPreview || !iframeRef.current?.contentWindow) return;
+    iframeRef.current.contentWindow.postMessage(
+      { type: "altum:theme-preview", theme: config.theme },
+      window.location.origin,
+    );
+  }, [config.theme, showPreview]);
 
-    setGuardando(true);
+  const updateConfig = (updater: (prev: SiteConfig) => SiteConfig) => {
+    setConfig((prev) => updater(prev));
+    setDirty(true);
+  };
+
+  const pushHistory = (snapshot: SiteConfig, summary: string) => {
+    const entry: VersionEntry = {
+      id: `v-${Date.now()}`,
+      savedAt: new Date().toLocaleString("es-AR"),
+      summary,
+      snapshot,
+    };
+    const next = [entry, ...history].slice(0, 5);
+    setHistory(next);
+    try {
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const handleGuardar = async () => {
+    setSaving(true);
     setMensaje(null);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    } catch {
+      /* ignore */
+    }
 
     try {
-      try {
-        localStorage.setItem("altum_site_config_v1", JSON.stringify(config));
-      } catch {
-        // ignore storage quota errors
-      }
-
       const res = await fetch("/api/admin/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(config),
       });
-
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
+        pushHistory(
+          config,
+          `Tema ${config.theme.preset} · ${config.secciones.filter((s) => s.visible).length} secciones`,
+        );
+        setDirty(false);
         setMensaje({
-          tipo: "exito",
-          texto:
-            "¡Todos los cambios de la Landing Page y Perfil fueron guardados y publicados!",
+          tipo: "ok",
+          texto: "Cambios publicados en vivo. La landing ya refleja tu actualización.",
         });
-        setTimeout(() => setMensaje(null), 5000);
+        iframeRef.current?.contentWindow?.location.reload();
       } else {
+        pushHistory(config, "Guardado local (sin Firestore)");
+        setDirty(false);
         setMensaje({
-          tipo: "error",
-          texto: data.error || "No se pudo guardar la configuración",
+          tipo: "warn",
+          texto: `${data.error || "Firestore no configurado"} — Guardado localmente en este navegador.`,
         });
       }
     } catch {
       setMensaje({
         tipo: "error",
-        texto: "Error al conectar con el servidor",
+        texto: "Error de conexión al publicar la configuración.",
       });
     } finally {
-      setGuardando(false);
+      setSaving(false);
+      setTimeout(() => setMensaje(null), 6000);
     }
   };
 
-  const handleAgregarServicio = () => {
-    if (!config) return;
-    const nuevoServicio: ServicioConfig = {
-      id: `servicio-${Date.now()}`,
-      titulo: "Nuevo Servicio Inmobiliario",
-      descripcion: "Descripción del servicio prestado por ALTUM SCI.",
-      activo: true,
-    };
-    setConfig({
-      ...config,
-      servicios: [...config.servicios, nuevoServicio],
+  const contrasteTexto = useMemo(
+    () => contrastRatio(config.theme.inkPrimary, config.theme.bgPrimary),
+    [config.theme.inkPrimary, config.theme.bgPrimary],
+  );
+
+  const TABS: {
+    id: TabId;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { id: "estetica", label: "Estética & Colores", icon: Palette },
+    { id: "portada", label: "Portada & Fotos", icon: LayoutTemplate },
+    { id: "secciones", label: "Secciones & Orden", icon: Layers },
+    { id: "perfil", label: "Perfil, Marca & Redes", icon: User },
+    { id: "servicios", label: "Servicios & Locaciones", icon: Briefcase },
+    { id: "faq", label: "FAQ & Historial", icon: HelpCircle },
+  ];
+
+  const moveSeccion = (idx: number, dir: -1 | 1) => {
+    const target = idx + dir;
+    if (target < 0 || target >= config.secciones.length) return;
+    updateConfig((prev) => {
+      const next = [...prev.secciones];
+      [next[idx], next[target]] = [next[target], next[idx]];
+      return { ...prev, secciones: next };
     });
   };
 
-  const handleEliminarServicio = (id: string) => {
-    if (!config) return;
-    setConfig({
-      ...config,
-      servicios: config.servicios.filter((s) => s.id !== id),
-    });
-  };
-
-  const handleAgregarZona = () => {
-    if (!config) return;
-    const nuevaZona: ZonaConfig = {
-      id: `zona-${Date.now()}`,
-      nombre: "Nueva Zona Rionegrina",
-      provincia: "Río Negro",
-      descripcion: "Descripción estratégica de la zona de operación.",
-      destacado: "Alta proyección",
-      tipoInversion: "Lotes y Residencial",
-      activo: true,
-    };
-    setConfig({
-      ...config,
-      zonas: [...config.zonas, nuevaZona],
-    });
-  };
-
-  const handleEliminarZona = (id: string) => {
-    if (!config) return;
-    setConfig({
-      ...config,
-      zonas: config.zonas.filter((z) => z.id !== id),
-    });
-  };
-
-  const handleAgregarFaq = () => {
-    if (!config) return;
-    const nuevaFaq: FaqLandingItem = {
-      id: `faq-${Date.now()}`,
-      pregunta: "¿Nueva pregunta frecuente sobre operatoria o lotes?",
-      respuesta:
-        "Respuesta detallada con el respaldo de Estela Mari Rojas (Mat. 35 RP 2026).",
-    };
-    setConfig({
-      ...config,
-      faqs: [...config.faqs, nuevaFaq],
-    });
-  };
-
-  const handleEliminarFaq = (id: string) => {
-    if (!config) return;
-    setConfig({
-      ...config,
-      faqs: config.faqs.filter((f) => f.id !== id),
-    });
-  };
-
-  if (loading || !config) {
+  if (loading) {
     return (
-      <div className="py-20 text-center text-[#5E584F] text-sm">
-        Cargando editor integral de la landing page...
+      <div className="py-24 text-center text-sm text-[#5E584F]">
+        Cargando Estudio de Diseño &amp; CMS...
       </div>
     );
   }
 
-  const TABS: {
-    id: TabConfig;
-    label: string;
-    sub: string;
-    icon: React.ComponentType<{ className?: string }>;
-  }[] = [
-    {
-      id: "portada",
-      label: "Portada & Manifiesto",
-      sub: "Hero principal y métricas",
-      icon: LayoutTemplate,
-    },
-    {
-      id: "perfil",
-      label: "Perfil Estela & Contacto",
-      sub: "Foto, matrícula y WhatsApp",
-      icon: User,
-    },
-    {
-      id: "servicios",
-      label: "Servicios & Zonas",
-      sub: "Prestaciones y cobertura",
-      icon: Briefcase,
-    },
-    {
-      id: "faq",
-      label: "Preguntas Frecuentes",
-      sub: "Respuestas a clientes",
-      icon: HelpCircle,
-    },
-  ];
-
   return (
-    <div className="space-y-7 max-w-[1250px]">
+    <div className="space-y-6 max-w-[1440px]">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#9A783C]">
-            CMS Inmobiliario · Control Total de Contenidos
+            CMS Total &amp; Estudio Visual
           </span>
           <h1 className="font-display text-3xl lg:text-4xl font-medium text-[#161513] mt-1">
-            Editor de Landing Page &amp; Identidad
+            Editor Completo de la Landing
           </h1>
           <p className="text-sm text-[#5E584F] mt-1">
-            Administrá todos los textos, cifras, zonas, preguntas frecuentes, servicios y datos de contacto del sitio público.
+            Modificá colores, estética, fotos, textos, locaciones, servicios y el orden de secciones sin tocar código.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <a
-            href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-4 py-3 text-xs font-medium text-[#4E4A43] hover:border-[#9A783C]/45 hover:text-[#9A783C] transition-all"
+          <Link
+            href="/admin/propiedades"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#161513]/[0.12] bg-[#FCFBF8] px-3.5 py-2.5 text-xs font-medium text-[#4E4A43] hover:border-[#9A783C] hover:text-[#161513] transition-colors"
           >
-            <ExternalLink className="h-3.5 w-3.5" />
-            <span>Ver Landing en vivo</span>
-          </a>
+            <Home className="h-3.5 w-3.5 text-[#9A783C]" />
+            <span>Propiedades</span>
+          </Link>
+
           <button
             type="button"
-            onClick={() => handleGuardar()}
-            disabled={guardando}
-            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-5 py-3 text-xs font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-[#9A783C] transition-all hover:-translate-y-px disabled:opacity-50"
+            onClick={() => setShowPreview((v) => !v)}
+            className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium transition-colors ${
+              showPreview
+                ? "border-[#161513] bg-[#161513] text-[#F7F4EE]"
+                : "border-[#161513]/[0.12] bg-[#FCFBF8] text-[#4E4A43] hover:border-[#9A783C]"
+            }`}
           >
-            <Save className="h-4 w-4" />
-            <span>{guardando ? "Guardando..." : "Guardar y Publicar Cambios"}</span>
+            {showPreview ? (
+              <EyeOff className="h-3.5 w-3.5" />
+            ) : (
+              <Eye className="h-3.5 w-3.5 text-[#9A783C]" />
+            )}
+            <span>{showPreview ? "Ocultar vista previa" : "Vista previa en vivo"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleGuardar}
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#161513] px-5 py-2.5 text-xs font-semibold text-[#F7F4EE] hover:bg-[#9A783C] transition-colors disabled:opacity-50 shadow-sm"
+          >
+            <Save className="h-3.5 w-3.5" />
+            <span>
+              {saving
+                ? "Publicando..."
+                : dirty
+                  ? "Publicar cambios *"
+                  : "Publicar cambios"}
+            </span>
           </button>
         </div>
       </div>
 
       {mensaje && (
         <div
-          className={`flex items-center gap-2.5 rounded-2xl border p-4 text-xs font-medium ${
-            mensaje.tipo === "exito"
+          role="status"
+          className={`flex items-center justify-between gap-3 rounded-2xl border p-4 text-xs font-medium ${
+            mensaje.tipo === "ok"
               ? "border-emerald-500/40 bg-emerald-50 text-emerald-900"
-              : "border-red-500/40 bg-red-50 text-red-800"
+              : mensaje.tipo === "warn"
+                ? "border-amber-500/40 bg-amber-50 text-amber-900"
+                : "border-red-500/40 bg-red-50 text-red-800"
           }`}
         >
-          {mensaje.tipo === "exito" ? (
-            <Check className="h-4 w-4 text-emerald-400 shrink-0" />
-          ) : (
-            <AlertCircle className="h-4 w-4 text-red-700 shrink-0" />
-          )}
-          <span>{mensaje.texto}</span>
+          <div className="flex items-center gap-2">
+            {mensaje.tipo === "ok" ? (
+              <Check className="h-4 w-4 text-emerald-600" />
+            ) : (
+              <AlertTriangle className="h-4 w-4" />
+            )}
+            <span>{mensaje.texto}</span>
+          </div>
+          <Link
+            href="/"
+            target="_blank"
+            className="inline-flex items-center gap-1 underline shrink-0"
+          >
+            Ver web <ExternalLink className="h-3 w-3" />
+          </Link>
         </div>
       )}
 
-      {/* Barra de Pestañas */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+      {/* Tabs */}
+      <div
+        role="tablist"
+        aria-label="Secciones del Editor de Landing"
+        className="flex flex-wrap gap-2 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] p-2"
+      >
         {TABS.map((t) => {
           const Icon = t.icon;
           const active = tab === t.id;
@@ -298,957 +339,1281 @@ export default function AdminConfiguracionPage() {
             <button
               key={t.id}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => setTab(t.id)}
-              className={`flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all ${
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium transition-all ${
                 active
-                  ? "border-[#9A783C]/60 bg-[#9A783C]/[0.12] text-[#161513] shadow-[0_10px_24px_-14px_rgba(201,168,76,0.45)]"
-                  : "border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] text-[#4E4A43] hover:border-[#161513]/15 hover:text-[#161513]"
+                  ? "bg-[#161513] text-[#F7F4EE] shadow-sm"
+                  : "text-[#4E4A43] hover:bg-[#EFEAE0] hover:text-[#161513]"
               }`}
             >
-              <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                  active
-                    ? "bg-[#161513] text-[#F7F4EE]"
-                    : "bg-[#EFEAE0] text-[#4E4A43]"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <div className="text-xs font-semibold truncate">{t.label}</div>
-                <div className="text-[10px] text-[#5E584F] truncate mt-0.5">
-                  {t.sub}
-                </div>
-              </div>
+              <Icon
+                className={`h-3.5 w-3.5 ${active ? "text-[#DFC27D]" : "text-[#9A783C]"}`}
+              />
+              <span>{t.label}</span>
             </button>
           );
         })}
       </div>
 
-      <form onSubmit={handleGuardar} className="space-y-8">
-        {/* ══════════════════════════════════════════════════════════════════
-            TAB 1: PORTADA (HERO) & MANIFIESTO
-        ══════════════════════════════════════════════════════════════════ */}
-        {tab === "portada" && (
-          <div className="space-y-6">
-            <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
-                    <LayoutTemplate className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h2 className="font-display text-xl text-[#161513] font-medium">
-                      Portada Principal (Hero de Inicio)
-                    </h2>
-                    <p className="text-xs text-[#5E584F]">
-                      Textos de bienvenida, etiqueta superior, llamada a la acción y lote destacado en portada.
-                    </p>
-                  </div>
+      {/* Main layout: Editor + optional Live Split-Screen Preview */}
+      <div
+        className={`grid gap-6 items-start ${
+          showPreview ? "grid-cols-1 xl:grid-cols-12" : "grid-cols-1"
+        }`}
+      >
+        <div className={showPreview ? "xl:col-span-7 space-y-6" : "space-y-6"}>
+          {/* ── TAB 1: ESTÉTICA & COLORES ── */}
+          {tab === "estetica" && (
+            <section className={`${CARD} space-y-6`}>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#161513]/[0.08] pb-4">
+                <div>
+                  <h2 className="font-display text-2xl text-[#161513]">
+                    Paleta, Presets &amp; Estética Visual
+                  </h2>
+                  <p className="text-xs text-[#5E584F] mt-0.5">
+                    Elegí un preset curado o ajustá cada color a mano. Se aplica en toda la web sin parpadeo.
+                  </p>
                 </div>
-                <label className="inline-flex items-center gap-2 text-xs text-[#4E4A43] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={config.hero.mostrarAnuncioTop}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: {
-                          ...config.hero,
-                          mostrarAnuncioTop: e.target.checked,
-                        },
-                      })
-                    }
-                    className="h-4 w-4 rounded accent-[#C9A84C]"
-                  />
-                  <span>Mostrar insignia superior</span>
-                </label>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium ${
+                    contrasteTexto >= 4.5
+                      ? "border-emerald-500/35 bg-emerald-50 text-emerald-800"
+                      : "border-amber-500/40 bg-amber-50 text-amber-900"
+                  }`}
+                >
+                  Contraste AA: {contrasteTexto.toFixed(1)}:1{" "}
+                  {contrasteTexto >= 4.5 ? "✓" : "⚠ Bajo"}
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* 4 Presets */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(
+                  Object.entries(THEME_PRESETS) as [
+                    Exclude<ThemeConfig["preset"], "custom">,
+                    (typeof THEME_PRESETS)["caliza-bronce"],
+                  ][]
+                ).map(([key, preset]) => {
+                  const active = config.theme.preset === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() =>
+                        updateConfig((prev) => ({
+                          ...prev,
+                          theme: {
+                            ...prev.theme,
+                            preset: key,
+                            ...preset.colors,
+                          },
+                        }))
+                      }
+                      className={`text-left rounded-2xl border p-4 transition-all ${
+                        active
+                          ? "border-[#9A783C] bg-[#EFEAE0]/70 ring-1 ring-[#9A783C]/40"
+                          : "border-[#161513]/[0.1] bg-[#F7F4EE]/60 hover:border-[#9A783C]/50"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="font-display text-lg font-medium text-[#161513]">
+                          {preset.label}
+                        </span>
+                        <div className="flex items-center gap-1">
+                          {[
+                            preset.colors.bgPrimary,
+                            preset.colors.bgSecondary,
+                            preset.colors.inkPrimary,
+                            preset.colors.accent,
+                          ].map((hex) => (
+                            <span
+                              key={hex}
+                              className="h-4 w-4 rounded-full border border-black/15"
+                              style={{ backgroundColor: hex }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                      <p className="text-[11px] text-[#5E584F]">
+                        {preset.descripcion}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Color pickers personalizados */}
+              <div>
+                <p className={LABEL}>Colores personalizados (HEX)</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {(
+                    [
+                      ["bgPrimary", "Fondo principal"],
+                      ["bgSecondary", "Fondo secundario"],
+                      ["surfaceCard", "Tarjetas / Paneles"],
+                      ["inkPrimary", "Texto principal"],
+                      ["inkSecondary", "Texto secundario"],
+                      ["accent", "Color de acento"],
+                    ] as const
+                  ).map(([field, label]) => (
+                    <label
+                      key={field}
+                      className="flex items-center gap-2.5 rounded-xl border border-[#161513]/[0.1] bg-[#F7F4EE] p-2.5 cursor-pointer"
+                    >
+                      <input
+                        type="color"
+                        value={config.theme[field]}
+                        onChange={(e) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            theme: {
+                              ...prev.theme,
+                              preset: "custom",
+                              [field]: e.target.value.toUpperCase(),
+                            },
+                          }))
+                        }
+                        className="h-8 w-8 rounded-lg border-0 bg-transparent cursor-pointer shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <span className="block text-[10px] font-medium text-[#161513] truncate">
+                          {label}
+                        </span>
+                        <span className="font-mono text-[10px] text-[#5E584F]">
+                          {config.theme[field]}
+                        </span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* Controles estéticos */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#161513]/[0.08]">
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                    Etiqueta / Eyebrow Superior
-                  </label>
+                  <label className={LABEL}>Estilo de bordes</label>
+                  <select
+                    value={config.theme.borderRadius}
+                    onChange={(e) =>
+                      updateConfig((prev) => ({
+                        ...prev,
+                        theme: {
+                          ...prev.theme,
+                          borderRadius: e.target
+                            .value as ThemeConfig["borderRadius"],
+                        },
+                      }))
+                    }
+                    className={INPUT}
+                  >
+                    <option value="editorial">Editorial suave (recomendado)</option>
+                    <option value="arquitectonico">Arquitectónico recto</option>
+                    <option value="organico">Orgánico amplio</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className={LABEL}>Tipografía de títulos</label>
+                  <select
+                    value={config.theme.fontStyle}
+                    onChange={(e) =>
+                      updateConfig((prev) => ({
+                        ...prev,
+                        theme: {
+                          ...prev.theme,
+                          fontStyle: e.target.value as ThemeConfig["fontStyle"],
+                        },
+                      }))
+                    }
+                    className={INPUT}
+                  >
+                    <option value="clasica">
+                      Clásica Serif (Cormorant Garamond)
+                    </option>
+                    <option value="contemporanea">
+                      Contemporánea Sans (Manrope)
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className={LABEL}>Animaciones</label>
+                  <select
+                    value={config.theme.motionLevel}
+                    onChange={(e) =>
+                      updateConfig((prev) => ({
+                        ...prev,
+                        theme: {
+                          ...prev.theme,
+                          motionLevel: e.target
+                            .value as ThemeConfig["motionLevel"],
+                        },
+                      }))
+                    }
+                    className={INPUT}
+                  >
+                    <option value="elegante">Elegantes (completo)</option>
+                    <option value="sutil">Sutiles</option>
+                    <option value="ninguna">Desactivadas (estático)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-6 pt-2">
+                <label className="inline-flex items-center gap-2 text-xs text-[#161513] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={config.theme.mostrarCortina}
+                    onChange={(e) =>
+                      updateConfig((prev) => ({
+                        ...prev,
+                        theme: {
+                          ...prev.theme,
+                          mostrarCortina: e.target.checked,
+                        },
+                      }))
+                    }
+                    className="accent-[#9A783C] h-4 w-4"
+                  />
+                  <span>Mostrar cortina arquitectónica de bienvenida</span>
+                </label>
+                <label className="inline-flex items-center gap-2 text-xs text-[#161513] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={config.theme.mostrarGrano}
+                    onChange={(e) =>
+                      updateConfig((prev) => ({
+                        ...prev,
+                        theme: {
+                          ...prev.theme,
+                          mostrarGrano: e.target.checked,
+                        },
+                      }))
+                    }
+                    className="accent-[#9A783C] h-4 w-4"
+                  />
+                  <span>Textura editorial sutil de papel</span>
+                </label>
+              </div>
+            </section>
+          )}
+
+          {/* ── TAB 2: PORTADA & FOTOS HERO ── */}
+          {tab === "portada" && (
+            <section className={`${CARD} space-y-6`}>
+              <div className="border-b border-[#161513]/[0.08] pb-4">
+                <h2 className="font-display text-2xl text-[#161513]">
+                  Portada Principal (Hero) &amp; Estadísticas
+                </h2>
+                <p className="text-xs text-[#5E584F] mt-0.5">
+                  Editá los titulares, subtítulos, botones y las fotografías que rotan en la portada.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className={LABEL}>Etiqueta superior (Eyebrow)</label>
                   <input
                     type="text"
                     value={config.hero.eyebrow}
                     onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: { ...config.hero, eyebrow: e.target.value },
-                      })
+                      updateConfig((prev) => ({
+                        ...prev,
+                        hero: { ...prev.hero, eyebrow: e.target.value },
+                      }))
                     }
-                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                    Texto de Anuncio / Destacado
-                  </label>
-                  <input
-                    type="text"
-                    value={config.hero.anuncioTop}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: { ...config.hero, anuncioTop: e.target.value },
-                      })
-                    }
-                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                    Título Principal (Línea 1)
-                  </label>
-                  <input
-                    type="text"
-                    value={config.hero.tituloPrincipal}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: {
-                          ...config.hero,
-                          tituloPrincipal: e.target.value,
-                        },
-                      })
-                    }
-                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                    Título en Cursiva Dorada (Línea 2)
-                  </label>
-                  <input
-                    type="text"
-                    value={config.hero.tituloCursiva}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: { ...config.hero, tituloCursiva: e.target.value },
-                      })
-                    }
-                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                  Subtítulo Descriptivo de Portada
-                </label>
-                <textarea
-                  rows={3}
-                  value={config.hero.subtitulo}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      hero: { ...config.hero, subtitulo: e.target.value },
-                    })
-                  }
-                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs leading-relaxed text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-[#161513]/[0.08]">
-                <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E584F] mb-1">
-                    Texto Botón Principal
-                  </label>
-                  <input
-                    type="text"
-                    value={config.hero.ctaPrimario}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: { ...config.hero, ctaPrimario: e.target.value },
-                      })
-                    }
-                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                    className={INPUT}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E584F] mb-1">
-                    Texto Botón Secundario
-                  </label>
+                  <label className={LABEL}>Botón secundario (Entrevista)</label>
                   <input
                     type="text"
                     value={config.hero.ctaSecundario}
                     onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: { ...config.hero, ctaSecundario: e.target.value },
-                      })
+                      updateConfig((prev) => ({
+                        ...prev,
+                        hero: { ...prev.hero, ctaSecundario: e.target.value },
+                      }))
                     }
-                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                    className={INPUT}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E584F] mb-1">
-                    Tarjeta Hero · Título
-                  </label>
+                  <label className={LABEL}>Título principal</label>
                   <input
                     type="text"
-                    value={config.hero.loteDestacadoTitulo}
+                    value={config.hero.tituloPrincipal}
                     onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: {
-                          ...config.hero,
-                          loteDestacadoTitulo: e.target.value,
-                        },
-                      })
+                      updateConfig((prev) => ({
+                        ...prev,
+                        hero: { ...prev.hero, tituloPrincipal: e.target.value },
+                      }))
                     }
-                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                    className={INPUT}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E584F] mb-1">
-                    Tarjeta Hero · Valor / Superficie
-                  </label>
+                  <label className={LABEL}>Título en cursiva (acento)</label>
                   <input
                     type="text"
-                    value={config.hero.loteDestacadoPrecio}
+                    value={config.hero.tituloCursiva}
                     onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        hero: {
-                          ...config.hero,
-                          loteDestacadoPrecio: e.target.value,
-                        },
-                      })
+                      updateConfig((prev) => ({
+                        ...prev,
+                        hero: { ...prev.hero, tituloCursiva: e.target.value },
+                      }))
                     }
-                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                    className={INPUT}
                   />
                 </div>
               </div>
-            </section>
 
-            {/* Métricas del Manifiesto */}
-            <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-5">
               <div>
-                <h2 className="font-display text-xl text-[#161513] font-medium">
-                  Indicadores de Respaldo (Sección Manifiesto)
-                </h2>
-                <p className="text-xs text-[#5E584F]">
-                  Cifras clave que aparecen debajo de la portada para reforzar autoridad institucional.
-                </p>
+                <label className={LABEL}>Subtítulo descriptivo</label>
+                <textarea
+                  rows={2}
+                  value={config.hero.subtitulo}
+                  onChange={(e) =>
+                    updateConfig((prev) => ({
+                      ...prev,
+                      hero: { ...prev.hero, subtitulo: e.target.value },
+                    }))
+                  }
+                  className={INPUT}
+                />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {config.statsManifiesto.map((st: StatManifiesto, idx: number) => (
-                  <div
-                    key={st.id}
-                    className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/80 p-4 space-y-3"
+              {/* Fotos del carrusel del Hero */}
+              <div className="space-y-4 pt-3 border-t border-[#161513]/[0.08]">
+                <div className="flex items-center justify-between">
+                  <p className={LABEL}>
+                    Fotografías del carrusel de portada ({(config.hero.slides || []).length})
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateConfig((prev) => ({
+                        ...prev,
+                        hero: {
+                          ...prev.hero,
+                          slides: [
+                            ...(prev.hero.slides || []),
+                            {
+                              id: `slide-${Date.now()}`,
+                              title: "Nueva Plaza en Río Negro",
+                              subtitle: "Propiedades seleccionadas",
+                              region: "Provincia de Río Negro",
+                              image: "/luxury/cipolletti-villa.jpg",
+                              href: "/proyectos",
+                            },
+                          ],
+                        },
+                      }))
+                    }
+                    className="inline-flex items-center gap-1 rounded-xl border border-[#9A783C]/45 bg-[#9A783C]/10 px-3 py-1.5 text-[11px] font-medium text-[#9A783C]"
                   >
-                    <div className="text-[10px] uppercase tracking-wider font-semibold text-[#9A783C]">
-                      Indicador #{idx + 1}
+                    <Plus className="h-3.5 w-3.5" /> Agregar foto
+                  </button>
+                </div>
+
+                <div className="space-y-4">
+                  {(config.hero.slides || []).map((slide, idx) => (
+                    <div
+                      key={slide.id}
+                      className="rounded-2xl border border-[#161513]/[0.1] bg-[#F7F4EE]/50 p-4 space-y-3"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A783C]">
+                          Slide #{idx + 1}
+                        </span>
+                        {(config.hero.slides || []).length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateConfig((prev) => ({
+                                ...prev,
+                                hero: {
+                                  ...prev.hero,
+                                  slides: (prev.hero.slides || []).filter(
+                                    (s) => s.id !== slide.id,
+                                  ),
+                                },
+                              }))
+                            }
+                            className="text-xs text-red-700 hover:underline inline-flex items-center gap-1"
+                          >
+                            <Trash2 className="h-3 w-3" /> Quitar
+                          </button>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input
+                          type="text"
+                          value={slide.title}
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              hero: {
+                                ...prev.hero,
+                                slides: (prev.hero.slides || []).map((s) =>
+                                  s.id === slide.id
+                                    ? { ...s, title: e.target.value }
+                                    : s,
+                                ),
+                              },
+                            }))
+                          }
+                          placeholder="Título (ej: San Carlos de Bariloche)"
+                          className={INPUT}
+                        />
+                        <input
+                          type="text"
+                          value={slide.subtitle}
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              hero: {
+                                ...prev.hero,
+                                slides: (prev.hero.slides || []).map((s) =>
+                                  s.id === slide.id
+                                    ? { ...s, subtitle: e.target.value }
+                                    : s,
+                                ),
+                              },
+                            }))
+                          }
+                          placeholder="Subtítulo"
+                          className={INPUT}
+                        />
+                        <input
+                          type="text"
+                          value={slide.region}
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              hero: {
+                                ...prev.hero,
+                                slides: (prev.hero.slides || []).map((s) =>
+                                  s.id === slide.id
+                                    ? { ...s, region: e.target.value }
+                                    : s,
+                                ),
+                              },
+                            }))
+                          }
+                          placeholder="Región (ej: Cordillera · Río Negro)"
+                          className={INPUT}
+                        />
+                      </div>
+                      <AdminImageField
+                        label={`Fotografía Slide #${idx + 1}`}
+                        value={slide.image}
+                        defaultValue="/luxury/bariloche-estate.jpg"
+                        onChange={(url) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            hero: {
+                              ...prev.hero,
+                              slides: (prev.hero.slides || []).map((s) =>
+                                s.id === slide.id ? { ...s, image: url } : s,
+                              ),
+                            },
+                          }))
+                        }
+                      />
                     </div>
-                    <div className="grid grid-cols-3 gap-2.5">
-                      <div>
-                        <label className="block text-[10px] text-[#5E584F] mb-1">
-                          Cifra / Valor
-                        </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* Estadísticas del Manifiesto */}
+              <div className="space-y-3 pt-3 border-t border-[#161513]/[0.08]">
+                <p className={LABEL}>Métricas de Propuesta de Valor</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {config.statsManifiesto.map((st) => (
+                    <div
+                      key={st.id}
+                      className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/60 p-3 space-y-2"
+                    >
+                      <div className="grid grid-cols-2 gap-2">
                         <input
                           type="text"
                           value={st.valor}
-                          onChange={(e) => {
-                            const next = [...config.statsManifiesto];
-                            next[idx] = { ...next[idx], valor: e.target.value };
-                            setConfig({ ...config, statsManifiesto: next });
-                          }}
-                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs font-semibold text-[#9A783C] focus:border-[#9A783C] focus:outline-none"
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              statsManifiesto: prev.statsManifiesto.map((x) =>
+                                x.id === st.id
+                                  ? { ...x, valor: e.target.value }
+                                  : x,
+                              ),
+                            }))
+                          }
+                          placeholder="Ej: 48 hs"
+                          className={INPUT}
                         />
-                      </div>
-                      <div className="col-span-2">
-                        <label className="block text-[10px] text-[#5E584F] mb-1">
-                          Etiqueta Principal
-                        </label>
                         <input
                           type="text"
                           value={st.etiqueta}
-                          onChange={(e) => {
-                            const next = [...config.statsManifiesto];
-                            next[idx] = {
-                              ...next[idx],
-                              etiqueta: e.target.value,
-                            };
-                            setConfig({ ...config, statsManifiesto: next });
-                          }}
-                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              statsManifiesto: prev.statsManifiesto.map((x) =>
+                                x.id === st.id
+                                  ? { ...x, etiqueta: e.target.value }
+                                  : x,
+                              ),
+                            }))
+                          }
+                          placeholder="Etiqueta"
+                          className={INPUT}
                         />
                       </div>
-                    </div>
-                    <div>
-                      <label className="block text-[10px] text-[#5E584F] mb-1">
-                        Detalle secundario
-                      </label>
                       <input
                         type="text"
                         value={st.detalle}
-                        onChange={(e) => {
-                          const next = [...config.statsManifiesto];
-                          next[idx] = { ...next[idx], detalle: e.target.value };
-                          setConfig({ ...config, statsManifiesto: next });
-                        }}
-                        className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                        onChange={(e) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            statsManifiesto: prev.statsManifiesto.map((x) =>
+                              x.id === st.id
+                                ? { ...x, detalle: e.target.value }
+                                : x,
+                            ),
+                          }))
+                        }
+                        placeholder="Detalle breve"
+                        className={INPUT}
                       />
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </section>
-          </div>
-        )}
+          )}
 
-        {/* ══════════════════════════════════════════════════════════════════
-            TAB 3: PERFIL DE ESTELA & CONTACTO
-        ══════════════════════════════════════════════════════════════════ */}
-        {tab === "perfil" && (
-          <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
-            <div className="flex items-center gap-3 border-b border-[#161513]/[0.12] pb-4">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
-                <User className="h-5 w-5" />
-              </span>
-              <div>
-                <h2 className="font-display text-xl text-[#161513] font-medium">
-                  Perfil Profesional · Estela Mari Rojas
+          {/* ── TAB 3: SECCIONES & ORDEN ── */}
+          {tab === "secciones" && (
+            <section className={`${CARD} space-y-5`}>
+              <div className="border-b border-[#161513]/[0.08] pb-4">
+                <h2 className="font-display text-2xl text-[#161513]">
+                  Estructura, Visibilidad &amp; Orden de la Landing
                 </h2>
-                <p className="text-xs text-[#5E584F]">
-                  Se actualiza automáticamente en la sección Nosotros, botones de WhatsApp y pie de página.
+                <p className="text-xs text-[#5E584F] mt-0.5">
+                  Prendé o apagá cualquier bloque y movelo arriba o abajo según tus objetivos comerciales del mes.
                 </p>
               </div>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              <div className="md:col-span-4 flex flex-col items-center gap-3">
-                <div className="relative w-44 aspect-square rounded-2xl overflow-hidden border border-[#9A783C]/45 shadow-xl bg-black/40">
-                  <Image
-                    src={config.perfil.foto || "/estela.jpg"}
-                    alt={config.perfil.nombre}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex items-center gap-2 text-[11px] text-[#5E584F]">
-                  <Sparkles className="h-3 w-3 text-[#9A783C]" />
-                  <span>Fotografía institucional</span>
-                </div>
-              </div>
-
-              <div className="md:col-span-8 space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                      Nombre Completo
-                    </label>
-                    <input
-                      type="text"
-                      value={config.perfil.nombre}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          perfil: { ...config.perfil, nombre: e.target.value },
-                        })
-                      }
-                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                      Título Profesional
-                    </label>
-                    <input
-                      type="text"
-                      value={config.perfil.titulo}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          perfil: { ...config.perfil, titulo: e.target.value },
-                        })
-                      }
-                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                      Ruta de Foto
-                    </label>
-                    <input
-                      type="text"
-                      value={config.perfil.foto}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          perfil: { ...config.perfil, foto: e.target.value },
-                        })
-                      }
-                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                      Años de Trayectoria
-                    </label>
-                    <input
-                      type="text"
-                      value={config.perfil.aniosExperiencia || "+15"}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          perfil: {
-                            ...config.perfil,
-                            aniosExperiencia: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                      Operaciones / Asesorías
-                    </label>
-                    <input
-                      type="text"
-                      value={config.perfil.operacionesConcretadas || "+320"}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          perfil: {
-                            ...config.perfil,
-                            operacionesConcretadas: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#161513]/[0.08]">
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                  Matrícula Oficial
-                </label>
-                <input
-                  type="text"
-                  value={config.perfil.matricula}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      perfil: { ...config.perfil, matricula: e.target.value },
-                    })
-                  }
-                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                  Colegio Profesional / Jurisdicción
-                </label>
-                <input
-                  type="text"
-                  value={config.perfil.colegio}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      perfil: { ...config.perfil, colegio: e.target.value },
-                    })
-                  }
-                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                  WhatsApp Directo (sin +)
-                </label>
-                <input
-                  type="text"
-                  value={config.perfil.whatsapp}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      perfil: { ...config.perfil, whatsapp: e.target.value },
-                    })
-                  }
-                  placeholder="5492996095742"
-                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                  Teléfono Visible
-                </label>
-                <input
-                  type="text"
-                  value={config.perfil.telefono}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      perfil: { ...config.perfil, telefono: e.target.value },
-                    })
-                  }
-                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                  Correo Electrónico
-                </label>
-                <input
-                  type="email"
-                  value={config.perfil.email}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      perfil: { ...config.perfil, email: e.target.value },
-                    })
-                  }
-                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                  Horario de Atención
-                </label>
-                <input
-                  type="text"
-                  value={config.perfil.horarioAtencion || ""}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      perfil: {
-                        ...config.perfil,
-                        horarioAtencion: e.target.value,
-                      },
-                    })
-                  }
-                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                  Dirección / Base Operativa
-                </label>
-                <input
-                  type="text"
-                  value={config.perfil.direccionOficina || ""}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      perfil: {
-                        ...config.perfil,
-                        direccionOficina: e.target.value,
-                      },
-                    })
-                  }
-                  className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] mb-1">
-                Biografía Profesional (Sección Nosotros)
-              </label>
-              <textarea
-                rows={4}
-                value={config.perfil.bio}
-                onChange={(e) =>
-                  setConfig({
-                    ...config,
-                    perfil: { ...config.perfil, bio: e.target.value },
-                  })
-                }
-                className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs leading-relaxed text-[#161513] focus:border-[#9A783C] focus:outline-none"
-              />
-            </div>
-          </section>
-        )}
-
-        {/* ══════════════════════════════════════════════════════════════════
-            TAB 4: SERVICIOS & ZONAS DE COBERTURA
-        ══════════════════════════════════════════════════════════════════ */}
-        {tab === "servicios" && (
-          <div className="space-y-6">
-            {/* Servicios */}
-            <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
-                    <Briefcase className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h2 className="font-display text-xl text-[#161513] font-medium">
-                      Servicios Inmobiliarios Ofrecidos
-                    </h2>
-                    <p className="text-xs text-[#5E584F]">
-                      Podés editar títulos, descripciones, activar/pausar o sumar nuevos servicios.
-                    </p>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleAgregarServicio}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#9A783C]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] hover:bg-[#161513] hover:text-[#F7F4EE] transition-all"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Nuevo Servicio</span>
-                </button>
-              </div>
-
-              <div className="space-y-3">
-                {config.servicios.map((srv, idx) => (
-                  <div
-                    key={srv.id}
-                    className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/80 p-4 space-y-3"
+              <ul className="space-y-2.5">
+                {config.secciones.map((sec, idx) => (
+                  <li
+                    key={sec.id}
+                    className={`flex items-center justify-between gap-3 rounded-2xl border p-4 transition-colors ${
+                      sec.visible
+                        ? "border-[#161513]/[0.1] bg-[#F7F4EE]/70"
+                        : "border-[#161513]/[0.06] bg-[#EFEAE0]/40 opacity-65"
+                    }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <span className="text-[10px] uppercase tracking-wider font-semibold text-[#9A783C]">
-                          Servicio #{idx + 1}
-                        </span>
-                        <label className="inline-flex items-center gap-1.5 text-[11px] text-[#4E4A43] cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={srv.activo !== false}
-                            onChange={(e) => {
-                              const nuevos = [...config.servicios];
-                              nuevos[idx] = {
-                                ...nuevos[idx],
-                                activo: e.target.checked,
-                              };
-                              setConfig({ ...config, servicios: nuevos });
-                            }}
-                            className="h-3.5 w-3.5 rounded accent-[#C9A84C]"
-                          />
-                          <span>Visible en web</span>
-                        </label>
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-[11px] text-[#9A783C] w-6">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <p className="text-sm font-medium text-[#161513]">
+                          {sec.label}
+                        </p>
+                        <p className="text-[11px] text-[#5E584F]">
+                          {sec.visible ? "Visible en la landing" : "Oculta"}
+                        </p>
                       </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => handleEliminarServicio(srv.id)}
-                        className="inline-flex items-center gap-1 text-[11px] text-red-700/70 hover:text-red-700"
+                        disabled={idx === 0}
+                        onClick={() => moveSeccion(idx, -1)}
+                        aria-label={`Subir ${sec.label}`}
+                        className="rounded-xl border border-[#161513]/[0.12] bg-[#FCFBF8] p-2 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#161513] disabled:opacity-30"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        <span>Eliminar</span>
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === config.secciones.length - 1}
+                        onClick={() => moveSeccion(idx, 1)}
+                        aria-label={`Bajar ${sec.label}`}
+                        className="rounded-xl border border-[#161513]/[0.12] bg-[#FCFBF8] p-2 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#161513] disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={sec.visible}
+                        onClick={() =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            secciones: prev.secciones.map((s) =>
+                              s.id === sec.id
+                                ? { ...s, visible: !s.visible }
+                                : s,
+                            ),
+                          }))
+                        }
+                        className={`ml-1 rounded-full px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                          sec.visible
+                            ? "bg-[#161513] text-[#F7F4EE]"
+                            : "border border-[#161513]/20 bg-[#FCFBF8] text-[#5E584F]"
+                        }`}
+                      >
+                        {sec.visible ? "Visible" : "Oculta"}
                       </button>
                     </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                      <div className="sm:col-span-4">
-                        <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
-                          Título
-                        </label>
-                        <input
-                          type="text"
-                          value={srv.titulo}
-                          onChange={(e) => {
-                            const nuevos = [...config.servicios];
-                            nuevos[idx] = {
-                              ...nuevos[idx],
-                              titulo: e.target.value,
-                            };
-                            setConfig({ ...config, servicios: nuevos });
-                          }}
-                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                        />
-                      </div>
+          {/* ── TAB 4: PERFIL, MARCA & REDES ── */}
+          {tab === "perfil" && (
+            <section className={`${CARD} space-y-5`}>
+              <div className="border-b border-[#161513]/[0.08] pb-4">
+                <h2 className="font-display text-2xl text-[#161513]">
+                  Perfil Titular, Marca, Contacto &amp; Redes
+                </h2>
+                <p className="text-xs text-[#5E584F] mt-0.5">
+                  Actualizá tu foto, logo, biografía, matrícula, WhatsApp, horarios y redes sociales.
+                </p>
+              </div>
 
-                      <div className="sm:col-span-8">
-                        <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
-                          Descripción
-                        </label>
-                        <input
-                          type="text"
-                          value={srv.descripcion}
-                          onChange={(e) => {
-                            const nuevos = [...config.servicios];
-                            nuevos[idx] = {
-                              ...nuevos[idx],
-                              descripcion: e.target.value,
-                            };
-                            setConfig({ ...config, servicios: nuevos });
-                          }}
-                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                        />
-                      </div>
-                    </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <AdminImageField
+                  label="Retrato de Estela"
+                  value={config.perfil.foto}
+                  defaultValue="/estela-avatar.jpg"
+                  aspect="square"
+                  onChange={(url) =>
+                    updateConfig((prev) => ({
+                      ...prev,
+                      perfil: { ...prev.perfil, foto: url },
+                    }))
+                  }
+                />
+                <AdminImageField
+                  label="Logo de Marca ALTUM SCI"
+                  value={config.perfil.logoUrl || "/logo-altum-crop.png"}
+                  defaultValue="/logo-altum-crop.png"
+                  aspect="square"
+                  onChange={(url) =>
+                    updateConfig((prev) => ({
+                      ...prev,
+                      perfil: { ...prev.perfil, logoUrl: url },
+                    }))
+                  }
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {(
+                  [
+                    ["nombre", "Nombre completo"],
+                    ["titulo", "Título profesional"],
+                    ["matricula", "Matrícula oficial"],
+                    ["colegio", "Colegio profesional"],
+                    ["telefono", "Teléfono visible"],
+                    ["whatsapp", "Número WhatsApp (solo dígitos)"],
+                    ["email", "Email de contacto"],
+                    ["direccionOficina", "Dirección / Oficina"],
+                    ["horarioAtencion", "Horario de atención"],
+                    ["cobertura", "Cobertura geográfica"],
+                  ] as const
+                ).map(([field, label]) => (
+                  <div key={field}>
+                    <label className={LABEL}>{label}</label>
+                    <input
+                      type="text"
+                      value={String(config.perfil[field] ?? "")}
+                      onChange={(e) =>
+                        updateConfig((prev) => ({
+                          ...prev,
+                          perfil: { ...prev.perfil, [field]: e.target.value },
+                        }))
+                      }
+                      className={INPUT}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <label className={LABEL}>Biografía profesional</label>
+                <textarea
+                  rows={3}
+                  value={config.perfil.bio}
+                  onChange={(e) =>
+                    updateConfig((prev) => ({
+                      ...prev,
+                      perfil: { ...prev.perfil, bio: e.target.value },
+                    }))
+                  }
+                  className={INPUT}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#161513]/[0.08]">
+                {(
+                  [
+                    ["instagram", "Instagram URL"],
+                    ["linkedin", "LinkedIn URL"],
+                    ["facebook", "Facebook URL"],
+                  ] as const
+                ).map(([red, label]) => (
+                  <div key={red}>
+                    <label className={LABEL}>{label}</label>
+                    <input
+                      type="url"
+                      value={config.perfil.redes?.[red] || ""}
+                      onChange={(e) =>
+                        updateConfig((prev) => ({
+                          ...prev,
+                          perfil: {
+                            ...prev.perfil,
+                            redes: {
+                              ...prev.perfil.redes,
+                              [red]: e.target.value,
+                            },
+                          },
+                        }))
+                      }
+                      placeholder="https://..."
+                      className={INPUT}
+                    />
                   </div>
                 ))}
               </div>
             </section>
+          )}
 
-            {/* Zonas de cobertura */}
-            <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
-                    <MapPin className="h-5 w-5" />
-                  </span>
+          {/* ── TAB 5: SERVICIOS & LOCACIONES ── */}
+          {tab === "servicios" && (
+            <div className="space-y-6">
+              {/* Locaciones / Zonas */}
+              <section className={`${CARD} space-y-5`}>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#161513]/[0.08] pb-4">
                   <div>
-                    <h2 className="font-display text-xl text-[#161513] font-medium">
-                      Zonas Estratégicas de Cobertura
+                    <h2 className="font-display text-2xl text-[#161513]">
+                      Locaciones &amp; Plazas de Río Negro ({config.zonas.length})
                     </h2>
-                    <p className="text-xs text-[#5E584F]">
-                      Localidades donde opera ALTUM SCI (Cipolletti, Bariloche, General Roca, Catriel, Viedma / Las Grutas).
+                    <p className="text-xs text-[#5E584F] mt-0.5">
+                      Editá textos, coordenadas, enlaces y la foto de cada localidad o agregá nuevas plazas.
                     </p>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nueva: ZonaConfig = {
+                        id: `zona-${Date.now()}`,
+                        nombre: "Nueva Localidad",
+                        provincia: "Río Negro",
+                        destacado: "Alta proyección",
+                        descripcion:
+                          "Descripción comercial de la plaza en la Provincia de Río Negro.",
+                        tipoInversion: "Residencial & Lotes",
+                        imagen: "/luxury/cipolletti-villa.jpg",
+                        coords: "Provincia de Río Negro",
+                        enlace: "/proyectos",
+                        activo: true,
+                      };
+                      updateConfig((prev) => ({
+                        ...prev,
+                        zonas: [...prev.zonas, nueva],
+                      }));
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#161513] px-3.5 py-2 text-xs font-medium text-[#F7F4EE] hover:bg-[#9A783C] transition-colors"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Nueva locación
+                  </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleAgregarZona}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#9A783C]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] hover:bg-[#161513] hover:text-[#F7F4EE] transition-all"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Agregar Zona</span>
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {config.zonas.map((z, idx) => (
-                  <div
-                    key={z.id}
-                    className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/80 p-4 space-y-3"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase tracking-wider font-semibold text-[#9A783C]">
-                        Zona #{idx + 1} · {z.nombre}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleEliminarZona(z.id)}
-                        className="inline-flex items-center gap-1 text-[11px] text-red-700/70 hover:text-red-700"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div>
-                        <label className="block text-[10px] text-[#5E584F] mb-1">
-                          Nombre Localidad
+                <div className="space-y-4">
+                  {config.zonas.map((z) => (
+                    <div
+                      key={z.id}
+                      className="rounded-2xl border border-[#161513]/[0.1] bg-[#F7F4EE]/50 p-4 space-y-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="inline-flex items-center gap-2 text-xs font-medium text-[#161513] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={z.activo}
+                            onChange={(e) =>
+                              updateConfig((prev) => ({
+                                ...prev,
+                                zonas: prev.zonas.map((item) =>
+                                  item.id === z.id
+                                    ? { ...item, activo: e.target.checked }
+                                    : item,
+                                ),
+                              }))
+                            }
+                            className="accent-[#9A783C] h-4 w-4"
+                          />
+                          <span>{z.nombre}</span>
                         </label>
+                        {config.zonas.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateConfig((prev) => ({
+                                ...prev,
+                                zonas: prev.zonas.filter(
+                                  (item) => item.id !== z.id,
+                                ),
+                              }))
+                            }
+                            className="text-xs text-red-700 hover:underline inline-flex items-center gap-1"
+                          >
+                            <Trash2 className="h-3 w-3" /> Eliminar
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <input
                           type="text"
                           value={z.nombre}
-                          onChange={(e) => {
-                            const next = [...config.zonas];
-                            next[idx] = { ...next[idx], nombre: e.target.value };
-                            setConfig({ ...config, zonas: next });
-                          }}
-                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              zonas: prev.zonas.map((item) =>
+                                item.id === z.id
+                                  ? { ...item, nombre: e.target.value }
+                                  : item,
+                              ),
+                            }))
+                          }
+                          placeholder="Localidad"
+                          className={INPUT}
                         />
-                      </div>
-                      <div>
-                        <label className="block text-[10px] text-[#5E584F] mb-1">
-                          Provincia
-                        </label>
-                        <input
-                          type="text"
-                          value={z.provincia}
-                          onChange={(e) => {
-                            const next = [...config.zonas];
-                            next[idx] = {
-                              ...next[idx],
-                              provincia: e.target.value,
-                            };
-                            setConfig({ ...config, zonas: next });
-                          }}
-                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] text-[#5E584F] mb-1">
-                        Descripción de la plaza
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={z.descripcion}
-                        onChange={(e) => {
-                          const next = [...config.zonas];
-                          next[idx] = {
-                            ...next[idx],
-                            descripcion: e.target.value,
-                          };
-                          setConfig({ ...config, zonas: next });
-                        }}
-                        className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div>
-                        <label className="block text-[10px] text-[#5E584F] mb-1">
-                          Diferencial / Destacado
-                        </label>
-                        <input
-                          type="text"
-                          value={z.destacado}
-                          onChange={(e) => {
-                            const next = [...config.zonas];
-                            next[idx] = {
-                              ...next[idx],
-                              destacado: e.target.value,
-                            };
-                            setConfig({ ...config, zonas: next });
-                          }}
-                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#9A783C] focus:border-[#9A783C] focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[10px] text-[#5E584F] mb-1">
-                          Tipo de Inversión
-                        </label>
                         <input
                           type="text"
                           value={z.tipoInversion}
-                          onChange={(e) => {
-                            const next = [...config.zonas];
-                            next[idx] = {
-                              ...next[idx],
-                              tipoInversion: e.target.value,
-                            };
-                            setConfig({ ...config, zonas: next });
-                          }}
-                          className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              zonas: prev.zonas.map((item) =>
+                                item.id === z.id
+                                  ? { ...item, tipoInversion: e.target.value }
+                                  : item,
+                              ),
+                            }))
+                          }
+                          placeholder="Enfoque (ej: Chacras & Residencial)"
+                          className={INPUT}
+                        />
+                        <input
+                          type="text"
+                          value={z.coords || ""}
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              zonas: prev.zonas.map((item) =>
+                                item.id === z.id
+                                  ? { ...item, coords: e.target.value }
+                                  : item,
+                              ),
+                            }))
+                          }
+                          placeholder="Coordenadas"
+                          className={INPUT}
                         />
                       </div>
+
+                      <textarea
+                        rows={2}
+                        value={z.descripcion}
+                        onChange={(e) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            zonas: prev.zonas.map((item) =>
+                              item.id === z.id
+                                ? { ...item, descripcion: e.target.value }
+                                : item,
+                            ),
+                          }))
+                        }
+                        className={INPUT}
+                      />
+
+                      <AdminImageField
+                        label={`Fotografía de ${z.nombre}`}
+                        value={z.imagen || "/luxury/cipolletti-villa.jpg"}
+                        defaultValue="/luxury/cipolletti-villa.jpg"
+                        onChange={(url) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            zonas: prev.zonas.map((item) =>
+                              item.id === z.id ? { ...item, imagen: url } : item,
+                            ),
+                          }))
+                        }
+                      />
                     </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </div>
-        )}
-
-        {/* ══════════════════════════════════════════════════════════════════
-            TAB 5: PREGUNTAS FRECUENTES (FAQ)
-        ══════════════════════════════════════════════════════════════════ */}
-        {tab === "faq" && (
-          <section className="rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 lg:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#161513]/[0.12] pb-4">
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
-                  <HelpCircle className="h-5 w-5" />
-                </span>
-                <div>
-                  <h2 className="font-display text-xl text-[#161513] font-medium">
-                    Preguntas Frecuentes (FAQ) de la Landing
-                  </h2>
-                  <p className="text-xs text-[#5E584F]">
-                    Despejá dudas habituales sobre escrituración, expensas, financiación y visitas en Río Negro.
-                  </p>
+                  ))}
                 </div>
-              </div>
+              </section>
 
-              <button
-                type="button"
-                onClick={handleAgregarFaq}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#9A783C]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#9A783C] hover:bg-[#161513] hover:text-[#F7F4EE] transition-all"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Nueva Pregunta</span>
-              </button>
-            </div>
+              {/* Servicios */}
+              <section className={`${CARD} space-y-5`}>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#161513]/[0.08] pb-4">
+                  <div>
+                    <h2 className="font-display text-2xl text-[#161513]">
+                      Servicios &amp; Prestaciones ({config.servicios.length})
+                    </h2>
+                    <p className="text-xs text-[#5E584F] mt-0.5">
+                      Activá, desactivá o editá los servicios profesionales de la firma.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nuevo: ServicioConfig = {
+                        id: `srv-${Date.now()}`,
+                        titulo: "Nuevo Servicio Inmobiliario",
+                        descripcion:
+                          "Descripción breve del servicio colegiado.",
+                        activo: true,
+                      };
+                      updateConfig((prev) => ({
+                        ...prev,
+                        servicios: [...prev.servicios, nuevo],
+                      }));
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#161513] px-3.5 py-2 text-xs font-medium text-[#F7F4EE] hover:bg-[#9A783C] transition-colors"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Nuevo servicio
+                  </button>
+                </div>
 
-            <div className="space-y-3">
-              {config.faqs.map((faq, idx) => (
-                <div
-                  key={faq.id}
-                  className="rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/80 p-4 space-y-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#9A783C]">
-                      Pregunta Frecuente #{idx + 1}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleEliminarFaq(faq.id)}
-                      className="inline-flex items-center gap-1 text-[11px] text-red-700/70 hover:text-red-700"
+                <div className="space-y-3">
+                  {config.servicios.map((srv) => (
+                    <div
+                      key={srv.id}
+                      className="rounded-2xl border border-[#161513]/[0.1] bg-[#F7F4EE]/50 p-4 space-y-2.5"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      <span>Eliminar</span>
-                    </button>
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
-                      Pregunta
-                    </label>
-                    <input
-                      type="text"
-                      value={faq.pregunta}
-                      onChange={(e) => {
-                        const next = [...config.faqs];
-                        next[idx] = { ...next[idx], pregunta: e.target.value };
-                        setConfig({ ...config, faqs: next });
-                      }}
-                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3.5 py-2 text-xs font-medium text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
-                      Respuesta Oficial
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={faq.respuesta}
-                      onChange={(e) => {
-                        const next = [...config.faqs];
-                        next[idx] = { ...next[idx], respuesta: e.target.value };
-                        setConfig({ ...config, faqs: next });
-                      }}
-                      className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] p-3 text-xs leading-relaxed text-[#161513] focus:border-[#9A783C] focus:outline-none"
-                    />
-                  </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="inline-flex items-center gap-2 text-xs font-medium text-[#161513] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={srv.activo}
+                            onChange={(e) =>
+                              updateConfig((prev) => ({
+                                ...prev,
+                                servicios: prev.servicios.map((item) =>
+                                  item.id === srv.id
+                                    ? { ...item, activo: e.target.checked }
+                                    : item,
+                                ),
+                              }))
+                            }
+                            className="accent-[#9A783C] h-4 w-4"
+                          />
+                          <span>Activo</span>
+                        </label>
+                        {config.servicios.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateConfig((prev) => ({
+                                ...prev,
+                                servicios: prev.servicios.filter(
+                                  (item) => item.id !== srv.id,
+                                ),
+                              }))
+                            }
+                            className="text-xs text-red-700 hover:underline inline-flex items-center gap-1"
+                          >
+                            <Trash2 className="h-3 w-3" /> Quitar
+                          </button>
+                        )}
+                      </div>
+                      <input
+                        type="text"
+                        value={srv.titulo}
+                        onChange={(e) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            servicios: prev.servicios.map((item) =>
+                              item.id === srv.id
+                                ? { ...item, titulo: e.target.value }
+                                : item,
+                            ),
+                          }))
+                        }
+                        className={INPUT}
+                      />
+                      <textarea
+                        rows={2}
+                        value={srv.descripcion}
+                        onChange={(e) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            servicios: prev.servicios.map((item) =>
+                              item.id === srv.id
+                                ? { ...item, descripcion: e.target.value }
+                                : item,
+                            ),
+                          }))
+                        }
+                        className={INPUT}
+                      />
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </section>
             </div>
-          </section>
-        )}
+          )}
 
-        {/* Submit final */}
-        <div className="flex items-center justify-between rounded-2xl border border-[#9A783C]/25 bg-dorado/[0.06] px-5 py-4">
-          <p className="text-xs text-[#4E4A43]">
-            Recordá guardar tus cambios para que impacten inmediatamente en la web pública.
-          </p>
-          <button
-            type="submit"
-            disabled={guardando}
-            className="inline-flex items-center gap-2 rounded-xl bg-dorado px-7 py-3 text-xs font-semibold text-tierra shadow-[0_10px_24px_-10px_rgba(184,150,90,0.8)] hover:bg-[#9A783C] transition-all disabled:opacity-50"
-          >
-            <Save className="h-4 w-4" />
-            <span>{guardando ? "Guardando..." : "Guardar toda la configuración"}</span>
-          </button>
+          {/* ── TAB 6: FAQ & HISTORIAL ── */}
+          {tab === "faq" && (
+            <div className="space-y-6">
+              <section className={`${CARD} space-y-5`}>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#161513]/[0.08] pb-4">
+                  <div>
+                    <h2 className="font-display text-2xl text-[#161513]">
+                      Preguntas Frecuentes ({config.faqs.length})
+                    </h2>
+                    <p className="text-xs text-[#5E584F] mt-0.5">
+                      Sincronizadas con el acordeón de la landing.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nueva: FaqLandingItem = {
+                        id: `faq-${Date.now()}`,
+                        categoria: "Consultas",
+                        pregunta: "Nueva pregunta frecuente",
+                        respuesta: "Respuesta clara y profesional.",
+                      };
+                      updateConfig((prev) => ({
+                        ...prev,
+                        faqs: [...prev.faqs, nueva],
+                      }));
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#161513] px-3.5 py-2 text-xs font-medium text-[#F7F4EE] hover:bg-[#9A783C] transition-colors"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Nueva pregunta
+                  </button>
+                </div>
+
+                <div className="space-y-3">
+                  {config.faqs.map((faq) => (
+                    <div
+                      key={faq.id}
+                      className="rounded-2xl border border-[#161513]/[0.1] bg-[#F7F4EE]/50 p-4 space-y-2.5"
+                    >
+                      <div className="flex justify-between gap-2">
+                        <input
+                          type="text"
+                          value={faq.categoria || ""}
+                          onChange={(e) =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              faqs: prev.faqs.map((item) =>
+                                item.id === faq.id
+                                  ? { ...item, categoria: e.target.value }
+                                  : item,
+                              ),
+                            }))
+                          }
+                          placeholder="Categoría"
+                          className={`${INPUT} max-w-[180px]`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateConfig((prev) => ({
+                              ...prev,
+                              faqs: prev.faqs.filter((item) => item.id !== faq.id),
+                            }))
+                          }
+                          className="text-xs text-red-700 hover:underline inline-flex items-center gap-1"
+                        >
+                          <Trash2 className="h-3 w-3" /> Eliminar
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        value={faq.pregunta}
+                        onChange={(e) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            faqs: prev.faqs.map((item) =>
+                              item.id === faq.id
+                                ? { ...item, pregunta: e.target.value }
+                                : item,
+                            ),
+                          }))
+                        }
+                        className={INPUT}
+                      />
+                      <textarea
+                        rows={2}
+                        value={faq.respuesta}
+                        onChange={(e) =>
+                          updateConfig((prev) => ({
+                            ...prev,
+                            faqs: prev.faqs.map((item) =>
+                              item.id === faq.id
+                                ? { ...item, respuesta: e.target.value }
+                                : item,
+                            ),
+                          }))
+                        }
+                        className={INPUT}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Historial & Rollback */}
+              <section className={`${CARD} space-y-4`}>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#161513]/[0.08] pb-4">
+                  <div className="flex items-center gap-2">
+                    <History className="h-4 w-4 text-[#9A783C]" />
+                    <h2 className="font-display text-2xl text-[#161513]">
+                      Historial de Versiones &amp; Restauración
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(true)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-800 hover:bg-red-100 transition-colors"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Restaurar diseño original
+                  </button>
+                </div>
+
+                {history.length === 0 ? (
+                  <p className="text-xs text-[#5E584F]">
+                    Cada vez que publiques cambios se guardará un punto de restauración aquí (últimas 5 versiones).
+                  </p>
+                ) : (
+                  <ul className="space-y-2">
+                    {history.map((h) => (
+                      <li
+                        key={h.id}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#161513]/[0.09] bg-[#F7F4EE]/70 px-4 py-3 text-xs"
+                      >
+                        <div>
+                          <p className="font-medium text-[#161513]">
+                            {h.summary}
+                          </p>
+                          <p className="text-[11px] text-[#5E584F]">
+                            {h.savedAt}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            updateConfig(() => mergeSiteConfig(h.snapshot));
+                            setMensaje({
+                              tipo: "ok",
+                              texto:
+                                "Versión cargada en el editor. Pulsá Publicar cambios para aplicarla en vivo.",
+                            });
+                          }}
+                          className="rounded-xl border border-[#9A783C]/45 bg-[#FCFBF8] px-3 py-1.5 text-[11px] font-medium text-[#9A783C] hover:bg-[#9A783C] hover:text-[#FCFBF8] transition-colors"
+                        >
+                          Restaurar versión
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </div>
+          )}
         </div>
-      </form>
+
+        {/* ── LIVE SPLIT-SCREEN PREVIEW ── */}
+        {showPreview && (
+          <aside className="xl:col-span-5 xl:sticky xl:top-24 rounded-3xl border border-[#161513]/[0.12] bg-[#FCFBF8] p-4 shadow-[0_24px_60px_-28px_rgba(22,21,19,0.2)] space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9A783C]">
+                Vista Previa en Vivo
+              </span>
+              <div className="flex items-center gap-1 rounded-xl bg-[#EFEAE0] p-1">
+                <button
+                  type="button"
+                  onClick={() => setPreviewDevice("desktop")}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10.5px] ${
+                    previewDevice === "desktop"
+                      ? "bg-[#FCFBF8] text-[#161513] font-semibold shadow-sm"
+                      : "text-[#5E584F]"
+                  }`}
+                >
+                  <Monitor className="h-3 w-3" /> Desktop
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewDevice("mobile")}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10.5px] ${
+                    previewDevice === "mobile"
+                      ? "bg-[#FCFBF8] text-[#161513] font-semibold shadow-sm"
+                      : "text-[#5E584F]"
+                  }`}
+                >
+                  <Smartphone className="h-3 w-3" /> Móvil
+                </button>
+              </div>
+            </div>
+
+            <div className="flex justify-center overflow-hidden rounded-2xl border border-[#161513]/10 bg-[#EFEAE0] p-2">
+              <iframe
+                ref={iframeRef}
+                src="/?preview=1"
+                title="Vista previa en vivo de ALTUM SCI"
+                onLoad={() => {
+                  iframeRef.current?.contentWindow?.postMessage(
+                    { type: "altum:theme-preview", theme: config.theme },
+                    window.location.origin,
+                  );
+                }}
+                className={`h-[68vh] rounded-xl bg-white transition-all duration-300 ${
+                  previewDevice === "mobile" ? "w-[375px]" : "w-full"
+                }`}
+              />
+            </div>
+          </aside>
+        )}
+      </div>
+
+      <AdminConfirmModal
+        open={confirmReset}
+        title="Restaurar diseño original ALTUM SCI"
+        description="Esto volverá los colores, textos, fotos y orden de secciones a la configuración original de fábrica. Luego podrás pulsar Publicar cambios."
+        confirmLabel="Sí, restaurar"
+        danger={false}
+        onConfirm={() => {
+          setConfirmReset(false);
+          updateConfig(() => DEFAULT_SITE_CONFIG);
+          setMensaje({
+            tipo: "ok",
+            texto:
+              "Diseño original restaurado en el editor. Pulsá Publicar cambios para confirmar.",
+          });
+        }}
+        onCancel={() => setConfirmReset(false)}
+      />
     </div>
   );
 }

@@ -118,8 +118,19 @@ export default function Hero({
   const [activeIdx, setActiveIdx] = useState(0);
 
   const featuredSlides = propiedades.slice(0, 3);
+  const curatedGallery =
+    heroConfig?.slides && heroConfig.slides.length > 0
+      ? heroConfig.slides.map((s) => ({
+          id: s.id,
+          eyebrow: s.region || "Provincia de Río Negro",
+          title: s.title,
+          image: s.image,
+          tag: s.subtitle || "Valor privado",
+          href: s.href || "/proyectos",
+        }))
+      : CURATED_GALLERY;
   const slideCount =
-    featuredSlides.length > 0 ? featuredSlides.length : CURATED_GALLERY.length;
+    featuredSlides.length > 0 ? featuredSlides.length : curatedGallery.length;
 
   const eyebrowText =
     heroConfig?.eyebrow &&
@@ -168,7 +179,7 @@ export default function Hero({
       : null;
 
   const currentCurated =
-    CURATED_GALLERY[activeIdx % CURATED_GALLERY.length];
+    curatedGallery[activeIdx % curatedGallery.length];
 
   return (
     <section

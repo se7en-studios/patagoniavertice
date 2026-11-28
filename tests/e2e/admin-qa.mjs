@@ -110,6 +110,12 @@ async function run() {
       await page.waitForTimeout(250);
     }
 
+    // 7b. Verify CMS Studio tabs & live preview on /admin/configuracion
+    await page.locator("button[role='tab']:has-text('Estética & Colores')").waitFor({ state: "visible" });
+    await page.locator("button[role='tab']:has-text('Secciones & Orden')").click();
+    await page.locator("button[role='switch']").first().waitFor({ state: "visible" });
+    await page.locator("button[role='tab']:has-text('Portada & Fotos')").click();
+
     // 8. Admin Command Palette (Ctrl+K) opens & closes on Escape
     await page.keyboard.press("Control+k");
     const cmd = page.locator("[role='dialog'][aria-label*='Admin']");

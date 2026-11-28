@@ -245,16 +245,32 @@ export default function ZonasInteractivas({
 }: {
   zonasCustom?: ZonaConfig[];
 }) {
-  const zonasFiltradas = (() => {
+  const zonasFiltradas: ZonaInfo[] = (() => {
     if (!zonasCustom || zonasCustom.length === 0) return ZONAS_RIO_NEGRO;
-    const activeIds = new Set(
-      zonasCustom
-        .filter((z) => z.activo !== false)
-        .map((z) => z.id)
-        .filter((id) => !id.includes("menuco") && !id.includes("neuq")),
+    const activos = zonasCustom.filter(
+      (z) =>
+        z.activo !== false &&
+        !`${z.id} ${z.nombre}`.toLowerCase().includes("menuco") &&
+        !`${z.id} ${z.nombre}`.toLowerCase().includes("neuq"),
     );
-    const matched = ZONAS_RIO_NEGRO.filter((z) => activeIds.has(z.id));
-    return matched.length > 0 ? matched : ZONAS_RIO_NEGRO;
+    if (activos.length === 0) return ZONAS_RIO_NEGRO;
+    return activos.map((z, idx) => {
+      const base = ZONAS_RIO_NEGRO.find((b) => b.id === z.id);
+      return {
+        id: z.id,
+        num: String(idx + 1).padStart(2, "0"),
+        nombre: z.nombre || base?.nombre || "Río Negro",
+        corto: base?.corto || z.nombre.split(" ")[0] || "Plaza",
+        region: base?.region || `${z.provincia || "Río Negro"}`,
+        coords: z.coords || base?.coords || "Provincia de Río Negro",
+        tagline: z.destacado || base?.tagline || z.tipoInversion,
+        enfoque: z.tipoInversion || base?.enfoque || "Cartera Seleccionada",
+        descripcion: z.descripcion || base?.descripcion || "",
+        destacados: base?.destacados || [z.tipoInversion, z.destacado].filter(Boolean),
+        imagen: z.imagen || base?.imagen || "/luxury/cipolletti-villa.jpg",
+        enlace: z.enlace || base?.enlace || `/proyectos?zona=${encodeURIComponent(z.nombre)}`,
+      };
+    });
   })();
 
   const trackRef = useRef<HTMLDivElement>(null);

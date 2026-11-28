@@ -7,6 +7,7 @@ export interface PerfilOwner {
   whatsapp: string;
   email: string;
   foto: string;
+  logoUrl?: string;
   bio: string;
   cobertura: string;
   aniosExperiencia: number | string;
@@ -15,6 +16,11 @@ export interface PerfilOwner {
   direccionOficina?: string;
   fraseConfianza?: string;
   subfraseConfianza?: string;
+  redes?: {
+    instagram?: string;
+    linkedin?: string;
+    facebook?: string;
+  };
 }
 
 export interface ServicioConfig {
@@ -31,7 +37,19 @@ export interface ZonaConfig {
   destacado: string;
   descripcion: string;
   tipoInversion: string;
+  imagen?: string;
+  coords?: string;
+  enlace?: string;
   activo: boolean;
+}
+
+export interface HeroSlideConfig {
+  id: string;
+  title: string;
+  subtitle: string;
+  region: string;
+  image: string;
+  href: string;
 }
 
 export interface HeroLandingConfig {
@@ -45,6 +63,7 @@ export interface HeroLandingConfig {
   ctaSecundario: string;
   loteDestacadoTitulo: string;
   loteDestacadoPrecio: string;
+  slides?: HeroSlideConfig[];
 }
 
 export interface StatManifiesto {
@@ -71,6 +90,36 @@ export interface FaqLandingItem {
   respuesta: string;
 }
 
+export interface ThemeConfig {
+  preset: "caliza-bronce" | "marfil-salvia" | "piedra-grafito" | "arena-terracota" | "custom";
+  bgPrimary: string;
+  bgSecondary: string;
+  surfaceCard: string;
+  inkPrimary: string;
+  inkSecondary: string;
+  accent: string;
+  borderRadius: "editorial" | "arquitectonico" | "organico";
+  fontStyle: "clasica" | "contemporanea";
+  motionLevel: "elegante" | "sutil" | "ninguna";
+  mostrarCortina: boolean;
+  mostrarGrano: boolean;
+}
+
+export type SectionKey =
+  | "propuesta"
+  | "propiedades"
+  | "zonas"
+  | "nosotros"
+  | "hoja_ruta"
+  | "tasador"
+  | "faq";
+
+export interface SectionOrderItem {
+  id: SectionKey;
+  label: string;
+  visible: boolean;
+}
+
 export interface SiteConfig {
   perfil: PerfilOwner;
   hero: HeroLandingConfig;
@@ -79,7 +128,112 @@ export interface SiteConfig {
   servicios: ServicioConfig[];
   zonas: ZonaConfig[];
   faqs: FaqLandingItem[];
+  theme: ThemeConfig;
+  secciones: SectionOrderItem[];
 }
+
+export const THEME_PRESETS: Record<
+  Exclude<ThemeConfig["preset"], "custom">,
+  {
+    label: string;
+    descripcion: string;
+    colors: Pick<
+      ThemeConfig,
+      | "bgPrimary"
+      | "bgSecondary"
+      | "surfaceCard"
+      | "inkPrimary"
+      | "inkSecondary"
+      | "accent"
+    >;
+  }
+> = {
+  "caliza-bronce": {
+    label: "Caliza & Bronce",
+    descripcion: "Identidad boutique original ALTUM SCI",
+    colors: {
+      bgPrimary: "#F7F4EE",
+      bgSecondary: "#EFEAE0",
+      surfaceCard: "#FCFBF8",
+      inkPrimary: "#161513",
+      inkSecondary: "#4E4A43",
+      accent: "#9A783C",
+    },
+  },
+  "marfil-salvia": {
+    label: "Marfil & Salvia Patagónica",
+    descripcion: "Frescura cordillerana con acento verde mineral",
+    colors: {
+      bgPrimary: "#F6F7F3",
+      bgSecondary: "#EAECE4",
+      surfaceCard: "#FCFDFB",
+      inkPrimary: "#171C18",
+      inkSecondary: "#49524B",
+      accent: "#4B6B56",
+    },
+  },
+  "piedra-grafito": {
+    label: "Piedra & Grafito Editorial",
+    descripcion: "Minimalismo arquitectónico de galería",
+    colors: {
+      bgPrimary: "#F5F5F3",
+      bgSecondary: "#EAEAE6",
+      surfaceCard: "#FFFFFF",
+      inkPrimary: "#121212",
+      inkSecondary: "#4D4D4A",
+      accent: "#6B5E4C",
+    },
+  },
+  "arena-terracota": {
+    label: "Arena & Terracota Andina",
+    descripcion: "Calidez solar del Alto Valle rionegrino",
+    colors: {
+      bgPrimary: "#F9F4EC",
+      bgSecondary: "#F0E5D6",
+      surfaceCard: "#FFFDF9",
+      inkPrimary: "#1E1713",
+      inkSecondary: "#57483F",
+      accent: "#A45D3A",
+    },
+  },
+};
+
+export const DEFAULT_SECCIONES: SectionOrderItem[] = [
+  { id: "propuesta", label: "Propuesta de Valor & Estadísticas", visible: true },
+  { id: "propiedades", label: "Cartera Seleccionada", visible: true },
+  { id: "zonas", label: "Territorios Rionegrinos", visible: true },
+  { id: "nosotros", label: "Dirección Titular (Estela)", visible: true },
+  { id: "hoja_ruta", label: "Simulador de Hoja de Ruta", visible: true },
+  { id: "tasador", label: "Tasación Pericial Express", visible: true },
+  { id: "faq", label: "Preguntas Frecuentes (FAQ)", visible: true },
+];
+
+export const DEFAULT_HERO_SLIDES: HeroSlideConfig[] = [
+  {
+    id: "bariloche",
+    title: "San Carlos de Bariloche",
+    subtitle: "Residencias de montaña & costa de lago",
+    region: "Cordillera · Río Negro",
+    image: "/luxury/bariloche-estate.jpg",
+    href: "/inmobiliaria-bariloche",
+  },
+  {
+    id: "cipolletti",
+    title: "Cipolletti",
+    subtitle: "Barrios cerrados & residencias contemporáneas",
+    region: "Alto Valle · Río Negro",
+    image: "/luxury/cipolletti-villa.jpg",
+    href: "/inmobiliaria-cipolletti",
+  },
+  {
+    id: "roca",
+    title: "General Roca",
+    subtitle: "Chacras de categoría & desarrollos privados",
+    region: "Alto Valle · Río Negro",
+    image: "/luxury/roca-chacra.jpg",
+    href: "/inmobiliaria-general-roca",
+  },
+];
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   perfil: {
@@ -92,8 +246,10 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     whatsapp: "5492996095742",
     email: "altumsci@gmail.com",
     foto: "/estela-avatar.jpg",
+    logoUrl: "/logo-altum-crop.png",
     bio: "Martillera y Corredora Pública con trayectoria en la Provincia de Río Negro. Especializada en residencias de categoría, desarrollos seleccionados, tasaciones periciales oficiales y asesoría patrimonial confidencial.",
-    cobertura: "Cipolletti, San Carlos de Bariloche, General Roca y Catriel — Río Negro",
+    cobertura:
+      "Cipolletti, San Carlos de Bariloche, General Roca, Catriel y Viedma — Río Negro",
     aniosExperiencia: "+12",
     operacionesConcretadas: "+180",
     horarioAtencion: "Lunes a Sábados · Atención con cita previa",
@@ -102,6 +258,11 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       "El verdadero lujo inmobiliario es la certeza jurídica y la discreción.",
     subfraseConfianza:
       "Cada operación se construye con documentación verificada, acuerdos escritos con precisión y acompañamiento personal colegiado hasta la escritura.",
+    redes: {
+      instagram: "",
+      linkedin: "",
+      facebook: "",
+    },
   },
   hero: {
     eyebrow: "ALTUM SCI · Real Estate & Consultoría Patrimonial",
@@ -115,6 +276,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     ctaSecundario: "Entrevista directa con Estela",
     loteDestacadoTitulo: "Cartera Privada · Río Negro",
     loteDestacadoPrecio: "Valor privado",
+    slides: DEFAULT_HERO_SLIDES,
   },
   statsManifiesto: [
     {
@@ -161,24 +323,24 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       activo: true,
     },
     {
-      id: "alquileres",
-      titulo: "Administración & Locaciones Seleccionadas",
-      descripcion:
-        "Gestión llave en mano de propiedades residenciales y ejecutivas en Río Negro con respaldo contractual colegiado.",
-      activo: true,
-    },
-    {
       id: "tasaciones",
-      titulo: "Tasaciones Oficiales & Consultoría",
+      titulo: "Tasaciones Periciales Oficiales",
       descripcion:
-        "Dictámenes técnicos de valuación con validez notarial, judicial y bancaria firmados por Martillera Colegiada (Mat. 35 RP 2026).",
+        "Dictámenes técnicos firmados por Martillera Pública Colegiada (Mat. 35 RP 2026) con comparables reales de escritura para operaciones privadas, sucesiones y empresas.",
       activo: true,
     },
     {
-      id: "consultoria",
-      titulo: "Estructuración Legal & Contratos",
+      id: "administracion",
+      titulo: "Gestión Patrimonial & Locaciones",
       descripcion:
-        "Redacción y auditoría de reservas, boletos de compraventa y cesiones bajo supervisión colegiada en Río Negro.",
+        "Administración integral de contratos residenciales y corporativos, calificación rigurosa de locatarios y resguardo jurídico continuo.",
+      activo: true,
+    },
+    {
+      id: "distancia",
+      titulo: "Operaciones a Distancia & Asesoría Notarial",
+      descripcion:
+        "Protocolo completo para compradores no residentes: auditoría dominial ante el RPI de Río Negro, recorridas en vivo y coordinación con escribanía local.",
       activo: true,
     },
   ],
@@ -187,64 +349,163 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       id: "cipolletti",
       nombre: "Cipolletti",
       provincia: "Río Negro",
+      destacado: "Barrios cerrados · Residencias",
       descripcion:
-        "El enclave residencial más consolidado del Alto Valle rionegrino, con barrios cerrados y arquitectura contemporánea.",
-      destacado: "Residencias & Barrios Privados",
-      tipoInversion: "Residencias & Barrios Privados",
+        "Principal polo residencial y corporativo del Alto Valle rionegrino, con barrios cerrados consolidados y alta liquidez.",
+      tipoInversion: "Residencial & Desarrollos",
+      imagen: "/luxury/cipolletti-villa.jpg",
+      coords: "38°56′S · 67°59′O",
+      enlace: "/inmobiliaria-cipolletti",
       activo: true,
     },
     {
       id: "bariloche",
       nombre: "San Carlos de Bariloche",
       provincia: "Río Negro",
+      destacado: "Cordillera · Lago Nahuel Huapi",
       descripcion:
-        "Propiedades de montaña, vistas panorámicas y refugios exclusivos en la cordillera de Río Negro.",
-      destacado: "Cordillera & Lago",
-      tipoInversion: "Cordillera & Segunda Residencia",
+        "Residencias de montaña, fracciones con vista al lago y propiedades off-market de máxima proyección patrimonial.",
+      tipoInversion: "Residencias & Lotes de Montaña",
+      imagen: "/luxury/bariloche-estate.jpg",
+      coords: "41°08′S · 71°18′O",
+      enlace: "/inmobiliaria-bariloche",
       activo: true,
     },
     {
       id: "general-roca",
       nombre: "General Roca",
       provincia: "Río Negro",
+      destacado: "Chacras · Barrios consolidados",
       descripcion:
-        "Chacras parquizadas, fincas de descanso y desarrollos residenciales en el corazón del Alto Valle rionegrino.",
-      destacado: "Chacras & Desarrollos",
-      tipoInversion: "Chacras, Fincas & Loteos",
+        "Fracciones productivas con derecho de riego, residencias familiares y activos con valuación pericial oficial.",
+      tipoInversion: "Chacras & Residencial",
+      imagen: "/luxury/roca-chacra.jpg",
+      coords: "39°02′S · 67°35′O",
+      enlace: "/inmobiliaria-general-roca",
       activo: true,
     },
     {
       id: "catriel",
       nombre: "Catriel",
       provincia: "Río Negro",
+      destacado: "Corredor energético · Renta",
       descripcion:
-        "Activos estratégicos y propiedades ejecutivas en el norte de la Provincia de Río Negro.",
-      destacado: "Norte Rionegrino",
-      tipoInversion: "Desarrollo & Activos Corporativos",
+        "Plaza estratégica del norte rionegrino con demanda corporativa sostenida en locaciones y suelo productivo.",
+      tipoInversion: "Corporativo & Lotes",
+      imagen: "/luxury/private-salon.jpg",
+      coords: "37°52′S · 67°47′O",
+      enlace: "/inmobiliaria-catriel",
       activo: true,
     },
   ],
   faqs: [
     {
       id: "faq-1",
-      categoria: "Adquisición",
-      pregunta: "¿Por qué los valores de las propiedades se informan de manera privada?",
+      categoria: "Privacidad",
+      pregunta: "¿Por qué no figuran precios públicos en las propiedades?",
       respuesta:
-        "Trabajamos bajo estándares de discreción patrimonial propios del segmento inmobiliario de alta gama. Los valores y carpetas técnicas se comparten confidencialmente con interesados directos.",
+        "Por política de discreción patrimonial de ALTUM SCI, los valores y condiciones comerciales se informan únicamente de manera privada bajo consulta directa con la titular.",
     },
     {
       id: "faq-2",
-      categoria: "Tasaciones",
-      pregunta: "¿En cuánto tiempo entregan el dictamen de tasación oficial?",
+      categoria: "Jurisdicción",
+      pregunta: "¿En qué localidades opera ALTUM SCI?",
       respuesta:
-        "Coordinamos el relevamiento técnico y entregamos el informe de valuación firmado por la Martillera Estela Mari Rojas (Mat. 35 RP 2026) dentro de las 24 a 48 horas hábiles.",
+        "Operamos exclusivamente en la Provincia de Río Negro: Cipolletti, San Carlos de Bariloche, General Roca, Catriel, Viedma y Las Grutas.",
     },
     {
       id: "faq-3",
-      categoria: "Adquisición",
-      pregunta: "¿Puedo adquirir una propiedad en Río Negro si resido fuera de la provincia?",
+      categoria: "Tasaciones",
+      pregunta: "¿Las tasaciones tienen validez oficial?",
       respuesta:
-        "Sí. Gestionamos visitas privadas en alta definición, auditoría dominial completa y coordinación notarial para operar a distancia con total seguridad jurídica.",
+        "Sí. Cada dictamen lleva la firma de Estela Mari Rojas, Martillera y Corredora Pública Colegiada (Mat. 35 RP 2026, Colegio de Martilleros de Río Negro).",
     },
   ],
+  theme: {
+    preset: "caliza-bronce",
+    ...THEME_PRESETS["caliza-bronce"].colors,
+    borderRadius: "editorial",
+    fontStyle: "clasica",
+    motionLevel: "elegante",
+    mostrarCortina: true,
+    mostrarGrano: true,
+  },
+  secciones: DEFAULT_SECCIONES,
 };
+
+/** Combina de forma segura una configuración parcial (Firestore/JSON viejo) con los defaults actuales. */
+export function mergeSiteConfig(partial?: Partial<SiteConfig> | null): SiteConfig {
+  if (!partial) return DEFAULT_SITE_CONFIG;
+  return {
+    ...DEFAULT_SITE_CONFIG,
+    ...partial,
+    perfil: {
+      ...DEFAULT_SITE_CONFIG.perfil,
+      ...(partial.perfil || {}),
+      redes: {
+        ...DEFAULT_SITE_CONFIG.perfil.redes,
+        ...(partial.perfil?.redes || {}),
+      },
+    },
+    hero: {
+      ...DEFAULT_SITE_CONFIG.hero,
+      ...(partial.hero || {}),
+      slides:
+        partial.hero?.slides && partial.hero.slides.length > 0
+          ? partial.hero.slides
+          : DEFAULT_HERO_SLIDES,
+    },
+    bandaLago: {
+      ...DEFAULT_SITE_CONFIG.bandaLago,
+      ...(partial.bandaLago || {}),
+    },
+    theme: {
+      ...DEFAULT_SITE_CONFIG.theme,
+      ...(partial.theme || {}),
+    },
+    secciones:
+      Array.isArray(partial.secciones) && partial.secciones.length > 0
+        ? partial.secciones
+        : DEFAULT_SECCIONES,
+    statsManifiesto:
+      Array.isArray(partial.statsManifiesto) && partial.statsManifiesto.length > 0
+        ? partial.statsManifiesto
+        : DEFAULT_SITE_CONFIG.statsManifiesto,
+    servicios:
+      Array.isArray(partial.servicios) && partial.servicios.length > 0
+        ? partial.servicios
+        : DEFAULT_SITE_CONFIG.servicios,
+    zonas:
+      Array.isArray(partial.zonas) && partial.zonas.length > 0
+        ? partial.zonas
+        : DEFAULT_SITE_CONFIG.zonas,
+    faqs:
+      Array.isArray(partial.faqs) && partial.faqs.length > 0
+        ? partial.faqs
+        : DEFAULT_SITE_CONFIG.faqs,
+  };
+}
+
+export function buildThemeCssVars(theme: ThemeConfig): string {
+  const radius =
+    theme.borderRadius === "arquitectonico"
+      ? "0.5rem"
+      : theme.borderRadius === "organico"
+        ? "2rem"
+        : "1.5rem";
+  const displayFont =
+    theme.fontStyle === "contemporanea"
+      ? '"Manrope Variable", system-ui, sans-serif'
+      : '"Cormorant Garamond", Georgia, serif';
+
+  return `:root {
+  --altum-bg: ${theme.bgPrimary};
+  --altum-bg-alt: ${theme.bgSecondary};
+  --altum-card: ${theme.surfaceCard};
+  --altum-ink: ${theme.inkPrimary};
+  --altum-ink-muted: ${theme.inkSecondary};
+  --altum-accent: ${theme.accent};
+  --altum-radius-card: ${radius};
+  --altum-display-font: ${displayFont};
+}`;
+}

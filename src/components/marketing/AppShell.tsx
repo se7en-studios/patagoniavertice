@@ -14,6 +14,7 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import CommandPalette from "@/components/ui/CommandPalette";
 import AltumToast from "@/components/ui/AltumToast";
 import CarpetaPrivadaDrawer from "@/components/catalogo/CarpetaPrivadaDrawer";
+import ThemeLivePreviewBridge from "@/components/marketing/ThemeLivePreviewBridge";
 import { captureUtmAttribution } from "@/lib/utm";
 
 const loadMotionFeatures = () =>
@@ -42,6 +43,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <LazyMotion features={loadMotionFeatures}>
       <SmoothScroll>
+        <ThemeLivePreviewBridge />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#161513] focus:px-5 focus:py-2.5 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-[#F7F4EE] focus:shadow-lg"

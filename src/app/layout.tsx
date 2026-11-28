@@ -168,20 +168,31 @@ const websiteSchema = {
   inLanguage: "es-AR",
 };
 
-export default function RootLayout({
+import { getSiteConfig } from "@/lib/site-config";
+import { buildThemeCssVars } from "@/lib/site-config-types";
+
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const siteConfig = await getSiteConfig();
+  const themeCss = buildThemeCssVars(siteConfig.theme);
+
   return (
     <html
       lang="es"
       className={chivoMono.variable}
+      data-motion={siteConfig.theme.motionLevel}
     >
       <head>
         <link rel="dns-prefetch" href="https://wa.me" />
+        <style
+          id="altum-theme-vars"
+          dangerouslySetInnerHTML={{ __html: themeCss }}
+        />
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
-      <body className="font-body antialiased bg-[#F7F4EE] text-[#161513] selection:bg-bronce/20 selection:text-[#161513]">
+      <body className="font-body antialiased bg-[var(--altum-bg,#F7F4EE)] text-[var(--altum-ink,#161513)] selection:bg-bronce/20 selection:text-[#161513]">
         <AppShell>{children}</AppShell>
       </body>
     </html>

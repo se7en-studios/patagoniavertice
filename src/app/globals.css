@@ -470,3 +470,28 @@ input[type="range"] {
 @media (prefers-reduced-motion: reduce) {
   .altum-shimmer { animation: none; }
 }
+
+/* ── Motor de Estética Editable (Estudio de Diseño /admin/configuracion) ── */
+:root {
+  --altum-bg: #F7F4EE;
+  --altum-bg-alt: #EFEAE0;
+  --altum-card: #FCFBF8;
+  --altum-ink: #161513;
+  --altum-ink-muted: #4E4A43;
+  --altum-accent: #9A783C;
+  --altum-radius-card: 1.5rem;
+  --altum-display-font: "Cormorant Garamond", Georgia, serif;
+}
+.lux-display, .font-display {
+  font-family: var(--altum-display-font, "Cormorant Garamond", Georgia, serif);
+}
+.lux-surface {
+  background-color: var(--altum-card, #FCFBF8);
+  border-radius: var(--altum-radius-card, 1.5rem);
+}
+html[data-motion="ninguna"] *,
+html[data-motion="ninguna"] *::before,
+html[data-motion="ninguna"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}

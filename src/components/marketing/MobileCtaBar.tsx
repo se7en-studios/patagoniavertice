@@ -7,18 +7,19 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { track } from "@/lib/analytics";
+import { LUX_EASE } from "@/lib/animation-config";
 
 const itemCls =
-  "flex-1 flex items-center justify-center py-3.5 rd-label !text-[10px] !tracking-[0.18em]";
+  "flex-1 flex items-center justify-center py-3.5 font-body text-[10px] uppercase tracking-[0.2em]";
 
 const SHOW_AFTER_PX = 420;
 
 export default function MobileCtaBar() {
-  const light = usePathname() === "/";
-  const [visible, setVisible] = useState(!light);
+  const isHome = usePathname() === "/";
+  const [visible, setVisible] = useState(!isHome);
 
   useEffect(() => {
-    if (!light) {
+    if (!isHome) {
       setVisible(true);
       return;
     }
@@ -26,7 +27,7 @@ export default function MobileCtaBar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [light]);
+  }, [isHome]);
 
   return (
     <motion.nav
@@ -34,8 +35,8 @@ export default function MobileCtaBar() {
       aria-hidden={!visible}
       initial={false}
       animate={{ y: visible ? 0 : 120, opacity: visible ? 1 : 0 }}
-      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-      className="lg:hidden fixed inset-x-3.5 z-50 flex items-center overflow-hidden rounded-full border border-dorado/45 bg-[#070E1B]/95 shadow-[0_18px_40px_-12px_rgba(7,14,27,0.65)] backdrop-blur-xl"
+      transition={{ duration: 0.55, ease: LUX_EASE }}
+      className="lg:hidden fixed inset-x-4 z-50 flex items-center overflow-hidden rounded-full border border-dorado/35 bg-[#0A0F1A]/95 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
       style={{
         bottom: "calc(env(safe-area-inset-bottom) + 12px)",
         pointerEvents: visible ? "auto" : "none",
@@ -47,7 +48,7 @@ export default function MobileCtaBar() {
         onClick={() =>
           track("cta_click", { origen: "mobile_bar", accion: "llamar" })
         }
-        className={`${itemCls} text-white/90 border-r border-white/10`}
+        className={`${itemCls} text-[#F4EFE6]/85 border-r border-white/10`}
       >
         Llamar
       </a>
@@ -57,7 +58,7 @@ export default function MobileCtaBar() {
         rel="noopener noreferrer"
         tabIndex={visible ? 0 : -1}
         onClick={() => track("whatsapp_click", { origen: "mobile_bar" })}
-        className={`${itemCls} gap-2 text-white border-r border-white/10`}
+        className={`${itemCls} gap-2 text-[#F4EFE6] border-r border-white/10`}
       >
         <span className="relative w-5 h-5 rounded-full overflow-hidden ring-1 ring-dorado shrink-0">
           <Image
@@ -71,12 +72,12 @@ export default function MobileCtaBar() {
         <span>WhatsApp</span>
       </a>
       <Link
-        href="/#tasador-express"
+        href="/#sec-tasador"
         tabIndex={visible ? 0 : -1}
         onClick={() =>
           track("cta_click", { origen: "mobile_bar", accion: "tasar" })
         }
-        className={`${itemCls} bg-dorado text-tierra gap-1`}
+        className={`${itemCls} bg-dorado text-[#070A10] font-semibold gap-1`}
       >
         <span>Tasar</span>
         <span aria-hidden="true">↗</span>

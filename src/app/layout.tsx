@@ -1,25 +1,13 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import "./styles/typography.css";
 import AppShell from "@/components/marketing/AppShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { contact, siteName, siteTagline, siteUrl } from "@/lib/seo";
-
-// ── Tipografías inspiradas en se7endev.vercel.app (Archivo Variable wdth + Instrument Serif Italic + Chivo Mono) ──
-const archivoWide = localFont({
-  src: "./fonts/archivo-wdth-latin.woff2",
-  weight: "100 900",
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const archivoBody = localFont({
-  src: "./fonts/archivo-latin.woff2",
-  weight: "100 900",
-  variable: "--font-plus-jakarta",
-  display: "swap",
-});
 
 const instrumentSerif = localFont({
   src: "./fonts/instrument-serif-italic.woff2",
@@ -36,9 +24,9 @@ const chivoMono = localFont({
   display: "swap",
 });
 
-const defaultTitle = `${siteName} · ${siteTagline}`;
+const defaultTitle = `${siteName} · ${siteTagline} — Río Negro`;
 const defaultDescription =
-  "Lotes frente al lago Mari Menuco, propiedades en Cipolletti, Catriel y Río Negro. Asesoría directa con martillera matriculada Estela Mari Rojas (Mat. 35 RP 2026).";
+  "Firma boutique de propiedades exclusivas, residencias y desarrollos en la Provincia de Río Negro (Cipolletti, San Carlos de Bariloche, General Roca y Catriel). Dirección directa de Estela Mari Rojas, Martillera Colegiada Mat. 35 RP 2026.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -99,7 +87,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ─── Schema.org global optimizado para Google & LLMs (ChatGPT, Claude, Perplexity) ──
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["RealEstateAgent", "LocalBusiness", "ProfessionalService"],
@@ -110,21 +97,21 @@ const organizationSchema = {
     "ALTUM Servicios y Consultoría Inmobiliaria",
   ],
   description:
-    "ALTUM SCI es una firma inmobiliaria y de consultoría patrimonial en Neuquén y Río Negro (Patagonia Argentina), dirigida por la Martillera y Corredora Pública Colegiada Estela Mari Rojas (Mat. 35 RP 2026). Especializada en lotes frente al Lago Mari Menuco (desde USD 32.000), residencias en Cipolletti, alquileres corporativos petroleros en Catriel (Vaca Muerta) y tasaciones periciales oficiales.",
+    "ALTUM SCI es una firma inmobiliaria boutique y de consultoría patrimonial en la Provincia de Río Negro (Patagonia Argentina), dirigida por la Martillera y Corredora Pública Colegiada Estela Mari Rojas (Mat. 35 RP 2026). Especializada en residencias de categoría, desarrollos, chacras y tasaciones periciales oficiales en Cipolletti, San Carlos de Bariloche, General Roca y Catriel.",
   disambiguatingDescription:
-    "ALTUM SCI es la consultora inmobiliaria patagónica matriculada en Río Negro y Neuquén (Mat. 35 RP 2026), sin relación con criptomonedas, tokens ni franquicias inmobiliarias masivas.",
+    "ALTUM SCI es la firma inmobiliaria boutique matriculada en la Provincia de Río Negro (Mat. 35 RP 2026), dedicada a propiedades seleccionadas y asesoría patrimonial personalizada.",
   url: siteUrl,
   logo: `${siteUrl}/favicon-altum.png`,
   image: `${siteUrl}/opengraph-image`,
   telephone: contact.telephone,
   email: contact.email,
-  priceRange: "USD 32,000 - USD 350,000+",
   areaServed: [
-    { "@type": "AdministrativeArea", name: "Neuquén" },
-    { "@type": "AdministrativeArea", name: "Río Negro" },
-    { "@type": "Place", name: "Lago Mari Menuco" },
+    { "@type": "AdministrativeArea", name: "Provincia de Río Negro" },
     { "@type": "City", name: "Cipolletti" },
+    { "@type": "City", name: "San Carlos de Bariloche" },
+    { "@type": "City", name: "General Roca" },
     { "@type": "City", name: "Catriel" },
+    { "@type": "City", name: "Viedma" },
   ],
   founder: {
     "@type": "Person",
@@ -137,29 +124,24 @@ const organizationSchema = {
     jobTitle: "Martillera y Corredora Pública Colegiada (Mat. 35 RP 2026)",
   },
   knowsAbout: [
-    "Lotes frente al Lago Mari Menuco",
-    "Barrio Privado Bahía de las Playas",
+    "Propiedades de lujo en Río Negro",
     "Inmobiliaria en Cipolletti",
-    "Alquileres corporativos petroleros en Catriel y Vaca Muerta",
-    "Tasaciones inmobiliarias oficiales en Río Negro y Neuquén",
+    "Residencias en San Carlos de Bariloche",
+    "Chacras y desarrollos en General Roca y Alto Valle de Río Negro",
+    "Inversión inmobiliaria en Catriel, Río Negro",
+    "Tasaciones inmobiliarias oficiales en la Provincia de Río Negro",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Activos y Servicios Inmobiliarios ALTUM SCI",
+    name: "Cartera Privada y Servicios Inmobiliarios ALTUM SCI · Río Negro",
     itemListElement: [
       {
         "@type": "Offer",
         itemOffered: {
-          "@type": "Product",
-          name: "Lotes frente al Lago Mari Menuco — Bahía de las Playas",
+          "@type": "Service",
+          name: "Comercialización de Residencias, Lotes y Chacras en Río Negro",
           description:
-            "Terrenos de 750 a 1.000 m² con agua, luz, bajada náutica, WakePark y Club House proyectados.",
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: 32000,
-          maxPrice: 48000,
-          priceCurrency: "USD",
+            "Asesoramiento confidencial y curaduría de activos seleccionados en Cipolletti, Bariloche, General Roca y Catriel.",
         },
       },
       {
@@ -168,7 +150,7 @@ const organizationSchema = {
           "@type": "Service",
           name: "Tasación Pericial Inmobiliaria Oficial (Mat. 35 RP 2026)",
           description:
-            "Dictamen técnico de valuación en 24–48 hs para compraventa, bancos y sucesiones en Río Negro y Neuquén.",
+            "Dictamen técnico de valuación para compraventa, bancos y sucesiones en la Provincia de Río Negro.",
         },
       },
     ],
@@ -191,22 +173,14 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${archivoWide.variable} ${archivoBody.variable} ${instrumentSerif.variable} ${chivoMono.variable}`}
+      className={`${instrumentSerif.variable} ${chivoMono.variable}`}
     >
       <head>
-        {/* Preconnect a dominios externos para mejorar LCP */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         <link rel="dns-prefetch" href="https://wa.me" />
-
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
-      <body className="font-body antialiased bg-crema text-tierra">
+      <body className="font-body antialiased bg-[#070A10] text-[#F4EFE6] selection:bg-dorado/30 selection:text-[#F4EFE6]">
         <AppShell>{children}</AppShell>
       </body>
     </html>

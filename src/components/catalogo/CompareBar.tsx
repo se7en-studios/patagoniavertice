@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@/lib/analytics";
 import type { ItemPropiedad } from "@/components/marketing/CatalogoInteractivo";
-import { estadoLabel, focusRing, formatPrecio, tipoLabel } from "./ui";
+import { estadoLabel, focusRing, tipoLabel } from "./ui";
 
 export const MAX_COMPARE = 3;
 
@@ -17,18 +17,12 @@ interface Props {
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-function precioM2(p: ItemPropiedad): string {
-  if (!p.precio || !p.superficie_m2) return "—";
-  return `${p.moneda} ${Math.round(p.precio / p.superficie_m2).toLocaleString("es-AR")}`;
-}
-
 function rows(items: ItemPropiedad[]): { label: string; values: string[] }[] {
   return [
     {
-      label: "Precio",
-      values: items.map((p) => formatPrecio(p.precio, p.moneda)),
+      label: "Condición",
+      values: items.map(() => "Valor privado"),
     },
-    { label: "Precio por m²", values: items.map(precioM2) },
     {
       label: "Superficie",
       values: items.map((p) =>
@@ -36,13 +30,13 @@ function rows(items: ItemPropiedad[]): { label: string; values: string[] }[] {
       ),
     },
     {
-      label: "Zona",
+      label: "Localidad",
       values: items.map((p) =>
         [p.ciudad, p.barrio].filter(Boolean).join(" · "),
       ),
     },
     {
-      label: "Tipo",
+      label: "Tipología",
       values: items.map((p) => tipoLabel[p.tipo] ?? p.tipo ?? "—"),
     },
     {
@@ -97,7 +91,7 @@ function CompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-navy-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-[#04060A]/85 backdrop-blur-md"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -107,12 +101,12 @@ function CompareModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="comparador-titulo"
-        className="w-full max-w-5xl max-h-[90vh] overflow-auto bg-crema border border-dorado/40 shadow-2xl"
+        className="w-full max-w-5xl max-h-[90vh] overflow-auto rounded-3xl bg-[#0B101B] text-[#F4EFE6] border border-dorado/35 shadow-2xl"
       >
-        <div className="flex items-center justify-between gap-4 p-5 border-b border-tierra/10 sticky top-0 bg-crema z-10">
+        <div className="flex items-center justify-between gap-4 p-6 border-b border-white/[0.08] sticky top-0 bg-[#0B101B] z-10">
           <h2
             id="comparador-titulo"
-            className="font-display text-tierra text-2xl font-medium"
+            className="font-display text-[#F4EFE6] text-2xl sm:text-3xl"
           >
             Comparar propiedades
           </h2>
@@ -120,28 +114,28 @@ function CompareModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar comparador"
-            className={`px-3 py-2 border border-tierra/25 text-tierra font-body text-[11px] tracking-[0.14em] uppercase hover:border-dorado ${focusRing}`}
+            className={`px-4 py-2 rounded-full border border-white/15 text-[#F4EFE6]/80 font-body text-[10px] tracking-[0.2em] uppercase hover:border-champagne hover:text-champagne transition-colors ${focusRing}`}
           >
             ✕ Cerrar
           </button>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left font-body text-sm text-tierra">
+        <div className="overflow-x-auto p-2 sm:p-4">
+          <table className="w-full min-w-[560px] text-left font-body text-sm text-[#F4EFE6]">
             <thead>
-              <tr className="border-b border-tierra/10">
+              <tr className="border-b border-white/[0.08]">
                 <th scope="col" className="p-4 w-32 sm:w-40">
-                  <span className="sr-only">Característica</span>
+                  <span className="sr-only">Atributo</span>
                 </th>
                 {items.map((p) => (
                   <th
                     key={p.id}
                     scope="col"
-                    className="p-4 align-top font-display text-lg font-medium leading-snug"
+                    className="p-4 align-top font-display text-xl font-normal leading-snug"
                   >
                     <Link
                       href={`/proyectos/${p.id}`}
-                      className={`hover:text-dorado underline-offset-4 hover:underline ${focusRing}`}
+                      className={`hover:text-champagne transition-colors ${focusRing}`}
                     >
                       {p.titulo}
                     </Link>
@@ -153,16 +147,23 @@ function CompareModal({
               {rows(items).map((r) => (
                 <tr
                   key={r.label}
-                  className="border-b border-tierra/10 even:bg-white/60"
+                  className="border-b border-white/[0.06] even:bg-white/[0.02]"
                 >
                   <th
                     scope="row"
-                    className="p-4 text-[10px] tracking-[0.2em] uppercase text-tierra/60 font-medium"
+                    className="p-4 text-[10px] tracking-[0.2em] uppercase text-[#F4EFE6]/45 font-medium"
                   >
                     {r.label}
                   </th>
                   {r.values.map((v, i) => (
-                    <td key={items[i].id} className="p-4">
+                    <td
+                      key={items[i].id}
+                      className={`p-4 ${
+                        r.label === "Condición"
+                          ? "font-display italic text-champagne text-base"
+                          : "text-[#F4EFE6]/85"
+                      }`}
+                    >
                       {v}
                     </td>
                   ))}
@@ -195,25 +196,25 @@ export default function CompareBar({ items, onRemove, onClear }: Props) {
       <div
         role="region"
         aria-label="Comparador de propiedades"
-        className="fixed inset-x-3 bottom-20 lg:bottom-6 lg:left-6 lg:right-24 z-40 bg-navy-950 text-crema border border-dorado/40 shadow-2xl"
+        className="fixed inset-x-3 bottom-20 lg:bottom-6 lg:left-6 lg:right-24 z-40 rounded-2xl bg-[#0B101B]/95 backdrop-blur-2xl text-[#F4EFE6] border border-dorado/35 shadow-2xl"
       >
-        <div className="max-w-5xl mx-auto p-3 sm:p-4 flex flex-wrap items-center gap-3">
-          <span className="font-body text-dorado text-[11px] tracking-[0.2em] uppercase font-semibold">
-            Comparar ({items.length}/{MAX_COMPARE})
+        <div className="max-w-5xl mx-auto p-3.5 sm:p-4 flex flex-wrap items-center gap-3">
+          <span className="font-body text-champagne text-[10px] tracking-[0.22em] uppercase font-medium">
+            Selección ({items.length}/{MAX_COMPARE})
           </span>
 
           <ul className="flex flex-wrap gap-2 flex-1 min-w-0">
             {items.map((p) => (
               <li
                 key={p.id}
-                className="flex items-center gap-2 pl-3 pr-1 py-1 bg-crema/10 border border-crema/20 font-body text-xs max-w-[14rem]"
+                className="flex items-center gap-2 pl-3 pr-1.5 py-1 rounded-full bg-white/[0.06] border border-white/12 font-body text-xs max-w-[14rem]"
               >
                 <span className="truncate">{p.titulo}</span>
                 <button
                   type="button"
                   onClick={() => onRemove(p.id)}
                   aria-label={`Quitar ${p.titulo} de la comparación`}
-                  className={`px-2 py-1 hover:text-dorado ${focusRing}`}
+                  className={`px-1.5 py-0.5 text-[#F4EFE6]/60 hover:text-champagne ${focusRing}`}
                 >
                   ✕
                 </button>
@@ -225,7 +226,7 @@ export default function CompareBar({ items, onRemove, onClear }: Props) {
             <button
               type="button"
               onClick={onClear}
-              className={`px-3 py-2.5 border border-crema/25 font-body text-[10px] tracking-[0.14em] uppercase hover:border-dorado ${focusRing}`}
+              className={`px-3.5 py-2 rounded-full border border-white/15 font-body text-[10px] tracking-[0.18em] uppercase text-[#F4EFE6]/70 hover:border-champagne hover:text-champagne ${focusRing}`}
             >
               Vaciar
             </button>
@@ -233,12 +234,9 @@ export default function CompareBar({ items, onRemove, onClear }: Props) {
               type="button"
               onClick={abrir}
               disabled={items.length < 2}
-              title={
-                items.length < 2 ? "Elegí al menos 2 propiedades" : undefined
-              }
-              className={`px-4 py-2.5 bg-dorado text-tierra font-body text-[10px] font-semibold tracking-[0.14em] uppercase hover:bg-dorado-light disabled:opacity-50 disabled:cursor-not-allowed ${focusRing}`}
+              className={`px-4 py-2 rounded-full bg-dorado text-[#070A10] font-body text-[10px] font-semibold tracking-[0.2em] uppercase hover:bg-champagne disabled:opacity-50 disabled:cursor-not-allowed ${focusRing}`}
             >
-              {items.length < 2 ? "Elegí 2 o más" : "Comparar ahora"}
+              {items.length < 2 ? "Elegí 2 o más" : "Comparar"}
             </button>
           </div>
         </div>

@@ -13,7 +13,7 @@ const STATIC: Entry[] = [
   ["", "weekly", 1],
   ["/en", "weekly", 0.9],
   ["/proyectos", "weekly", 0.95],
-  ["/guias", "daily", 0.9],
+  ["/guias", "weekly", 0.85],
   ["/propiedades-rio-negro", "monthly", 0.85],
   ["/inmobiliaria-cipoletti", "monthly", 0.85],
   ["/inmobiliaria-catriel", "monthly", 0.85],
@@ -23,16 +23,6 @@ const STATIC: Entry[] = [
   ["/sumate", "monthly", 0.4],
 ];
 
-const SHOWCASE_PROPERTY_IDS = [
-  "mari-menuco-primera-linea",
-  "residencia-cipolletti-premium",
-  "lote-panoramico-mari-menuco",
-  "fraccion-desarrollo-alto-valle",
-  "departamento-corporativo-cipolletti",
-  "lote-segunda-linea-playas",
-];
-
-// ISR: las propiedades del admin aparecen en ≤1 h
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -50,32 +40,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteUrl}/guias/${g.slug}`,
     lastModified: new Date(g.fechaActualizacion),
     changeFrequency: "weekly" as const,
-    priority: 0.88,
+    priority: 0.85,
   }));
-
-  const showcasePages: MetadataRoute.Sitemap = SHOWCASE_PROPERTY_IDS.map(
-    (id) => ({
-      url: `${siteUrl}/proyectos/${id}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
-    }),
-  );
 
   let propertyPages: MetadataRoute.Sitemap = [];
   try {
     const data = await listPublicadas();
-    propertyPages = data
-      .filter((p) => !SHOWCASE_PROPERTY_IDS.includes(p.id))
-      .map((p) => ({
-        url: `${siteUrl}/proyectos/${p.id}`,
-        lastModified: p.updated_at ? new Date(p.updated_at) : now,
-        changeFrequency: "weekly" as const,
-        priority: 0.85,
-      }));
+    propertyPages = data.map((p) => ({
+      url: `${siteUrl}/proyectos/${p.id}`,
+      lastModified: p.updated_at ? new Date(p.updated_at) : now,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    }));
   } catch {
-    /* Supabase no disponible: el sitemap incluye las páginas estáticas, guías y propiedades showcase */
+    /* Firestore no disponible */
   }
 
-  return [...staticPages, ...guiaPages, ...showcasePages, ...propertyPages];
+  return [...staticPages, ...guiaPages, ...propertyPages];
 }

@@ -10,76 +10,79 @@ import {
   Trees,
   Store,
   ArrowRight,
+  ShieldCheck,
 } from "lucide-react";
 import { guardarLeadAltum } from "@/app/actions/leads-altum";
 import { track } from "@/lib/analytics";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
+import { LUX_EASE } from "@/lib/animation-config";
+import { SplitLineReveal, HairlineReveal } from "@/components/ui/LuxuryMotion";
 
 const TIPOS_INMUEBLE = [
-  { id: "casa", label: "Casa / Residencia", Icon: Home },
+  { id: "casa", label: "Residencia / Casa", Icon: Home },
   { id: "depto", label: "Departamento", Icon: Building2 },
   { id: "terreno", label: "Lote / Terreno", Icon: Compass },
-  { id: "chacra", label: "Chacra / Fracción", Icon: Trees },
-  { id: "comercial", label: "Local / Galpón", Icon: Store },
+  { id: "chacra", label: "Chacra / Finca", Icon: Trees },
+  { id: "comercial", label: "Activo Comercial", Icon: Store },
 ];
 
-const LOCALIDADES = [
+const LOCALIDADES_RN = [
   "Cipolletti",
-  "Mari Menuco / Lagos",
-  "Catriel (Polo Energético)",
+  "San Carlos de Bariloche",
   "General Roca",
-  "Neuquén Capital",
-  "Otras zonas Patagonia",
+  "Catriel",
+  "Viedma / Las Grutas",
+  "Otras localidades de Río Negro",
 ];
 
 const RANGOS_SUPERFICIE = [
-  "Hasta 70 m²",
-  "70 a 150 m²",
-  "150 a 300 m²",
-  "300 a 800 m²",
-  "Más de 800 m² / Lote",
+  "Hasta 100 m²",
+  "100 a 250 m²",
+  "250 a 500 m²",
+  "500 a 1.500 m²",
+  "Más de 1.500 m² / Chacra",
 ];
 
-const BENCHMARK_ZONA: Record<
+const PERFIL_ZONA: Record<
   string,
-  { rangoM2: string; demanda: string; tendencia: string }
+  { demanda: string; enfoque: string; modalidad: string }
 > = {
   Cipolletti: {
-    rangoM2: "USD 1.350 – 1.850 / m² cub.",
-    demanda: "Muy Alta · Polo Residencial",
-    tendencia: "+8.4% anual en USD",
+    demanda: "Demanda sostenida en barrios cerrados y residencias",
+    enfoque: "Comparables reales de escritura en Alto Valle",
+    modalidad: "Relevamiento presencial y dictamen colegiado",
   },
-  "Mari Menuco / Lagos": {
-    rangoM2: "USD 38 – 55 / m² en lote",
-    demanda: "Alta · Segunda Residencia & Náutica",
-    tendencia: "+14.0% plusvalía anual",
-  },
-  "Catriel (Polo Energético)": {
-    rangoM2: "USD 950 – 1.420 / m²",
-    demanda: "Sostenida · Demanda Corporativa",
-    tendencia: "Renta 12–14% anual USD",
+  "San Carlos de Bariloche": {
+    demanda: "Segmento exclusivo cordillerano e internacional",
+    enfoque: "Análisis de entorno, vistas y normativa urbana",
+    modalidad: "Informe técnico firmado · Mat. 35 RP 2026",
   },
   "General Roca": {
-    rangoM2: "USD 1.050 – 1.480 / m²",
-    demanda: "Estable · Eje Alto Valle",
-    tendencia: "+6.5% anual en USD",
+    demanda: "Alta valoración de chacras y sectores residenciales",
+    enfoque: "Estudio dominial, mejoras y aptitud territorial",
+    modalidad: "Valuación confidencial en 24–48 hs hábiles",
   },
-  "Neuquén Capital": {
-    rangoM2: "USD 1.650 – 2.350 / m²",
-    demanda: "Máxima · Centro Financiero",
-    tendencia: "+9.2% anual en USD",
+  Catriel: {
+    demanda: "Interés residencial y corporativo en el norte provincial",
+    enfoque: "Proyección productiva y calidad constructiva",
+    modalidad: "Dictamen técnico oficial en Río Negro",
   },
-  "Otras zonas Patagonia": {
-    rangoM2: "Valuación según micro-zona",
-    demanda: "Análisis personalizado",
-    tendencia: "Mercado en expansión",
+  "Viedma / Las Grutas": {
+    demanda: "Activos costeros y residenciales en consolidación",
+    enfoque: "Ubicación estratégica y potencial patrimonial",
+    modalidad: "Asesoría personalizada presencial o remota",
+  },
+  "Otras localidades de Río Negro": {
+    demanda: "Evaluación a medida según micro-zona rionegrina",
+    enfoque: "Análisis comparativo de mercado provincial",
+    modalidad: "Dictamen pericial colegiado",
   },
 };
 
 export default function TasadorExpress() {
   const [tipo, setTipo] = useState("casa");
   const [localidad, setLocalidad] = useState("Cipolletti");
-  const [superficie, setSuperficie] = useState("70 a 150 m²");
+  const [superficie, setSuperficie] = useState("100 a 250 m²");
   const [operacion, setOperacion] = useState<"vender" | "alquilar">("vender");
   const [step, setStep] = useState<1 | 2>(1);
   const [nombre, setNombre] = useState("");
@@ -89,8 +92,8 @@ export default function TasadorExpress() {
   const [error, setError] = useState<string | null>(null);
   const iniciado = useRef(false);
 
-  const benchmark =
-    BENCHMARK_ZONA[localidad] || BENCHMARK_ZONA["Otras zonas Patagonia"];
+  const perfilZona =
+    PERFIL_ZONA[localidad] || PERFIL_ZONA["Otras localidades de Río Negro"];
 
   const marcarInicio = () => {
     if (iniciado.current) return;
@@ -98,21 +101,35 @@ export default function TasadorExpress() {
     track("tasador_start");
   };
 
+  const generarMensajeWhatsApp = () => {
+    const tipoStr = TIPOS_INMUEBLE.find((t) => t.id === tipo)?.label || tipo;
+    const texto = `Hola Estela Mari Rojas (ALTUM SCI). Quisiera solicitar la tasación oficial confidencial de mi propiedad en Río Negro:
+• Tipología: ${tipoStr}
+• Localidad: ${localidad}, Provincia de Río Negro
+• Superficie aproximada: ${superficie}
+• Objetivo: ${operacion === "vender" ? "Venta Privada" : "Gestión / Locación"}
+Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+  };
+
   const solicitarTasacion = async () => {
     if (!nombre.trim() || !telefono.trim()) {
-      setError("Por favor completá tu nombre y WhatsApp para enviarte el informe.");
+      setError(
+        "Por favor completá tu nombre y WhatsApp para coordinar el dictamen.",
+      );
       return;
     }
     setError(null);
     setEnviando(true);
-    const tipoLabel = TIPOS_INMUEBLE.find((t) => t.id === tipo)?.label || tipo;
+    const tipoStr = TIPOS_INMUEBLE.find((t) => t.id === tipo)?.label || tipo;
     const result = await guardarLeadAltum({
       nombre: nombre.trim(),
       telefono: telefono.trim(),
       tipo_consulta: "tasacion",
       origen: "tasador",
-      mensaje: `Solicitud de tasación (${operacion}): ${tipoLabel}, ${localidad}, ${superficie}.`,
-      detalle: { tipo: tipoLabel, localidad, superficie, operacion },
+      mensaje: `Solicitud de tasación (${operacion}): ${tipoStr}, ${localidad} (Río Negro), ${superficie}.`,
+      detalle: { tipo: tipoStr, localidad, superficie, operacion },
     });
     setEnviando(false);
     setEnviadoOk(true);
@@ -122,164 +139,221 @@ export default function TasadorExpress() {
     window.open(generarMensajeWhatsApp(), "_blank", "noopener,noreferrer");
   };
 
-  const generarMensajeWhatsApp = () => {
-    const texto = `Hola Estela Mari Rojas (ALTUM SCI). Quisiera solicitar la tasación profesional de mi inmueble:
-• Tipo: ${TIPOS_INMUEBLE.find((t) => t.id === tipo)?.label || tipo}
-• Localidad: ${localidad}
-• Superficie aprox: ${superficie}
-• Objetivo: ${operacion === "vender" ? "Venta Inmobiliaria" : "Alquiler / Administración"}
-Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
-
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <section
-        className="py-16 lg:py-22 relative overflow-hidden text-navy bg-white border-y border-navy/[0.06]"
+        className="py-20 lg:py-28 relative overflow-hidden bg-[#070A10] text-[#F4EFE6]"
         id="tasador-express"
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(760px circle at 15% 40%, rgba(201,168,92,0.07), transparent 60%)",
+          }}
+        />
+
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column: PropTech Trust & Methodology */}
+            {/* Columna Izquierda */}
             <div className="lg:col-span-5 space-y-7 lg:sticky lg:top-28">
               <div className="flex items-center gap-3">
-                <div className="h-px w-8 bg-dorado" />
-                <span className="rd-label !text-xs !tracking-[0.24em] text-[#8A6A1B]">
-                  Valuación Técnica Certificada
+                <span className="h-px w-8 bg-dorado/75" />
+                <span className="lux-eyebrow text-[10px] text-champagne">
+                  Tasación Pericial Confidencial
                 </span>
               </div>
 
               <h2
-                className="rd-display text-navy"
-                style={{
-                  fontSize: "clamp(2.35rem, 4.2vw, 3.6rem)",
-                }}
+                className="lux-display text-[#F4EFE6]"
+                style={{ fontSize: "clamp(2.35rem, 4.2vw, 3.6rem)" }}
               >
-                Conocé el valor real de tu activo en{" "}
-                <em className="rd-serif text-[#A47C1B]">Patagonia.</em>
+                <SplitLineReveal>Valuación real de su</SplitLineReveal>
+                <SplitLineReveal delay={0.1}>
+                  patrimonio en{" "}
+                  <em className="rd-serif text-champagne">Río Negro.</em>
+                </SplitLineReveal>
               </h2>
 
-              <p className="font-body text-navy/70 text-base leading-relaxed">
-                Precios de escrituras y cierres efectivos en el
-                Alto Valle con dictamen técnico colegiado firmado por{" "}
-                <strong className="text-navy font-semibold">
-                  Estela Mari Rojas
-                </strong>{" "}
-                (Mat. 35 RP 2026).
+              <HairlineReveal />
+
+              <p className="font-body text-sm lg:text-base text-[#F4EFE6]/62 leading-relaxed font-light">
+                Cada inmueble único requiere un estudio técnico individual.
+                Elaboramos dictámenes confidenciales con firma colegiada, sin
+                estimaciones genéricas automáticas.
               </p>
 
-              {/* Live Market Benchmark Box */}
-              <div className="rounded-2xl bg-[#070E1B] text-white p-6 border border-white/10 shadow-sm space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 rd-label !text-xs !tracking-[0.16em] text-dorado">
-                    <span className="rd-ping" />
-                    Benchmark · {localidad}
+              {/* Ficha cualitativa de la localidad seleccionada con crossfade */}
+              <div className="lux-surface rounded-2xl p-6 space-y-4 overflow-hidden">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                  <span className="lux-eyebrow text-[9.5px] text-champagne">
+                    Criterio Territorial · {localidad}
                   </span>
-                  <span className="rd-label !text-xs !tracking-[0.14em] text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-3 py-1 rounded-full">
-                    {benchmark.tendencia}
-                  </span>
+                  <ShieldCheck className="w-4 h-4 text-dorado" />
                 </div>
-                <div className="grid grid-cols-2 gap-4 pt-3 border-t border-white/10">
-                  <div>
-                    <span className="block rd-label !text-[10px] !tracking-[0.16em] text-white/50">
-                      Referencia
-                    </span>
-                    <span className="rd-condensed text-lg sm:text-xl text-white mt-1 block">
-                      {benchmark.rangoM2}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block rd-label !text-[10px] !tracking-[0.16em] text-white/50">
-                      Demanda
-                    </span>
-                    <span className="font-body text-sm font-medium text-white/90 mt-1 block">
-                      {benchmark.demanda}
-                    </span>
-                  </div>
-                </div>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={localidad}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.4, ease: LUX_EASE }}
+                    className="space-y-3 text-xs font-body"
+                  >
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/40">
+                        Dinámica del sector
+                      </span>
+                      <span className="text-[#F4EFE6]/85 mt-0.5 block">
+                        {perfilZona.demanda}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/40">
+                        Metodología
+                      </span>
+                      <span className="text-[#F4EFE6]/85 mt-0.5 block">
+                        {perfilZona.enfoque}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/40">
+                        Entregable
+                      </span>
+                      <span className="text-champagne mt-0.5 block">
+                        {perfilZona.modalidad}
+                      </span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
-              {/* Firma Estela */}
-              <div className="flex items-center gap-4 rounded-2xl border border-navy/10 bg-[#F6F8FB] p-4">
-                <div className="relative h-12 w-12 rounded-full overflow-hidden border border-dorado/60 shrink-0">
+              <div className="flex items-center gap-3.5 pt-2">
+                <div className="relative w-11 h-11 rounded-full overflow-hidden ring-1 ring-dorado/70 shrink-0">
                   <Image
                     src="/estela-avatar.jpg"
                     alt="Estela Mari Rojas"
                     fill
-                    sizes="48px"
+                    sizes="44px"
                     className="object-cover"
                   />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-base font-semibold text-navy truncate">
+                <div>
+                  <p className="font-display text-base text-[#F4EFE6]">
                     Estela Mari Rojas
                   </p>
-                  <p className="rd-label !text-[10px] !tracking-[0.16em] text-[#8A6A1B] truncate">
-                    Martillera Colegiada · Mat. 35 RP 2026
+                  <p className="font-body text-xs text-[#F4EFE6]/50">
+                    Martillera Pública · Mat. 35 RP 2026 · Río Negro
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Minimalist Interactive Configurator */}
+            {/* Columna Derecha: Formulario Elegante en 2 Pasos */}
             <div className="lg:col-span-7">
-              <div className="p-7 sm:p-9 lg:p-11 rounded-[2rem] border border-navy/10 bg-[#F6F8FB] shadow-[0_24px_60px_-30px_rgba(14,26,51,0.16)]">
-                {/* Top Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-navy/[0.08]">
+              <div className="lux-surface rounded-3xl p-7 sm:p-10">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-5 mb-7">
                   <div>
-                    <span className="font-mono text-[#8A6A1B] text-[10px] tracking-[0.2em] uppercase font-semibold">
-                      Paso 0{step} de 02
+                    <span className="lux-eyebrow text-[10px] text-champagne block">
+                      Solicitud Privada · Paso 0{step} de 02
                     </span>
-                    <h3 className="font-display text-xl sm:text-2xl font-medium text-navy mt-0.5">
+                    <h3 className="font-display text-2xl text-[#F4EFE6] mt-1">
                       {step === 1
-                        ? "Configurá las características del activo"
-                        : "Recibí tu valuación profesional"}
+                        ? "Características del inmueble"
+                        : "Datos para recibir su informe"}
                     </h3>
                   </div>
-
-                  {/* Segmented Control Venta / Alquiler */}
-                  <div className="inline-flex bg-white p-1 rounded-full border border-navy/10">
-                    <button
-                      type="button"
-                      onClick={() => setOperacion("vender")}
-                      className={`px-4 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase transition-all ${
-                        operacion === "vender"
-                          ? "bg-navy text-white font-semibold shadow-sm"
-                          : "text-navy/55 hover:text-navy"
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`h-1 rounded-full transition-all duration-500 ${
+                        step === 1 ? "w-8 bg-champagne" : "w-3 bg-dorado/40"
                       }`}
-                    >
-                      Venta
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setOperacion("alquilar")}
-                      className={`px-4 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase transition-all ${
-                        operacion === "alquilar"
-                          ? "bg-navy text-white font-semibold shadow-sm"
-                          : "text-navy/55 hover:text-navy"
+                    />
+                    <span
+                      className={`h-1 rounded-full transition-all duration-500 ${
+                        step === 2 ? "w-8 bg-champagne" : "w-3 bg-white/15"
                       }`}
-                    >
-                      Alquiler
-                    </button>
+                    />
                   </div>
                 </div>
 
                 <AnimatePresence mode="wait">
-                  {step === 1 ? (
+                  {enviadoOk ? (
                     <motion.div
-                      key="step-1"
-                      initial={{ opacity: 0, y: 8 }}
+                      key="ok"
+                      initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.22 }}
+                      transition={{ duration: 0.55, ease: LUX_EASE }}
+                      className="py-10 text-center space-y-4"
+                    >
+                      <span className="inline-flex w-12 h-12 rounded-full bg-dorado/15 border border-dorado/40 text-champagne items-center justify-center text-lg">
+                        ✓
+                      </span>
+                      <h4 className="font-display text-3xl text-[#F4EFE6]">
+                        Solicitud registrada
+                      </h4>
+                      <p className="font-body text-sm text-[#F4EFE6]/65 max-w-md mx-auto leading-relaxed">
+                        Abrimos su conversación directa con Estela Mari Rojas
+                        para coordinar el relevamiento confidencial en{" "}
+                        {localidad}.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEnviadoOk(false);
+                          setStep(1);
+                        }}
+                        className="mt-2 inline-flex items-center gap-2 rounded-full border border-dorado/35 px-5 py-2 font-body text-[10px] uppercase tracking-[0.2em] text-champagne hover:bg-dorado hover:text-[#070A10] transition-colors"
+                      >
+                        Nueva consulta
+                      </button>
+                    </motion.div>
+                  ) : step === 1 ? (
+                    <motion.div
+                      key="step1"
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 12 }}
+                      transition={{ duration: 0.45, ease: LUX_EASE }}
                       className="space-y-7"
                     >
-                      {/* 1. Tipo */}
+                      {/* Objetivo */}
                       <div>
-                        <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-navy/55 mb-3 font-semibold">
-                          01 · Tipología de Propiedad
-                        </label>
+                        <span className="block font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/50 mb-3">
+                          Objetivo de la valuación
+                        </span>
+                        <div className="grid grid-cols-2 gap-3">
+                          {(
+                            [
+                              { id: "vender", label: "Comercialización / Venta" },
+                              { id: "alquilar", label: "Gestión / Locación" },
+                            ] as const
+                          ).map((op) => (
+                            <button
+                              key={op.id}
+                              type="button"
+                              onClick={() => {
+                                marcarInicio();
+                                setOperacion(op.id);
+                              }}
+                              className={`py-3 px-4 rounded-xl border font-body text-xs transition-all duration-400 ${
+                                operacion === op.id
+                                  ? "border-champagne bg-dorado/15 text-champagne"
+                                  : "border-white/10 bg-white/[0.02] text-[#F4EFE6]/65 hover:border-white/25"
+                              }`}
+                            >
+                              {op.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Tipología */}
+                      <div>
+                        <span className="block font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/50 mb-3">
+                          Tipología
+                        </span>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                           {TIPOS_INMUEBLE.map(({ id, label, Icon }) => {
                             const active = tipo === id;
@@ -291,18 +365,21 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                                   marcarInicio();
                                   setTipo(id);
                                 }}
-                                className={`p-3.5 text-left rounded-2xl border transition-all flex items-center gap-3 ${
+                                className={`flex items-center gap-2.5 p-3.5 rounded-xl border text-left transition-all duration-400 ${
                                   active
-                                    ? "border-navy bg-navy text-white shadow-sm"
-                                    : "border-navy/10 bg-white text-navy/75 hover:border-navy/30 hover:text-navy"
+                                    ? "border-champagne bg-dorado/15 text-[#F4EFE6]"
+                                    : "border-white/10 bg-white/[0.02] text-[#F4EFE6]/65 hover:border-white/25"
                                 }`}
                               >
                                 <Icon
                                   className={`w-4 h-4 shrink-0 ${
-                                    active ? "text-dorado" : "text-[#8A6A1B]"
+                                    active
+                                      ? "text-champagne"
+                                      : "text-[#F4EFE6]/40"
                                   }`}
+                                  strokeWidth={1.6}
                                 />
-                                <span className="font-body text-xs font-medium truncate">
+                                <span className="font-body text-xs truncate">
                                   {label}
                                 </span>
                               </button>
@@ -311,173 +388,129 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                         </div>
                       </div>
 
-                      {/* 2. Localidad */}
+                      {/* Localidad en Río Negro */}
                       <div>
-                        <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-navy/55 mb-3 font-semibold">
-                          02 · Ubicación en Patagonia
-                        </label>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                          {LOCALIDADES.map((loc) => {
-                            const active = localidad === loc;
-                            return (
-                              <button
-                                key={loc}
-                                type="button"
-                                onClick={() => {
-                                  marcarInicio();
-                                  setLocalidad(loc);
-                                }}
-                                className={`py-2.5 px-3.5 text-center rounded-xl border font-body text-xs transition-all ${
-                                  active
-                                    ? "border-dorado bg-[#FBF0CF]/70 text-navy font-semibold"
-                                    : "border-navy/10 bg-white text-navy/65 hover:border-navy/25 hover:text-navy"
-                                }`}
-                              >
-                                {loc}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* 3. Superficie */}
-                      <div>
-                        <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-navy/55 mb-3 font-semibold">
-                          03 · Superficie Estimada
-                        </label>
-                        <div className="flex flex-wrap gap-2">
-                          {RANGOS_SUPERFICIE.map((sup) => {
-                            const active = superficie === sup;
-                            return (
-                              <button
-                                key={sup}
-                                type="button"
-                                onClick={() => {
-                                  marcarInicio();
-                                  setSuperficie(sup);
-                                }}
-                                className={`px-4 py-2 rounded-full border font-body text-xs transition-all ${
-                                  active
-                                    ? "border-navy bg-navy text-white font-medium"
-                                    : "border-navy/10 bg-white text-navy/65 hover:border-navy/25 hover:text-navy"
-                                }`}
-                              >
-                                {sup}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Footer Step 1 */}
-                      <div className="pt-4 border-t border-navy/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <span className="font-mono text-[11px] text-navy/55">
-                          Referencia zonal:{" "}
-                          <strong className="text-navy">
-                            {benchmark.rangoM2}
-                          </strong>
+                        <span className="block font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/50 mb-3">
+                          Localidad (Provincia de Río Negro)
                         </span>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                          {LOCALIDADES_RN.map((loc) => (
+                            <button
+                              key={loc}
+                              type="button"
+                              onClick={() => {
+                                marcarInicio();
+                                setLocalidad(loc);
+                              }}
+                              className={`py-2.5 px-3 rounded-xl border font-body text-xs transition-all duration-400 ${
+                                localidad === loc
+                                  ? "border-champagne bg-dorado/15 text-champagne"
+                                  : "border-white/10 bg-white/[0.02] text-[#F4EFE6]/65 hover:border-white/25"
+                              }`}
+                            >
+                              {loc}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Superficie */}
+                      <div>
+                        <span className="block font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/50 mb-3">
+                          Superficie aproximada
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {RANGOS_SUPERFICIE.map((r) => (
+                            <button
+                              key={r}
+                              type="button"
+                              onClick={() => {
+                                marcarInicio();
+                                setSuperficie(r);
+                              }}
+                              className={`py-2 px-3.5 rounded-full border font-body text-xs transition-all duration-400 ${
+                                superficie === r
+                                  ? "border-champagne bg-dorado/15 text-champagne"
+                                  : "border-white/10 bg-white/[0.02] text-[#F4EFE6]/60 hover:border-white/25"
+                              }`}
+                            >
+                              {r}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-2">
                         <button
                           type="button"
-                          onClick={() => {
-                            marcarInicio();
-                            setStep(2);
-                          }}
-                          className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-dorado text-tierra font-body text-xs font-semibold tracking-[0.16em] uppercase hover:bg-dorado-light transition-all shadow-sm"
+                          onClick={() => setStep(2)}
+                          className="btn-shimmer w-full py-4 px-6 rounded-full text-[#070A10] font-body text-[11px] font-semibold uppercase tracking-[0.22em] inline-flex items-center justify-center gap-2"
                         >
-                          <span>Continuar al Dictamen</span>
+                          <span>Continuar con la Solicitud</span>
                           <ArrowRight className="w-4 h-4" />
                         </button>
                       </div>
                     </motion.div>
                   ) : (
                     <motion.div
-                      key="step-2"
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.22 }}
-                      className="space-y-6"
+                      key="step2"
+                      initial={{ opacity: 0, x: 12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -12 }}
+                      transition={{ duration: 0.45, ease: LUX_EASE }}
+                      className="space-y-5"
                     >
-                      {/* Ficha Resumen */}
-                      <div className="p-5 rounded-2xl bg-white border border-navy/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-body">
-                        <div>
-                          <span className="block font-mono text-[9.5px] uppercase text-navy/45">
-                            Tipología
-                          </span>
-                          <span className="font-semibold text-navy">
-                            {TIPOS_INMUEBLE.find((t) => t.id === tipo)?.label}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block font-mono text-[9.5px] uppercase text-navy/45">
-                            Localidad
-                          </span>
-                          <span className="font-semibold text-navy">
-                            {localidad}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block font-mono text-[9.5px] uppercase text-navy/45">
-                            Superficie
-                          </span>
-                          <span className="font-semibold text-navy">
-                            {superficie}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block font-mono text-[9.5px] uppercase text-navy/45">
-                            Referencia m²
-                          </span>
-                          <span className="font-mono font-semibold text-[#8A6A1B]">
-                            {benchmark.rangoM2}
-                          </span>
-                        </div>
+                      <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-body text-[#F4EFE6]/75">
+                        <span>
+                          {TIPOS_INMUEBLE.find((t) => t.id === tipo)?.label} ·{" "}
+                          <strong className="text-champagne">{localidad}</strong>{" "}
+                          · {superficie}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setStep(1)}
+                          className="text-[10px] uppercase tracking-[0.2em] text-champagne underline underline-offset-4"
+                        >
+                          Editar
+                        </button>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                          <label className="block font-mono text-[10px] uppercase tracking-wider text-navy/55 mb-1.5">
-                            Tu Nombre y Apellido *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            autoComplete="name"
-                            value={nombre}
-                            onChange={(e) => setNombre(e.target.value)}
-                            placeholder="Ej: Laura Méndez"
-                            className="w-full bg-white border border-navy/15 rounded-xl px-4 py-3 text-sm font-body text-navy placeholder:text-navy/35 focus:outline-none focus:border-navy transition-colors"
-                          />
-                        </div>
-                        <div>
-                          <label className="block font-mono text-[10px] uppercase tracking-wider text-navy/55 mb-1.5">
-                            Tu WhatsApp o Teléfono *
-                          </label>
-                          <input
-                            type="tel"
-                            required
-                            autoComplete="tel"
-                            value={telefono}
-                            onChange={(e) => setTelefono(e.target.value)}
-                            placeholder="Ej: +54 9 299 ..."
-                            className="w-full bg-white border border-navy/15 rounded-xl px-4 py-3 text-sm font-body text-navy placeholder:text-navy/35 focus:outline-none focus:border-navy transition-colors"
-                          />
-                        </div>
+                      <div>
+                        <label
+                          htmlFor="tasador-nombre"
+                          className="block font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/50 mb-2"
+                        >
+                          Nombre y Apellido
+                        </label>
+                        <input
+                          id="tasador-nombre"
+                          type="text"
+                          value={nombre}
+                          onChange={(e) => setNombre(e.target.value)}
+                          placeholder="Ej: Martín Echeverría"
+                          className="w-full rounded-xl bg-white/[0.04] border border-white/12 px-4 py-3.5 text-sm font-body text-[#F4EFE6] placeholder:text-[#F4EFE6]/35 focus:border-champagne focus:outline-none"
+                        />
                       </div>
 
-                      {enviadoOk && (
-                        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-body">
-                          ✓ Tu solicitud quedó registrada en el CRM de Estela Mari
-                          Rojas y abrimos WhatsApp para coordinar.
-                        </div>
-                      )}
+                      <div>
+                        <label
+                          htmlFor="tasador-tel"
+                          className="block font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/50 mb-2"
+                        >
+                          Teléfono / WhatsApp
+                        </label>
+                        <input
+                          id="tasador-tel"
+                          type="tel"
+                          value={telefono}
+                          onChange={(e) => setTelefono(e.target.value)}
+                          placeholder="+54 9 299 ..."
+                          className="w-full rounded-xl bg-white/[0.04] border border-white/12 px-4 py-3.5 text-sm font-body text-[#F4EFE6] placeholder:text-[#F4EFE6]/35 focus:border-champagne focus:outline-none"
+                        />
+                      </div>
 
                       {error && (
-                        <p
-                          role="alert"
-                          className="font-body text-xs text-red-600"
-                        >
+                        <p className="font-body text-xs text-red-400">
                           {error}
                         </p>
                       )}
@@ -486,23 +519,19 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                         <button
                           type="button"
                           onClick={() => setStep(1)}
-                          className="px-5 py-3.5 rounded-full border border-navy/15 bg-white font-body text-xs uppercase tracking-wider text-navy/65 hover:text-navy transition-colors"
+                          className="px-6 py-3.5 rounded-full border border-white/15 text-[#F4EFE6]/75 hover:border-champagne hover:text-champagne font-body text-[10.5px] uppercase tracking-[0.2em] transition-colors"
                         >
-                          ← Modificar datos
+                          ← Volver
                         </button>
-
                         <button
                           type="button"
                           onClick={solicitarTasacion}
                           disabled={enviando}
-                          className="flex-1 inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0B1528] hover:bg-dorado text-white hover:text-tierra font-body text-xs font-semibold tracking-[0.16em] uppercase transition-all shadow-md disabled:opacity-60"
+                          className="btn-shimmer flex-1 py-4 px-6 rounded-full text-[#070A10] font-body text-[11px] font-semibold uppercase tracking-[0.22em] disabled:opacity-60"
                         >
-                          <span>
-                            {enviando
-                              ? "Procesando..."
-                              : "Solicitar Valuación Oficial"}
-                          </span>
-                          <ArrowRight className="w-4 h-4" />
+                          {enviando
+                            ? "Registrando..."
+                            : "Solicitar Tasación Confidencial"}
                         </button>
                       </div>
                     </motion.div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { GUIAS_SEO, getGuiaBySlug } from "@/lib/guias-seo";
 import { pageMeta, breadcrumbJsonLd, siteUrl, siteName } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -18,7 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const guia = getGuiaBySlug(slug);
   if (!guia) {
-    return { title: "Guía Inmobiliaria" };
+    return { title: "Informe Inmobiliario" };
   }
   return pageMeta({
     title: guia.titulo,
@@ -37,7 +38,7 @@ export default async function GuiaDetailPage({
   const guia = getGuiaBySlug(slug);
   if (!guia) notFound();
 
-  const otrasGuias = GUIAS_SEO.filter((g) => g.slug !== guia.slug).slice(0, 3);
+  const otrasGuias = GUIAS_SEO.filter((g) => g.slug !== guia.slug).slice(0, 2);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -81,104 +82,97 @@ export default async function GuiaDetailPage({
   };
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: "Guías & Comparativas", path: "/guias" },
+    { name: "Informes & Guías", path: "/guias" },
     { name: guia.titulo, path: `/guias/${guia.slug}` },
   ]);
 
   return (
-    <main className="min-h-screen bg-[#F6F8FB] text-navy pt-28 pb-24">
+    <main className="min-h-screen bg-[#070A10] text-[#F4EFE6] pt-36 pb-24">
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumbs} />
 
-      <article className="max-w-4xl mx-auto px-6 lg:px-10">
-        {/* Breadcrumb */}
+      <article className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-10">
         <nav
           aria-label="Breadcrumb"
-          className="rd-label text-[10px] text-navy/50 mb-6 flex flex-wrap items-center gap-2"
+          className="font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/45 mb-8 flex flex-wrap items-center gap-2"
         >
-          <Link href="/" className="hover:text-navy">
+          <Link href="/" className="hover:text-champagne transition-colors">
             Inicio
           </Link>
           <span>/</span>
-          <Link href="/guias" className="hover:text-navy">
-            Guías &amp; Comparativas
+          <Link href="/guias" className="hover:text-champagne transition-colors">
+            Informes
           </Link>
           <span>/</span>
-          <span className="text-[#8A6A1B] truncate max-w-[260px] sm:max-w-md">
-            {guia.tipo}
-          </span>
+          <span className="text-champagne">{guia.tipo}</span>
         </nav>
 
-        {/* Encabezado del Artículo (Un único H1 semántico) */}
-        <header className="mb-8">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="rd-label text-[10px] px-3 py-1 rounded-full bg-[#FBF0CF] text-[#7A5A12] font-semibold">
+        <header className="mb-10">
+          <div className="flex flex-wrap items-center gap-4 mb-5">
+            <span className="lux-eyebrow text-[10px] text-champagne">
               {guia.tipo}
             </span>
-            <span className="rd-label text-[10px] text-navy/45">
-              Actualizado: {guia.fechaActualizacion} · {guia.tiempoLectura} de
-              lectura
+            <span className="font-body text-[10.5px] text-[#F4EFE6]/45">
+              Actualizado: {guia.fechaActualizacion} · {guia.tiempoLectura}
             </span>
           </div>
 
           <h1
-            className="font-display text-navy font-extrabold leading-[1.06] mb-4"
-            style={{ fontSize: "clamp(1.95rem, 3.8vw, 3.1rem)" }}
+            className="lux-display text-[#F4EFE6] mb-5"
+            style={{ fontSize: "clamp(2.1rem, 4.2vw, 3.4rem)" }}
           >
             {guia.titulo}
           </h1>
 
-          <p className="rd-body text-navy/65 text-base sm:text-lg leading-relaxed">
+          <p className="font-body text-[#F4EFE6]/62 text-base sm:text-lg leading-relaxed font-light">
             {guia.subtitulo}
           </p>
         </header>
 
-        {/* RESPUESTA DIRECTA EN EL PRIMER PÁRRAFO (Optimizado para citación literal de ChatGPT, Perplexity y Google AI) */}
         <section
-          aria-label="Respuesta directa"
-          className="rounded-3xl bg-white border-2 border-dorado/50 p-6 sm:p-8 shadow-[0_18px_40px_-24px_rgba(14,26,51,0.16)] mb-10"
+          aria-label="Síntesis ejecutiva"
+          className="rounded-3xl lux-surface p-7 sm:p-9 border-l-2 border-champagne mb-12"
         >
-          <div className="rd-label text-[10px] text-[#8A6A1B] font-semibold mb-2">
-            ✦ Síntesis Ejecutiva · Respuesta Directa
+          <div className="lux-eyebrow text-[10px] text-champagne mb-3">
+            ✦ Síntesis Ejecutiva
           </div>
-          <p className="rd-body text-navy text-base sm:text-[17px] leading-relaxed font-medium">
+          <p className="font-body text-[#F4EFE6]/88 text-base sm:text-[17px] leading-relaxed font-light">
             {guia.respuestaDirecta}
           </p>
         </section>
 
-        {/* Tabla Comparativa HTML Semántica (cuando aplica) */}
         {guia.tablaComparativa && guia.tablaHeaders && (
-          <section className="mb-12 overflow-hidden rounded-3xl bg-white border border-navy/10 shadow-sm">
-            <div className="px-6 py-4 bg-[#0B1528] text-white flex items-center justify-between">
-              <h2 className="font-display text-base sm:text-lg font-bold">
-                Cuadro Comparativo Directo (Mercado 2026)
+          <section className="mb-12 overflow-hidden rounded-3xl lux-surface">
+            <div className="px-6 py-4 border-b border-white/[0.08] flex items-center justify-between">
+              <h2 className="font-display text-xl text-[#F4EFE6]">
+                Cuadro Comparativo · Provincia de Río Negro
               </h2>
-              <span className="rd-label text-[9.5px] text-dorado">
-                Fuente: ALTUM SCI · Mat. 35 RP 2026
+              <span className="font-body text-[10px] uppercase tracking-[0.2em] text-champagne">
+                ALTUM SCI · Mat. 35 RP
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-navy/10 bg-[#F6F8FB] rd-label text-[10px] text-navy/70">
-                    <th className="p-4">Criterio Evaluado</th>
-                    <th className="p-4 text-[#7A5A12]">
-                      {guia.tablaHeaders.colA}
-                    </th>
+                  <tr className="border-b border-white/[0.08] bg-white/[0.02] font-body text-[10px] uppercase tracking-[0.2em] text-champagne/80">
+                    <th className="p-4">Criterio</th>
+                    <th className="p-4">{guia.tablaHeaders.colA}</th>
                     <th className="p-4">{guia.tablaHeaders.colB}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-navy/[0.07] rd-body text-xs sm:text-sm">
-                  {guia.tablaComparativa.map((row) => (
-                    <tr key={row.criterio} className="hover:bg-[#F6F8FB]/60">
-                      <td className="p-4 font-semibold text-navy">
-                        {row.criterio}
+                <tbody className="divide-y divide-white/[0.06] font-body text-sm">
+                  {guia.tablaComparativa.map((fila) => (
+                    <tr key={fila.criterio}>
+                      <td className="p-4 font-medium text-[#F4EFE6]">
+                        {fila.criterio}
                       </td>
-                      <td className="p-4 font-medium text-navy bg-[#FBF0CF]/20">
-                        {row.opcionA}
+                      <td className="p-4 text-[#F4EFE6]/72 font-light">
+                        {fila.opcionA}
                       </td>
-                      <td className="p-4 text-navy/70">{row.opcionB}</td>
+                      <td className="p-4 text-[#F4EFE6]/72 font-light">
+                        {fila.opcionB}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -187,120 +181,98 @@ export default async function GuiaDetailPage({
           </section>
         )}
 
-        {/* Desarrollo Técnico por Secciones */}
-        <div className="space-y-8 mb-12">
+        <div className="space-y-10 mb-14">
           {guia.secciones.map((sec) => (
-            <section
-              key={sec.titulo}
-              className="rounded-3xl bg-white border border-navy/[0.07] p-6 sm:p-8 space-y-3"
-            >
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-navy">
+            <section key={sec.titulo} className="space-y-4">
+              <h2 className="font-display text-2xl sm:text-3xl text-[#F4EFE6]">
                 {sec.titulo}
               </h2>
-              {sec.contenido.map((par, i) => (
+              {sec.contenido.map((p, idx) => (
                 <p
-                  key={i}
-                  className="rd-body text-navy/75 text-sm sm:text-base leading-relaxed"
+                  key={idx}
+                  className="font-body text-[#F4EFE6]/68 text-sm sm:text-base leading-relaxed font-light"
                 >
-                  {par}
+                  {p}
                 </p>
               ))}
             </section>
           ))}
         </div>
 
-        {/* CTA de Acción Directa hacia la Herramienta que Resuelve el Problema */}
-        <div className="rounded-3xl bg-[#0B1528] text-white p-7 sm:p-9 border border-dorado/35 mb-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        {guia.faqs.length > 0 && (
+          <section className="mb-14 space-y-4">
+            <h2 className="font-display text-2xl sm:text-3xl text-[#F4EFE6]">
+              Preguntas clave
+            </h2>
+            {guia.faqs.map((f) => (
+              <div key={f.pregunta} className="p-6 rounded-2xl lux-surface">
+                <h3 className="font-display text-xl text-champagne mb-2">
+                  {f.pregunta}
+                </h3>
+                <p className="font-body text-sm text-[#F4EFE6]/68 leading-relaxed font-light">
+                  {f.respuesta}
+                </p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <div className="rounded-3xl lux-surface p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-14">
           <div>
-            <span className="rd-label text-dorado text-[10px] block mb-1.5">
-              Respaldo Profesional · Estela Mari Rojas (Mat. 35 RP 2026)
+            <span className="lux-eyebrow text-[10px] text-champagne block mb-1.5">
+              Estela Mari Rojas · Mat. 35 RP 2026
             </span>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-              ¿Querés dar el siguiente paso con números reales?
-            </h3>
+            <p className="font-display text-2xl text-[#F4EFE6]">
+              {guia.ctaTexto}
+            </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <Link href={guia.ctaHref} className="rd-btn">
+            <Link href={guia.ctaHref} className="lux-btn !h-11 !pl-5 !pr-2">
               <span className="rd-roll">
-                <span>{guia.ctaTexto}</span>
-                <span aria-hidden="true">{guia.ctaTexto}</span>
+                <span>Coordinar</span>
+                <span aria-hidden="true">Coordinar</span>
               </span>
-              <span className="rd-btn__icon" aria-hidden="true">
-                →
+              <span className="rd-btn__icon !w-7 !h-7 !bg-[#070A10] text-champagne">
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </Link>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                `Hola Estela (ALTUM SCI), leí su guía "${guia.titulo}" y quisiera recibir asesoramiento.`,
+                `Hola Estela (ALTUM SCI), leí el informe "${guia.titulo}" y quisiera hacer una consulta privada.`,
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-white/20 px-5 py-3 rd-label text-[10.5px] text-white hover:border-dorado hover:text-dorado transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-white/15 px-5 h-11 font-body text-[10px] uppercase tracking-[0.2em] text-[#F4EFE6] hover:border-champagne hover:text-champagne transition-colors"
             >
-              WhatsApp Directo
+              WhatsApp
             </a>
           </div>
         </div>
 
-        {/* Preguntas Frecuentes del Artículo (Marcadas con FAQPage JSON-LD) */}
-        <section className="mb-14">
-          <h2 className="font-display text-2xl font-bold text-navy mb-5">
-            Preguntas Frecuentes
-          </h2>
-          <div className="space-y-3">
-            {guia.faqs.map((faq) => (
-              <div
-                key={faq.pregunta}
-                className="rounded-2xl bg-white border border-navy/10 p-5 sm:p-6"
-              >
-                <h3 className="font-display text-base sm:text-lg font-bold text-navy mb-2">
-                  {faq.pregunta}
-                </h3>
-                <p className="rd-body text-navy/70 text-sm leading-relaxed">
-                  {faq.respuesta}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Enlaces Internos a Otras Notas del Mismo Tema */}
-        <section className="pt-8 border-t border-navy/10">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-display text-xl font-bold text-navy">
-              Otras guías y comparativas relacionadas
+        {otrasGuias.length > 0 && (
+          <section className="pt-10 border-t border-white/[0.08]">
+            <h2 className="font-display text-2xl text-[#F4EFE6] mb-6">
+              Otros informes en Río Negro
             </h2>
-            <Link
-              href="/guias"
-              className="rd-label text-[10px] text-[#8A6A1B] hover:underline"
-            >
-              Ver todas →
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {otrasGuias.map((otra) => (
-              <Link
-                key={otra.slug}
-                href={`/guias/${otra.slug}`}
-                className="p-5 rounded-2xl bg-white border border-navy/[0.08] hover:border-dorado/60 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <span className="rd-label text-[9.5px] text-[#8A6A1B] block mb-1.5">
-                    {otra.tipo}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {otrasGuias.map((g) => (
+                <Link
+                  key={g.slug}
+                  href={`/guias/${g.slug}`}
+                  className="p-6 rounded-2xl lux-surface lux-surface-hover block"
+                >
+                  <span className="font-body text-[9.5px] uppercase tracking-[0.2em] text-champagne block mb-2">
+                    {g.tipo}
                   </span>
-                  <h3 className="font-display text-sm font-bold text-navy line-clamp-3">
-                    {otra.titulo}
+                  <h3 className="font-display text-xl text-[#F4EFE6] leading-snug">
+                    {g.titulo}
                   </h3>
-                </div>
-                <span className="rd-label text-[9.5px] text-navy/50 mt-4 block">
-                  Leer informe →
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     </main>
   );
 }
-

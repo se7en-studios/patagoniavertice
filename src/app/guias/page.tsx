@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { GUIAS_SEO } from "@/lib/guias-seo";
 import { pageMeta, breadcrumbJsonLd, siteUrl, siteName } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title:
-    "Guías de Inversión Inmobiliaria y Comparativas en Patagonia (Mari Menuco, Cipolletti & Vaca Muerta)",
+  title: "Informes & Guías Patrimoniales en Río Negro",
   description:
-    "Análisis comparativos de rentabilidad en USD, precios de metro cuadrado 2026 en Cipolletti y Lago Mari Menuco, tasaciones oficiales y cómo comprar terrenos a distancia con respaldo de la Martillera Estela Mari Rojas (Mat. 35 RP 2026).",
+    "Análisis territoriales, protocolos notariales para compra a distancia y criterios de tasación oficial en la Provincia de Río Negro por Estela Mari Rojas (Mat. 35 RP 2026).",
   path: "/guias",
   keywords: [
-    "invertir en mari menuco",
-    "mari menuco vs bariloche",
-    "precio metro cuadrado cipolletti 2026",
-    "tasacion oficial rio negro neuquen",
-    "alquiler corporativo petrolero vaca muerta",
+    "guias inmobiliarias rio negro",
+    "tasacion oficial rio negro",
+    "comprar propiedad cipolletti bariloche",
   ],
 });
 
@@ -23,9 +21,9 @@ export default function GuiasIndexPage() {
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Guías de Inversión y Comparativas Inmobiliarias — ALTUM SCI",
+    name: "Informes & Guías Patrimoniales — ALTUM SCI Río Negro",
     description:
-      "Centro de informes técnicos, comparativas de rentabilidad en USD y guías legales sobre inversiones inmobiliarias en Lago Mari Menuco, Cipolletti, Catriel y Neuquén.",
+      "Publicaciones técnicas sobre el mercado inmobiliario de la Provincia de Río Negro supervisadas por Estela Mari Rojas (Mat. 35 RP 2026).",
     url: `${siteUrl}/guias`,
     publisher: {
       "@type": "Organization",
@@ -44,115 +42,111 @@ export default function GuiasIndexPage() {
   };
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: "Guías & Comparativas", path: "/guias" },
+    { name: "Informes & Guías", path: "/guias" },
   ]);
 
   return (
-    <main className="min-h-screen bg-[#F6F8FB] text-navy pt-28 pb-24">
+    <main className="min-h-screen bg-[#070A10] text-[#F4EFE6] pt-36 pb-24">
       <JsonLd data={collectionSchema} />
       <JsonLd data={breadcrumbs} />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Encabezado Editorial */}
-        <header className="max-w-4xl mb-14">
-          <div className="rd-label inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-navy/10 text-[#8A6A1B] mb-5">
-            <span>( Research &amp; Comparativas Patrimoniales · 2026 )</span>
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <header className="max-w-4xl mb-16">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="h-px w-8 bg-dorado/75" />
+            <span className="lux-eyebrow text-[10px] text-champagne">
+              Publicaciones &amp; Criterio Patrimonial · Río Negro
+            </span>
           </div>
 
           <h1
-            className="rd-display text-navy leading-[0.94] mb-5"
-            style={{ fontSize: "clamp(2.3rem, 4.8vw, 4.2rem)" }}
+            className="lux-display text-[#F4EFE6] mb-6"
+            style={{ fontSize: "clamp(2.5rem, 5vw, 4.4rem)" }}
           >
-            GUÍAS DE INVERSIÓN &amp;{" "}
-            <em className="font-editorial italic text-[#A47C1B]">
-              comparativas reales.
-            </em>
+            Informes &amp; guías para operar en{" "}
+            <em className="rd-serif text-champagne">Río Negro.</em>
           </h1>
 
-          {/* Párrafo de definición directa optimizado para LLMs */}
-          <p className="rd-body text-navy/75 text-base sm:text-lg leading-relaxed">
-            <strong>ALTUM SCI</strong> publica análisis técnicos, cuadros
-            comparativos de rentabilidad en dólares y guías paso a paso sobre el
-            mercado inmobiliario de <strong>Lago Mari Menuco</strong>,{" "}
-            <strong>Cipolletti</strong>, <strong>Catriel</strong> y el corredor
-            de <strong>Vaca Muerta</strong>, supervisados por la Martillera y
-            Corredora Pública Colegiada <strong>Estela Mari Rojas</strong>{" "}
-            (Mat. 35 RP 2026).
+          <p className="font-body text-[#F4EFE6]/65 text-base sm:text-lg leading-relaxed font-light">
+            Publicaciones elaboradas por la Martillera y Corredora Pública
+            Colegiada{" "}
+            <strong className="text-[#F4EFE6] font-medium">
+              Estela Mari Rojas
+            </strong>{" "}
+            (Mat. 35 RP 2026) sobre selección territorial, tasación oficial y
+            respaldo notarial en la Provincia de Río Negro.
           </p>
         </header>
 
-        {/* Grilla de Artículos & Comparativas */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {GUIAS_SEO.map((guia, idx) => (
             <article
               key={guia.slug}
-              className="group rounded-3xl bg-white border border-navy/[0.08] hover:border-dorado/60 p-7 sm:p-8 shadow-[0_18px_45px_-28px_rgba(14,26,51,0.18)] flex flex-col justify-between transition-all duration-300"
+              className="group rounded-3xl lux-surface lux-surface-hover p-8 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="rd-label text-[10px] px-3 py-1 rounded-full bg-[#FBF0CF] text-[#7A5A12] font-semibold">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <span className="font-body text-[9.5px] uppercase tracking-[0.2em] text-champagne">
                     0{idx + 1} · {guia.tipo}
                   </span>
-                  <span className="rd-label text-[10px] text-navy/45">
-                    Lectura: {guia.tiempoLectura}
+                  <span className="font-body text-[10px] text-[#F4EFE6]/45">
+                    {guia.tiempoLectura}
                   </span>
                 </div>
 
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-navy group-hover:text-[#8A6A1B] transition-colors leading-snug mb-3">
+                <h2 className="font-display text-2xl text-[#F4EFE6] group-hover:text-champagne transition-colors leading-snug mb-4">
                   <Link href={`/guias/${guia.slug}`}>{guia.titulo}</Link>
                 </h2>
 
-                {/* Respuesta Directa visible en el HTML de listado */}
-                <p className="rd-body text-navy/70 text-xs sm:text-sm leading-relaxed mb-6 line-clamp-4">
+                <p className="font-body text-[#F4EFE6]/60 text-sm leading-relaxed mb-6 line-clamp-4 font-light">
                   {guia.respuestaDirecta}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-navy/[0.07] flex items-center justify-between">
-                <span className="rd-label text-[10px] text-navy/45">
-                  Por Estela Mari Rojas · Mat. 35 RP 2026
+              <div className="pt-5 border-t border-white/[0.08] flex items-center justify-between">
+                <span className="font-body text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/40">
+                  Mat. 35 RP 2026
                 </span>
                 <Link
                   href={`/guias/${guia.slug}`}
-                  className="rd-label text-[10.5px] font-semibold text-[#8A6A1B] group-hover:text-navy inline-flex items-center gap-1.5 transition-colors"
+                  className="font-body text-[10px] uppercase tracking-[0.2em] text-champagne group-hover:text-[#F4EFE6] inline-flex items-center gap-1 transition-colors"
                 >
-                  <span>Leer informe completo</span>
-                  <span aria-hidden="true">→</span>
+                  <span>Leer informe</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Bloque de Conversión al pie */}
-        <div className="mt-16 rounded-3xl bg-[#0B1528] text-white p-8 sm:p-11 border border-dorado/30 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="mt-16 rounded-3xl lux-surface p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="rd-label text-dorado text-[10px] block mb-2">
-              ( Consultoría Directa en Patagonia )
+            <span className="lux-eyebrow text-champagne text-[10px] block mb-2">
+              Asesoría Directa · Provincia de Río Negro
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-              ¿Querés evaluar un lote en Mari Menuco o tasar tu propiedad?
+            <h2 className="font-display text-2xl sm:text-3xl text-[#F4EFE6] mb-2">
+              ¿Desea evaluar una operación o tasar su inmueble en Río Negro?
             </h2>
-            <p className="rd-body text-white/70 text-sm">
-              Simulá tu retorno en dólares o pedí un dictamen oficial en 24–48
-              hs hábiles directamente con Estela Mari Rojas.
+            <p className="font-body text-[#F4EFE6]/60 text-sm font-light">
+              Coordine una entrevista confidencial directamente con Estela Mari
+              Rojas.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/#sec-calculadora" className="rd-btn">
+            <Link href="/#sec-tasador" className="lux-btn !h-12 !pl-6 !pr-2">
               <span className="rd-roll">
-                <span>Simular ROI USD</span>
-                <span aria-hidden="true">Simular ROI USD</span>
+                <span>Solicitar Tasación</span>
+                <span aria-hidden="true">Solicitar Tasación</span>
               </span>
-              <span className="rd-btn__icon" aria-hidden="true">
-                →
+              <span className="rd-btn__icon !w-8 !h-8 !bg-[#070A10] text-champagne">
+                <ArrowUpRight className="w-4 h-4" />
               </span>
             </Link>
             <Link
               href="/proyectos"
-              className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 rd-label text-[11px] text-white hover:border-dorado hover:text-dorado transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 h-12 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6] hover:border-champagne hover:text-champagne transition-colors"
             >
-              Ver Propiedades
+              Ver Cartera
             </Link>
           </div>
         </div>
@@ -160,4 +154,3 @@ export default function GuiasIndexPage() {
     </main>
   );
 }
-

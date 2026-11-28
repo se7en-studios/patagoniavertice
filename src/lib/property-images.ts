@@ -1,25 +1,19 @@
-const FALLBACK_COVER = "/mari-menuco/bahia-playas-2.jpg";
+const FALLBACK_COVER = "/casa.avif";
 
-// Flyers con texto/precio incrustado: no sirven de portada porque chocan con los overlays de cards y héroes.
-const FLYER_IMAGES: readonly string[] = [
-  "/mari-menuco/bahia-playas-1.jpg",
-  "/mari-menuco/bahia-playas-flyer.jpg",
-];
-
-/** Primera foto "limpia" de la propiedad; si solo hay flyers, una foto de respaldo del lago. */
+/** Primera fotografía disponible de la propiedad; si no tiene, imagen editorial de respaldo. */
 export function coverImage(imagenes: string[] | null | undefined): string {
-  return (
-    (imagenes ?? []).find((src) => !FLYER_IMAGES.includes(src)) ??
-    FALLBACK_COVER
+  const valid = (imagenes ?? []).filter(
+    (src) => typeof src === "string" && src.trim().length > 0,
   );
+  return valid[0] ?? FALLBACK_COVER;
 }
 
-/** Fotos para la galería de la ficha: sin flyers y sin repetir la portada. */
+/** Fotos para la galería de la ficha: sin repetir la portada. */
 export function galleryImages(
   imagenes: string[] | null | undefined,
   cover: string,
 ): string[] {
   return (imagenes ?? []).filter(
-    (src) => src !== cover && !FLYER_IMAGES.includes(src),
+    (src) => typeof src === "string" && src.trim().length > 0 && src !== cover,
   );
 }

@@ -4,10 +4,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
 import { guardarLeadAltum } from "@/app/actions/leads-altum";
 import { track } from "@/lib/analytics";
-
-/* ── Schema Zod ──────────────────────────────────────────────────────────── */
 
 const schema = z.object({
   nombre: z.string().min(2, "Ingresá tu nombre completo").max(100),
@@ -26,25 +25,19 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
-/* ── Labels y opciones ───────────────────────────────────────────────────── */
-
 const TIPOS: { value: FormValues["tipo_consulta"]; label: string }[] = [
-  { value: "venta", label: "Venta" },
-  { value: "alquiler", label: "Alquiler" },
-  { value: "consultoria", label: "Consultoría" },
-  { value: "contratos", label: "Contratos" },
+  { value: "venta", label: "Compra / Venta" },
+  { value: "alquiler", label: "Locación" },
+  { value: "consultoria", label: "Tasación / Consultoría" },
+  { value: "contratos", label: "Marco Legal" },
 ];
 
-/* ── Estilos compartidos ─────────────────────────────────────────────────── */
-
 const inputBase =
-  "w-full bg-transparent border-b border-tierra/15 py-3.5 font-body text-tierra text-sm " +
-  "focus:outline-none focus:border-dorado transition-colors duration-200 placeholder:text-tierra/25";
+  "w-full bg-transparent border-b border-white/15 py-3.5 font-body text-[#F4EFE6] text-sm " +
+  "focus:outline-none focus:border-champagne transition-colors duration-300 placeholder:text-[#F4EFE6]/30";
 
 const labelBase =
-  "font-body text-tierra/40 text-[10px] tracking-[0.25em] uppercase mb-2 block";
-
-/* ── Toast interno ───────────────────────────────────────────────────────── */
+  "font-body text-champagne/80 text-[9.5px] tracking-[0.24em] uppercase mb-2 block";
 
 type ToastState = { type: "success" | "error"; message: string } | null;
 
@@ -62,80 +55,30 @@ function Toast({ toast, onClose }: { toast: ToastState; onClose: () => void }) {
   return (
     <div
       role="alert"
-      className={`
-        fixed bottom-6 right-6 z-50 flex items-start gap-3
-        px-5 py-4 max-w-sm
-        border font-body text-sm leading-relaxed
-        animate-fade-in-up
-        ${
-          isSuccess
-            ? "bg-[#0D1628] border-dorado/30 text-crema"
-            : "bg-red-950 border-red-500/30 text-red-100"
-        }
-      `}
-      style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.25)" }}
+      className={`fixed bottom-6 right-6 z-50 flex items-start gap-3 px-5 py-4 max-w-sm rounded-2xl border font-body text-sm leading-relaxed shadow-2xl ${
+        isSuccess
+          ? "bg-[#0B101B] border-dorado/40 text-[#F4EFE6]"
+          : "bg-red-950 border-red-500/40 text-red-100"
+      }`}
     >
-      {/* Icon */}
-      <span className="shrink-0 mt-0.5">
-        {isSuccess ? (
-          <svg
-            className="w-4 h-4 text-dorado"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 13l4 4L19 7"
-            />
-          </svg>
-        ) : (
-          <svg
-            className="w-4 h-4 text-red-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        )}
+      <span className="shrink-0 mt-0.5 text-champagne">
+        {isSuccess ? "✓" : "!"}
       </span>
       <span>{toast.message}</span>
       <button
+        type="button"
         onClick={onClose}
         aria-label="Cerrar"
-        className="ml-auto shrink-0 opacity-40 hover:opacity-80 transition-opacity"
+        className="ml-auto shrink-0 opacity-50 hover:opacity-100 transition-opacity"
       >
-        <svg
-          className="w-3.5 h-3.5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M6 18L18 6M6 6l12 12"
-          />
-        </svg>
+        ✕
       </button>
     </div>
   );
 }
 
-import { useSearchParams } from "next/navigation";
-
 export default function FormularioContacto() {
   const [toast, setToast] = useState<ToastState>(null);
-  // Anti-spam: momento de render + honeypot (los valida el servidor).
   const [renderedAt] = useState(() => Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
   const searchParams = useSearchParams();
@@ -160,7 +103,7 @@ export default function FormularioContacto() {
     if (propiedadQuery) {
       setValue(
         "mensaje",
-        `Hola, quisiera recibir más información y coordinar una visita para la propiedad: ${propiedadQuery}.`,
+        `Hola Estela, quisiera solicitar el valor privado y coordinar una visita para la propiedad: ${propiedadQuery}.`,
         { shouldValidate: true },
       );
       setValue("tipo_consulta", "venta", { shouldValidate: true });
@@ -189,7 +132,7 @@ export default function FormularioContacto() {
       setToast({
         type: "success",
         message:
-          "Consulta enviada. Estela te responde personalmente por WhatsApp o mail.",
+          "Consulta enviada. Estela responderá personalmente a la brevedad.",
       });
       reset();
     } else {
@@ -203,24 +146,28 @@ export default function FormularioContacto() {
   return (
     <>
       {propiedadQuery && (
-        <div className="mb-6 p-4 border border-dorado/40 bg-dorado/10 text-tierra font-body text-xs flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-dorado font-bold">✦</span>
-            <span>
-              Consultando sobre: <strong>{propiedadQuery}</strong>
-            </span>
-          </div>
+        <div className="mb-6 p-4 rounded-2xl border border-dorado/35 bg-dorado/10 text-[#F4EFE6] font-body text-xs flex items-center gap-2.5">
+          <span className="text-champagne">✦</span>
+          <span>
+            Consultando por: <strong className="text-champagne">{propiedadQuery}</strong>
+          </span>
         </div>
       )}
+
       <form
         onSubmit={handleSubmit(onSubmit)}
         noValidate
-        className="flex flex-col gap-8"
+        className="flex flex-col gap-7"
       >
-        {/* Honeypot: invisible para personas, los bots lo completan */}
         <div
           aria-hidden="true"
-          style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}
+          style={{
+            position: "absolute",
+            left: "-10000px",
+            width: 1,
+            height: 1,
+            overflow: "hidden",
+          }}
         >
           <label>
             Empresa web
@@ -235,57 +182,54 @@ export default function FormularioContacto() {
           </label>
         </div>
 
-        {/* Nombre + Email */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
           <div>
             <label className={labelBase}>
-              Nombre <span className="text-dorado">*</span>
+              Nombre <span className="text-champagne">*</span>
             </label>
             <input
               type="text"
-              placeholder="Tu nombre completo"
+              placeholder="Su nombre completo"
               className={inputBase}
               {...register("nombre")}
             />
             {errors.nombre && (
-              <p className="font-body text-red-600 text-[11px] mt-1.5">
+              <p className="font-body text-red-400 text-[11px] mt-1.5">
                 {errors.nombre.message}
               </p>
             )}
           </div>
           <div>
             <label className={labelBase}>
-              Email <span className="text-dorado">*</span>
+              Email <span className="text-champagne">*</span>
             </label>
             <input
               type="email"
-              placeholder="tu@email.com"
+              placeholder="nombre@dominio.com"
               className={inputBase}
               {...register("email")}
             />
             {errors.email && (
-              <p className="font-body text-red-600 text-[11px] mt-1.5">
+              <p className="font-body text-red-400 text-[11px] mt-1.5">
                 {errors.email.message}
               </p>
             )}
           </div>
         </div>
 
-        {/* Teléfono */}
         <div>
-          <label className={labelBase}>Teléfono</label>
+          <label className={labelBase}>Teléfono / WhatsApp</label>
           <input
             type="tel"
-            placeholder="+54 299 000 0000"
+            placeholder="+54 9 299 000 0000"
             className={inputBase}
             {...register("telefono")}
           />
         </div>
 
-        {/* Tipo de consulta - pills */}
         <div>
           <label className={labelBase}>
-            Tipo de consulta <span className="text-dorado">*</span>
+            Motivo de la consulta <span className="text-champagne">*</span>
           </label>
           <div className="flex flex-wrap gap-2 mt-1">
             {TIPOS.map((t) => {
@@ -297,15 +241,11 @@ export default function FormularioContacto() {
                   onClick={() =>
                     setValue("tipo_consulta", t.value, { shouldValidate: true })
                   }
-                  className={`
-                    font-body text-[10px] tracking-[0.18em] uppercase px-4 py-2
-                    border transition-all duration-200
-                    ${
-                      selected
-                        ? "border-dorado bg-dorado/10 text-tierra"
-                        : "border-tierra/15 text-tierra/40 hover:border-tierra/30 hover:text-tierra/60"
-                    }
-                  `}
+                  className={`font-body text-[10px] tracking-[0.2em] uppercase px-4 py-2 rounded-full border transition-all duration-300 ${
+                    selected
+                      ? "border-champagne bg-dorado/15 text-champagne"
+                      : "border-white/12 text-[#F4EFE6]/55 hover:border-white/30 hover:text-[#F4EFE6]"
+                  }`}
                 >
                   {t.label}
                 </button>
@@ -313,69 +253,35 @@ export default function FormularioContacto() {
             })}
           </div>
           {errors.tipo_consulta && (
-            <p className="font-body text-red-600 text-[11px] mt-1.5">
+            <p className="font-body text-red-400 text-[11px] mt-1.5">
               {errors.tipo_consulta.message}
             </p>
           )}
         </div>
 
-        {/* Mensaje */}
         <div>
           <label className={labelBase}>
-            Mensaje <span className="text-dorado">*</span>
+            Mensaje <span className="text-champagne">*</span>
           </label>
           <textarea
-            rows={5}
-            placeholder="Contanos qué estás buscando..."
+            rows={4}
+            placeholder="Cuéntenos qué propiedad busca o en qué localidad de Río Negro desea asesoramiento..."
             className={inputBase}
             {...register("mensaje")}
           />
           {errors.mensaje && (
-            <p className="font-body text-red-600 text-[11px] mt-1.5">
+            <p className="font-body text-red-400 text-[11px] mt-1.5">
               {errors.mensaje.message}
             </p>
           )}
         </div>
 
-        {/* Submit */}
         <button
           type="submit"
           disabled={isSubmitting}
-          className="
-            mt-2 w-full sm:w-auto px-12 py-4
-            bg-tierra text-crema
-            font-body text-[11px] tracking-[0.15em] font-medium uppercase
-            hover:bg-dorado transition-colors duration-300
-            disabled:opacity-50 disabled:cursor-not-allowed
-            flex items-center justify-center gap-2.5
-          "
+          className="btn-shimmer mt-2 w-full sm:w-auto px-12 py-4 rounded-full text-[#070A10] font-body text-[11px] tracking-[0.22em] font-semibold uppercase disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2.5"
         >
-          {isSubmitting ? (
-            <>
-              <svg
-                className="w-3.5 h-3.5 animate-spin"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                />
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                />
-              </svg>
-              Enviando...
-            </>
-          ) : (
-            "Enviar consulta"
-          )}
+          {isSubmitting ? "Enviando..." : "Enviar Consulta Privada"}
         </button>
       </form>
 

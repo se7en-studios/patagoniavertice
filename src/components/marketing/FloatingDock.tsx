@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Compass,
-  BadgeDollarSign,
+  Award,
   Building2,
   Scale,
   Phone,
@@ -14,39 +14,40 @@ import {
 } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { track } from "@/lib/analytics";
+import { LUX_EASE } from "@/lib/animation-config";
 
 const CONCIERGE_OPTIONS = [
   {
     id: "comprar",
     Icon: Compass,
-    label: "Lotes Mari Menuco & Compras",
-    sub: "Bahía de las Playas y residencias en Cipolletti",
+    label: "Cartera Privada en Río Negro",
+    sub: "Residencias, lotes y chacras en Cipolletti, Bariloche y Roca",
     query:
-      "Hola ALTUM SCI, busco asesoramiento para comprar o invertir en un lote o propiedad.",
+      "Hola Estela (ALTUM SCI), quisiera consultar por propiedades disponibles en la Provincia de Río Negro.",
   },
   {
     id: "tasar",
-    Icon: BadgeDollarSign,
-    label: "Tasación Oficial Matriculada",
-    sub: "Dictamen técnico con Estela Mari Rojas (Mat. 35 RP 2026)",
+    Icon: Award,
+    label: "Tasación Oficial Colegiada",
+    sub: "Dictamen técnico firmado por Estela Mari Rojas (Mat. 35 RP)",
     query:
-      "Hola Estela Mari Rojas (ALTUM SCI), quisiera solicitar la tasación profesional de mi inmueble.",
+      "Hola Estela Mari Rojas (ALTUM SCI), quisiera solicitar la tasación oficial de un inmueble en Río Negro.",
   },
   {
-    id: "alquilar",
+    id: "vender",
     Icon: Building2,
-    label: "Alquiler Corporativo & Renta",
-    sub: "Gestión llave en mano en Cipolletti, Catriel y Neuquén",
+    label: "Representación de Venta Privada",
+    sub: "Comercialización exclusiva u off-market de su propiedad",
     query:
-      "Hola ALTUM SCI, me interesa consultar por alquiler o administración corporativa.",
+      "Hola Estela (ALTUM SCI), deseo conversar sobre la representación comercial de mi propiedad en Río Negro.",
   },
   {
     id: "legal",
     Icon: Scale,
-    label: "Asesoría Notarial & Contratos",
-    sub: "Supervisión legal colegiada y operatoria remota",
+    label: "Asesoría Notarial & Remota",
+    sub: "Auditoría dominial y operaciones a distancia con respaldo",
     query:
-      "Hola ALTUM SCI, necesito asesoramiento notarial y legal para una operación inmobiliaria.",
+      "Hola ALTUM SCI, necesito asesoramiento patrimonial y notarial para una operación en Río Negro.",
   },
 ];
 
@@ -55,57 +56,48 @@ export default function FloatingDock() {
 
   return (
     <>
-      {/* Botón flotante PropTech Concierge estilo se7endev */}
       <div className="hidden lg:block fixed bottom-6 right-6 z-50">
         <motion.button
+          type="button"
           onClick={() => setModalOpen((prev) => !prev)}
           aria-label={
-            modalOpen
-              ? "Cerrar asistente"
-              : "Abrir Asistente WhatsApp Concierge"
+            modalOpen ? "Cerrar concierge" : "Abrir Concierge Privado"
           }
-          whileHover={{ scale: 1.03, y: -2 }}
-          whileTap={{ scale: 0.97 }}
-          className="rd-btn flex items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-[#070E1B] text-white border border-dorado/45 shadow-[0_16px_38px_-10px_rgba(7,14,27,0.65)] hover:border-dorado transition-colors"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.35, ease: LUX_EASE }}
+          className="flex items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-[#0C121E]/92 backdrop-blur-xl text-[#F4EFE6] border border-dorado/35 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.85)] hover:border-champagne transition-colors duration-500"
         >
-          <div className="relative shrink-0">
-            <div className="relative w-8 h-8 rounded-full overflow-hidden ring-2 ring-dorado/75">
-              <Image
-                src="/estela-avatar.jpg"
-                alt="Estela Mari Rojas"
-                fill
-                sizes="32px"
-                className="object-cover"
-              />
-            </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#070E1B]" />
+          <div className="relative w-8 h-8 rounded-full overflow-hidden ring-1 ring-dorado/75 shrink-0">
+            <Image
+              src="/estela-avatar.jpg"
+              alt="Estela Mari Rojas"
+              fill
+              sizes="32px"
+              className="object-cover"
+            />
           </div>
-          <span
-            className="rd-roll rd-label !text-[10px] !tracking-[0.16em] text-white/95"
-            data-text={modalOpen ? "Cerrar Concierge" : "Hablar con Estela"}
-          >
-            <span>{modalOpen ? "Cerrar Concierge" : "Hablar con Estela"}</span>
+          <span className="font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/90">
+            {modalOpen ? "Cerrar" : "Concierge Privado"}
           </span>
-          <span className="rd-btn__icon w-6 h-6 bg-dorado text-tierra text-[11px]">
-            {modalOpen ? "✕" : "↗"}
+          <span className="w-6 h-6 rounded-full bg-dorado/20 text-champagne flex items-center justify-center text-[11px]">
+            {modalOpen ? <X className="w-3 h-3" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
           </span>
         </motion.button>
       </div>
 
-      {/* Modal Desplegable PropTech Concierge */}
       <AnimatePresence>
         {modalOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.95 }}
+            initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden lg:block fixed bottom-20 right-6 z-50 w-[92vw] max-w-sm p-6 rounded-3xl bg-white text-navy border border-navy/10 shadow-[0_30px_70px_-20px_rgba(11,21,40,0.35)] backdrop-blur-2xl"
+            exit={{ opacity: 0, y: 14, scale: 0.97 }}
+            transition={{ duration: 0.4, ease: LUX_EASE }}
+            className="hidden lg:block fixed bottom-20 right-6 z-50 w-[92vw] max-w-sm p-6 rounded-3xl bg-[#0B101B]/96 text-[#F4EFE6] border border-dorado/30 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
           >
-            {/* Header Concierge */}
-            <div className="flex items-center justify-between border-b border-navy/10 pb-4 mb-4 gap-3">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-4 gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-dorado/60 shrink-0">
+                <div className="relative w-11 h-11 rounded-full overflow-hidden ring-1 ring-dorado/70 shrink-0">
                   <Image
                     src="/estela-avatar.jpg"
                     alt="Estela Mari Rojas"
@@ -115,35 +107,37 @@ export default function FloatingDock() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1.5 rd-label !text-[9px] !tracking-[0.16em] text-[#8A6A1B] truncate">
-                    <span className="rd-ping" />
-                    Respuesta &lt; 15 min · Mat. 35 RP
+                  <span className="block font-body text-[9.5px] uppercase tracking-[0.2em] text-champagne truncate">
+                    Atención Directa · Mat. 35 RP
                   </span>
-                  <h3 className="font-display text-base font-semibold tracking-tight text-navy truncate">
-                    ¿En qué puedo asesorarte hoy?
+                  <h3 className="font-display text-lg text-[#F4EFE6] truncate">
+                    Estela Mari Rojas
                   </h3>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="w-7 h-7 rounded-full bg-navy/5 hover:bg-navy/10 flex items-center justify-center text-navy/60 transition-colors"
+                className="w-7 h-7 rounded-full bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-[#F4EFE6]/60 hover:text-[#F4EFE6] transition-colors"
                 aria-label="Cerrar"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            {/* Opciones con Staggered Entrance */}
             <div className="space-y-2 mb-4">
               {CONCIERGE_OPTIONS.map((opt, idx) => {
                 const Icon = opt.Icon;
                 return (
                   <motion.a
                     key={opt.id}
-                    initial={{ opacity: 0, x: 8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.22, delay: idx * 0.04 }}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: idx * 0.05,
+                      ease: LUX_EASE,
+                    }}
                     href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(opt.query)}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -151,36 +145,35 @@ export default function FloatingDock() {
                       track("whatsapp_click", { origen: `concierge_${opt.id}` });
                       setModalOpen(false);
                     }}
-                    className="flex items-center gap-3.5 p-3 rounded-2xl border border-navy/[0.08] bg-[#F6F8FB]/70 hover:bg-white hover:border-dorado/60 transition-all group"
+                    className="flex items-center gap-3.5 p-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05] hover:border-dorado/40 transition-all duration-400 group"
                   >
-                    <div className="w-9 h-9 rounded-xl bg-white border border-navy/10 flex items-center justify-center text-[#8A6A1B] group-hover:bg-[#0B1528] group-hover:text-dorado transition-colors shrink-0">
-                      <Icon className="w-4 h-4" />
+                    <div className="w-9 h-9 rounded-xl bg-[#11192B] border border-dorado/20 flex items-center justify-center text-champagne group-hover:bg-dorado group-hover:text-[#070A10] transition-colors duration-400 shrink-0">
+                      <Icon className="w-4 h-4" strokeWidth={1.6} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="font-display text-xs font-semibold text-navy group-hover:text-[#8A6A1B] transition-colors block truncate">
+                      <span className="font-display text-sm text-[#F4EFE6] group-hover:text-champagne transition-colors block truncate">
                         {opt.label}
                       </span>
-                      <span className="font-body text-[10.5px] text-navy/55 block truncate">
+                      <span className="font-body text-[11px] text-[#F4EFE6]/50 block truncate">
                         {opt.sub}
                       </span>
                     </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-navy/35 group-hover:text-[#8A6A1B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#F4EFE6]/30 group-hover:text-champagne transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                   </motion.a>
                 );
               })}
             </div>
 
-            {/* Footer con llamada directa */}
-            <div className="pt-3 border-t border-navy/[0.08] flex items-center justify-between text-[11px] font-body text-navy/60">
-              <span>Línea directa patagónica</span>
+            <div className="pt-3.5 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-body text-[#F4EFE6]/55">
+              <span>Línea directa · Río Negro</span>
               <a
                 href={`tel:+${WHATSAPP_NUMBER}`}
                 onClick={() =>
                   track("cta_click", { origen: "concierge", accion: "llamar" })
                 }
-                className="text-navy hover:text-[#8A6A1B] font-mono text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors"
+                className="text-champagne hover:text-[#F4EFE6] font-body text-xs inline-flex items-center gap-1.5 transition-colors"
               >
-                <Phone className="w-3 h-3 text-[#8A6A1B]" />
+                <Phone className="w-3 h-3" />
                 <span>+54 9 299 609-5742</span>
               </a>
             </div>

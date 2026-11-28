@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteName, siteTagline, siteUrl } from "@/lib/seo";
 
-export const alt = `${siteName} · ${siteTagline}`;
+export const alt = `${siteName} · ${siteTagline} — Provincia de Río Negro`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const runtime = "edge";
@@ -20,12 +20,12 @@ export default function Image() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "72px 84px",
-          background: "linear-gradient(135deg, #060C18 0%, #0B1528 60%, #101F3C 100%)",
-          color: "#F6F8FB",
-          border: "2px solid rgba(201,168,76,0.35)",
+          background:
+            "linear-gradient(135deg, #070A10 0%, #0C121E 60%, #121A2B 100%)",
+          color: "#F4EFE6",
+          border: "2px solid rgba(201,168,92,0.35)",
         }}
       >
-        {/* Columna izquierda: Identidad y Propuesta */}
         <div
           style={{
             display: "flex",
@@ -45,19 +45,19 @@ export default function Image() {
             <div
               style={{
                 width: 48,
-                height: 3,
-                background: "#C9A84C",
+                height: 2,
+                background: "#DFC27D",
                 display: "flex",
               }}
             />
             <div
               style={{
                 display: "flex",
-                fontSize: 20,
+                fontSize: 18,
                 letterSpacing: 4,
                 textTransform: "uppercase",
-                color: "#C9A84C",
-                fontWeight: 600,
+                color: "#DFC27D",
+                fontWeight: 500,
               }}
             >
               ESTELA MARI ROJAS · MAT. 35 RP 2026
@@ -68,9 +68,9 @@ export default function Image() {
             style={{
               display: "flex",
               fontSize: 78,
-              fontWeight: 700,
-              color: "#FFFFFF",
-              letterSpacing: 2,
+              fontWeight: 600,
+              color: "#F4EFE6",
+              letterSpacing: 3,
               lineHeight: 1.05,
             }}
           >
@@ -80,10 +80,9 @@ export default function Image() {
           <div
             style={{
               display: "flex",
-              fontSize: 34,
-              color: "#C9A84C",
+              fontSize: 32,
+              color: "#DFC27D",
               marginTop: 14,
-              fontWeight: 600,
             }}
           >
             {siteTagline}
@@ -92,28 +91,29 @@ export default function Image() {
           <div
             style={{
               display: "flex",
-              fontSize: 24,
-              color: "rgba(246,248,251,0.78)",
+              fontSize: 23,
+              color: "rgba(244,239,230,0.74)",
               marginTop: 26,
-              lineHeight: 1.4,
+              lineHeight: 1.45,
             }}
           >
-            Lotes frente al Lago Mari Menuco · Residencias en Cipolletti · Tasaciones Oficiales &amp; Consultoría en Río Negro y Neuquén
+            Residencias exclusivas, desarrollos, chacras y tasaciones oficiales
+            en Cipolletti, San Carlos de Bariloche, General Roca y Catriel —
+            Provincia de Río Negro.
           </div>
         </div>
 
-        {/* Columna derecha: Emblema Oficial ALTUM sobre insignia blanca */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: 270,
-            height: 290,
-            borderRadius: 36,
-            background: "#FFFFFF",
-            border: "4px solid #C9A84C",
-            boxShadow: "0 25px 60px rgba(0,0,0,0.45)",
+            width: 265,
+            height: 285,
+            borderRadius: 32,
+            background: "#F4EFE6",
+            border: "3px solid #C9A85C",
+            boxShadow: "0 25px 60px rgba(0,0,0,0.55)",
             padding: 28,
           }}
         >
@@ -123,9 +123,7 @@ export default function Image() {
             alt="Logo ALTUM SCI"
             width={195}
             height={228}
-            style={{
-              objectFit: "contain",
-            }}
+            style={{ objectFit: "contain" }}
           />
         </div>
       </div>

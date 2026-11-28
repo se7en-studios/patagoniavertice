@@ -1,120 +1,120 @@
 "use client";
 
+import { useState } from "react";
 import {
   Building2,
   FileSignature,
   KeyRound,
-  TrendingUp,
+  Scale,
   ShieldCheck,
   Users,
   Globe2,
-  LineChart,
+  Award,
+  ArrowUpRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
+import { LUX_EASE } from "@/lib/animation-config";
+import {
+  SplitLineReveal,
+  HairlineReveal,
+  SpotlightCard,
+} from "@/components/ui/LuxuryMotion";
 
 const WA = WHATSAPP_NUMBER;
 
 const PROPUESTA_VALOR = [
   {
     num: "01",
-    titulo: "Trato Directo con Titular",
-    detalle: "Sin intermediarios ni franquicias masivas",
+    titulo: "Dirección Personal",
+    detalle: "Trato directo con titular matriculada, sin intermediarios",
     Icon: Users,
   },
   {
     num: "02",
-    titulo: "Auditoría Legal Previa",
-    detalle: "Títulos, planos y libre deuda verificados",
+    titulo: "Auditoría Dominial",
+    detalle: "Títulos, planos y certificados verificados previamente",
     Icon: ShieldCheck,
   },
   {
     num: "03",
-    titulo: "Operatoria 100% Remota",
-    detalle: "Visitas por videollamada y gestión notarial",
+    titulo: "Operatoria Remota",
+    detalle: "Recorridos privados en vivo y gestión notarial asistida",
     Icon: Globe2,
   },
   {
     num: "04",
-    titulo: "Precios de Cierre Real",
-    detalle: "Valuaciones basadas en escrituras efectivas",
-    Icon: LineChart,
+    titulo: "Discreción Absoluta",
+    detalle: "Cartera reservada y confidencialidad en cada etapa",
+    Icon: Award,
   },
 ];
 
-const servicios = [
+const serviciosBase = [
   {
     num: "01",
-    tag: "Comercialización",
-    titulo: "Compra y Venta de Activos",
+    tag: "Comercialización Privada",
+    titulo: "Compra & Venta de Propiedades Exclusivas",
     descripcion:
-      "Comercialización estratégica de lotes frente al lago en Mari Menuco, residencias en Cipolletti y propiedades corporativas en la Patagonia.",
-    entregables: [
-      "Calificación de compradores e inversores",
-      "Acompañamiento hasta la escritura traslativa",
-    ],
-    waText: "Hola%2C%20me%20interesa%20comprar%20o%20vender%20un%20inmueble",
+      "Representación personalizada de residencias, chacras y desarrollos seleccionados en Cipolletti, Bariloche, General Roca y toda la Provincia de Río Negro.",
+    waText:
+      "Hola%20Estela%2C%20me%20interesa%20comprar%20o%20vender%20una%20propiedad%20en%20R%C3%ADo%20Negro.",
   },
   {
     num: "02",
-    tag: "Renta & Locaciones",
-    titulo: "Gestión & Renta Corporativa",
+    tag: "Gestión Integral",
+    titulo: "Administración & Locaciones Seleccionadas",
     descripcion:
-      "Administración integral de alquileres residenciales y petroleros: selección rigurosa de locatarios, liquidaciones puntuales y resguardo patrimonial.",
-    entregables: [
-      "Contratos corporativos en moneda dura",
-      "Scoring crediticio y control de mantenimiento",
-    ],
+      "Gestión llave en mano de propiedades residenciales y ejecutivas en Río Negro: calificación rigurosa, resguardo contractual y seguimiento permanente.",
     waText:
-      "Hola%2C%20me%20interesa%20la%20administraci%C3%B3n%20de%20alquiler",
+      "Hola%20Estela%2C%20me%20interesa%20consultar%20por%20gesti%C3%B3n%20y%20administraci%C3%B3n%20de%20propiedades%20en%20R%C3%ADo%20Negro.",
   },
   {
     num: "03",
-    tag: "Peritaje Oficial",
-    titulo: "Consultoría & Tasaciones",
+    tag: "Peritaje Colegiado",
+    titulo: "Tasaciones Oficiales & Consultoría",
     descripcion:
-      "Dictámenes de valor con validez notarial, judicial y bancaria basados en comparables reales de cierre en Neuquén y Río Negro.",
-    entregables: [
-      "Informe firmado por Martillera Mat. 35 RP 2026",
-      "Análisis de plusvalía y factibilidad",
-    ],
+      "Dictámenes técnicos de valuación con validez notarial, judicial y bancaria respaldados por firma colegiada en la Provincia de Río Negro.",
     waText:
-      "Hola%2C%20me%20interesa%20una%20consultor%C3%ADa%20estrat%C3%A9gica",
+      "Hola%20Estela%2C%20quisiera%20solicitar%20una%20tasaci%C3%B3n%20oficial%20en%20R%C3%ADo%20Negro.",
   },
   {
     num: "04",
     tag: "Seguridad Jurídica",
     titulo: "Estructuración Legal & Contratos",
     descripcion:
-      "Redacción y auditoría de boletos de compraventa, reservas, cesiones y contratos de locación bajo supervisión colegiada.",
-    entregables: [
-      "Auditoría de dominio e inhibiciones",
-      "Coordinación directa con escribanía",
-    ],
-    waText: "Hola%2C%20me%20interesa%20la%20revisi%C3%B3n%20de%20un%20contrato",
+      "Redacción y auditoría de reservas, boletos de compraventa y cesiones bajo supervisión colegiada y coordinación directa con escribanía.",
+    waText:
+      "Hola%20Estela%2C%20necesito%20asesoramiento%20legal%20y%20contractual%20en%20R%C3%ADo%20Negro.",
   },
 ];
 
 const PASOS_OPERACION = [
   {
     num: "01",
-    titulo: "Diagnóstico & Perfil",
-    desc: "Definimos tu objetivo patrimonial, horizonte de inversión o necesidad habitacional en una reunión directa con Estela.",
+    etiqueta: "Inicio Reservado",
+    titulo: "Entrevista & Criterio",
+    desc: "Definimos objetivos patrimoniales, requerimientos arquitectónicos y grado de confidencialidad en reunión directa con Estela.",
+    entregable: "Hoja de ruta y perfil patrimonial",
   },
   {
     num: "02",
-    titulo: "Curaduría & Visita",
-    desc: "Presentamos activos auditados con carpeta técnica completa y coordinamos recorrida presencial o virtual en vivo.",
+    etiqueta: "Selección & Auditoría",
+    titulo: "Curaduría & Visita Privada",
+    desc: "Presentamos activos auditados con dossier técnico completo y coordinamos visitas privadas presenciales o por videollamada.",
+    entregable: "Dossier técnico e informe dominial",
   },
   {
     num: "03",
-    titulo: "Estructuración & Cierre",
-    desc: "Instrumentamos reserva, boleto o contrato y supervisamos cada instancia notarial hasta la entrega de posesión.",
+    etiqueta: "Cierre Colegiado",
+    titulo: "Estructuración & Escritura",
+    desc: "Instrumentamos reserva y boleto con auditoría dominial integral hasta la firma notarial y entrega efectiva de posesión.",
+    entregable: "Boleto certificado y acompañamiento notarial",
   },
 ];
 
-const ICONOS = [Building2, KeyRound, TrendingUp, FileSignature];
+const ICONOS = [Building2, KeyRound, Scale, FileSignature];
 
 export interface ServicioProp {
   id?: string;
@@ -128,83 +128,83 @@ export default function Servicios({
 }: {
   serviciosCustom?: ServicioProp[];
 }) {
-  const listaServicios =
-    serviciosCustom &&
-    serviciosCustom.filter((s) => s.activo !== false).length > 0
-      ? serviciosCustom
-          .filter((s) => s.activo !== false)
-          .map((s, idx) => {
-            const base = servicios[idx % servicios.length];
-            return {
-              ...base,
-              num: String(idx + 1).padStart(2, "0"),
-              titulo: s.titulo,
-              descripcion: s.descripcion,
-              waText: encodeURIComponent(
-                `Hola Estela, me interesa consultar por el servicio de ${s.titulo}`,
-              ),
-            };
-          })
-      : servicios;
+  const [pasoActivo, setPasoActivo] = useState(0);
 
-  const handleSpotlightMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
+  const cleanCustom = (serviciosCustom ?? []).filter((s) => {
+    if (s.activo === false) return false;
+    const hay = `${s.titulo} ${s.descripcion}`.toLowerCase();
+    return (
+      !hay.includes("neuqu") &&
+      !hay.includes("menuco") &&
+      !hay.includes("bahía de las playas") &&
+      !hay.includes("usd")
+    );
+  });
+
+  const listaServicios =
+    cleanCustom.length > 0
+      ? cleanCustom.slice(0, 4).map((s, idx) => {
+          const base = serviciosBase[idx % serviciosBase.length];
+          return {
+            ...base,
+            num: String(idx + 1).padStart(2, "0"),
+            titulo: s.titulo,
+            descripcion: s.descripcion,
+            waText: encodeURIComponent(
+              `Hola Estela, me interesa consultar por el servicio de ${s.titulo} en Río Negro.`,
+            ),
+          };
+        })
+      : serviciosBase;
 
   return (
     <section
-      className="py-20 lg:py-28 bg-white border-y border-navy/[0.06] overflow-hidden"
+      className="py-24 lg:py-32 bg-[#0A0E17] border-y border-white/[0.06] overflow-hidden"
       id="propuesta-servicios"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* ── 1. Cabecera: Propuesta de Valor Integral ── */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-navy/10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Cabecera */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
           <div>
             <motion.div
-              initial={{ opacity: 0, x: -16 }}
+              initial={{ opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: 0.75, ease: LUX_EASE }}
               className="flex items-center gap-3 mb-4"
             >
-              <div className="h-px w-8 bg-dorado" />
-              <span className="rd-label !text-xs !tracking-[0.24em] text-[#8A6A1B]">
-                Servicios &amp; Consultoría
+              <span className="h-px w-8 bg-dorado/75" />
+              <span className="lux-eyebrow text-[10px] text-champagne">
+                Práctica Profesional · Mat. 35 RP 2026
               </span>
             </motion.div>
-            <motion.h2
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="rd-display text-navy"
-              style={{
-                fontSize: "clamp(2.35rem, 4.4vw, 3.85rem)",
-              }}
+            <h2
+              className="lux-display text-[#F4EFE6]"
+              style={{ fontSize: "clamp(2.4rem, 4.6vw, 4rem)" }}
             >
-              Gestión inmobiliaria de{" "}
-              <em className="rd-serif text-[#A47C1B]">
-                extremo a extremo.
-              </em>
-            </motion.h2>
+              <SplitLineReveal>Acompañamiento</SplitLineReveal>
+              <SplitLineReveal delay={0.1}>
+                <em className="rd-serif text-champagne">de principio a fin.</em>
+              </SplitLineReveal>
+            </h2>
           </div>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="font-body text-navy/70 text-base lg:text-lg leading-relaxed max-w-md"
+            transition={{ duration: 0.8, delay: 0.14, ease: LUX_EASE }}
+            className="font-body text-[#F4EFE6]/60 text-sm lg:text-base leading-relaxed max-w-md font-light"
           >
-            Inteligencia territorial en Neuquén y Río Negro con el
-            respaldo jurídico directo de firma matriculada.
+            Representación inmobiliaria boutique en la Provincia de Río Negro,
+            con rigor notarial y atención personal de su titular.
           </motion.p>
         </div>
 
-        {/* ── 2. Tira de Pilares de Valor (Minimalista y Limpia) ── */}
-        <div className="rounded-2xl bg-[#F6F8FB] border border-navy/10 overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-navy/10 mb-14">
+        <HairlineReveal className="mb-14" />
+
+        {/* 4 Pilares de Valor */}
+        <div className="rounded-3xl lux-surface overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07] mb-14">
           {PROPUESTA_VALOR.map((item, i) => {
             const Icon = item.Icon;
             return (
@@ -214,25 +214,25 @@ export default function Servicios({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{
-                  duration: 0.45,
-                  delay: i * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.75,
+                  delay: i * 0.08,
+                  ease: LUX_EASE,
                 }}
-                className="p-7 flex flex-col justify-between hover:bg-white transition-colors"
+                className="group p-7 lg:p-8 flex flex-col justify-between hover:bg-white/[0.025] transition-colors duration-500"
               >
-                <div className="flex items-center justify-between mb-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-navy/10 text-[#8A6A1B] shadow-sm">
-                    <Icon className="w-5 h-5" strokeWidth={1.7} />
+                <div className="flex items-center justify-between mb-6">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] border border-dorado/25 text-champagne group-hover:bg-dorado group-hover:text-[#070A10] transition-colors duration-500">
+                    <Icon className="w-4 h-4" strokeWidth={1.5} />
                   </span>
-                  <span className="rd-condensed text-navy/30 text-xl font-light">
+                  <span className="font-display text-[#F4EFE6]/25 text-xl">
                     {item.num}
                   </span>
                 </div>
                 <div>
-                  <h3 className="font-display text-base font-semibold tracking-tight text-navy leading-snug">
+                  <h3 className="font-display text-xl text-[#F4EFE6] leading-snug group-hover:text-champagne transition-colors duration-400">
                     {item.titulo}
                   </h3>
-                  <p className="font-body text-xs text-navy/60 mt-1.5 leading-relaxed">
+                  <p className="font-body text-xs text-[#F4EFE6]/55 mt-2 leading-relaxed font-light">
                     {item.detalle}
                   </p>
                 </div>
@@ -241,151 +241,161 @@ export default function Servicios({
           })}
         </div>
 
-        {/* ── 3. Grilla Arquitectónica de Servicios con Spotlight ── */}
+        {/* Grilla de Servicios con SpotlightCard */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16">
           {listaServicios.map((s, i) => {
             const Icon = ICONOS[i % ICONOS.length];
             return (
-              <motion.div
+              <SpotlightCard
                 key={s.num}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{
-                  duration: 0.5,
-                  delay: (i % 2) * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                onMouseMove={handleSpotlightMove}
-                className="group relative overflow-hidden rounded-[2rem] p-8 lg:p-10 bg-[#F6F8FB] hover:bg-white border border-navy/10 hover:border-dorado/60 shadow-[0_14px_34px_-24px_rgba(14,26,51,0.12)] hover:shadow-[0_26px_54px_-24px_rgba(14,26,51,0.22)] transition-all duration-300 flex flex-col justify-between"
+                delay={(i % 2) * 0.1}
+                className="rounded-3xl p-8 lg:p-10"
               >
-                {/* Spotlight interactivo en GPU */}
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{
-                    background:
-                      "radial-gradient(380px circle at var(--mx,50%) var(--my,50%), rgba(201,168,76,0.13), transparent 65%)",
-                  }}
-                  aria-hidden="true"
-                />
+                <div className="flex flex-col justify-between h-full">
+                  <div>
+                    <div className="flex items-center justify-between mb-8 pb-5 border-b border-white/[0.08]">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.03] border border-dorado/25 text-champagne group-hover:bg-dorado group-hover:text-[#070A10] transition-colors duration-500">
+                        <Icon className="h-5 w-5" strokeWidth={1.5} />
+                      </span>
+                      <span className="font-body text-[10px] uppercase tracking-[0.22em] text-champagne/85">
+                        {s.tag}
+                      </span>
+                    </div>
 
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-8 pb-5 border-b border-navy/10">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-navy/10 text-navy group-hover:bg-[#0B1528] group-hover:text-dorado transition-colors shadow-sm">
-                      <Icon className="h-5 w-5" strokeWidth={1.6} />
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-white px-4 py-1.5 border border-navy/10 rd-label !text-[10px] !tracking-[0.16em] text-[#8A6A1B] shadow-sm">
-                      {s.tag}
-                    </span>
+                    <h3 className="font-display text-[#F4EFE6] text-2xl lg:text-[1.9rem] leading-snug mb-3.5 group-hover:text-champagne transition-colors duration-500">
+                      {s.titulo}
+                    </h3>
+
+                    <p className="font-body text-sm lg:text-base leading-relaxed text-[#F4EFE6]/62 mb-8 font-light">
+                      {s.descripcion}
+                    </p>
                   </div>
 
-                  <h3 className="font-display font-medium tracking-tight text-navy text-2xl lg:text-3xl leading-snug mb-3">
-                    {s.titulo}
-                  </h3>
-
-                  <p className="font-body text-sm lg:text-base leading-relaxed text-navy/70 mb-8">
-                    {s.descripcion}
-                  </p>
-                </div>
-
-                <div className="relative z-10 pt-6 border-t border-navy/10 flex items-center justify-between">
-                  <a
-                    href={`https://wa.me/${WA}?text=${s.waText}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rd-btn bg-[#0B1528] group-hover:bg-dorado text-white group-hover:text-tierra rd-label !text-[10px] !tracking-[0.16em] pl-5 pr-2 py-2 transition-colors"
-                  >
-                    <span className="rd-roll" data-text="Solicitar Asesoría">
-                      <span>Solicitar Asesoría</span>
+                  <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between">
+                    <a
+                      href={`https://wa.me/${WA}?text=${s.waText}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lux-btn lux-btn-outline !h-10 !pl-5 !pr-1.5 !text-[10px]"
+                    >
+                      <span className="rd-roll">
+                        <span>Solicitar Asesoría</span>
+                        <span aria-hidden="true">Solicitar Asesoría</span>
+                      </span>
+                      <span className="rd-btn__icon !w-7 !h-7">
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </span>
+                    </a>
+                    <span className="font-display text-2xl text-[#F4EFE6]/20">
+                      {s.num}
                     </span>
-                    <span className="rd-btn__icon w-7 h-7 bg-dorado group-hover:bg-[#0B1528] text-tierra group-hover:text-dorado">
-                      ↗
-                    </span>
-                  </a>
-                  <span className="rd-condensed text-2xl text-navy/20">
-                    {s.num}
-                  </span>
+                  </div>
                 </div>
-              </motion.div>
+              </SpotlightCard>
             );
           })}
         </div>
 
-        {/* ── 4. Metodología en 3 Pasos + Video Institucional ── */}
+        {/* Protocolo Interactivo en 3 Etapas + Video Institucional */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55 }}
-          className="rounded-[2.25rem] bg-[#070E1B] text-white border border-white/10 p-7 sm:p-11 lg:p-14 shadow-[0_26px_64px_-28px_rgba(7,14,27,0.55)]"
+          transition={{ duration: 0.9, ease: LUX_EASE }}
+          className="rounded-3xl bg-[#060910] text-[#F4EFE6] border border-dorado/20 p-7 sm:p-11 lg:p-14 shadow-[0_32px_80px_-28px_rgba(0,0,0,0.85)]"
         >
-          {/* Los 3 pasos de operación */}
-          <div className="mb-12 pb-12 border-b border-white/10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div className="mb-12 pb-12 border-b border-white/[0.08]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
               <div>
-                <span className="rd-label !text-xs !tracking-[0.22em] text-dorado block mb-2">
+                <span className="lux-eyebrow text-[10px] text-champagne block mb-2.5">
                   Protocolo de Ejecución
                 </span>
-                <h3 className="rd-display text-2xl sm:text-3xl text-white">
-                  Tu operación en{" "}
-                  <em className="rd-serif text-dorado">
-                    3 etapas claras
-                  </em>
+                <h3 className="lux-display text-2xl sm:text-4xl text-[#F4EFE6]">
+                  Su operación en{" "}
+                  <em className="rd-serif text-champagne">tres etapas</em>
                 </h3>
               </div>
-              <span className="rd-label !text-xs !tracking-[0.18em] text-white/50">
-                Trazabilidad Colegiada
+              <span className="lux-eyebrow text-[10px] text-[#F4EFE6]/45">
+                Trazabilidad Colegiada · Río Negro
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
-              {PASOS_OPERACION.map((paso, idx) => (
-                <motion.div
-                  key={paso.num}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  className="p-7"
-                >
-                  <div className="mb-4">
-                    <span className="rd-condensed text-3xl sm:text-4xl text-dorado">
-                      {paso.num}
-                    </span>
-                  </div>
-                  <h4 className="font-display text-lg font-medium tracking-tight text-white mb-2">
-                    {paso.titulo}
-                  </h4>
-                  <p className="font-body text-xs sm:text-sm text-white/65 leading-relaxed">
-                    {paso.desc}
-                  </p>
-                </motion.div>
-              ))}
+            {/* Línea de progreso animada */}
+            <div className="hidden md:block relative h-px bg-white/10 mb-6 overflow-hidden">
+              <motion.div
+                className="absolute inset-y-0 left-0 bg-gradient-to-r from-dorado to-champagne origin-left"
+                animate={{ scaleX: (pasoActivo + 1) / PASOS_OPERACION.length }}
+                transition={{ duration: 0.65, ease: LUX_EASE }}
+                style={{ width: "100%" }}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {PASOS_OPERACION.map((paso, idx) => {
+                const active = idx === pasoActivo;
+                return (
+                  <button
+                    key={paso.num}
+                    type="button"
+                    onMouseEnter={() => setPasoActivo(idx)}
+                    onClick={() => setPasoActivo(idx)}
+                    className={`text-left p-7 rounded-2xl border transition-all duration-500 flex flex-col justify-between ${
+                      active
+                        ? "bg-[#111828] border-champagne/50 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.85)]"
+                        : "bg-white/[0.02] border-white/[0.08] hover:border-dorado/30"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <span
+                          className={`font-display text-3xl transition-colors duration-400 ${
+                            active ? "text-champagne" : "text-[#F4EFE6]/30"
+                          }`}
+                        >
+                          {paso.num}
+                        </span>
+                        <span className="font-body text-[9.5px] uppercase tracking-[0.2em] text-champagne/75">
+                          {paso.etiqueta}
+                        </span>
+                      </div>
+                      <h4 className="font-display text-xl text-[#F4EFE6] mb-2.5">
+                        {paso.titulo}
+                      </h4>
+                      <p className="font-body text-xs sm:text-sm text-[#F4EFE6]/62 leading-relaxed font-light">
+                        {paso.desc}
+                      </p>
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-white/[0.08] text-[10px] font-body uppercase tracking-[0.18em] text-champagne/85">
+                      ✦ {paso.entregable}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Video Institucional */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
             <div>
-              <span className="rd-label !text-xs !tracking-[0.22em] text-dorado block mb-1.5">
-                Presentación Audiovisual
+              <span className="lux-eyebrow text-[10px] text-champagne block mb-2">
+                Presentación Institucional
               </span>
-              <h3 className="rd-display text-xl sm:text-2xl text-white">
-                Conocé por dentro el estándar de{" "}
-                <em className="rd-serif text-dorado">ALTUM SCI</em>
+              <h3 className="lux-display text-2xl sm:text-3xl text-[#F4EFE6]">
+                El estándar de{" "}
+                <em className="rd-serif text-champagne">ALTUM SCI</em>
               </h3>
             </div>
             <a
-              href={`https://wa.me/${WA}?text=Vi%20su%20presentaci%C3%B3n%20institucional%20y%20quiero%20consultar`}
+              href={`https://wa.me/${WA}?text=Vi%20su%20presentaci%C3%B3n%20institucional%20y%20quiero%20coordinar%20una%20reuni%C3%B3n%20privada.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rd-btn self-start lg:self-auto bg-dorado hover:bg-dorado-light text-tierra rd-label !text-xs !tracking-[0.16em] pl-5 pr-2 py-2"
+              className="lux-btn self-start lg:self-auto !h-11 !pl-6 !pr-2"
             >
-              <span className="rd-roll" data-text="Coordinar Reunión">
+              <span className="rd-roll">
                 <span>Coordinar Reunión</span>
+                <span aria-hidden="true">Coordinar Reunión</span>
               </span>
-              <span className="rd-btn__icon w-7 h-7 bg-[#070E1B] text-dorado">
-                ↗
+              <span className="rd-btn__icon !w-7 !h-7">
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </a>
           </div>
@@ -394,7 +404,7 @@ export default function Servicios({
             <VideoPlayer
               src="/videos/ALTUMSCI.mp4"
               poster="/videos/altumsci-poster.jpg"
-              title="Servicios Altum"
+              title="Presentación Institucional ALTUM SCI"
             />
           </div>
         </motion.div>

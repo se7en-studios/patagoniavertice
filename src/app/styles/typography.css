@@ -1,12 +1,12 @@
-/* ── Sistema Tipográfico & Interacciones (Referencia: se7endev.vercel.app) ──
-   1. Display Wide:     Archivo Variable ("wdth" 118–125, weight 800, tracking -0.035em)
-   2. Condensed Metric: Archivo Variable ("wdth" 62, weight 800, tracking -0.01em)
-   3. Editorial Serif:  Instrument Serif Italic (400 italic, 1.12em, tracking -0.02em)
-   4. Technical Label:  Chivo Mono (uppercase, tracking 0.14em, tabular-nums)
+/* ── Sistema Tipográfico Editorial de Lujo — ALTUM SCI ─────────────────────
+   1. Editorial Display: Playfair Display Variable (weight 400–500, refined serif)
+   2. Italic Accent:     Instrument Serif Italic / Playfair Italic (champagne accent)
+   3. Reading Body:      Plus Jakarta Sans Variable (light/regular, crisp legibility)
+   4. Micro-Labels:      Plus Jakarta Sans (uppercase, wide tracking 0.22em–0.28em)
 ──────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
@@ -16,7 +16,6 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-/* Balance óptico */
 h1,
 h2,
 h3,
@@ -29,36 +28,39 @@ p {
   text-wrap: pretty;
 }
 
-/* Titulares Arquitectónicos con eje variable de ancho ("wdth" 115) */
+/* Titulares Editoriales Serif de Alta Gama */
 .font-display,
 h1,
 h2 {
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-variation-settings: "wdth" 114;
-  letter-spacing: -0.035em;
-  font-weight: 800;
+  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-variation-settings: normal;
+  letter-spacing: -0.02em;
+  font-weight: 400;
 }
 
-.rd-display {
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-variation-settings: "wdth" 122;
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
-  font-weight: 800;
-  line-height: 0.88;
+.rd-display,
+.lux-display {
+  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-variation-settings: normal;
+  text-transform: none;
+  letter-spacing: -0.022em;
+  font-weight: 400;
+  line-height: 1.04;
 }
 
-/* Cifras y Marquee Ultra-Condensados ("wdth" 62) como en se7endev.vercel.app */
-.rd-condensed {
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-variation-settings: "wdth" 62;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  font-weight: 800;
-  line-height: 0.86;
+/* Cifras y Métricas Editoriales Refinadas */
+.rd-condensed,
+.lux-metric {
+  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-variation-settings: normal;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* Contraste Editorial: Instrument Serif Italic 400 dentro de titulares */
+/* Contraste Editorial Itálico en Champán */
 .rd-serif,
 .font-editorial,
 h1 em,
@@ -67,57 +69,64 @@ h3 em,
 blockquote em,
 blockquote span.italic,
 .hero-line.italic {
-  font-family: var(--font-playfair), "Times New Roman", serif !important;
+  font-family: var(--font-playfair), "Playfair Display Variable", Georgia, serif !important;
   text-transform: none !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.01em !important;
   font-variation-settings: normal !important;
   font-style: italic !important;
   font-weight: 400 !important;
-  font-size: 1.12em;
-  line-height: 0.82;
+  font-size: 1.06em;
+  line-height: 1.02;
 }
 
-/* Cuerpo de lectura */
+/* Cuerpo de lectura limpio */
 .font-body,
 .rd-body {
-  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
-  font-variation-settings: "wdth" 100;
-  letter-spacing: -0.005em;
+  font-family: "Plus Jakarta Sans Variable", var(--font-plus-jakarta), system-ui, sans-serif;
+  font-variation-settings: normal;
+  letter-spacing: 0.005em;
 }
 
-/* Etiquetas Técnicas en Chivo Mono */
-.font-mono,
+/* Etiquetas Editoriales Sobrias */
 .rd-label,
-.eyebrow {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace !important;
-  letter-spacing: 0.14em;
+.eyebrow,
+.lux-eyebrow {
+  font-family: "Plus Jakarta Sans Variable", var(--font-plus-jakarta), system-ui, sans-serif !important;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Micro-interacciones de se7endev.vercel.app ─────────────────────────── */
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace !important;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
 
-/* Rolling Text (.rd-roll): doble capa vertical con ease-io */
+/* ── Micro-interacciones Cinematográficas de Lujo ────────────────────────── */
+
+/* Rolling Text suave (.rd-roll) */
 .rd-roll {
-  line-height: 1.2;
+  line-height: 1.25;
   display: inline-block;
   position: relative;
   overflow: hidden;
 }
 .rd-roll > span {
-  transition: transform 0.52s var(--ease-io);
+  transition: transform 0.62s var(--ease-io);
   display: block;
 }
 .rd-roll > span + span {
   position: absolute;
   inset: 0;
-  transform: translateY(108%);
+  transform: translateY(112%);
 }
 a:hover .rd-roll > span:first-child,
 button:hover .rd-roll > span:first-child,
 a:focus-visible .rd-roll > span:first-child,
 button:focus-visible .rd-roll > span:first-child {
-  transform: translateY(-108%);
+  transform: translateY(-112%);
 }
 a:hover .rd-roll > span + span,
 button:hover .rd-roll > span + span,
@@ -126,158 +135,130 @@ button:focus-visible .rd-roll > span + span {
   transform: translateY(0);
 }
 
-/* Botón Píldora con Cortina Ascendente y Círculo Rotatorio (.rd-btn) */
-.rd-btn {
-  --btn-bg: #0b1528;
-  --btn-fg: #f6f8fb;
-  --btn-hover-bg: #c9a84c;
-  --btn-hover-fg: #0b1528;
+/* Botón Editorial de Lujo con Cortina de Seda Champán (.rd-btn / .lux-btn) */
+.rd-btn,
+.lux-btn {
+  --btn-bg: rgba(201, 168, 92, 0.95);
+  --btn-fg: #070a10;
+  --btn-hover-bg: #f4efe6;
+  --btn-hover-fg: #070a10;
   background: var(--btn-bg);
-  height: 3.15rem;
+  height: 3.1rem;
   color: var(--btn-fg);
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-variation-settings: "wdth" 110;
-  letter-spacing: 0.04em;
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
   isolation: isolate;
   transition:
-    transform 0.45s var(--ease-out),
-    color 0.4s var(--ease-out);
+    transform 0.55s var(--ease-out),
+    color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    box-shadow 0.55s var(--ease-out);
   border-radius: 999px;
   align-items: center;
   gap: 0.75rem;
-  padding: 0 0.45rem 0 1.4rem;
-  font-size: 0.78rem;
-  font-weight: 700;
+  padding: 0 0.45rem 0 1.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
   display: inline-flex;
   position: relative;
   overflow: hidden;
 }
-.rd-btn::before {
+.rd-btn::before,
+.lux-btn::before {
   content: "";
   z-index: -1;
   border-radius: inherit;
   background: var(--btn-hover-bg);
-  transition: transform 0.52s var(--ease-io);
+  transition: transform 0.65s var(--ease-io);
   position: absolute;
   inset: 0;
-  transform: translateY(102%);
+  transform: translateY(104%);
 }
 .rd-btn:hover::before,
-.rd-btn:focus-visible::before {
+.rd-btn:focus-visible::before,
+.lux-btn:hover::before,
+.lux-btn:focus-visible::before {
   transform: translateY(0);
 }
 .rd-btn:hover,
-.rd-btn:focus-visible {
+.rd-btn:focus-visible,
+.lux-btn:hover,
+.lux-btn:focus-visible {
   color: var(--btn-hover-fg);
 }
+
+.lux-btn-outline {
+  --btn-bg: rgba(255, 255, 255, 0.02);
+  --btn-fg: #f4efe6;
+  --btn-hover-bg: #c9a85c;
+  --btn-hover-fg: #070a10;
+  border: 1px solid rgba(201, 168, 92, 0.35);
+}
+.lux-btn-outline:hover {
+  border-color: #c9a85c;
+}
+
 .rd-btn__icon {
-  background: #c9a84c;
-  width: 2.25rem;
-  height: 2.25rem;
-  color: #0b1528;
+  background: rgba(7, 10, 16, 0.92);
+  width: 2.2rem;
+  height: 2.2rem;
+  color: #dfc27d;
   transition:
-    transform 0.52s var(--ease-io),
-    background-color 0.4s var(--ease-out),
-    color 0.4s var(--ease-out);
+    transform 0.6s var(--ease-io),
+    background-color 0.45s var(--ease-out),
+    color 0.45s var(--ease-out);
   border-radius: 999px;
   place-items: center;
   display: grid;
   flex-shrink: 0;
 }
-.rd-btn:hover .rd-btn__icon {
-  background: #0b1528;
-  color: #f6f8fb;
-  transform: rotate(-45deg);
-}
-
-/* Sello Circular Giratorio (.rd-spin) y Pulso (.rd-ping) */
-@keyframes rd-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes rd-ping {
-  0% {
-    opacity: 0.75;
-    transform: scale(1);
-  }
-  80%,
-  to {
-    opacity: 0;
-    transform: scale(2.5);
-  }
-}
-.rd-spin {
-  animation: 16s linear infinite rd-spin;
-}
-.rd-ping {
-  animation: rd-ping 1.8s var(--ease-out) infinite;
+.rd-btn:hover .rd-btn__icon,
+.lux-btn:hover .rd-btn__icon {
+  transform: translate(1px, -1px);
 }
 
 .type-h1 {
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-variation-settings: "wdth" 118;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.94;
+  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-size: clamp(2.6rem, 5.2vw, 4.75rem);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
 }
 
 .type-h2 {
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-variation-settings: "wdth" 116;
-  font-size: clamp(1.95rem, 3.6vw, 3.2rem);
-  font-weight: 800;
-  letter-spacing: -0.032em;
-  line-height: 0.98;
+  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
 }
 
 .type-h3 {
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-variation-settings: "wdth" 110;
-  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  font-family: "Playfair Display Variable", var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
 .type-body {
-  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 400;
-  letter-spacing: -0.005em;
-  line-height: 1.65;
+  line-height: 1.72;
 }
 
 .type-small {
-  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .type-accent {
-  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
-  font-weight: 600;
-  color: var(--gold);
-}
-
-.type-quote {
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-}
-
-.type-display {
-  font-family: var(--font-outfit), system-ui, sans-serif;
-  font-variation-settings: "wdth" 122;
-  font-size: clamp(2.8rem, 6.5vw, 5.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.9;
+  color: var(--champagne);
 }

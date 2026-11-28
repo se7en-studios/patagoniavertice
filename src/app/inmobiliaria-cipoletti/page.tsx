@@ -2,190 +2,174 @@ import type { Metadata } from "next";
 import { pageMeta, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = pageMeta({
-  title: "Inmobiliaria en Cipolletti | Casas y Lotes",
+  title: "Inmobiliaria en Cipolletti | Propiedades Exclusivas en Río Negro",
   description:
-    "Casas, lotes y alquileres en Cipolletti, Río Negro. Tasaciones y operaciones con martillera matriculada Estela Mari Rojas (Mat. 35 RP 2026).",
+    "Residencias en barrios cerrados, lotes seleccionados y tasaciones oficiales en Cipolletti, Provincia de Río Negro. Dirección directa de Estela Mari Rojas (Mat. 35 RP 2026).",
   path: "/inmobiliaria-cipoletti",
   keywords: [
     "inmobiliaria Cipolletti",
-    "inmobiliaria Cipolletti",
     "propiedades en Cipolletti",
     "casas en venta Cipolletti",
-    "alquiler Cipolletti Río Negro",
     "lotes en venta Cipolletti",
     "tasaciones Cipolletti",
     "Altum Cipolletti",
-    "martillero Cipolletti",
-    "Alto Valle inmobiliaria",
+    "Alto Valle Río Negro",
   ],
 });
 
 const serviciosCipolletti = [
   {
-    titulo: "Compra y Venta en Cipolletti",
+    num: "01",
+    titulo: "Residencias & Barrios Privados",
     descripcion:
-      "Casas en barrios cerrados, departamentos céntricos y lotes residenciales con documentación 100% verificada.",
-    icon: "🏡",
+      "Comercialización confidencial de casas de categoría, semipisos y lotes en barrios cerrados de Cipolletti con títulos verificados.",
   },
   {
-    titulo: "Alquileres & Renta Residencial",
+    num: "02",
+    titulo: "Gestión Patrimonial & Locaciones",
     descripcion:
-      "Administración integral de alquileres con garantía de cobro puntual y rigurosa selección de inquilinos.",
-    icon: "🔑",
+      "Administración integral llave en mano con selección rigurosa de locatarios y resguardo contractual colegiado.",
   },
   {
-    titulo: "Tasaciones Oficiales",
+    num: "03",
+    titulo: "Tasaciones Periciales Oficiales",
     descripcion:
-      "Tasación profesional con firma de Estela Mari Rojas (Mat. 35 RP 2026) basada en operaciones reales del Alto Valle.",
-    icon: "📊",
+      "Dictamen técnico firmado por Estela Mari Rojas (Mat. 35 RP 2026) basado en comparables efectivos del Alto Valle rionegrino.",
   },
   {
-    titulo: "Loteos & Nuevos Desarrollos",
+    num: "04",
+    titulo: "Desarrollos & Loteos Seleccionados",
     descripcion:
-      "Comercialización de loteos en zonas de alta plusvalía y expansión urbana de Cipolletti.",
-    icon: "📐",
+      "Representación de emprendimientos residenciales en las zonas de mayor consolidación urbana de Cipolletti.",
   },
 ];
 
 const barrios = [
-  "Centro",
+  "El Manzanar",
   "Los Tilos",
   "Rincón Lindo",
-  "El Manzanar",
   "Las Viñas",
   "La Falda",
+  "Centro",
   "Ferri",
   "Costa Norte",
 ];
 
 export default function InmobiliariaCipollettiPage() {
   return (
-    <main className="bg-crema min-h-screen">
-      {/* Breadcrumb Schema */}
-      <JsonLd data={breadcrumbJsonLd([{ name: "Inmobiliaria Cipolletti", path: "/inmobiliaria-cipoletti" }])} />
+    <main className="bg-[#070A10] text-[#F4EFE6] min-h-screen">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Inmobiliaria Cipolletti", path: "/inmobiliaria-cipoletti" },
+        ])}
+      />
 
       {/* Hero */}
-      <section
-        className="relative pt-40 pb-24 lg:pb-32 overflow-hidden text-crema"
-        style={{
-          background:
-            "linear-gradient(135deg, #0A1228 0%, #0F1A3E 50%, #080E1A 100%)",
-        }}
-      >
-        <div className="absolute inset-0 grain-overlay opacity-[0.03] pointer-events-none" />
-        <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-dorado/20 to-transparent" />
-
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-12 z-10">
+      <section className="relative pt-40 pb-24 lg:pb-32 overflow-hidden border-b border-white/[0.08]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(840px circle at 78% 12%, rgba(201,168,92,0.10), transparent 60%)",
+          }}
+        />
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 z-10">
           <nav
-            className="flex items-center gap-2 mb-8 font-body text-[11px] tracking-[0.15em] uppercase"
+            className="flex items-center gap-2 mb-8 font-body text-[10px] tracking-[0.22em] uppercase"
             aria-label="Breadcrumb"
           >
             <Link
               href="/"
-              className="text-crema/30 hover:text-dorado transition-colors"
+              className="text-[#F4EFE6]/40 hover:text-champagne transition-colors"
             >
               Inicio
             </Link>
-            <span className="text-dorado/30">·</span>
-            <span className="text-dorado/70">Cipolletti</span>
+            <span className="text-dorado/40">·</span>
+            <span className="text-champagne">Cipolletti · Río Negro</span>
           </nav>
 
           <div className="flex items-center gap-3 mb-6">
-            <span className="rd-ping" />
-            <div className="h-px w-8 bg-dorado" />
-            <span className="rd-label !text-[10px] !tracking-[0.26em] text-dorado">
-              [RÍO NEGRO · CORREDOR ALTO VALLE]
+            <span className="h-px w-8 bg-dorado/75" />
+            <span className="lux-eyebrow text-[10px] text-champagne">
+              Alto Valle · Provincia de Río Negro
             </span>
           </div>
 
           <h1
-            className="rd-display text-crema mb-6 max-w-4xl"
-            style={{
-              fontSize: "clamp(2.5rem, 5.5vw, 4.5rem)",
-            }}
+            className="lux-display text-[#F4EFE6] mb-6 max-w-4xl"
+            style={{ fontSize: "clamp(2.6rem, 5.5vw, 4.6rem)" }}
           >
             Inmobiliaria en{" "}
-            <em className="rd-serif text-dorado">
-              Cipolletti
-            </em>
+            <em className="rd-serif text-champagne">Cipolletti</em>
           </h1>
 
-          {/* Definición directa de 50 palabras optimizada para Google & ChatGPT */}
-          <p className="font-body text-crema/75 text-base sm:text-lg leading-relaxed max-w-2xl mb-10">
-            <strong>ALTUM SCI</strong> es la consultora inmobiliaria matriculada en{" "}
-            <strong>Cipolletti, Río Negro</strong> (Martillera Estela Mari Rojas ·
-            Mat. 35 RP 2026), especializada en la venta de residencias en barrios
-            consolidados (El Manzanar, Los Tilos, Rincón Lindo desde USD 195.000),
-            semipisos corporativos (desde USD 125.000) y tasaciones oficiales en
-            24 horas.
+          <p className="font-body text-[#F4EFE6]/68 text-base sm:text-lg leading-relaxed max-w-2xl mb-10 font-light">
+            <strong className="text-[#F4EFE6] font-medium">ALTUM SCI</strong> es
+            la firma inmobiliaria boutique matriculada en{" "}
+            <strong className="text-[#F4EFE6] font-medium">
+              Cipolletti, Provincia de Río Negro
+            </strong>{" "}
+            (Martillera Estela Mari Rojas · Mat. 35 RP 2026), dedicada a
+            residencias en barrios consolidados, desarrollos exclusivos y
+            tasaciones oficiales con estricta confidencialidad.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
             <a
-              href="https://wa.me/5492996095742?text=Hola%2C%20busco%20asesoramiento%20inmobiliario%20en%20Cipolletti"
+              href="https://wa.me/5492996095742?text=Hola%20Estela%20(ALTUM%20SCI)%2C%20quisiera%20consultar%20por%20propiedades%20en%20Cipolletti%2C%20R%C3%ADo%20Negro."
               target="_blank"
               rel="noopener noreferrer"
-              className="rd-btn justify-between bg-dorado hover:bg-dorado-light text-tierra rd-label !text-[10.5px] !tracking-[0.16em] pl-6 pr-2 py-2.5"
+              className="lux-btn !h-12 !pl-6 !pr-2"
             >
-              <span className="rd-roll" data-text="Consultar Propiedades en Cipolletti">
-                <span>Consultar Propiedades en Cipolletti</span>
+              <span className="rd-roll">
+                <span>Consultar en Cipolletti</span>
+                <span aria-hidden="true">Consultar en Cipolletti</span>
               </span>
-              <span className="rd-btn__icon w-8 h-8 bg-[#070E1B] text-dorado">
-                ↗
+              <span className="rd-btn__icon !w-8 !h-8 !bg-[#070A10] text-champagne">
+                <ArrowUpRight className="w-4 h-4" />
               </span>
             </a>
             <Link
               href="/proyectos?ciudad=Cipolletti"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-crema/20 text-crema/85 rd-label !text-[10.5px] !tracking-[0.16em] hover:border-dorado hover:text-dorado transition-colors"
+              className="inline-flex items-center justify-center rounded-full px-7 h-12 border border-white/15 text-[#F4EFE6]/85 font-body text-[10.5px] uppercase tracking-[0.2em] hover:border-champagne hover:text-champagne transition-colors"
             >
-              Ver Catálogo en Cipolletti
+              Explorar Cartera en Cipolletti
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Servicios en Cipolletti */}
-      <section
-        className="py-24 bg-navy-900 text-crema"
-        style={{ background: "#060A13" }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="h-px w-10 bg-dorado" />
-            <span className="font-body text-dorado/70 text-[10px] tracking-[0.3em] uppercase">
+      {/* Servicios */}
+      <section className="py-24 bg-[#0A0E17]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="flex items-center gap-3 mb-5">
+            <span className="h-px w-8 bg-dorado/75" />
+            <span className="lux-eyebrow text-[10px] text-champagne">
               Cobertura Integral
             </span>
           </div>
-
-          <h2
-            className="font-display font-medium text-crema mb-14"
-            style={{
-              fontSize: "clamp(2rem, 4vw, 3rem)",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Servicios inmobiliarios en{" "}
-            <em className="not-italic italic text-dorado font-normal">
-              Cipolletti
-            </em>
+          <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6] mb-14">
+            Servicios en{" "}
+            <em className="rd-serif text-champagne">Cipolletti</em>
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-navy-700/20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {serviciosCipolletti.map((s) => (
               <div
                 key={s.titulo}
-                className="p-8 lg:p-10 bg-navy-950 border-l-2 border-dorado/30 hover:border-dorado transition-colors"
-                style={{ background: "#080E1A" }}
+                className="p-8 lg:p-10 rounded-3xl lux-surface lux-surface-hover"
               >
-                <div className="text-3xl mb-4" aria-hidden="true">
-                  {s.icon}
-                </div>
-                <h3 className="font-display font-medium text-crema text-xl mb-3">
+                <span className="block font-display text-2xl text-champagne mb-4">
+                  {s.num}
+                </span>
+                <h3 className="font-display text-[#F4EFE6] text-2xl mb-3">
                   {s.titulo}
                 </h3>
-                <p className="font-body text-crema/45 text-[14px] leading-relaxed">
+                <p className="font-body text-[#F4EFE6]/62 text-sm leading-relaxed font-light">
                   {s.descripcion}
                 </p>
               </div>
@@ -195,17 +179,16 @@ export default function InmobiliariaCipollettiPage() {
       </section>
 
       {/* Barrios */}
-      <section className="py-16 bg-tierra text-crema">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <h2 className="font-display font-medium text-crema text-2xl mb-6">
-            Operamos en los principales barrios de Cipolletti
+      <section className="py-16 bg-[#070A10] border-y border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <h2 className="font-display text-[#F4EFE6] text-2xl sm:text-3xl mb-7">
+            Principales sectores residenciales de Cipolletti
           </h2>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-3">
             {barrios.map((b) => (
               <span
                 key={b}
-                className="font-body text-[11px] tracking-[0.15em] uppercase px-4 py-2 border border-dorado/25 text-dorado"
-                style={{ background: "rgba(201,168,76,0.08)" }}
+                className="font-body text-[10.5px] tracking-[0.2em] uppercase px-5 py-2.5 rounded-full border border-dorado/25 bg-white/[0.02] text-champagne"
               >
                 {b}
               </span>
@@ -214,36 +197,24 @@ export default function InmobiliariaCipollettiPage() {
         </div>
       </section>
 
-      {/* CTA Tasación */}
-      <section
-        className="py-24 bg-navy-950 text-center text-crema"
-        style={{ background: "#060A13" }}
-      >
+      {/* CTA */}
+      <section className="py-24 bg-[#0A0E17] text-center">
         <div className="max-w-2xl mx-auto px-6 space-y-6">
-          <h2
-            className="font-display font-medium text-crema"
-            style={{
-              fontSize: "clamp(2rem, 4vw, 3rem)",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            ¿Querés tasar o vender tu propiedad en{" "}
-            <em className="not-italic italic text-dorado font-normal">
-              Cipolletti
-            </em>
-            ?
+          <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6]">
+            ¿Desea tasar o vender su propiedad en{" "}
+            <em className="rd-serif text-champagne">Cipolletti</em>?
           </h2>
-          <p className="font-body text-crema/50 text-[15px]">
-            Coordiná una tasación profesional con la Martillera Estela Mari
+          <p className="font-body text-[#F4EFE6]/60 text-sm sm:text-base font-light">
+            Coordine una evaluación confidencial con la Martillera Estela Mari
             Rojas (Mat. 35 RP 2026).
           </p>
           <a
-            href="https://wa.me/5492996095742?text=Hola%20Altum%2C%20solicito%20tasacion%20en%20Cipolletti."
+            href="https://wa.me/5492996095742?text=Hola%20Estela%20(ALTUM%20SCI)%2C%20solicito%20una%20tasaci%C3%B3n%20privada%20en%20Cipolletti."
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shimmer inline-flex items-center gap-3 px-10 py-4 font-body text-tierra text-[11px] font-semibold tracking-[0.16em] uppercase"
+            className="btn-shimmer inline-flex items-center justify-center rounded-full px-10 py-4 font-body text-[#070A10] text-[11px] font-semibold tracking-[0.22em] uppercase"
           >
-            Solicitar Tasación en Cipolletti
+            Solicitar Tasación Privada
           </a>
         </div>
       </section>

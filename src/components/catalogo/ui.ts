@@ -1,24 +1,25 @@
 export const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dorado";
+  "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-champagne";
 
 export const tipoLabel: Record<string, string> = {
-  venta: "Venta",
-  alquiler: "Alquiler",
+  venta: "Residencia",
+  alquiler: "Locación",
   desarrollo: "Desarrollo",
-  lote: "Lote / Terreno",
-  chacra: "Chacra",
+  lote: "Lote Exclusivo",
+  chacra: "Chacra & Campo",
 };
 
 export const estadoLabel: Record<string, string> = {
   disponible: "Disponible",
-  en_construccion: "A estrenar / En pozo",
+  en_construccion: "En Desarrollo",
   reservado: "Reservado",
-  vendido: "Vendido",
+  vendido: "Escriturado",
 };
 
+/** Los valores no se publican en el sitio público: política de confidencialidad de lujo. */
 export function formatPrecio(
-  precio: number | null | undefined,
-  moneda: string,
+  ...args: [precio?: number | null, moneda?: string]
 ): string {
-  return precio ? `${moneda} ${precio.toLocaleString("es-AR")}` : "Consultar";
+  void args;
+  return "Valor privado";
 }

@@ -3,10 +3,9 @@ import { getPublicada } from "@/lib/db";
 import { coverImage } from "@/lib/property-images";
 import { siteName, siteUrl } from "@/lib/seo";
 
-export const alt = `Propiedad en ${siteName}`;
+export const alt = `Propiedad en Río Negro — ${siteName}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-// Node: firebase-admin no corre en edge. ponytail: next/og en Node falla en Windows local (fileURLToPath); en Vercel/Linux anda.
 export const runtime = "nodejs";
 
 const MAX_IMAGE_BYTES = 1_500_000;
@@ -18,7 +17,6 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(bin);
 }
 
-/** Devuelve data URI (solo jpg/png, que es lo que soporta satori) o null para caer a diseño solo-texto. */
 async function loadPhoto(src: string): Promise<string | null> {
   try {
     const isAbsolute = src.startsWith("http://") || src.startsWith("https://");
@@ -36,32 +34,25 @@ async function loadPhoto(src: string): Promise<string | null> {
   }
 }
 
-function formatPrice(precio: number | null, moneda: string | null) {
-  if (!precio) return "Consultar precio";
-  return `${moneda ?? "USD"} ${precio.toLocaleString("es-AR")}`;
-}
-
 export default async function Image({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  let titulo = "Propiedad en Neuquén y Río Negro";
-  let ciudad = "";
-  let precio = "";
+  let titulo = "Propiedad Exclusiva en Río Negro";
+  let ciudad = "Provincia de Río Negro";
   let photo: string | null = null;
 
   try {
     const data = await getPublicada(id);
     if (data) {
       titulo = String(data.titulo).slice(0, 90);
-      ciudad = data.ciudad ?? "";
-      precio = formatPrice(data.precio, data.moneda);
+      ciudad = data.ciudad ? `${data.ciudad}, Río Negro` : "Provincia de Río Negro";
       photo = await loadPhoto(coverImage(data.imagenes));
     }
   } catch {
-    /* sin conexión: diseño genérico */
+    /* diseño genérico */
   }
 
   return new ImageResponse(
@@ -70,8 +61,8 @@ export default async function Image({
         width: "100%",
         height: "100%",
         display: "flex",
-        background: "#0F1A30",
-        color: "#F0EBE1",
+        background: "#070A10",
+        color: "#F4EFE6",
       }}
     >
       {photo && (
@@ -96,48 +87,45 @@ export default async function Image({
         <div
           style={{
             display: "flex",
-            fontSize: 28,
-            color: "#C9A84C",
-            letterSpacing: 3,
+            fontSize: 24,
+            color: "#DFC27D",
+            letterSpacing: 4,
           }}
         >
-          {siteName}
+          {siteName} · RÍO NEGRO
         </div>
         <div
           style={{
             display: "flex",
-            fontSize: photo ? 52 : 68,
-            fontWeight: 700,
+            fontSize: photo ? 48 : 64,
+            fontWeight: 500,
             marginTop: 24,
-            lineHeight: 1.1,
+            lineHeight: 1.12,
           }}
         >
           {titulo}
         </div>
-        {ciudad && (
-          <div
-            style={{
-              display: "flex",
-              fontSize: 32,
-              marginTop: 20,
-              opacity: 0.75,
-            }}
-          >
-            {ciudad}
-          </div>
-        )}
-        {precio && (
-          <div
-            style={{
-              display: "flex",
-              fontSize: 44,
-              marginTop: 28,
-              color: "#C9A84C",
-            }}
-          >
-            {precio}
-          </div>
-        )}
+        <div
+          style={{
+            display: "flex",
+            fontSize: 28,
+            marginTop: 20,
+            opacity: 0.72,
+          }}
+        >
+          {ciudad}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 32,
+            marginTop: 32,
+            color: "#DFC27D",
+            fontStyle: "italic",
+          }}
+        >
+          Valor privado · Consulta confidencial
+        </div>
       </div>
     </div>,
     size,

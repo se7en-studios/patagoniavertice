@@ -1,25 +1,24 @@
 /**
- * Configuración centralizada de timings y easing para Framer Motion.
- * Usar en componentes nuevos: <motion.div {...animConfig.fadeInUp}>
+ * Configuración centralizada de timings y easing cinematográficos para ALTUM SCI.
+ * Movimiento pausado, ponderado y sin rebotes bruscos (inmobiliaria de lujo).
  */
+export const LUX_EASE = [0.22, 1, 0.36, 1] as const;
+
 export const animConfig = {
-  // Durations (segundos)
-  fast: 0.3,
-  normal: 0.6,
-  slow: 1.2,
+  fast: 0.4,
+  normal: 0.8,
+  slow: 1.25,
 
-  // Easing curves (cubic-bezier)
-  easeInOut: [0.4, 0.0, 0.2, 1] as const,
-  easeOut: [0.0, 0.0, 0.2, 1] as const,
-  easeIn: [0.4, 0.0, 1, 1] as const,
-  luxury: [0.16, 1, 0.3, 1] as const, // usado en headers/reveals del sitio
+  easeInOut: [0.65, 0, 0.35, 1] as const,
+  easeOut: [0.22, 1, 0.36, 1] as const,
+  easeIn: [0.4, 0, 1, 1] as const,
+  luxury: LUX_EASE,
 
-  // Presets de transición
   fadeInUp: {
-    initial: { opacity: 0, y: 20 },
+    initial: { opacity: 0, y: 26 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-50px" },
-    transition: { duration: 0.6, ease: "easeOut" },
+    viewport: { once: true, margin: "-60px" },
+    transition: { duration: 0.85, ease: LUX_EASE },
   },
 
   staggerContainer: {
@@ -27,10 +26,10 @@ export const animConfig = {
     whileInView: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
+        staggerChildren: 0.12,
+        delayChildren: 0.15,
       },
     },
-    viewport: { once: true },
+    viewport: { once: true, margin: "-60px" },
   },
 } as const;

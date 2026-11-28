@@ -7,7 +7,6 @@ export default function CustomCursor() {
   const [label, setLabel] = useState<string | null>(null);
 
   useEffect(() => {
-    // No activar en pantallas táctiles
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const el = ref.current;
@@ -23,12 +22,12 @@ export default function CustomCursor() {
       const dx = mouseX - curX;
       const dy = mouseY - curY;
 
-      curX += dx * 0.22;
-      curY += dy * 0.22;
+      curX += dx * 0.16;
+      curY += dy * 0.16;
 
       el.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
 
-      if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+      if (Math.abs(dx) > 0.12 || Math.abs(dy) > 0.12) {
         rafId = requestAnimationFrame(animate);
       } else {
         rafId = null;
@@ -48,7 +47,7 @@ export default function CustomCursor() {
       const cursorHost = target?.closest("[data-cursor]");
       if (cursorHost) {
         const text = cursorHost.getAttribute("data-cursor");
-        setLabel(text || "VER ↗");
+        setLabel(text || "VER DOSSIER");
         el.classList.remove("is-hovered");
         return;
       }
@@ -73,14 +72,15 @@ export default function CustomCursor() {
   return (
     <div
       ref={ref}
-      className={`fixed top-0 left-0 pointer-events-none z-[9999] hidden md:flex items-center justify-center will-change-transform transition-all duration-200 ${
+      style={{ transform: "translate3d(-120px, -120px, 0)" }}
+      className={`fixed top-0 left-0 pointer-events-none z-[9999] hidden md:flex items-center justify-center will-change-transform transition-all duration-300 ${
         label
-          ? "px-3.5 py-1.5 rounded-full bg-[#070E1B]/95 border border-dorado/60 text-dorado shadow-[0_12px_28px_rgba(7,14,27,0.45)] backdrop-blur-md"
+          ? "px-4 py-1.5 rounded-full bg-[#070A10]/92 border border-champagne/55 text-champagne shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-xl"
           : "cursor-dot"
       }`}
     >
       {label && (
-        <span className="rd-label !text-[9.5px] !tracking-[0.2em] whitespace-nowrap">
+        <span className="font-body text-[9.5px] uppercase tracking-[0.22em] whitespace-nowrap">
           {label}
         </span>
       )}

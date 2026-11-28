@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Hero from "@/components/marketing/Hero";
 import Manifiesto from "@/components/marketing/Manifiesto";
-import BandaLago from "@/components/marketing/BandaLago";
+import PropuestaValor from "@/components/marketing/PropuestaValor";
 import SectionRail from "@/components/marketing/SectionRail";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { listPublicadas } from "@/lib/db";
@@ -13,9 +13,9 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://altumsci.com.ar";
 
 export const metadata: Metadata = {
   title:
-    "ALTUM SCI · Servicios & Consultoría Inmobiliaria - Neuquén & Patagonia",
+    "ALTUM SCI · Inmobiliaria Boutique & Consultoría Patrimonial en Río Negro",
   description:
-    "Lotes exclusivos frente al lago Mari Menuco, residencias en Cipolletti y oportunidades de inversión en Río Negro y Neuquén. Asesoría directa y martillera matriculada Estela Mari Rojas (Mat. 35 RP 2026).",
+    "Propiedades exclusivas, residencias, desarrollos y tasaciones periciales en la Provincia de Río Negro (Cipolletti, San Carlos de Bariloche, General Roca y Catriel). Dirección directa de Estela Mari Rojas (Mat. 35 RP 2026).",
   alternates: {
     canonical: siteUrl,
   },
@@ -23,15 +23,15 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     title:
-      "ALTUM SCI · Servicios & Consultoría Inmobiliaria - Neuquén & Patagonia",
+      "ALTUM SCI · Inmobiliaria Boutique & Consultoría Patrimonial en Río Negro",
     description:
-      "Terrenos frente al lago Mari Menuco, loteos y residencias en Neuquén y Río Negro. Seguridad jurídica, confidencialidad y transparencia total.",
+      "Curaduría privada de propiedades en la Provincia de Río Negro con respaldo legal colegiado y máxima confidencialidad.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "ALTUM SCI · Servicios & Consultoría Inmobiliaria",
+        alt: "ALTUM SCI · Servicios & Consultoría Inmobiliaria — Río Negro",
       },
     ],
   },
@@ -40,20 +40,16 @@ export const metadata: Metadata = {
 const PropiedadesDestacadasHome = dynamic(
   () => import("@/components/marketing/PropiedadesDestacadasHome"),
 );
-const Servicios = dynamic(() => import("@/components/marketing/Servicios"));
 const ZonasInteractivas = dynamic(
   () => import("@/components/marketing/ZonasInteractivas"),
 );
+const Servicios = dynamic(() => import("@/components/marketing/Servicios"));
 const TasadorExpress = dynamic(
   () => import("@/components/marketing/TasadorExpress"),
-);
-const CalculadoraRentabilidad = dynamic(
-  () => import("@/components/marketing/CalculadoraRentabilidad"),
 );
 const Nosotros = dynamic(() => import("@/components/marketing/Nosotros"));
 const FAQ = dynamic(() => import("@/components/marketing/FAQ"));
 
-// ISR: las propiedades destacadas del admin aparecen en ≤60 s (la home ya no es dinámica por cookies)
 export const revalidate = 60;
 
 export default async function HomePage() {
@@ -73,32 +69,29 @@ export default async function HomePage() {
       <SectionRail />
 
       <div id="sec-inicio">
-        <Hero heroConfig={siteConfig.hero} />
+        <Hero
+          heroConfig={siteConfig.hero}
+          propiedades={propiedadesDestacadas}
+        />
         <Manifiesto statsCustom={siteConfig.statsManifiesto} />
       </div>
 
-      <div id="sec-lago">
-        <BandaLago config={siteConfig.bandaLago} />
-      </div>
+      <PropuestaValor />
 
       <div id="sec-propiedades">
         <PropiedadesDestacadasHome propiedades={propiedadesDestacadas} />
-      </div>
-
-      <div id="sec-servicios">
-        <Servicios serviciosCustom={siteConfig.servicios} />
       </div>
 
       <div id="sec-zonas">
         <ZonasInteractivas zonasCustom={siteConfig.zonas} />
       </div>
 
-      <div id="sec-tasador">
-        <TasadorExpress />
+      <div id="sec-servicios">
+        <Servicios serviciosCustom={siteConfig.servicios} />
       </div>
 
-      <div id="sec-calculadora">
-        <CalculadoraRentabilidad />
+      <div id="sec-tasador">
+        <TasadorExpress />
       </div>
 
       <div id="sec-nosotros">

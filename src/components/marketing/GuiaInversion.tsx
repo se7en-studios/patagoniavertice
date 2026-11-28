@@ -5,35 +5,25 @@ import { motion, MotionConfig } from "framer-motion";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { guardarLeadAltum } from "@/app/actions/leads-altum";
 import { track } from "@/lib/analytics";
+import { LUX_EASE } from "@/lib/animation-config";
 
 const PUNTOS = [
-  "Análisis de plusvalía y precios por m² en Alto Valle.",
-  "Renta en USD en Catriel y zonas de influencia energética.",
-  "Procedimiento 100% legal y remoto para no residentes.",
-  "Supervisado por Martillera Colegiada (Mat. 35 RP 2026).",
+  "Panorama territorial del Alto Valle y la Cordillera rionegrina.",
+  "Criterios de selección de barrios cerrados, chacras y desarrollos.",
+  "Protocolo notarial y operatoria remota para no residentes.",
+  "Elaborado por Martillera Colegiada (Mat. 35 RP 2026).",
 ];
 
-const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
-const rise = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
 const FIELD =
-  "w-full bg-white border border-navy/15 rounded-full px-5 py-3 text-sm font-body text-navy placeholder:text-navy/40 focus:outline-none focus:border-dorado focus-visible:ring-2 focus-visible:ring-dorado/40 transition-colors";
+  "w-full bg-[#070A10]/85 border border-white/12 rounded-full px-5 py-3 text-sm font-body text-[#F4EFE6] placeholder:text-[#F4EFE6]/35 focus:outline-none focus:border-champagne transition-colors [&>option]:bg-[#0B101B] [&>option]:text-[#F4EFE6]";
 const LABEL =
-  "block font-body text-[10px] tracking-wider uppercase text-navy/55 mb-1.5 ml-1";
+  "block font-body text-[9.5px] tracking-[0.22em] uppercase text-champagne/80 mb-2 ml-1";
 
 export default function GuiaInversion() {
   const [solicitado, setSolicitado] = useState(false);
   const [nombre, setNombre] = useState("");
   const [telefono, setTelefono] = useState("");
   const [ciudadInteres, setCiudadInteres] = useState("Cipolletti");
-
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -46,20 +36,19 @@ export default function GuiaInversion() {
       telefono,
       tipo_consulta: "guia",
       origen: "guia",
-      mensaje: `Solicita la Guía de Inversión 2026. Zona de interés: ${ciudadInteres}.`,
+      mensaje: `Solicita el Dossier Patrimonial Río Negro 2026. Localidad de interés: ${ciudadInteres}.`,
       detalle: { zona: ciudadInteres },
     });
     setEnviando(false);
-    // Si el guardado falla igual abrimos WhatsApp: la consulta llega por ahí y no se pierde.
     track("guia_download", { zona: ciudadInteres });
     if (result.success) track("lead_submit", { origen: "guia" });
     track("whatsapp_click", { origen: "guia" });
     setSolicitado(true);
 
-    const mensaje = `Hola Altum Inmobiliaria. Solicito la "Guía Estratégica de Inversión Inmobiliaria en Río Negro & Vaca Muerta 2026":
+    const mensaje = `Hola Estela (ALTUM SCI). Solicito el "Dossier Patrimonial Inmobiliario de la Provincia de Río Negro 2026":
 • Nombre: ${nombre}
 • Teléfono: ${telefono}
-• Zona de Mayor Interés: ${ciudadInteres}`;
+• Localidad de interés: ${ciudadInteres}`;
 
     window.open(
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`,
@@ -69,111 +58,73 @@ export default function GuiaInversion() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section
-        className="py-20 lg:py-24 bg-[#F6F8FB] text-navy relative overflow-hidden"
-        style={{
-          backgroundImage:
-            "radial-gradient(600px circle at 25% 50%, rgba(201,168,76,0.12), transparent 70%)",
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+      <section className="py-20 lg:py-24 bg-[#070A10] text-[#F4EFE6] relative overflow-hidden border-t border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <motion.div
-            className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center p-8 lg:p-14 rounded-[2.5rem] border border-dorado/25 bg-white shadow-[0_30px_70px_-34px_rgba(14,26,51,0.32)]"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center p-8 lg:p-14 rounded-3xl lux-surface"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.85, ease: LUX_EASE }}
           >
-            {/* Left Info */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-5">
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:flex shrink-0 w-20 h-28 rounded-2xl bg-navy text-white flex-col justify-between p-3 shadow-[0_18px_40px_-16px_rgba(14,26,51,0.6)]"
-                >
-                  <span className="font-body text-[7px] tracking-[0.2em] uppercase text-dorado">
-                    Altum SCI
-                  </span>
-                  <span className="font-display text-lg leading-none">
-                    Guía
-                    <br />
-                    <span className="text-dorado">2026</span>
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#FBF0CF] text-[#7A5A12] text-[11px] font-body tracking-[0.2em] uppercase font-semibold px-4 py-2">
-                  <span>✦</span>
-                  <span>Informe Exclusivo para Inversores</span>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-dorado/75" />
+                <span className="lux-eyebrow text-[10px] text-champagne">
+                  Dossier Privado · Provincia de Río Negro
                 </span>
               </div>
 
-              <h2
-                className="font-display text-3xl lg:text-4xl text-navy font-medium leading-tight"
-                style={{ letterSpacing: "-0.02em" }}
-              >
-                Guía Estratégica de Inversión en{" "}
-                <em className="font-editorial italic text-[#A47C1B] font-normal">
-                  Río Negro & Vaca Muerta 2026
-                </em>
+              <h2 className="lux-display text-3xl lg:text-4xl text-[#F4EFE6]">
+                Dossier Patrimonial de{" "}
+                <em className="rd-serif text-champagne">Río Negro 2026</em>
               </h2>
 
-              <p className="font-body text-navy/65 text-sm lg:text-base leading-relaxed">
-                Descubrí las zonas con mayor tasa de plusvalía, rendimientos en
-                alquiler corporativo y aspectos fiscales y notariales clave
-                antes de comprar en la Patagonia.
+              <p className="font-body text-[#F4EFE6]/62 text-sm lg:text-base leading-relaxed font-light">
+                Reciba un informe reservado sobre las zonas más consolidadas de
+                la Provincia de Río Negro, recaudos legales y oportunidades en
+                cartera privada.
               </p>
 
-              <motion.ul
-                className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"
-                variants={stagger}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "-60px" }}
-              >
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {PUNTOS.map((p) => (
-                  <motion.li
+                  <li
                     key={p}
-                    variants={rise}
-                    className="flex items-start gap-2.5 rounded-2xl bg-[#F6F8FB] border border-navy/5 px-4 py-3 text-xs text-navy/80 font-body"
+                    className="flex items-start gap-2.5 rounded-2xl bg-white/[0.02] border border-white/[0.07] px-4 py-3.5 text-xs text-[#F4EFE6]/78 font-body"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="w-4 h-4 mt-px rounded-full bg-[#DFF1EA] text-[#2F7D6B] flex items-center justify-center text-[9px] font-bold shrink-0"
-                    >
-                      ✓
-                    </span>
+                    <span className="text-champagne mt-0.5 shrink-0">✦</span>
                     <span>{p}</span>
-                  </motion.li>
+                  </li>
                 ))}
-              </motion.ul>
+              </ul>
             </div>
 
-            {/* Right Lead Capture Box */}
-            <div className="lg:col-span-5 p-6 lg:p-8 rounded-[2rem] bg-[#EAF0F7] border border-white">
+            <div className="lg:col-span-5 p-6 lg:p-8 rounded-3xl bg-[#070A10]/70 border border-dorado/20">
               {solicitado ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-8 space-y-4"
                 >
-                  <div className="w-12 h-12 mx-auto rounded-full bg-[#DFF1EA] text-[#2F7D6B] flex items-center justify-center text-xl font-bold">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-dorado/15 border border-dorado/40 text-champagne flex items-center justify-center text-lg">
                     ✓
                   </div>
-                  <h3 className="font-display text-2xl text-navy">
-                    ¡Solicitud enviada!
+                  <h3 className="font-display text-2xl text-[#F4EFE6]">
+                    Solicitud registrada
                   </h3>
-                  <p className="font-body text-navy/60 text-xs leading-relaxed">
-                    Te hemos redirigido a WhatsApp para enviarte la guía de
-                    forma inmediata.
+                  <p className="font-body text-[#F4EFE6]/60 text-xs leading-relaxed">
+                    Te redirigimos a WhatsApp para enviarte el dossier
+                    confidencial de forma directa.
                   </p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <span className="font-body text-[#8A6A1B] text-[10px] tracking-[0.2em] uppercase block mb-1">
-                      Acceso Inmediato y Gratuito
+                    <span className="font-body text-champagne text-[9.5px] tracking-[0.22em] uppercase block mb-1">
+                      Entrega Confidencial
                     </span>
-                    <h3 className="font-display text-xl text-navy font-medium">
-                      Recibir la Guía por WhatsApp
+                    <h3 className="font-display text-2xl text-[#F4EFE6]">
+                      Solicitar Dossier
                     </h3>
                   </div>
 
@@ -202,14 +153,14 @@ export default function GuiaInversion() {
                       required
                       value={telefono}
                       onChange={(e) => setTelefono(e.target.value)}
-                      placeholder="+54 9 11 0000 0000"
+                      placeholder="+54 9 299 ..."
                       className={FIELD}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="guia-zona" className={LABEL}>
-                      Zona de Interés
+                      Localidad en Río Negro
                     </label>
                     <select
                       id="guia-zona"
@@ -217,21 +168,22 @@ export default function GuiaInversion() {
                       onChange={(e) => setCiudadInteres(e.target.value)}
                       className={FIELD}
                     >
-                      <option value="Cipolletti">
-                        Cipolletti (Alto Valle)
+                      <option value="Cipolletti">Cipolletti (Alto Valle)</option>
+                      <option value="San Carlos de Bariloche">
+                        San Carlos de Bariloche (Cordillera)
                       </option>
-                      <option value="Catriel">Catriel (Renta Petrolera)</option>
                       <option value="General Roca">
-                        General Roca (Lotes & Chacras)
+                        General Roca (Chacras &amp; Desarrollos)
                       </option>
-                      <option value="Bariloche">
-                        Bariloche (Renta Turística)
+                      <option value="Catriel">Catriel (Norte Rionegrino)</option>
+                      <option value="Viedma / Las Grutas">
+                        Viedma &amp; Costa Atlántica
                       </option>
                     </select>
                   </div>
 
                   {error && (
-                    <p role="alert" className="font-body text-xs text-red-600">
+                    <p role="alert" className="font-body text-xs text-red-400">
                       {error}
                     </p>
                   )}
@@ -239,15 +191,10 @@ export default function GuiaInversion() {
                   <button
                     type="submit"
                     disabled={enviando}
-                    className="w-full py-3.5 px-6 rounded-full bg-dorado text-tierra font-body text-xs font-semibold tracking-[0.16em] uppercase hover:bg-dorado-light transition-all shadow-lg text-center disabled:opacity-60"
+                    className="btn-shimmer w-full py-3.5 px-6 rounded-full text-[#070A10] font-body text-[11px] font-semibold tracking-[0.22em] uppercase disabled:opacity-60"
                   >
-                    {enviando ? "Enviando..." : "Solicitar Guía en PDF"}
+                    {enviando ? "Enviando..." : "Recibir Dossier Privado"}
                   </button>
-
-                  <p className="text-[10px] font-body text-navy/55 text-center">
-                    Sin spam. Estela te responde personalmente por WhatsApp o
-                    mail.
-                  </p>
                 </form>
               )}
             </div>

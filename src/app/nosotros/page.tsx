@@ -2,307 +2,189 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, Handshake, Shield, Star, Lightbulb, Users } from "lucide-react";
+import { Eye, Handshake, Shield, Star, Compass, Award } from "lucide-react";
 
 export const metadata: Metadata = pageMeta({
   title: "Nosotros",
   description:
-    "Conocé a ALTUM SCI y a la martillera Estela Mari Rojas (Mat. 35 RP 2026): consultoría inmobiliaria en Río Negro, Neuquén y la Patagonia.",
+    "Conocé a ALTUM SCI y a la Martillera Colegiada Estela Mari Rojas (Mat. 35 RP 2026): firma inmobiliaria boutique en la Provincia de Río Negro.",
   path: "/nosotros",
 });
 
 const valores = [
   {
     icon: Eye,
-    titulo: "Visión",
+    titulo: "Criterio Patrimonial",
     descripcion:
-      "Anticipamos las necesidades del mercado patagónico y actuamos antes que nadie.",
+      "Seleccionamos propiedades con fundamentos reales de ubicación, arquitectura y proyección en Río Negro.",
   },
   {
     icon: Handshake,
-    titulo: "Compromiso",
+    titulo: "Trato Titular",
     descripcion:
-      "Cumplimos lo prometido en cada etapa, desde la preventa hasta la entrega.",
+      "Cada cliente es acompañado personalmente desde la primera entrevista hasta la escritura.",
   },
   {
     icon: Shield,
-    titulo: "Confianza",
+    titulo: "Seguridad Jurídica",
     descripcion:
-      "Construimos relaciones sólidas con inversores, clientes y comunidades.",
+      "Auditoría dominial, mensuras y revisión notarial estricta antes de cada compromiso.",
   },
   {
     icon: Star,
-    titulo: "Excelencia",
+    titulo: "Confidencialidad",
     descripcion:
-      "Estándares de calidad que superan las expectativas del mercado regional.",
+      "Manejo reservado de valores, identidades y operaciones off-market.",
   },
   {
-    icon: Lightbulb,
-    titulo: "Innovación",
+    icon: Compass,
+    titulo: "Conocimiento Local",
     descripcion:
-      "Incorporamos tecnología y diseño contemporáneo en cada proyecto.",
+      "Dominio territorial del Alto Valle, la Cordillera y el norte rionegrino.",
   },
   {
-    icon: Users,
-    titulo: "Equipo",
+    icon: Award,
+    titulo: "Respaldo Colegiado",
     descripcion:
-      "Un grupo humano comprometido con el desarrollo de la Patagonia.",
+      "Matrícula oficial vigente en el Colegio de Martilleros de la Provincia de Río Negro.",
   },
 ];
 
 export default function NosotrosPage() {
   return (
-    <>
+    <main className="bg-[#070A10] text-[#F4EFE6] min-h-screen">
       {/* Hero */}
-      <div className="relative bg-tierra pt-40 pb-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1920&q=60"
-            alt="Patagonia Inmobiliaria"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-20"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(28,26,23,0.6), rgba(28,26,23,0.95))",
-            }}
-          />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="h-px w-10 bg-dorado" />
-            <span className="font-body text-dorado text-[11px] tracking-[0.3em] uppercase">
-              Altum Inmobiliaria
+      <section className="relative pt-40 pb-28 overflow-hidden border-b border-white/[0.08]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(840px circle at 75% 15%, rgba(201,168,92,0.10), transparent 60%)",
+          }}
+        />
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 z-10">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="h-px w-8 bg-dorado/75" />
+            <span className="lux-eyebrow text-[10px] text-champagne">
+              ALTUM SCI · Provincia de Río Negro
             </span>
           </div>
           <h1
-            className="font-display text-crema font-medium leading-[1.05] mb-6 max-w-3xl"
-            style={{
-              fontSize: "clamp(3rem, 6vw, 5rem)",
-              letterSpacing: "-0.02em",
-            }}
+            className="lux-display text-[#F4EFE6] mb-6 max-w-3xl"
+            style={{ fontSize: "clamp(2.8rem, 5.8vw, 5rem)" }}
           >
-            Quiénes <span className="italic text-dorado">somos</span>
+            Dirección &amp; <em className="rd-serif text-champagne">filosofía</em>
           </h1>
-          <p className="font-body text-crema/40 text-base leading-relaxed max-w-xl">
-            Somos una consultora inmobiliaria especializada en operaciones de
-            alto nivel en Río Negro y la Patagonia. Servicio directo,
-            transparencia total, sin intermediarios.
+          <p className="font-body text-[#F4EFE6]/62 text-base leading-relaxed max-w-xl font-light">
+            Una firma inmobiliaria boutique dedicada a propiedades seleccionadas
+            en la Provincia de Río Negro. Discreción absoluta, rigor jurídico y
+            atención personal.
           </p>
         </div>
-        <div
-          className="absolute bottom-0 left-0 right-0 h-px"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, #B8965A40, transparent)",
-          }}
-        />
-      </div>
+      </section>
 
-      {/* Historia & Credencial Oficial */}
-      <section className="py-28 bg-crema">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-20">
-            <div>
-              <div className="flex items-center gap-4 mb-6">
-                <div className="h-px w-10 bg-dorado" />
-                <span className="font-body text-dorado text-[11px] tracking-[0.25em] uppercase">
-                  Nuestra historia
+      {/* Historia & Credencial */}
+      <section className="py-24 bg-[#0A0E17]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+            <div className="space-y-6">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-dorado/75" />
+                <span className="lux-eyebrow text-[10px] text-champagne">
+                  Identidad de Firma
                 </span>
               </div>
-              <h2
-                className="font-display text-tierra font-medium leading-[1.05] mb-8"
-                style={{
-                  fontSize: "clamp(2rem, 3.5vw, 3rem)",
-                  letterSpacing: "-0.02em",
-                }}
-              >
+              <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6]">
                 Servicio a medida,{" "}
-                <span className="italic text-dorado">calidad sin atajos</span>
+                <em className="rd-serif text-champagne">calidad sin atajos</em>
               </h2>
-              <div className="space-y-5 font-body text-tierra/55 text-sm leading-relaxed">
+              <div className="space-y-4 font-body text-[#F4EFE6]/65 text-sm lg:text-base leading-relaxed font-light">
                 <p>
-                  Altum Inmobiliaria nació del profundo conocimiento del
-                  territorio patagónico y de la convicción de que la Patagonia
-                  merece un servicio inmobiliario a la altura de su paisaje y su
-                  gente.
+                  ALTUM SCI nace del conocimiento profundo del mercado
+                  inmobiliario de la Provincia de Río Negro y la convicción de
+                  que cada operación patrimonial requiere dedicación exclusiva.
                 </p>
                 <p>
-                  Trabajamos con un estándar simple: atención personalizada,
-                  comunicación directa y rigor profesional en cada operación.
-                  Cada cliente recibe un acompañamiento a medida, sin
-                  intermediarios ni vueltas.
+                  Trabajamos con una cartera selecta —sin volumen masivo— para
+                  garantizar auditoría técnica y jurídica rigurosa en cada
+                  propiedad que representamos.
                 </p>
                 <p>
-                  Desde la tasación inicial hasta la firma de la escritura,
-                  cuidamos cada detalle para que tu operación genere valor real
-                  y duradero.
+                  Desde la tasación inicial hasta la escritura traslativa de
+                  dominio, protegemos la tranquilidad y privacidad de cada parte.
                 </p>
               </div>
             </div>
+
             <div className="relative">
-              <div className="aspect-[4/5] overflow-hidden relative">
+              <div className="aspect-[4/5] rounded-3xl overflow-hidden relative border border-dorado/25">
                 <Image
-                  src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80"
-                  alt="Altum Inmobiliaria - propiedades en la Patagonia"
+                  src="/estela-avatar.jpg"
+                  alt="Estela Mari Rojas — ALTUM SCI"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-              </div>
-              <div className="absolute -bottom-5 -right-5 w-40 h-40 border border-dorado/20 pointer-events-none" />
-              <div className="absolute -top-5 -left-5 w-24 h-24 border border-dorado/10 pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Credencial Institucional */}
-          <div
-            className="p-8 lg:p-12 bg-navy-950 text-crema border border-dorado/30 relative overflow-hidden"
-            style={{ background: "#080E1A" }}
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-3 flex justify-center">
-                <div className="relative w-36 h-36 lg:w-44 lg:h-44 rounded-full overflow-hidden border-2 border-dorado shadow-xl">
-                  <Image
-                    src="/estela-avatar.jpg"
-                    alt="Estela Mari Rojas - Martillera y Corredora Pública"
-                    fill
-                    sizes="(max-width: 768px) 150px, 200px"
-                    className="object-cover"
-                  />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/80 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="font-display text-2xl text-[#F4EFE6]">
+                    Estela Mari Rojas
+                  </p>
+                  <p className="font-body text-xs uppercase tracking-[0.2em] text-champagne mt-1">
+                    Martillera &amp; Corredora Pública · Mat. 35 RP 2026
+                  </p>
                 </div>
               </div>
-              <div className="lg:col-span-6 space-y-3 text-center lg:text-left">
-                <div className="flex items-center justify-center lg:justify-start gap-2 text-dorado text-[11px] font-body tracking-[0.2em] uppercase">
-                  <span>✦</span>
-                  <span>Matrícula Profesional Oficial</span>
-                </div>
-                <h3 className="font-display text-2xl lg:text-3xl text-crema font-medium">
-                  Estela Mari Rojas
-                </h3>
-                <p className="font-body text-crema/65 text-sm leading-relaxed">
-                  Martillera y Corredora Pública Colegiada ·{" "}
-                  <strong>Matrícula 35 RP 2026</strong>.<br />
-                  Colegio de Martilleros y Corredores Públicos de Río Negro (IV
-                  Circunscripción). Seguridad jurídica, transparencia notarial y
-                  máxima ética en cada contrato.
-                </p>
-              </div>
-              <div className="lg:col-span-3 flex flex-col gap-3 justify-center">
-                <a
-                  href="https://wa.me/5492996095742?text=Hola%20Estela%2C%20quisiera%20hacerle%20una%20consulta%20inmobiliaria."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-dorado text-tierra font-body text-[11px] font-semibold tracking-[0.16em] uppercase hover:bg-dorado-light transition-all text-center shadow-lg"
-                >
-                  Contactar Directo
-                </a>
-              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Valores */}
-      <section className="py-28 bg-crema">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="h-px w-10 bg-dorado" />
-              <span className="font-body text-dorado text-[11px] tracking-[0.25em] uppercase">
-                Lo que nos mueve
-              </span>
-              <div className="h-px w-10 bg-dorado" />
-            </div>
-            <h2
-              className="font-display text-tierra font-medium leading-[1.05]"
-              style={{
-                fontSize: "clamp(2.5rem, 4vw, 3.5rem)",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Nuestros <span className="italic text-dorado">valores</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-tierra/8">
+          {/* Valores */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {valores.map((v) => {
               const Icon = v.icon;
               return (
                 <div
                   key={v.titulo}
-                  className="bg-crema p-10 group hover:bg-tierra transition-colors duration-500 relative overflow-hidden"
+                  className="p-8 rounded-3xl lux-surface lux-surface-hover"
                 >
-                  <div className="absolute left-0 top-0 w-0.5 bg-dorado h-0 group-hover:h-full transition-all duration-500" />
-                  <div className="text-dorado mb-5 transition-transform duration-300 group-hover:scale-110 origin-left">
-                    <Icon size={28} strokeWidth={1} />
+                  <div className="w-11 h-11 rounded-2xl bg-white/[0.03] border border-dorado/25 flex items-center justify-center text-champagne mb-6">
+                    <Icon size={20} strokeWidth={1.5} />
                   </div>
-                  <h3 className="font-display text-tierra text-2xl font-medium mb-3 group-hover:text-crema transition-colors duration-500">
+                  <h3 className="font-display text-[#F4EFE6] text-2xl mb-3">
                     {v.titulo}
                   </h3>
-                  <p className="font-body text-tierra/50 text-sm leading-relaxed group-hover:text-crema/50 transition-colors duration-500">
+                  <p className="font-body text-[#F4EFE6]/60 text-sm leading-relaxed font-light">
                     {v.descripcion}
                   </p>
                 </div>
               );
             })}
           </div>
-        </div>
-      </section>
 
-      {/* CTA */}
-      <section className="py-24 bg-tierra">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="h-px w-10 bg-dorado" />
-            <span className="font-body text-dorado text-[11px] tracking-[0.25em] uppercase">
-              ¿Listo para invertir?
-            </span>
-            <div className="h-px w-10 bg-dorado" />
-          </div>
-          <h2
-            className="font-display text-crema font-medium leading-[1.05] mb-10"
-            style={{
-              fontSize: "clamp(2rem, 4vw, 3.5rem)",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Invertí en el futuro de{" "}
-            <span className="italic text-dorado">la Patagonia</span>
-          </h2>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/proyectos"
-              className="inline-flex items-center justify-center gap-3 px-10 py-4 btn-shimmer text-tierra font-body text-[11px] tracking-[0.15em] font-medium uppercase"
-            >
-              Ver proyectos
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+          {/* CTA */}
+          <div className="mt-20 p-10 sm:p-14 rounded-3xl lux-surface text-center space-y-6">
+            <h2 className="lux-display text-3xl lg:text-4xl text-[#F4EFE6]">
+              Explore nuestra cartera en{" "}
+              <em className="rd-serif text-champagne">Río Negro</em>
+            </h2>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
+              <Link
+                href="/proyectos"
+                className="btn-shimmer inline-flex items-center justify-center rounded-full px-10 py-4 text-[#070A10] font-body text-[11px] tracking-[0.22em] font-semibold uppercase"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </Link>
-            <Link
-              href="/contacto"
-              className="inline-flex items-center justify-center px-10 py-4 border border-crema/25 text-crema font-body text-[11px] tracking-[0.15em] font-medium uppercase hover:border-dorado hover:text-dorado transition-colors duration-300"
-            >
-              Contactar
-            </Link>
+                Ver Propiedades
+              </Link>
+              <Link
+                href="/contacto"
+                className="inline-flex items-center justify-center rounded-full px-10 py-4 border border-white/15 text-[#F4EFE6] font-body text-[11px] tracking-[0.2em] uppercase hover:border-champagne hover:text-champagne transition-colors"
+              >
+                Contacto Privado
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }

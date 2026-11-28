@@ -3,7 +3,7 @@
 import { ReactLenis } from "lenis/react";
 
 /**
- * Smooth scroll global con Lenis optimizado para respuesta inmediata sin lag.
+ * Smooth scroll cinematográfico con Lenis calibrado para sensación fluida y ponderada.
  */
 export default function SmoothScroll({
   children,
@@ -14,8 +14,8 @@ export default function SmoothScroll({
     <ReactLenis
       root
       options={{
-        lerp: 0.14,
-        wheelMultiplier: 1,
+        lerp: 0.09,
+        wheelMultiplier: 0.92,
         smoothWheel: true,
         syncTouch: false,
       }}

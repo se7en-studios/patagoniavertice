@@ -19,12 +19,12 @@ import {
 import { Propiedad } from "@/lib/supabase/types";
 
 const IMAGENES_DISPONIBLES = [
-  { url: "/mari-menuco/bahia-playas-1.jpg", label: "Mari Menuco Playa 1" },
-  { url: "/mari-menuco/bahia-playas-2.jpg", label: "Mari Menuco Lago 2" },
-  { url: "/mari-menuco/bahia-playas-3.jpg", label: "Mari Menuco Lote 3" },
+  { url: "/luxury/cipolletti-villa.jpg", label: "Residencia Cipolletti" },
+  { url: "/luxury/bariloche-estate.jpg", label: "Residencia Bariloche" },
+  { url: "/luxury/roca-chacra.jpg", label: "Chacra Alto Valle" },
   { url: "/casa.avif", label: "Casa Contemporánea" },
-  { url: "/bosque.avif", label: "Fracción / Chacra / Campo" },
   { url: "/noche.avif", label: "Departamento / Semipiso" },
+  { url: "/bosque.avif", label: "Cordillera / Campo" },
 ];
 
 function AdminPropiedadesContent() {
@@ -44,15 +44,15 @@ function AdminPropiedadesContent() {
   const [form, setForm] = useState({
     titulo: "",
     descripcion: "",
-    tipo: "lote",
+    tipo: "venta",
     estado: "disponible",
     precio: "",
     moneda: "USD",
     superficie_m2: "",
-    ciudad: "Neuquén",
-    barrio: "Bahía de las Playas",
-    ubicacion: "Barrio Privado Bahía de las Playas, Mari Menuco",
-    imagenes: ["/mari-menuco/bahia-playas-1.jpg"],
+    ciudad: "Cipolletti",
+    barrio: "",
+    ubicacion: "Provincia de Río Negro",
+    imagenes: ["/casa.avif"],
     destacado: true,
     publicado: true,
   });
@@ -97,15 +97,15 @@ function AdminPropiedadesContent() {
     setForm({
       titulo: "",
       descripcion: "",
-      tipo: "lote",
+      tipo: "venta",
       estado: "disponible",
       precio: "",
       moneda: "USD",
       superficie_m2: "",
-      ciudad: "Neuquén",
-      barrio: "Bahía de las Playas",
-      ubicacion: "Barrio Privado Bahía de las Playas, Mari Menuco",
-      imagenes: ["/mari-menuco/bahia-playas-1.jpg"],
+      ciudad: "Cipolletti",
+      barrio: "",
+      ubicacion: "Provincia de Río Negro",
+      imagenes: ["/casa.avif"],
       destacado: false,
       publicado: true,
     });
@@ -547,7 +547,7 @@ function AdminPropiedadesContent() {
                   required
                   value={form.titulo}
                   onChange={(e) => setForm({ ...form, titulo: e.target.value })}
-                  placeholder="Ej: Lote Frente al Lago · Bahía de las Playas"
+                  placeholder="Ej: Residencia Contemporánea en El Manzanar"
                   className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-4 py-2.5 text-sm text-crema placeholder:text-crema/30 focus:border-dorado/60 focus:outline-none"
                 />
               </div>
@@ -563,11 +563,11 @@ function AdminPropiedadesContent() {
                     onChange={(e) => setForm({ ...form, tipo: e.target.value })}
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   >
-                    <option value="lote">Lote / Terreno</option>
                     <option value="venta">Casa / Residencia</option>
-                    <option value="alquiler">Alquiler Corporativo</option>
-                    <option value="desarrollo">Desarrollo / Inversión</option>
+                    <option value="lote">Lote / Terreno</option>
+                    <option value="desarrollo">Desarrollo Exclusivo</option>
                     <option value="chacra">Chacra / Campo</option>
+                    <option value="alquiler">Locación</option>
                   </select>
                 </div>
 
@@ -583,13 +583,13 @@ function AdminPropiedadesContent() {
                     <option value="disponible">Disponible</option>
                     <option value="reservado">Reservado</option>
                     <option value="vendido">Vendido</option>
-                    <option value="en_construccion">En Construcción</option>
+                    <option value="en_construccion">En Desarrollo</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
-                    Moneda
+                    Moneda (interno)
                   </label>
                   <select
                     value={form.moneda}
@@ -603,13 +603,13 @@ function AdminPropiedadesContent() {
 
                 <div>
                   <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
-                    Precio Numérico
+                    Precio (solo interno)
                   </label>
                   <input
                     type="number"
                     value={form.precio}
                     onChange={(e) => setForm({ ...form, precio: e.target.value })}
-                    placeholder="Ej: 48000"
+                    placeholder="No visible en la web"
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   />
                 </div>
@@ -627,38 +627,40 @@ function AdminPropiedadesContent() {
                     onChange={(e) =>
                       setForm({ ...form, superficie_m2: e.target.value })
                     }
-                    placeholder="Ej: 1000"
+                    placeholder="Ej: 450"
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
-                    Ciudad
+                    Ciudad (Río Negro)
                   </label>
                   <select
                     value={form.ciudad}
                     onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   >
-                    <option value="Neuquén">Neuquén (Mari Menuco)</option>
                     <option value="Cipolletti">Cipolletti</option>
-                    <option value="Catriel">Catriel</option>
+                    <option value="San Carlos de Bariloche">
+                      San Carlos de Bariloche
+                    </option>
                     <option value="General Roca">General Roca</option>
-                    <option value="Añelo">Añelo (Vaca Muerta)</option>
-                    <option value="Bariloche">Bariloche & Cordillera</option>
+                    <option value="Catriel">Catriel</option>
+                    <option value="Viedma">Viedma</option>
+                    <option value="Las Grutas">Las Grutas</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-[10px] uppercase tracking-wider text-crema/50 mb-1">
-                    Barrio / Zona
+                    Barrio / Sector
                   </label>
                   <input
                     type="text"
                     value={form.barrio}
                     onChange={(e) => setForm({ ...form, barrio: e.target.value })}
-                    placeholder="Ej: Bahía de las Playas"
+                    placeholder="Ej: El Manzanar"
                     className="w-full rounded-xl border border-white/[0.08] bg-[#060913] px-3 py-2.5 text-xs text-crema focus:border-dorado/60 focus:outline-none"
                   />
                 </div>

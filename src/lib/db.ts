@@ -2,8 +2,7 @@ import type { QueryDocumentSnapshot } from "firebase-admin/firestore";
 import { getDb } from "@/lib/firebase";
 import type { Propiedad } from "@/lib/supabase/types";
 
-// Colecciones: propiedades, leads, leads_altum. Sin índices compuestos: se filtra/ordena en memoria
-// (catálogo chico). ponytail: si el catálogo pasa de ~500 propiedades, paginar con índices.
+// Colecciones: propiedades, leads, leads_altum. Sin índices compuestos: se filtra/ordena en memoria.
 const MAX_DOCS = 500;
 
 const withId = <T>(d: QueryDocumentSnapshot): T =>
@@ -11,7 +10,26 @@ const withId = <T>(d: QueryDocumentSnapshot): T =>
 const byDateDesc = (a: { created_at?: string }, b: { created_at?: string }) =>
   (b.created_at ?? "").localeCompare(a.created_at ?? "");
 
-// ── Propiedades (público) ──────────────────────────────────────────────
+/** Excluye cualquier referencia explícita a Neuquén o Mari Menuco del catálogo público (solo Provincia de Río Negro). */
+function isExcludedOutsideRioNegro(p: Partial<Propiedad>): boolean {
+  const hay = [p.ciudad, p.barrio, p.ubicacion, p.titulo]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return (
+    hay.includes("neuqu") ||
+    hay.includes("menuco") ||
+    hay.includes("bahía de las playas") ||
+    hay.includes("bahia de las playas")
+  );
+}
+
+/** Oculta el campo precio antes de serializar hacia el sitio público. */
+function sanitizePublicPropiedad(p: Propiedad): Propiedad {
+  return { ...p, precio: null };
+}
+
+// ── Propiedades (público — estrictamente Provincia de Río Negro y sin precio) ──
 export async function listPublicadas(
   opts: { destacado?: boolean; limit?: number } = {},
 ): Promise<Propiedad[]> {
@@ -20,7 +38,10 @@ export async function listPublicadas(
     .where("publicado", "==", true)
     .limit(MAX_DOCS)
     .get();
-  let items = snap.docs.map((d) => withId<Propiedad>(d));
+  let items = snap.docs
+    .map((d) => withId<Propiedad>(d))
+    .filter((p) => !isExcludedOutsideRioNegro(p))
+    .map(sanitizePublicPropiedad);
   if (opts.destacado) items = items.filter((p) => p.destacado);
   items.sort(
     (a, b) => Number(b.destacado) - Number(a.destacado) || byDateDesc(a, b),
@@ -32,9 +53,10 @@ export async function getPublicada(id: string): Promise<Propiedad | null> {
   if (!id) return null;
   const d = await getDb().collection("propiedades").doc(id).get();
   const data = d.data();
-  return d.exists && data?.publicado
-    ? ({ id: d.id, ...data } as Propiedad)
-    : null;
+  if (!d.exists || !data?.publicado) return null;
+  const prop = { id: d.id, ...data } as Propiedad;
+  if (isExcludedOutsideRioNegro(prop)) return null;
+  return sanitizePublicPropiedad(prop);
 }
 
 export async function listSimilares(

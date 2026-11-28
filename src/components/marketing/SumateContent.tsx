@@ -12,7 +12,7 @@ const beneficios = [
   {
     icon: MapPin,
     titulo: "Proyectos únicos",
-    descripcion: "Participá en desarrollos en el Alto Valle y Neuquén, una de las zonas de mayor crecimiento de Argentina.",
+    descripcion: "Participá en desarrollos exclusivos en la Provincia de Río Negro, del Alto Valle a la Cordillera.",
   },
   {
     icon: BookOpen,

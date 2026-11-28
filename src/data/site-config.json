@@ -7,67 +7,61 @@
     "telefono": "+54 9 299 609-5742",
     "whatsapp": "5492996095742",
     "email": "altumsci@gmail.com",
-    "foto": "/estela.jpg",
-    "bio": "Martillera y Corredora Pública con amplia trayectoria en el mercado inmobiliario patagónico. Especializada en desarrollo territorial, loteos premium frente al lago Mari Menuco, tasaciones periciales oficiales y contratos corporativos con máxima seguridad jurídica y notarial.",
-    "cobertura": "Mari Menuco, Cipolletti, Catriel, General Roca y Río Negro",
+    "foto": "/estela-avatar.jpg",
+    "bio": "Martillera y Corredora Pública con trayectoria en el mercado inmobiliario de la Provincia de Río Negro. Especializada en residencias de categoría, desarrollos territoriales, tasaciones periciales oficiales y asesoría patrimonial confidencial con respaldo notarial.",
+    "cobertura": "Cipolletti, San Carlos de Bariloche, General Roca y Catriel — Río Negro",
     "aniosExperiencia": 12,
     "operacionesConcretadas": 180
   },
   "servicios": [
     {
       "id": "venta",
-      "titulo": "Compra & Venta de Inmuebles",
-      "descripcion": "Gestión integral de compraventa de residencias, lotes y chacras con auditoría de títulos y contratos garantizados.",
+      "titulo": "Comercialización de Propiedades Exclusivas",
+      "descripcion": "Gestión confidencial de compraventa de residencias, lotes y chacras en la Provincia de Río Negro con auditoría dominial previa.",
       "activo": true
     },
     {
-      "id": "loteos",
-      "titulo": "Desarrollo & Loteos frente al Lago",
-      "descripcion": "Comercialización exclusiva de terrenos en Bahía de las Playas (Mari Menuco) con factibilidad de servicios y alta plusvalía.",
+      "id": "desarrollos",
+      "titulo": "Desarrollos & Loteos Seleccionados",
+      "descripcion": "Estructuración y representación de emprendimientos residenciales y barrios cerrados de alta gama en el Alto Valle y la Cordillera rionegrina.",
       "activo": true
     },
     {
       "id": "tasaciones",
       "titulo": "Tasaciones Periciales Oficiales",
-      "descripcion": "Dictámenes de valuación con firma colegiada (Mat. 35 RP 2026) válidos para bancos, sucesiones, escrituraciones y compraventa.",
-      "activo": true
-    },
-    {
-      "id": "alquileres",
-      "titulo": "Alquiler Corporativo & Residencial",
-      "descripcion": "Administración llave en mano de propiedades para empresas petroleras y familias en Cipolletti y Catriel.",
+      "descripcion": "Dictámenes técnicos de valuación con firma colegiada (Mat. 35 RP 2026) válidos para compraventa, bancos y procesos sucesorios.",
       "activo": true
     },
     {
       "id": "consultoria",
-      "titulo": "Consultoría Legal & Notarial",
-      "descripcion": "Asesoramiento en cesiones de derechos, reglamentos de copropiedad y operaciones a distancia para no residentes.",
+      "titulo": "Consultoría Patrimonial & Notarial",
+      "descripcion": "Acompañamiento integral en boletos, cesiones de derechos y operaciones a distancia para clientes residentes y del exterior.",
       "activo": true
     }
   ],
   "zonas": [
     {
-      "id": "mari-menuco",
-      "nombre": "Mari Menuco (Neuquén)",
-      "destacado": "Barrio Privado Bahía de las Playas",
-      "activo": true
-    },
-    {
       "id": "cipolletti",
-      "nombre": "Cipolletti (Río Negro)",
-      "destacado": "Residencial & Barrios Cerrados",
+      "nombre": "Cipolletti",
+      "destacado": "Residencias & Barrios Privados · Alto Valle",
       "activo": true
     },
     {
-      "id": "catriel",
-      "nombre": "Catriel & Vaca Muerta",
-      "destacado": "Alquileres Corporativos en USD",
+      "id": "bariloche",
+      "nombre": "San Carlos de Bariloche",
+      "destacado": "Propiedades de Cordillera & Lago",
       "activo": true
     },
     {
       "id": "general-roca",
-      "nombre": "General Roca (Alto Valle)",
-      "destacado": "Chacras & Lotes en Expansión",
+      "nombre": "General Roca",
+      "destacado": "Chacras & Desarrollos Residenciales",
+      "activo": true
+    },
+    {
+      "id": "catriel",
+      "nombre": "Catriel",
+      "destacado": "Norte Rionegrino · Activos Estratégicos",
       "activo": true
     }
   ]

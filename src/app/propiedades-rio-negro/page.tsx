@@ -2,26 +2,21 @@ import type { Metadata } from "next";
 import { pageMeta, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = pageMeta({
-  title: "Propiedades en Río Negro | Venta y Alquiler",
+  title: "Propiedades en la Provincia de Río Negro | ALTUM SCI",
   description:
-    "Casas, terrenos y departamentos en Cipolletti, Catriel, General Roca y toda Río Negro. Asesoría directa con martillera matriculada.",
+    "Residencias exclusivas, lotes seleccionados y chacras en Cipolletti, San Carlos de Bariloche, General Roca, Catriel y Viedma. Valores privados bajo consulta directa.",
   path: "/propiedades-rio-negro",
   keywords: [
     "propiedades Río Negro",
-    "inmuebles Río Negro",
+    "inmobiliaria de lujo Río Negro",
     "casas en venta Río Negro",
-    "terrenos Río Negro",
-    "alquiler Río Negro",
-    "departamentos Río Negro",
-    "comprar propiedad Río Negro",
-    "inversión inmobiliaria Río Negro",
-    "propiedades Patagonia Argentina",
-    "inmobiliaria Río Negro",
-    "mercado inmobiliario Río Negro",
-    "General Roca propiedades",
-    "Viedma inmobiliaria",
+    "Bariloche propiedades",
+    "Cipolletti residencias",
+    "General Roca chacras",
+    "Catriel propiedades",
   ],
 });
 
@@ -29,183 +24,184 @@ const ciudades = [
   {
     nombre: "Cipolletti",
     descripcion:
-      "Capital del Alto Valle. Mercado residencial activo con alta demanda de alquileres.",
+      "Enclave residencial de referencia en el Alto Valle rionegrino, con barrios cerrados y arquitectura contemporánea.",
     link: "/inmobiliaria-cipoletti",
-    crecimiento: "Alta demanda",
+    etiqueta: "Alto Valle",
   },
   {
-    nombre: "Catriel",
+    nombre: "San Carlos de Bariloche",
     descripcion:
-      "Ciudad petrolera con alto rendimiento de alquileres para trabajadores de la industria.",
-    link: "/inmobiliaria-catriel",
-    crecimiento: "Muy alta rentabilidad",
+      "Residencias de montaña, vistas panorámicas y refugios exclusivos en la cordillera de Río Negro.",
+    link: "/proyectos?ciudad=San+Carlos+de+Bariloche",
+    etiqueta: "Cordillera",
   },
   {
     nombre: "General Roca",
     descripcion:
-      "Centro comercial y agroindustrial del Alto Valle con mercado inmobiliario en expansión.",
-    link: "/contacto",
-    crecimiento: "En expansión",
+      "Chacras parquizadas, fincas de descanso y loteos residenciales consolidados en el corazón del Valle.",
+    link: "/proyectos?ciudad=General+Roca",
+    etiqueta: "Alto Valle",
   },
   {
-    nombre: "Viedma",
+    nombre: "Catriel",
     descripcion:
-      "Capital provincial con crecimiento sostenido impulsado por la administración pública.",
-    link: "/contacto",
-    crecimiento: "Crecimiento estable",
+      "Activos residenciales, corporativos y fracciones estratégicas en el polo norte de la provincia.",
+    link: "/inmobiliaria-catriel",
+    etiqueta: "Norte Rionegrino",
   },
   {
-    nombre: "Neuquén (área)",
+    nombre: "Viedma & Las Grutas",
     descripcion:
-      "Zona limítrofe con el mayor polo urbano de la Patagonia. Alta liquidez y demanda.",
-    link: "/contacto",
-    crecimiento: "Alta liquidez",
+      "Propiedades seleccionadas en la capital provincial y el corredor costero atlántico rionegrino.",
+    link: "/proyectos?ciudad=Viedma",
+    etiqueta: "Costa Atlántica",
   },
   {
-    nombre: "Zona Rural",
+    nombre: "Chacras & Campos",
     descripcion:
-      "Campos, chacras y propiedades rurales en el Valle del Río Negro y sus alrededores.",
-    link: "/contacto",
-    crecimiento: "Oportunidades únicas",
+      "Propiedades rurales de categoría y tierras productivas en toda la Provincia de Río Negro.",
+    link: "/proyectos?tipo=chacra",
+    etiqueta: "Patrimonio Rural",
   },
 ];
 
 const tiposPropiedad = [
   {
-    tipo: "Casas",
-    descripcion: "Viviendas familiares en todos los barrios de Río Negro.",
-    icon: "🏡",
-  },
-  {
-    tipo: "Departamentos",
-    descripcion: "Unidades en edificios de altura y complejos residenciales.",
-    icon: "🏢",
-  },
-  {
-    tipo: "Terrenos",
-    descripcion: "Lotes en urbanizaciones consolidadas y en desarrollo.",
-    icon: "📐",
-  },
-  {
-    tipo: "Locales Comerciales",
-    descripcion: "Espacios para negocios y emprendimientos en zonas céntricas.",
-    icon: "🏪",
-  },
-  {
-    tipo: "Oficinas",
+    num: "01",
+    tipo: "Residencias de Categoría",
     descripcion:
-      "Espacios de trabajo en los principales centros urbanos de Río Negro.",
-    icon: "💼",
+      "Viviendas exclusivas en barrios privados y entornos consolidados de Río Negro.",
   },
   {
-    tipo: "Campos y Chacras",
-    descripcion: "Propiedades rurales y agrícolas en el Valle del Río Negro.",
-    icon: "🌾",
+    num: "02",
+    tipo: "Departamentos & Semipisos",
+    descripcion:
+      "Unidades seleccionadas en edificios de alta prestación y ubicación estratégica.",
+  },
+  {
+    num: "03",
+    tipo: "Lotes & Desarrollos",
+    descripcion:
+      "Terrenos en urbanizaciones consolidadas con factibilidad verificada.",
+  },
+  {
+    num: "04",
+    tipo: "Chacras & Fincas",
+    descripcion:
+      "Propiedades rurales de descanso y fracciones productivas con privacidad absoluta.",
+  },
+  {
+    num: "05",
+    tipo: "Activos Comerciales",
+    descripcion:
+      "Espacios corporativos y fracciones estratégicas en centros urbanos rionegrinos.",
+  },
+  {
+    num: "06",
+    tipo: "Cartera Off-Market",
+    descripcion:
+      "Propiedades reservadas presentadas únicamente en entrevista confidencial.",
   },
 ];
 
 export default function PropiedadesRioNegro() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Propiedades Río Negro", path: "/propiedades-rio-negro" }])} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Propiedades Río Negro", path: "/propiedades-rio-negro" },
+        ])}
+      />
 
-      <main className="min-h-screen">
+      <main className="min-h-screen bg-[#070A10] text-[#F4EFE6]">
         {/* Hero */}
-        <section
-          className="relative pt-40 pb-24 lg:pb-32 overflow-hidden"
-          style={{
-            background:
-              "linear-gradient(155deg, #0A1228 0%, #0F1A3E 45%, #080E1A 100%)",
-          }}
-        >
-          <div className="absolute inset-0 grain-overlay opacity-[0.03] pointer-events-none" />
-          <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-dorado/20 to-transparent" />
-
-          <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
+        <section className="relative pt-40 pb-24 lg:pb-32 overflow-hidden border-b border-white/[0.08]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(840px circle at 78% 12%, rgba(201,168,92,0.10), transparent 60%)",
+            }}
+          />
+          <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 z-10">
             <nav
-              className="flex items-center gap-2 mb-12 font-body text-[11px] tracking-[0.15em] uppercase"
+              className="flex items-center gap-2 mb-10 font-body text-[10px] tracking-[0.22em] uppercase"
               aria-label="Breadcrumb"
             >
               <Link
                 href="/"
-                className="text-crema/30 hover:text-dorado transition-colors"
+                className="text-[#F4EFE6]/40 hover:text-champagne transition-colors"
               >
                 Inicio
               </Link>
-              <span className="text-dorado/30">·</span>
-              <span className="text-dorado/70">Propiedades Río Negro</span>
+              <span className="text-dorado/40">·</span>
+              <span className="text-champagne">Provincia de Río Negro</span>
             </nav>
 
-            <div className="flex items-center gap-3 mb-8">
-              <span className="rd-ping" />
-              <div className="h-px w-8 bg-dorado" />
-              <span className="rd-label !text-[10px] !tracking-[0.26em] text-dorado">
-                [PATAGONIA ARGENTINA · RÍO NEGRO &amp; NEUQUÉN]
+            <div className="flex items-center gap-3 mb-6">
+              <span className="h-px w-8 bg-dorado/75" />
+              <span className="lux-eyebrow text-[10px] text-champagne">
+                Cobertura Exclusiva · Provincia de Río Negro
               </span>
             </div>
 
             <h1
-              className="rd-display text-crema mb-6"
-              style={{
-                fontSize: "clamp(2.5rem, 5.5vw, 4.5rem)",
-              }}
+              className="lux-display text-[#F4EFE6] mb-6"
+              style={{ fontSize: "clamp(2.6rem, 5.5vw, 4.6rem)" }}
             >
               Propiedades en{" "}
-              <em className="rd-serif text-dorado">Río Negro</em>
+              <em className="rd-serif text-champagne">Río Negro</em>
             </h1>
 
-            <p className="font-body text-crema/75 text-base sm:text-lg leading-relaxed max-w-2xl mb-10">
-              <strong>ALTUM SCI</strong> comercializa y tasa casas, lotes, chacras
-              productivas y fracciones logísticas en <strong>Cipolletti, Catriel,
-              General Roca y todo el Alto Valle de Río Negro</strong>, con respaldo
-              directo de la Martillera y Corredora Pública Colegiada Estela Mari
-              Rojas (Mat. 35 RP 2026).
+            <p className="font-body text-[#F4EFE6]/68 text-base sm:text-lg leading-relaxed max-w-2xl mb-10 font-light">
+              <strong className="text-[#F4EFE6] font-medium">ALTUM SCI</strong>{" "}
+              representa y tasa residencias, lotes y chacras exclusivamente en
+              la{" "}
+              <strong className="text-[#F4EFE6] font-medium">
+                Provincia de Río Negro
+              </strong>
+              , con respaldo colegiado de la Martillera Estela Mari Rojas (Mat.
+              35 RP 2026).
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <a
-                href="https://wa.me/5492996095742?text=Hola%2C%20busco%20propiedades%20en%20R%C3%ADo%20Negro"
+                href="https://wa.me/5492996095742?text=Hola%20Estela%20(ALTUM%20SCI)%2C%20quisiera%20consultar%20por%20propiedades%20en%20la%20Provincia%20de%20R%C3%ADo%20Negro."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rd-btn justify-between bg-dorado hover:bg-dorado-light text-tierra rd-label !text-[10.5px] !tracking-[0.16em] pl-6 pr-2 py-2.5"
+                className="lux-btn !h-12 !pl-6 !pr-2"
               >
-                <span className="rd-roll" data-text="Consultar Propiedades Disponibles">
-                  <span>Consultar Propiedades Disponibles</span>
+                <span className="rd-roll">
+                  <span>Consultar Cartera Privada</span>
+                  <span aria-hidden="true">Consultar Cartera Privada</span>
                 </span>
-                <span className="rd-btn__icon w-8 h-8 bg-[#070E1B] text-dorado">
-                  ↗
+                <span className="rd-btn__icon !w-8 !h-8 !bg-[#070A10] text-champagne">
+                  <ArrowUpRight className="w-4 h-4" />
                 </span>
               </a>
               <Link
                 href="/proyectos"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-crema/20 text-crema/85 rd-label !text-[10.5px] !tracking-[0.16em] hover:border-dorado hover:text-dorado transition-colors"
+                className="inline-flex items-center justify-center rounded-full px-7 h-12 border border-white/15 text-[#F4EFE6]/85 font-body text-[10.5px] uppercase tracking-[0.2em] hover:border-champagne hover:text-champagne transition-colors"
               >
-                Ver proyectos
+                Explorar Propiedades
               </Link>
             </div>
           </div>
         </section>
 
-        {/* Ciudades */}
-        <section className="py-24 lg:py-32 bg-navy-900">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="flex items-center gap-4 mb-12">
-              <div className="h-px w-10 bg-dorado" />
-              <span className="font-body text-dorado/70 text-[10px] tracking-[0.3em] uppercase">
-                Zonas donde operamos
+        {/* Ciudades de Río Negro */}
+        <section className="py-24 bg-[#0A0E17]">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="h-px w-8 bg-dorado/75" />
+              <span className="lux-eyebrow text-[10px] text-champagne">
+                Presencia Territorial
               </span>
             </div>
-            <h2
-              className="font-display font-medium text-crema mb-16"
-              style={{
-                fontSize: "clamp(2rem, 4vw, 3rem)",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Propiedades en toda la{" "}
-              <em className="not-italic italic text-dorado">
-                provincia de Río Negro
-              </em>
+            <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6] mb-14">
+              Localidades de{" "}
+              <em className="rd-serif text-champagne">Río Negro</em>
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -213,21 +209,23 @@ export default function PropiedadesRioNegro() {
                 <Link
                   key={c.nombre}
                   href={c.link}
-                  className="group p-6 border border-crema/[0.06] hover:border-dorado/30 bg-navy-800 transition-all duration-300 hover:bg-navy-700"
+                  className="group p-7 rounded-3xl lux-surface lux-surface-hover flex flex-col justify-between"
                 >
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="font-display font-medium text-crema text-xl group-hover:text-dorado transition-colors">
-                      {c.nombre}
-                    </h3>
-                    <span className="font-body text-[9px] tracking-[0.15em] uppercase px-2 py-1 text-dorado/60 border border-dorado/20">
-                      {c.crecimiento}
-                    </span>
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-4">
+                      <h3 className="font-display text-[#F4EFE6] text-2xl group-hover:text-champagne transition-colors">
+                        {c.nombre}
+                      </h3>
+                      <span className="font-body text-[9.5px] tracking-[0.18em] uppercase px-3 py-1 rounded-full text-champagne border border-dorado/25 shrink-0">
+                        {c.etiqueta}
+                      </span>
+                    </div>
+                    <p className="font-body text-[#F4EFE6]/60 text-sm leading-relaxed mb-6 font-light">
+                      {c.descripcion}
+                    </p>
                   </div>
-                  <p className="font-body text-crema/35 text-[13px] leading-relaxed mb-4">
-                    {c.descripcion}
-                  </p>
-                  <span className="font-body text-[10px] tracking-[0.2em] uppercase text-dorado/50 group-hover:text-dorado transition-colors">
-                    Ver propiedades →
+                  <span className="font-body text-[10px] tracking-[0.22em] uppercase text-champagne/80 group-hover:text-champagne transition-colors">
+                    Explorar →
                   </span>
                 </Link>
               ))}
@@ -235,63 +233,31 @@ export default function PropiedadesRioNegro() {
           </div>
         </section>
 
-        {/* Tipos de propiedad */}
-        <section className="py-24 bg-tierra">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <h2
-              className="font-display font-medium text-crema mb-16"
-              style={{
-                fontSize: "clamp(2rem, 4vw, 3rem)",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Tipos de propiedades en{" "}
-              <em className="not-italic italic text-dorado">Río Negro</em>
+        {/* Tipologías */}
+        <section className="py-24 bg-[#070A10] border-t border-white/[0.08]">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6] mb-14">
+              Tipologías{" "}
+              <em className="rd-serif text-champagne">seleccionadas</em>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {tiposPropiedad.map((t) => (
-                <div key={t.tipo} className="flex gap-4 items-start">
-                  <span className="text-2xl shrink-0">{t.icon}</span>
-                  <div>
-                    <h3 className="font-display font-medium text-crema text-lg mb-2">
-                      {t.tipo}
-                    </h3>
-                    <p className="font-body text-crema/40 text-[13px] leading-relaxed">
-                      {t.descripcion}
-                    </p>
-                  </div>
+                <div
+                  key={t.tipo}
+                  className="p-7 rounded-3xl lux-surface space-y-3"
+                >
+                  <span className="font-display text-xl text-champagne">
+                    {t.num}
+                  </span>
+                  <h3 className="font-display text-[#F4EFE6] text-2xl">
+                    {t.tipo}
+                  </h3>
+                  <p className="font-body text-[#F4EFE6]/60 text-sm leading-relaxed font-light">
+                    {t.descripcion}
+                  </p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-24 bg-navy-900 text-center">
-          <div className="max-w-2xl mx-auto px-6">
-            <h2
-              className="font-display font-medium text-crema mb-6"
-              style={{
-                fontSize: "clamp(2rem, 4vw, 3rem)",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Tu propiedad ideal en{" "}
-              <em className="not-italic italic text-dorado">Río Negro</em>
-            </h2>
-            <p className="font-body text-crema/40 text-[15px] mb-10">
-              Contamos con un amplio portfolio de propiedades en toda la
-              provincia. Consultanos y te presentamos las opciones que mejor se
-              adaptan a tu presupuesto y objetivos.
-            </p>
-            <a
-              href="https://wa.me/5492996095742?text=Hola%2C%20quiero%20ver%20propiedades%20disponibles%20en%20R%C3%ADo%20Negro"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shimmer inline-flex items-center gap-3 px-10 py-4 font-body text-tierra text-[11px] font-semibold tracking-[0.15em] uppercase"
-            >
-              Consultar propiedades disponibles
-            </a>
           </div>
         </section>
       </main>

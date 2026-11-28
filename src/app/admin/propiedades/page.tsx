@@ -83,6 +83,9 @@ function AdminPropiedadesContent() {
     dormitorios: "",
     banos: "",
     caracteristicas: [] as string[],
+    video_url: "",
+    maps_url: "",
+    etiqueta_exclusiva: "",
     ciudad: "Cipolletti",
     barrio: "",
     ubicacion: "Provincia de Río Negro",
@@ -149,6 +152,9 @@ function AdminPropiedadesContent() {
       dormitorios: "",
       banos: "",
       caracteristicas: [],
+      video_url: "",
+      maps_url: "",
+      etiqueta_exclusiva: "",
       ciudad: "Cipolletti",
       barrio: "",
       ubicacion: "Provincia de Río Negro",
@@ -177,6 +183,9 @@ function AdminPropiedadesContent() {
       caracteristicas: Array.isArray(p.caracteristicas)
         ? p.caracteristicas
         : [],
+      video_url: p.video_url || "",
+      maps_url: p.maps_url || "",
+      etiqueta_exclusiva: p.etiqueta_exclusiva || "",
       ciudad: p.ciudad || "Cipolletti",
       barrio: p.barrio || "",
       ubicacion: p.ubicacion || "",
@@ -256,6 +265,9 @@ function AdminPropiedadesContent() {
         dormitorios: form.dormitorios ? parseInt(form.dormitorios, 10) : null,
         banos: form.banos ? parseInt(form.banos, 10) : null,
         caracteristicas: form.caracteristicas,
+        video_url: form.video_url.trim() || null,
+        maps_url: form.maps_url.trim() || null,
+        etiqueta_exclusiva: form.etiqueta_exclusiva.trim() || null,
         ciudad: form.ciudad,
         barrio: form.barrio.trim() || null,
         ubicacion: form.ubicacion.trim() || null,
@@ -1082,6 +1094,59 @@ function AdminPropiedadesContent() {
                       );
                     })}
                   </div>
+                </div>
+              </div>
+
+              {/* Video / Tour 360°, Mapa de Entorno & Sello de Exclusividad */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
+                    Sello de exclusividad
+                  </label>
+                  <select
+                    name="etiqueta_exclusiva"
+                    value={form.etiqueta_exclusiva}
+                    onChange={(e) =>
+                      setForm({ ...form, etiqueta_exclusiva: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+                  >
+                    <option value="">Sin sello especial</option>
+                    <option value="Exclusiva ALTUM">Exclusiva ALTUM</option>
+                    <option value="Off-Market">Off-Market</option>
+                    <option value="Escritura Inmediata">Escritura Inmediata</option>
+                    <option value="Estreno">Estreno</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
+                    Video / Tour 360° (URL)
+                  </label>
+                  <input
+                    type="url"
+                    name="video_url"
+                    value={form.video_url}
+                    onChange={(e) =>
+                      setForm({ ...form, video_url: e.target.value })
+                    }
+                    placeholder="YouTube, Vimeo o Matterport"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] placeholder:text-[#5E584F]/60 focus:border-[#9A783C] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-wider text-[#5E584F] mb-1">
+                    Mapa de entorno (URL)
+                  </label>
+                  <input
+                    type="url"
+                    name="maps_url"
+                    value={form.maps_url}
+                    onChange={(e) =>
+                      setForm({ ...form, maps_url: e.target.value })
+                    }
+                    placeholder="Google Maps (zona/barrio)"
+                    className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] placeholder:text-[#5E584F]/60 focus:border-[#9A783C] focus:outline-none"
+                  />
                 </div>
               </div>
 

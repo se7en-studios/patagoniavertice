@@ -25,6 +25,7 @@ import {
   AdminErrorBanner,
   exportCsv,
 } from "@/components/admin/AdminUI";
+import { WhatsAppTemplatesMenu } from "@/components/admin/WhatsAppTemplatesMenu";
 
 interface LeadItem {
   id: string;
@@ -669,15 +670,20 @@ export default function AdminLeadsPage() {
 
                   <div className="flex flex-col gap-2.5 lg:w-64 shrink-0">
                     {waUrl && (
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-[12px] font-semibold text-[#052e14] hover:bg-[#2fe074] transition-colors shadow-[0_10px_24px_-12px_rgba(37,211,102,0.7)]"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        Responder por WhatsApp
-                      </a>
+                      <WhatsAppTemplatesMenu
+                        nombre={l.nombre}
+                        telefono={l.telefono}
+                        zona={
+                          (l.detalle?.localidad as string) ||
+                          (l.detalle?.ciudad as string) ||
+                          "Provincia de Río Negro"
+                        }
+                        propiedad={
+                          (l.detalle?.propiedad as string) ||
+                          (l.detalle?.tipo as string) ||
+                          ""
+                        }
+                      />
                     )}
 
                     {/* Botones de acción CRM */}

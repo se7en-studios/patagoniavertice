@@ -39,6 +39,9 @@ export const propiedadBaseSchema = z.object({
     .max(30)
     .optional()
     .default([]),
+  video_url: z.string().trim().max(500).nullable().optional().default(null),
+  maps_url: z.string().trim().max(500).nullable().optional().default(null),
+  etiqueta_exclusiva: z.string().trim().max(60).nullable().optional().default(null),
   ubicacion: z
     .string()
     .trim()
@@ -77,6 +80,9 @@ export const propiedadUpdateSchema = z.object({
   dormitorios: optInt.optional(),
   banos: optInt.optional(),
   caracteristicas: z.array(z.string().trim().min(1).max(80)).max(30).optional(),
+  video_url: z.string().trim().max(500).nullable().optional(),
+  maps_url: z.string().trim().max(500).nullable().optional(),
+  etiqueta_exclusiva: z.string().trim().max(60).nullable().optional(),
   ubicacion: z.string().trim().max(200).nullable().optional(),
   barrio: z.string().trim().max(120).nullable().optional(),
   ciudad: z.string().trim().min(2).max(120).optional(),

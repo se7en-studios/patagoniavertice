@@ -193,7 +193,7 @@ export default async function RootLayout({
         <JsonLd data={websiteSchema} />
       </head>
       <body className="font-body antialiased bg-[var(--altum-bg,#F7F4EE)] text-[var(--altum-ink,#161513)] selection:bg-bronce/20 selection:text-[#161513]">
-        <AppShell>{children}</AppShell>
+        <AppShell siteConfig={siteConfig}>{children}</AppShell>
       </body>
     </html>
   );

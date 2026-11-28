@@ -15,12 +15,20 @@ import CommandPalette from "@/components/ui/CommandPalette";
 import AltumToast from "@/components/ui/AltumToast";
 import CarpetaPrivadaDrawer from "@/components/catalogo/CarpetaPrivadaDrawer";
 import ThemeLivePreviewBridge from "@/components/marketing/ThemeLivePreviewBridge";
+import { SiteConfigProvider } from "@/components/marketing/SiteConfigContext";
+import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/site-config-types";
 import { captureUtmAttribution } from "@/lib/utm";
 
 const loadMotionFeatures = () =>
   import("@/lib/motion-features").then((mod) => mod.default);
 
-export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({
+  children,
+  siteConfig = DEFAULT_SITE_CONFIG,
+}: {
+  children: React.ReactNode;
+  siteConfig?: SiteConfig;
+}) {
   const pathname = usePathname();
   const isAdminOrAuth =
     pathname?.startsWith("/admin") || pathname?.startsWith("/auth");
@@ -31,41 +39,45 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isAdminOrAuth) {
     return (
-      <LazyMotion features={loadMotionFeatures}>
-        <main className="min-h-screen bg-[#F7F4EE] text-[#161513] cursor-default">
-          <CustomCursor />
-          {children}
-        </main>
-      </LazyMotion>
+      <SiteConfigProvider value={siteConfig}>
+        <LazyMotion features={loadMotionFeatures}>
+          <main className="min-h-screen bg-[#F7F4EE] text-[#161513] cursor-default">
+            <CustomCursor />
+            {children}
+          </main>
+        </LazyMotion>
+      </SiteConfigProvider>
     );
   }
 
   return (
-    <LazyMotion features={loadMotionFeatures}>
-      <SmoothScroll>
-        <ThemeLivePreviewBridge />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#161513] focus:px-5 focus:py-2.5 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-[#F7F4EE] focus:shadow-lg"
-        >
-          Saltar al contenido principal
-        </a>
-        <GoogleAnalytics />
-        <ScrollProgress />
-        <CustomCursor />
-        <Navbar />
-        <main id="main-content" tabIndex={-1} className="focus:outline-none">
-          {children}
-        </main>
-        <Footer />
-        {/* Espacio para que la barra fija móvil no tape el final de la página */}
-        <div className="h-16 lg:hidden" aria-hidden="true" />
-        <FloatingDock />
-        <MobileCtaBar />
-        <CommandPalette />
-        <CarpetaPrivadaDrawer />
-        <AltumToast />
-      </SmoothScroll>
-    </LazyMotion>
+    <SiteConfigProvider value={siteConfig}>
+      <LazyMotion features={loadMotionFeatures}>
+        <SmoothScroll>
+          <ThemeLivePreviewBridge />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#161513] focus:px-5 focus:py-2.5 focus:font-body focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-[#F7F4EE] focus:shadow-lg"
+          >
+            Saltar al contenido principal
+          </a>
+          <GoogleAnalytics />
+          <ScrollProgress />
+          <CustomCursor />
+          <Navbar />
+          <main id="main-content" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+          {/* Espacio para que la barra fija móvil no tape el final de la página */}
+          <div className="h-16 lg:hidden" aria-hidden="true" />
+          <FloatingDock />
+          <MobileCtaBar />
+          <CommandPalette />
+          <CarpetaPrivadaDrawer />
+          <AltumToast />
+        </SmoothScroll>
+      </LazyMotion>
+    </SiteConfigProvider>
   );
 }

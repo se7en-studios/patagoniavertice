@@ -20,6 +20,8 @@ import {
   CheckSquare,
   Globe,
   Search,
+  BarChart3,
+  FileText,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";
 import { AdminCommandPalette } from "@/components/admin/AdminUI";
@@ -50,6 +52,11 @@ const NAV_GROUPS: { titulo: string; items: NavItem[] }[] = [
         icon: LayoutDashboard,
         exact: true,
       },
+      {
+        href: "/admin/analitica",
+        label: "Analítica & Embudo",
+        icon: BarChart3,
+      },
     ],
   },
   {
@@ -66,6 +73,11 @@ const NAV_GROUPS: { titulo: string; items: NavItem[] }[] = [
         href: "/admin/tareas",
         label: "Tareas & Pendientes",
         icon: CheckSquare,
+      },
+      {
+        href: "/admin/dossier",
+        label: "Dossier Privado PDF",
+        icon: FileText,
       },
     ],
   },

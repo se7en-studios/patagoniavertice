@@ -5,6 +5,9 @@ import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
 import { RioNegroBlueprintRoute } from "@/components/ui/RioNegroBlueprintRoute";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { getSiteConfig } from "@/lib/site-config";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMeta({
   title: "Servicios Inmobiliarios en Río Negro",
@@ -21,70 +24,69 @@ export const metadata: Metadata = pageMeta({
   ],
 });
 
-const serviciosDetallados = [
+const beneficiosBase = [
   {
-    num: "01",
-    titulo: "Compra & Venta de Propiedades Exclusivas",
     categoria: "Residencias, Lotes & Chacras",
-    descripcion:
-      "Representación confidencial en la adquisición o venta de residencias de categoría, barrios cerrados, lotes seleccionados y chacras en toda la Provincia de Río Negro.",
     beneficios: [
       "Valuación confidencial basada en operaciones efectivas cerradas.",
       "Presentación editorial cuidada y difusión selectiva u off-market.",
       "Calificación previa de interesados para proteger privacidad y tiempos.",
       "Acompañamiento notarial integral hasta la firma de escritura.",
     ],
-    waQuery:
-      "Hola Estela (ALTUM SCI), deseo conversar sobre la compra o venta de una propiedad en Río Negro.",
   },
   {
-    num: "02",
-    titulo: "Administración & Gestión Patrimonial",
     categoria: "Locaciones Seleccionadas",
-    descripcion:
-      "Gestión integral llave en mano de propiedades residenciales y ejecutivas en Cipolletti, Bariloche, General Roca y Catriel, preservando el valor del activo.",
     beneficios: [
       "Evaluación rigurosa de solvencia y garantías.",
       "Redacción contractual a medida bajo respaldo colegiado.",
       "Seguimiento periódico del estado de conservación del inmueble.",
       "Reportes claros y administración transparente.",
     ],
-    waQuery:
-      "Hola Estela (ALTUM SCI), me interesa consultar por gestión patrimonial y administración en Río Negro.",
   },
   {
-    num: "03",
-    titulo: "Tasaciones Periciales Oficiales",
     categoria: "Firma Colegiada Mat. 35 RP 2026",
-    descripcion:
-      "Dictámenes técnicos de valuación con validez notarial, bancaria y judicial elaborados personalmente por la Martillera Estela Mari Rojas en Río Negro.",
     beneficios: [
       "Análisis Comparativo de Mercado sobre cierres reales provinciales.",
       "Estudio de entorno, calidad constructiva y potencial urbanístico.",
       "Entrega confidencial del informe técnico en 24 a 48 hs hábiles.",
       "Validez para compraventa, particiones, bancos y sucesiones.",
     ],
-    waQuery:
-      "Hola Estela (ALTUM SCI), quisiera solicitar una tasación pericial oficial en Río Negro.",
   },
   {
-    num: "04",
-    titulo: "Consultoría Legal & Operatoria Remota",
     categoria: "Seguridad Jurídica Integral",
-    descripcion:
-      "Asesoramiento en auditoría dominial, redacción de reservas y boletos, y coordinación de compras a distancia para clientes residentes fuera de la provincia.",
     beneficios: [
       "Revisión completa de escritura, mensura, inhibiciones y libre deuda.",
       "Recorridos privados en alta definición para compradores remotos.",
       "Coordinación directa con escribanía y poderes de representación.",
       "Cláusulas claras con respaldo del Colegio de Martilleros de Río Negro.",
     ],
-    waQuery:
-      "Hola Estela (ALTUM SCI), necesito asesoría legal o coordinación de operación remota en Río Negro.",
   },
 ];
 
-export default function ServiciosPage() {
+const beneficiosGenericos = [
+  "Atención directa con Estela Mari Rojas, Martillera Pública Colegiada (Mat. 35 RP 2026).",
+  "Auditoría dominial y confidencialidad absoluta en toda la Provincia de Río Negro.",
+  "Coordinación presencial o remota adaptada a su agenda.",
+];
+
+export default async function ServiciosPage() {
+  const config = await getSiteConfig();
+  const waDigits = (config.perfil.whatsapp || "5492996095742").replace(/\D/g, "");
+  const waBase = waDigits ? `https://wa.me/${waDigits}` : WHATSAPP_URL;
+
+  const activos = (config.servicios || []).filter((s) => s.activo !== false);
+  const serviciosDetallados = activos.map((s, idx) => {
+    const preset = beneficiosBase[idx];
+    return {
+      num: String(idx + 1).padStart(2, "0"),
+      titulo: s.titulo,
+      categoria: preset?.categoria || "Práctica Profesional · Río Negro",
+      descripcion: s.descripcion,
+      beneficios: preset?.beneficios || beneficiosGenericos,
+      waQuery: `Hola ${config.perfil.nombre || "Estela"} (ALTUM SCI), deseo consultar sobre "${s.titulo}" en Río Negro.`,
+    };
+  });
+
   return (
     <main className="bg-[#F7F4EE] text-[#161513] min-h-screen">
       {/* ── Hero ── */}
@@ -102,7 +104,7 @@ export default function ServiciosPage() {
           <div className="flex items-center gap-3 mb-6">
             <span className="h-px w-8 bg-[#9A783C]" />
             <span className="lux-eyebrow text-[10px] text-[#9A783C]">
-              Práctica Profesional · Provincia de Río Negro
+              Práctica Profesional · {config.perfil.cobertura || "Provincia de Río Negro"}
             </span>
           </div>
 
@@ -122,7 +124,7 @@ export default function ServiciosPage() {
 
           <div className="flex flex-col sm:flex-row gap-4">
             <a
-              href={WHATSAPP_URL}
+              href={waBase}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-shimmer-ink inline-flex items-center justify-center rounded-full px-8 py-4 font-body text-[#F7F4EE] text-[11px] font-medium tracking-[0.22em] uppercase"
@@ -189,14 +191,14 @@ export default function ServiciosPage() {
                     Atención reservada
                   </h3>
                   <p className="font-body text-[#4E4A43] text-xs leading-relaxed">
-                    Coordiná una reunión presencial o por videollamada con Estela
-                    Mari Rojas.
+                    Coordiná una reunión presencial o por videollamada con{" "}
+                    {config.perfil.nombre || "Estela Mari Rojas"}.
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <a
-                    href={`https://wa.me/5492996095742?text=${encodeURIComponent(s.waQuery)}`}
+                    href={`${waBase}?text=${encodeURIComponent(s.waQuery)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-shimmer-ink w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full text-[#F7F4EE] font-body text-[10.5px] font-medium tracking-[0.2em] uppercase text-center"

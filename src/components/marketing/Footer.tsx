@@ -11,11 +11,13 @@ import {
   Mail,
   Phone,
   ShieldCheck,
+  Clock,
 } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
 import { MagneticPull } from "@/components/ui/KineticCard3D";
 import { SplitLineReveal, HairlineReveal } from "@/components/ui/LuxuryMotion";
+import { useSiteConfig } from "@/components/marketing/SiteConfigContext";
 
 const navLinks = [
   { href: "/", label: "Inicio" },
@@ -34,6 +36,19 @@ const zonaLinks = [
 ];
 
 export default function Footer() {
+  const siteConfig = useSiteConfig();
+  const perfil = siteConfig.perfil;
+  const waDigits = (perfil.whatsapp || "5492996095742").replace(/\D/g, "");
+  const waHref = waDigits ? `https://wa.me/${waDigits}` : WHATSAPP_URL;
+  const telHref = `tel:+${(perfil.telefono || "5492996095742").replace(/\D/g, "")}`;
+  const logoSrc = perfil.logoUrl || "/logo-altum-crop.png";
+  const avatarSrc = perfil.foto || "/estela-avatar.jpg";
+  const redes = [
+    { label: "Instagram", href: perfil.redes?.instagram?.trim() },
+    { label: "LinkedIn", href: perfil.redes?.linkedin?.trim() },
+    { label: "Facebook", href: perfil.redes?.facebook?.trim() },
+  ].filter((r): r is { label: string; href: string } => Boolean(r.href));
+
   const footerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: footerRef,
@@ -84,7 +99,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <span className={`h-px w-8 ${"bg-[#9A783C]"}`} />
               <span className={`lux-eyebrow text-[10px] ${"text-[#9A783C]"}`}>
-                Private Real Estate Office · Provincia de Río Negro
+                Private Real Estate Office · {perfil.cobertura || "Provincia de Río Negro"}
               </span>
             </div>
 
@@ -103,21 +118,23 @@ export default function Footer() {
                 className={`relative w-10 h-10 rounded-full overflow-hidden shrink-0 ${"ring-1 ring-[#9A783C]/65"}`}
               >
                 <Image
-                  src="/estela-avatar.jpg"
-                  alt="Estela Mari Rojas"
+                  src={avatarSrc}
+                  alt={perfil.nombre || "Estela Mari Rojas"}
                   fill
                   sizes="40px"
                   className="object-cover"
+                  unoptimized={avatarSrc.startsWith("http")}
                 />
               </div>
               <div>
                 <p
                   className={`font-display text-lg leading-tight ${"text-[#161513]"}`}
                 >
-                  Estela Mari Rojas
+                  {perfil.nombre || "Estela Mari Rojas"}
                 </p>
                 <p className={`font-body text-xs ${"text-[#4E4A43]"}`}>
-                  Martillera y Corredora Pública Colegiada · Mat. 35 RP 2026
+                  {perfil.titulo || "Martillera y Corredora Pública Colegiada"} ·{" "}
+                  {perfil.matricula || "Mat. 35 RP 2026"}
                 </p>
               </div>
             </div>
@@ -142,7 +159,7 @@ export default function Footer() {
 
             <MagneticPull strength={0.15}>
               <a
-                href={WHATSAPP_URL}
+                href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center rounded-full border px-6 h-12 font-body text-[10.5px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 ${"border-[#161513]/[0.18] bg-[#FCFBF8]/75 text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C]"}`}
@@ -167,7 +184,7 @@ export default function Footer() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/logo-altum-crop.png"
+                  src={logoSrc}
                   alt="ALTUM SCI"
                   className="h-7 w-auto object-contain"
                 />
@@ -197,8 +214,25 @@ export default function Footer() {
               className={`flex items-center gap-2 text-xs font-body ${"text-[#9A783C] font-medium"}`}
             >
               <ShieldCheck className={`w-4 h-4 shrink-0 ${"text-[#9A783C]"}`} />
-              <span>Colegio de Martilleros de Río Negro · IV Circ.</span>
+              <span>{perfil.colegio || "Colegio de Martilleros de Río Negro · IV Circ."}</span>
             </div>
+
+            {redes.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {redes.map((r) => (
+                  <a
+                    key={r.label}
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#161513]/[0.14] bg-[#FCFBF8]/80 px-3 py-1 font-body text-[10px] uppercase tracking-[0.18em] text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+                  >
+                    <span>{r.label}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Col 2: Navegación & Plazas */}
@@ -252,23 +286,29 @@ export default function Footer() {
               className={`pt-4 border-t space-y-2 text-xs font-body ${"border-[#161513]/[0.1] text-[#4E4A43]"}`}
             >
               <a
-                href="tel:+5492996095742"
+                href={telHref}
                 className={`flex items-center gap-2.5 transition-colors ${"hover:text-[#9A783C]"}`}
               >
                 <Phone className={`w-3.5 h-3.5 ${"text-[#9A783C]"}`} />
-                <span>+54 9 299 609-5742</span>
+                <span>{perfil.telefono || "+54 9 299 609-5742"}</span>
               </a>
               <a
-                href="mailto:altumsci@gmail.com"
+                href={`mailto:${perfil.email || "altumsci@gmail.com"}`}
                 className={`flex items-center gap-2.5 transition-colors ${"hover:text-[#9A783C]"}`}
               >
                 <Mail className={`w-3.5 h-3.5 ${"text-[#9A783C]"}`} />
-                <span>altumsci@gmail.com</span>
+                <span>{perfil.email || "altumsci@gmail.com"}</span>
               </a>
               <div className="flex items-center gap-2.5">
                 <MapPin className={`w-3.5 h-3.5 ${"text-[#9A783C]"}`} />
-                <span>Cipolletti · Provincia de Río Negro</span>
+                <span>{perfil.direccionOficina || "Cipolletti · Provincia de Río Negro"}</span>
               </div>
+              {perfil.horarioAtencion && (
+                <div className="flex items-center gap-2.5">
+                  <Clock className={`w-3.5 h-3.5 ${"text-[#9A783C]"}`} />
+                  <span>{perfil.horarioAtencion}</span>
+                </div>
+              )}
             </div>
           </div>
         </div>

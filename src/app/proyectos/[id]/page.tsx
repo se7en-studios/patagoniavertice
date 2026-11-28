@@ -60,6 +60,22 @@ interface PropiedadDetalle {
   descripcion: string;
   ubicacion?: string;
   caracteristicas?: string[];
+  video_url?: string | null;
+  maps_url?: string | null;
+  etiqueta_exclusiva?: string | null;
+}
+
+function toEmbedUrl(raw?: string | null): string | null {
+  if (!raw) return null;
+  const u = raw.trim();
+  const ytMatch = u.match(
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/,
+  );
+  if (ytMatch) return `https://www.youtube-nocookie.com/embed/${ytMatch[1]}`;
+  const vimeoMatch = u.match(/vimeo\.com\/(\d+)/);
+  if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+  if (u.includes("matterport.com")) return u;
+  return null;
 }
 
 async function fetchPropiedad(id: string): Promise<PropiedadDetalle | null> {
@@ -246,9 +262,16 @@ export default async function PropiedadDetailPage({
               </ol>
             </nav>
 
-            <span className="px-4 py-1.5 rounded-full bg-[#161513]/75 backdrop-blur-xl border border-champagne/40 text-champagne font-body text-[10px] tracking-[0.22em] uppercase">
-              {propiedad.tipo ? tipoLabel[propiedad.tipo] ?? propiedad.tipo : "Propiedad"}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {propiedad.etiqueta_exclusiva && (
+                <span className="px-4 py-1.5 rounded-full bg-[#9A783C] text-[#FCFBF8] font-body text-[10px] font-semibold tracking-[0.2em] uppercase shadow-sm">
+                  {propiedad.etiqueta_exclusiva}
+                </span>
+              )}
+              <span className="px-4 py-1.5 rounded-full bg-[#161513]/75 backdrop-blur-xl border border-champagne/40 text-champagne font-body text-[10px] tracking-[0.22em] uppercase">
+                {propiedad.tipo ? tipoLabel[propiedad.tipo] ?? propiedad.tipo : "Propiedad"}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -361,6 +384,55 @@ export default async function PropiedadDetailPage({
                 imagenes={imagenes}
                 galeria={galeria}
               />
+
+              {(() => {
+                const embed = toEmbedUrl(propiedad.video_url);
+                if (!embed) return null;
+                return (
+                  <div className="no-print space-y-5 pt-8 border-t border-[#161513]/10">
+                    <h3 className="font-display text-[#161513] text-2xl lg:text-3xl">
+                      Recorrido Virtual &amp; Video
+                    </h3>
+                    <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-[#161513]/10 bg-[#161513]">
+                      <iframe
+                        src={embed}
+                        title={`Recorrido virtual de ${propiedad.titulo}`}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {propiedad.maps_url && (
+                <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#161513]/10 bg-[#FCFBF8] p-6">
+                  <div>
+                    <p className="font-body text-[10px] uppercase tracking-[0.24em] text-[#9A783C]">
+                      Ubicación de Entorno · Río Negro
+                    </p>
+                    <p className="font-display text-xl text-[#161513] mt-1">
+                      {propiedad.barrio
+                        ? `${propiedad.barrio}, ${propiedad.ciudad}`
+                        : propiedad.ciudad}
+                    </p>
+                    <p className="font-body text-xs text-[#5E584F] mt-0.5">
+                      Referencia de zona para resguardar la privacidad exacta del inmueble.
+                    </p>
+                  </div>
+                  <a
+                    href={propiedad.maps_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#161513]/20 bg-[#F7F4EE] px-5 py-2.5 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-[#9A783C]" />
+                    <span>Ver entorno en mapa</span>
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Derecha: Tarjeta Privada Sticky (sin precios públicos) */}

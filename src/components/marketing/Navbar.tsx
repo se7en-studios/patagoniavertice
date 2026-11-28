@@ -9,6 +9,7 @@ import { ArrowUpRight, Bookmark, Search } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { LUX_EASE } from "@/lib/animation-config";
 import { useFavorites } from "@/lib/favorites";
+import { useSiteConfig } from "@/components/marketing/SiteConfigContext";
 
 const links = [
   { href: "/", label: "Inicio" },
@@ -23,6 +24,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { ids: favIds } = useFavorites();
+  const siteConfig = useSiteConfig();
 
   useEffect(() => {
     const onScroll = () => {
@@ -57,6 +59,12 @@ export default function Navbar() {
             }
       }
     >
+      {siteConfig.hero.mostrarAnuncioTop && siteConfig.hero.anuncioTop && (
+        <div className="bg-[#161513] text-[#F7F4EE] text-center py-1.5 px-4 font-body text-[10px] uppercase tracking-[0.24em]">
+          <span className="text-[#DFC27D] mr-2">✦</span>
+          {siteConfig.hero.anuncioTop}
+        </div>
+      )}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between h-20 md:h-[86px]">
         {/* ── Brand Signature ── */}
         <Link href="/" className="flex items-center gap-3.5 shrink-0 group">
@@ -65,7 +73,7 @@ export default function Navbar() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logo-altum-crop.png"
+              src={siteConfig.perfil.logoUrl || "/logo-altum-crop.png"}
               alt="ALTUM SCI — Inmobiliaria en Río Negro"
               className="h-7 md:h-8 w-auto object-contain"
             />

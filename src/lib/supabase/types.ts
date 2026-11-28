@@ -11,6 +11,9 @@ export type Propiedad = {
   dormitorios?: number | null
   banos?: number | null
   caracteristicas?: string[] | null
+  video_url?: string | null
+  maps_url?: string | null
+  etiqueta_exclusiva?: string | null
   ubicacion: string | null
   barrio: string | null
   ciudad: string

@@ -25,6 +25,7 @@ import {
   TipoCliente,
 } from "@/lib/crm-types";
 import { exportCsv } from "@/components/admin/AdminUI";
+import { WhatsAppTemplatesMenu } from "@/components/admin/WhatsAppTemplatesMenu";
 
 const TIPOS_CLIENTE: { id: TipoCliente; label: string; badge: string }[] = [
   {
@@ -591,17 +592,13 @@ function ClientesCRMContent() {
 
             {/* Botonera de contacto directo */}
             <div className="grid grid-cols-3 gap-2">
-              <a
-                href={`https://wa.me/${clienteDetalle.telefono.replace(/\D/g, "")}?text=${encodeURIComponent(
-                  `Hola ${clienteDetalle.nombre.split(" ")[0]}, soy Estela Mari Rojas de ALTUM SCI.`,
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] py-2.5 px-3 text-xs font-semibold text-[#052e14] hover:bg-[#2fe074] transition-colors"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                <span>WhatsApp</span>
-              </a>
+              <WhatsAppTemplatesMenu
+                nombre={clienteDetalle.nombre}
+                telefono={clienteDetalle.telefono}
+                zona={clienteDetalle.zona_interes || "Provincia de Río Negro"}
+                propiedad={clienteDetalle.propiedad_interes || ""}
+                compact
+              />
               <a
                 href={`tel:${clienteDetalle.telefono}`}
                 className="flex items-center justify-center gap-1.5 rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] py-2.5 px-3 text-xs text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"

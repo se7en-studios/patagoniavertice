@@ -82,7 +82,7 @@ async function run() {
       `Unexpected /api/admin/health response: ${JSON.stringify(health)}`,
     );
 
-    // 6. Verify New Property modal has full parity fields (dormitorios, banos, ambientes, caracteristicas, gallery upload)
+    // 6. Verify New Property modal has full parity & multimedia fields
     await page.goto(`${BASE}/admin/propiedades?action=new`, {
       waitUntil: "networkidle",
     });
@@ -92,16 +92,23 @@ async function run() {
     await page
       .locator('input[name="nueva_caracteristica"]')
       .waitFor({ state: "visible" });
+    await page
+      .locator('select[name="etiqueta_exclusiva"]')
+      .waitFor({ state: "visible" });
+    await page.locator('input[name="video_url"]').waitFor({ state: "visible" });
+    await page.locator('input[name="maps_url"]').waitFor({ state: "visible" });
     await page.locator('input[type="file"][accept="image/*"]').count();
 
-    // 7. Visit all 7 Admin routes & verify 200 + 0 runtime crashes
+    // 7. Visit all 9 Admin routes & verify 200 + 0 runtime crashes
     const adminRoutes = [
       "/admin",
+      "/admin/analitica",
       "/admin/propiedades",
       "/admin/leads",
       "/admin/clientes",
       "/admin/tareas",
       "/admin/calendario",
+      "/admin/dossier",
       "/admin/configuracion",
     ];
     for (const r of adminRoutes) {

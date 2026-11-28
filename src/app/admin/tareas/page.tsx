@@ -1,13 +1,11 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
-  CheckSquare,
   Plus,
   Search,
   Calendar,
-  Clock,
   User,
   Home,
   Trash2,
@@ -16,7 +14,6 @@ import {
   X,
   LayoutGrid,
   List,
-  AlertTriangle,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";
 import {
@@ -127,13 +124,7 @@ function TareasCRMContent() {
     subtareas: [] as SubtareaItem[],
   });
 
-  useEffect(() => {
-    if (searchParams.get("action") === "new") {
-      abrirNueva();
-    }
-  }, [searchParams]);
-
-  const abrirNueva = () => {
+  const abrirNueva = useCallback(() => {
     setEditingId(null);
     setForm({
       titulo: "",
@@ -148,7 +139,13 @@ function TareasCRMContent() {
       subtareas: [],
     });
     setModalOpen(true);
-  };
+  }, [hoyISO]);
+
+  useEffect(() => {
+    if (searchParams.get("action") === "new") {
+      abrirNueva();
+    }
+  }, [searchParams, abrirNueva]);
 
   const abrirEdicion = (t: TareaCRM) => {
     setEditingId(t.id);

@@ -15,9 +15,9 @@ const PUNTOS = [
 ];
 
 const FIELD =
-  "w-full bg-[#070A10]/85 border border-white/12 rounded-full px-5 py-3 text-sm font-body text-[#F4EFE6] placeholder:text-[#F4EFE6]/35 focus:outline-none focus:border-champagne transition-colors [&>option]:bg-[#0B101B] [&>option]:text-[#F4EFE6]";
+  "w-full bg-[#FCFBF8] border border-[#161513]/15 rounded-full px-5 py-3 text-sm font-body text-[#161513] placeholder:text-[#5E584F]/70 focus:outline-none focus:border-bronce transition-colors [&>option]:bg-[#FCFBF8] [&>option]:text-[#161513]";
 const LABEL =
-  "block font-body text-[9.5px] tracking-[0.22em] uppercase text-champagne/80 mb-2 ml-1";
+  "block font-body text-[9.5px] tracking-[0.22em] uppercase text-bronce mb-2 ml-1";
 
 export default function GuiaInversion() {
   const [solicitado, setSolicitado] = useState(false);
@@ -58,7 +58,7 @@ export default function GuiaInversion() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="py-20 lg:py-24 bg-[#070A10] text-[#F4EFE6] relative overflow-hidden border-t border-white/[0.08]">
+      <section className="py-20 lg:py-24 bg-[#EFEAE0] text-[#161513] relative overflow-hidden border-t border-[#161513]/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <motion.div
             className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center p-8 lg:p-14 rounded-3xl lux-surface"
@@ -69,18 +69,18 @@ export default function GuiaInversion() {
           >
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-dorado/75" />
-                <span className="lux-eyebrow text-[10px] text-champagne">
+                <span className="h-px w-8 bg-bronce/70" />
+                <span className="lux-eyebrow text-[10px] text-bronce">
                   Dossier Privado · Provincia de Río Negro
                 </span>
               </div>
 
-              <h2 className="lux-display text-3xl lg:text-4xl text-[#F4EFE6]">
+              <h2 className="lux-display text-3xl lg:text-4xl text-[#161513]">
                 Dossier Patrimonial de{" "}
-                <em className="rd-serif text-champagne">Río Negro 2026</em>
+                <em className="rd-serif text-bronce">Río Negro 2026</em>
               </h2>
 
-              <p className="font-body text-[#F4EFE6]/62 text-sm lg:text-base leading-relaxed font-light">
+              <p className="font-body text-[#4E4A43] text-sm lg:text-base leading-relaxed font-light">
                 Reciba un informe reservado sobre las zonas más consolidadas de
                 la Provincia de Río Negro, recaudos legales y oportunidades en
                 cartera privada.
@@ -90,29 +90,29 @@ export default function GuiaInversion() {
                 {PUNTOS.map((p) => (
                   <li
                     key={p}
-                    className="flex items-start gap-2.5 rounded-2xl bg-white/[0.02] border border-white/[0.07] px-4 py-3.5 text-xs text-[#F4EFE6]/78 font-body"
+                    className="flex items-start gap-2.5 rounded-2xl bg-[#F7F4EE] border border-[#161513]/10 px-4 py-3.5 text-xs text-[#4E4A43] font-body"
                   >
-                    <span className="text-champagne mt-0.5 shrink-0">✦</span>
+                    <span className="text-bronce mt-0.5 shrink-0">✦</span>
                     <span>{p}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="lg:col-span-5 p-6 lg:p-8 rounded-3xl bg-[#070A10]/70 border border-dorado/20">
+            <div className="lg:col-span-5 p-6 lg:p-8 rounded-3xl bg-[#F7F4EE] border border-[#161513]/10">
               {solicitado ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-8 space-y-4"
                 >
-                  <div className="w-12 h-12 mx-auto rounded-full bg-dorado/15 border border-dorado/40 text-champagne flex items-center justify-center text-lg">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-bronce/15 border border-bronce/35 text-bronce flex items-center justify-center text-lg">
                     ✓
                   </div>
-                  <h3 className="font-display text-2xl text-[#F4EFE6]">
+                  <h3 className="font-display text-2xl text-[#161513]">
                     Solicitud registrada
                   </h3>
-                  <p className="font-body text-[#F4EFE6]/60 text-xs leading-relaxed">
+                  <p className="font-body text-[#4E4A43] text-xs leading-relaxed">
                     Te redirigimos a WhatsApp para enviarte el dossier
                     confidencial de forma directa.
                   </p>
@@ -120,10 +120,10 @@ export default function GuiaInversion() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <span className="font-body text-champagne text-[9.5px] tracking-[0.22em] uppercase block mb-1">
+                    <span className="font-body text-bronce text-[9.5px] tracking-[0.22em] uppercase block mb-1">
                       Entrega Confidencial
                     </span>
-                    <h3 className="font-display text-2xl text-[#F4EFE6]">
+                    <h3 className="font-display text-2xl text-[#161513]">
                       Solicitar Dossier
                     </h3>
                   </div>
@@ -183,7 +183,7 @@ export default function GuiaInversion() {
                   </div>
 
                   {error && (
-                    <p role="alert" className="font-body text-xs text-red-400">
+                    <p role="alert" className="font-body text-xs text-red-700">
                       {error}
                     </p>
                   )}
@@ -191,7 +191,7 @@ export default function GuiaInversion() {
                   <button
                     type="submit"
                     disabled={enviando}
-                    className="btn-shimmer w-full py-3.5 px-6 rounded-full text-[#070A10] font-body text-[11px] font-semibold tracking-[0.22em] uppercase disabled:opacity-60"
+                    className="btn-shimmer-ink w-full py-3.5 px-6 rounded-full text-[#FCFBF8] font-body text-[11px] font-semibold tracking-[0.22em] uppercase disabled:opacity-60"
                   >
                     {enviando ? "Enviando..." : "Recibir Dossier Privado"}
                   </button>

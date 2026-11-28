@@ -243,22 +243,22 @@ export default function PropiedadesDestacadasHome({
 
   return (
     <section
-      className="py-16 lg:py-24 relative overflow-hidden bg-[#0A0E17] border-y border-white/[0.06]"
+      className="py-16 lg:py-24 relative overflow-hidden bg-[#F7F4EE] text-[#161513] border-y border-[#161513]/[0.08]"
       id="propiedades-destacadas"
     >
-      {/* Luz ambiental sutil */}
+      {/* Luz ambiental cálida sutil */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(820px circle at 85% 10%, rgba(201,168,92,0.07), transparent 60%)",
+            "radial-gradient(820px circle at 85% 10%, rgba(154,120,60,0.08), transparent 60%)",
         }}
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         {/* Cabecera Editorial de Lujo */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 pb-8 border-b border-white/[0.08]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 pb-8 border-b border-[#161513]/[0.1]">
           <div>
             <motion.div
               initial={{ opacity: 0, x: -12 }}
@@ -267,25 +267,25 @@ export default function PropiedadesDestacadasHome({
               transition={{ duration: 0.7, ease: LUX_EASE }}
               className="flex items-center gap-3 mb-4"
             >
-              <span className="h-px w-8 bg-dorado/75" />
-              <span className="lux-eyebrow text-[10px] text-champagne">
+              <span className="h-px w-8 bg-[#9A783C]" />
+              <span className="lux-eyebrow text-[10px] text-[#9A783C]">
                 Cartera Seleccionada · Provincia de Río Negro
               </span>
             </motion.div>
 
             <h2
-              className="lux-display text-[#F4EFE6]"
+              className="lux-display text-[#161513]"
               style={{
                 fontSize: "clamp(2.35rem, 4.4vw, 3.85rem)",
               }}
             >
               <SplitLineReveal>
                 Propiedades de{" "}
-                <em className="rd-serif text-champagne">colección privada</em>
+                <em className="rd-serif text-[#9A783C]">colección privada</em>
               </SplitLineReveal>
             </h2>
 
-            <p className="font-body text-[#F4EFE6]/60 text-sm lg:text-base max-w-xl mt-4 font-light leading-relaxed">
+            <p className="font-body text-[#4E4A43] text-sm lg:text-base max-w-xl mt-4 font-normal leading-relaxed">
               Activos verificados en la Provincia de Río Negro. Valores y
               carpetas técnicas disponibles únicamente bajo consulta directa.
             </p>
@@ -296,20 +296,20 @@ export default function PropiedadesDestacadasHome({
               <button
                 type="button"
                 onClick={() => setModalComparador(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-champagne/40 bg-dorado/15 text-champagne px-5 py-2.5 font-body text-[10px] uppercase tracking-[0.2em] hover:bg-dorado hover:text-[#070A10] transition-colors duration-400"
+                className="inline-flex items-center gap-2 rounded-full border border-[#9A783C]/45 bg-[#9A783C]/10 text-[#9A783C] px-5 py-2.5 font-body text-[10px] font-medium uppercase tracking-[0.2em] hover:bg-[#161513] hover:border-[#161513] hover:text-[#F7F4EE] transition-colors duration-400"
               >
                 <span>Comparar ({compararIds.length})</span>
               </button>
             )}
             <Link
               href="/proyectos"
-              className="lux-btn lux-btn-outline !h-11 !pl-6 !pr-2"
+              className="lux-btn lux-btn-outline-light !h-11 !pl-6 !pr-2"
             >
               <span className="rd-roll">
                 <span>Catálogo Completo</span>
                 <span aria-hidden="true">Catálogo Completo</span>
               </span>
-              <span className="rd-btn__icon !w-7 !h-7 !bg-dorado/20 text-champagne">
+              <span className="rd-btn__icon !w-7 !h-7">
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </Link>
@@ -319,8 +319,8 @@ export default function PropiedadesDestacadasHome({
         {/* Contenido: Cartera Real del Admin o Estado Vacío Privado */}
         {listaBase.length > 0 ? (
           <>
-            {/* Tabs con subrayado champán animado */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-10 border-b border-white/[0.07] pb-4">
+            {/* Tabs con subrayado bronce animado */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-10 border-b border-[#161513]/[0.09] pb-4">
               <div className="flex flex-wrap items-center gap-6">
                 {CATEGORIAS_TAB.map((tab) => {
                   const isTabActive = tabActiva === tab.id;
@@ -329,17 +329,17 @@ export default function PropiedadesDestacadasHome({
                       key={tab.id}
                       type="button"
                       onClick={() => setTabActiva(tab.id)}
-                      className={`relative pb-3 font-body text-[11px] uppercase tracking-[0.22em] transition-colors duration-400 ${
+                      className={`relative pb-3 font-body text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-400 ${
                         isTabActive
-                          ? "text-champagne"
-                          : "text-[#F4EFE6]/45 hover:text-[#F4EFE6]/80"
+                          ? "text-[#9A783C]"
+                          : "text-[#5E584F] hover:text-[#161513]"
                       }`}
                     >
                       <span>{tab.label}</span>
                       {isTabActive && (
                         <motion.span
                           layoutId="prop-tab-hairline"
-                          className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] bg-champagne"
+                          className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] bg-[#9A783C]"
                           transition={{
                             duration: 0.55,
                             ease: LUX_EASE,
@@ -351,7 +351,7 @@ export default function PropiedadesDestacadasHome({
                 })}
               </div>
 
-              <span className="font-body text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]/40 hidden md:inline-block">
+              <span className="font-body text-[10px] uppercase tracking-[0.22em] text-[#5E584F] hidden md:inline-block">
                 {listaFiltrada.length}{" "}
                 {listaFiltrada.length === 1
                   ? "propiedad publicada"
@@ -392,22 +392,22 @@ export default function PropiedadesDestacadasHome({
                           ease: LUX_EASE,
                         }}
                         onMouseMove={handleCardMouseMove}
-                        className="group relative flex flex-col rounded-3xl lux-surface lux-surface-hover overflow-hidden"
+                        className="group relative flex flex-col rounded-3xl lux-light-surface lux-light-surface-hover overflow-hidden"
                       >
-                        {/* Brillo especular champán sutil */}
+                        {/* Brillo especular cálido sutil */}
                         <div
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
                           style={{
                             background:
-                              "radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgba(223,194,125,0.10), transparent 65%)",
+                              "radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgba(154,120,60,0.08), transparent 65%)",
                           }}
                         />
 
                         {/* Fotografía Editorial */}
                         <div
                           data-cursor="VER DOSSIER"
-                          className="relative aspect-[16/11] overflow-hidden bg-[#070A10]"
+                          className="relative aspect-[16/11] overflow-hidden bg-[#EAE3D6]"
                         >
                           <Image
                             src={currentCardSrc}
@@ -435,7 +435,7 @@ export default function PropiedadesDestacadasHome({
                                       fotosCard.length,
                                   }));
                                 }}
-                                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#070A10]/70 backdrop-blur-md hover:bg-dorado hover:text-[#070A10] text-[#F4EFE6] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-all duration-400 border border-white/15"
+                                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FCFBF8]/90 backdrop-blur-md hover:bg-[#161513] hover:text-[#F7F4EE] text-[#161513] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-all duration-400 border border-[#161513]/10"
                               >
                                 ‹
                               </button>
@@ -451,19 +451,19 @@ export default function PropiedadesDestacadasHome({
                                       fotosCard.length,
                                   }));
                                 }}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#070A10]/70 backdrop-blur-md hover:bg-dorado hover:text-[#070A10] text-[#F4EFE6] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-all duration-400 border border-white/15"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FCFBF8]/90 backdrop-blur-md hover:bg-[#161513] hover:text-[#F7F4EE] text-[#161513] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-all duration-400 border border-[#161513]/10"
                               >
                                 ›
                               </button>
-                              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#070A10]/60 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+                              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FCFBF8]/85 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-400">
                                 {fotosCard.map((_, dotIdx) => (
                                   <span
                                     key={dotIdx}
                                     className={`block h-1 rounded-full transition-all duration-300 ${
                                       dotIdx ===
                                       currentCardIdx % fotosCard.length
-                                        ? "w-4 bg-champagne"
-                                        : "w-1 bg-white/40"
+                                        ? "w-4 bg-[#9A783C]"
+                                        : "w-1 bg-[#161513]/30"
                                     }`}
                                   />
                                 ))}
@@ -471,11 +471,11 @@ export default function PropiedadesDestacadasHome({
                             </>
                           )}
 
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#090D16] via-[#090D16]/20 to-transparent pointer-events-none" />
+                          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#161513]/75 via-[#161513]/20 to-transparent pointer-events-none" />
 
                           {/* Tipología */}
                           <div className="absolute top-4 left-4">
-                            <span className="font-body text-[9.5px] uppercase tracking-[0.22em] rounded-full bg-[#070A10]/75 backdrop-blur-md border border-dorado/35 text-champagne px-3.5 py-1.5">
+                            <span className="font-body text-[9.5px] font-medium uppercase tracking-[0.22em] rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] text-[#161513] px-3.5 py-1.5 shadow-sm">
                               {tipoLabel[p.tipo] ?? p.tipo}
                             </span>
                           </div>
@@ -486,33 +486,33 @@ export default function PropiedadesDestacadasHome({
                             onClick={() => toggleComparar(p.id)}
                             className={`absolute top-4 right-4 font-body text-[9.5px] uppercase tracking-[0.18em] rounded-full px-3 py-1.5 backdrop-blur-md transition-all duration-400 ${
                               isComparando
-                                ? "bg-champagne text-[#070A10] font-semibold"
-                                : "bg-[#070A10]/65 text-[#F4EFE6]/80 border border-white/15 hover:border-champagne hover:text-champagne"
+                                ? "bg-[#161513] text-[#F7F4EE] font-medium"
+                                : "bg-[#FCFBF8]/90 text-[#161513]/85 border border-[#161513]/[0.08] hover:border-[#9A783C] hover:text-[#9A783C]"
                             }`}
                           >
                             {isComparando ? "✓ En lista" : "+ Comparar"}
                           </button>
 
                           {/* Ubicación & Condición Privada (sin precio) */}
-                          <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-2 pointer-events-none">
-                            <span className="inline-flex items-center gap-1.5 font-body text-xs text-[#F4EFE6]/90">
-                              <MapPin className="w-3.5 h-3.5 text-champagne" />
+                          <div className="absolute bottom-3.5 left-5 right-5 flex items-end justify-between gap-2 pointer-events-none">
+                            <span className="inline-flex items-center gap-1.5 font-body text-xs text-[#FCFBF8]">
+                              <MapPin className="w-3.5 h-3.5 text-[#DFC27D]" />
                               {p.ciudad.split(",")[0]}
                             </span>
-                            <span className="font-display italic text-sm text-champagne">
+                            <span className="font-display italic text-sm text-[#DFC27D]">
                               Valor privado
                             </span>
                           </div>
                         </div>
 
                         {/* Cuerpo Editorial */}
-                        <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-[#FCFBF8]">
                           <div>
-                            <div className="flex items-center justify-between gap-2 mb-2.5 text-[11px] font-body text-[#F4EFE6]/50">
+                            <div className="flex items-center justify-between gap-2 mb-2.5 text-[11px] font-body text-[#5E584F]">
                               <span className="truncate uppercase tracking-[0.16em]">
                                 {p.barrio ? p.barrio : "Provincia de Río Negro"}
                               </span>
-                              <span className="inline-flex items-center gap-1 text-champagne/85 shrink-0">
+                              <span className="inline-flex items-center gap-1 text-[#9A783C] font-medium shrink-0">
                                 <Maximize2 className="w-3 h-3" />
                                 {formatSuperficie(p.superficie_m2)}
                               </span>
@@ -523,30 +523,30 @@ export default function PropiedadesDestacadasHome({
                               onClick={() => abrirQuickView(p)}
                               className="text-left w-full"
                             >
-                              <h3 className="font-display text-[#F4EFE6] text-2xl leading-snug group-hover:text-champagne transition-colors duration-500 mb-6 line-clamp-2">
+                              <h3 className="font-display text-[#161513] text-2xl leading-snug group-hover:text-[#9A783C] transition-colors duration-500 mb-6 line-clamp-2">
                                 {p.titulo}
                               </h3>
                             </button>
                           </div>
 
-                          <div className="flex items-center gap-2.5 pt-4 border-t border-white/[0.08]">
+                          <div className="flex items-center gap-2.5 pt-4 border-t border-[#161513]/[0.09]">
                             <button
                               type="button"
                               onClick={() => abrirQuickView(p)}
-                              className="lux-btn flex-1 justify-between !h-10 !pl-5 !pr-1.5 !text-[10px]"
+                              className="lux-btn lux-btn-ink flex-1 justify-between !h-10 !pl-5 !pr-1.5 !text-[10px]"
                             >
                               <span className="rd-roll">
                                 <span>Vista Privada</span>
                                 <span aria-hidden="true">Vista Privada</span>
                               </span>
-                              <span className="rd-btn__icon !w-7 !h-7 !bg-[#070A10] text-champagne">
+                              <span className="rd-btn__icon !w-7 !h-7">
                                 <ArrowUpRight className="w-3.5 h-3.5" />
                               </span>
                             </button>
 
                             <Link
                               href={detailHref}
-                              className="inline-flex items-center justify-center px-4 h-10 rounded-full border border-white/15 text-[#F4EFE6]/75 hover:text-champagne hover:border-champagne font-body text-[10px] uppercase tracking-[0.2em] transition-colors duration-400"
+                              className="inline-flex items-center justify-center px-4 h-10 rounded-full border border-[#161513]/[0.15] text-[#4E4A43] hover:text-[#9A783C] hover:border-[#9A783C] font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors duration-400"
                             >
                               Dossier
                             </Link>
@@ -558,14 +558,14 @@ export default function PropiedadesDestacadasHome({
                 </AnimatePresence>
               </motion.div>
             ) : (
-              <div className="lux-surface rounded-3xl p-12 text-center space-y-4">
-                <p className="font-display text-2xl text-[#F4EFE6]">
+              <div className="lux-light-surface rounded-3xl p-12 text-center space-y-4">
+                <p className="font-display text-2xl text-[#161513]">
                   No hay propiedades publicadas en esta categoría actualmente.
                 </p>
                 <button
                   type="button"
                   onClick={() => setTabActiva("todas")}
-                  className="inline-flex items-center gap-2 rounded-full border border-dorado/40 px-6 py-2.5 font-body text-[10.5px] uppercase tracking-[0.2em] text-champagne hover:bg-dorado hover:text-[#070A10] transition-colors duration-400"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#161513]/20 px-6 py-2.5 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] hover:bg-[#161513] hover:text-[#F7F4EE] transition-colors duration-400"
                 >
                   Ver toda la cartera
                 </button>
@@ -574,7 +574,7 @@ export default function PropiedadesDestacadasHome({
           </>
         ) : (
           /* Estado Editorial Cartera Privada / Off-Market (cuando aún no se publicaron propiedades en el Admin) */
-          <div className="lux-surface rounded-3xl p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center overflow-hidden">
+          <div className="lux-light-surface rounded-3xl p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center overflow-hidden">
             <ScrollLateralGlide
               direction="left"
               distance={46}
@@ -582,14 +582,14 @@ export default function PropiedadesDestacadasHome({
             >
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-dorado/75" />
-                  <span className="lux-eyebrow text-[10px] text-champagne">
+                  <span className="h-px w-8 bg-[#9A783C]" />
+                  <span className="lux-eyebrow text-[10px] text-[#9A783C]">
                     Cartera Off-Market · Provincia de Río Negro
                   </span>
                 </div>
 
                 {/* Selector interactivo de perfil privado */}
-                <div className="inline-flex p-1 rounded-full bg-[#070A10] border border-white/10">
+                <div className="inline-flex p-1 rounded-full bg-[#EFEAE0] border border-[#161513]/[0.09]">
                   {(
                     [
                       { id: "adquirir", label: "Busco adquirir" },
@@ -602,14 +602,14 @@ export default function PropiedadesDestacadasHome({
                       onClick={() => setModoPrivado(m.id)}
                       className={`relative px-5 py-2 rounded-full font-body text-[10px] uppercase tracking-[0.2em] transition-colors duration-400 ${
                         modoPrivado === m.id
-                          ? "text-[#070A10] font-semibold"
-                          : "text-[#F4EFE6]/60 hover:text-[#F4EFE6]"
+                          ? "text-[#F7F4EE] font-medium"
+                          : "text-[#4E4A43] hover:text-[#161513]"
                       }`}
                     >
                       {modoPrivado === m.id && (
                         <motion.span
                           layoutId="cartera-modo-pill"
-                          className="absolute inset-0 rounded-full bg-champagne"
+                          className="absolute inset-0 rounded-full bg-[#161513]"
                           transition={{ duration: 0.5, ease: LUX_EASE }}
                         />
                       )}
@@ -627,25 +627,25 @@ export default function PropiedadesDestacadasHome({
                     transition={{ duration: 0.45, ease: LUX_EASE }}
                     className="space-y-4"
                   >
-                    <h3 className="lux-display text-3xl sm:text-4xl text-[#F4EFE6]">
+                    <h3 className="lux-display text-3xl sm:text-4xl text-[#161513]">
                       {modoPrivado === "adquirir" ? (
                         <>
                           Propiedades en{" "}
-                          <em className="rd-serif text-champagne">
+                          <em className="rd-serif text-[#9A783C]">
                             curaduría reservada.
                           </em>
                         </>
                       ) : (
                         <>
                           Comercialización con{" "}
-                          <em className="rd-serif text-champagne">
+                          <em className="rd-serif text-[#9A783C]">
                             discreción absoluta.
                           </em>
                         </>
                       )}
                     </h3>
 
-                    <p className="font-body text-sm sm:text-base text-[#F4EFE6]/65 leading-relaxed max-w-xl font-light">
+                    <p className="font-body text-sm sm:text-base text-[#4E4A43] leading-relaxed max-w-xl font-normal">
                       {modoPrivado === "adquirir"
                         ? "Nuestra cartera pública refleja únicamente activos publicados desde dirección. Gran parte de las residencias, chacras y lotes de categoría en Río Negro se presentan de forma privada a compradores calificados."
                         : "Representamos propietarios en Río Negro que prefieren no exponer su inmueble en portales masivos. Realizamos auditoría previa, valuación confidencial y presentación directa a nuestra base privada."}
@@ -653,7 +653,7 @@ export default function PropiedadesDestacadasHome({
                   </motion.div>
                 </AnimatePresence>
 
-                <HairlineReveal />
+                <HairlineReveal variant="light" />
 
                 <div className="pt-1 flex flex-wrap items-center gap-4">
                   <MagneticPull strength={0.18}>
@@ -665,7 +665,7 @@ export default function PropiedadesDestacadasHome({
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="lux-btn !h-12 !pl-6 !pr-2"
+                      className="lux-btn lux-btn-ink !h-12 !pl-6 !pr-2"
                     >
                       <span className="rd-roll">
                         <span>
@@ -686,7 +686,7 @@ export default function PropiedadesDestacadasHome({
                   </MagneticPull>
                   <Link
                     href="/contacto"
-                    className="inline-flex items-center justify-center rounded-full border border-white/15 hover:border-champagne px-6 h-12 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/80 hover:text-champagne transition-colors duration-400"
+                    className="inline-flex items-center justify-center rounded-full border border-[#161513]/[0.16] hover:border-[#9A783C] px-6 h-12 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] hover:text-[#9A783C] bg-[#FCFBF8] transition-colors duration-400"
                   >
                     Enviar Requerimiento
                   </Link>
@@ -699,12 +699,12 @@ export default function PropiedadesDestacadasHome({
                 {/* Marco arquitectónico desplazado */}
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute -inset-2.5 rounded-3xl border border-dorado/20 pointer-events-none"
+                  className="hidden sm:block absolute -inset-2.5 rounded-3xl border border-[#9A783C]/25 pointer-events-none"
                 />
                 <GsapApertureReveal direction="right">
                   <KineticCard3D maxTilt={3.5} className="rounded-2xl">
                     <ParallaxImageFrame
-                      className="aspect-[16/11] rounded-2xl border border-dorado/30 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]"
+                      className="aspect-[16/11] rounded-2xl border border-[#161513]/[0.1] shadow-[0_28px_70px_-28px_rgba(22,21,19,0.22)]"
                       intensity={16}
                       horizontalShift={16}
                     >
@@ -715,13 +715,13 @@ export default function PropiedadesDestacadasHome({
                         sizes="(max-width: 1024px) 100vw, 620px"
                         className="object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/90 via-[#070A10]/20 to-transparent" />
-                      <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs font-body text-[#F4EFE6]/85">
+                      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#161513]/80 via-[#161513]/25 to-transparent" />
+                      <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs font-body text-[#FCFBF8]">
                         <span className="inline-flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-champagne" />
+                          <ShieldCheck className="w-4 h-4 text-[#DFC27D]" />
                           Auditoría Colegiada · Mat. 35 RP 2026
                         </span>
-                        <span className="font-editorial italic text-champagne text-base">
+                        <span className="font-editorial italic text-[#DFC27D] text-base">
                           Valor privado
                         </span>
                       </div>
@@ -742,23 +742,23 @@ export default function PropiedadesDestacadasHome({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 80, opacity: 0 }}
             transition={{ duration: 0.45, ease: LUX_EASE }}
-            className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-2xl rounded-2xl bg-[#0B101B]/95 border border-dorado/35 px-4 py-3 text-[#F4EFE6] shadow-2xl backdrop-blur-2xl flex items-center justify-between gap-3"
+            className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-2xl rounded-2xl bg-[#FCFBF8]/95 border border-[#161513]/[0.14] px-4 py-3 text-[#161513] shadow-[0_24px_60px_-18px_rgba(22,21,19,0.28)] backdrop-blur-2xl flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-2.5 overflow-x-auto">
-              <span className="font-body text-[10px] uppercase tracking-[0.2em] text-champagne shrink-0">
+              <span className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A783C] shrink-0">
                 Selección ({compararIds.length}/3)
               </span>
               <div className="flex items-center gap-1.5">
                 {propiedadesComparadas.map((item) => (
                   <span
                     key={item.id}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-body truncate max-w-[150px]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFEAE0] border border-[#161513]/[0.08] text-[11px] font-body truncate max-w-[150px]"
                   >
                     <span className="truncate">{item.titulo}</span>
                     <button
                       type="button"
                       onClick={() => toggleComparar(item.id)}
-                      className="text-[#F4EFE6]/50 hover:text-[#F4EFE6]"
+                      className="text-[#5E584F] hover:text-[#161513]"
                       aria-label="Quitar"
                     >
                       ✕
@@ -772,14 +772,14 @@ export default function PropiedadesDestacadasHome({
               <button
                 type="button"
                 onClick={() => setCompararIds([])}
-                className="text-[10px] font-body uppercase tracking-[0.18em] text-[#F4EFE6]/55 hover:text-[#F4EFE6] px-2 py-1"
+                className="text-[10px] font-body uppercase tracking-[0.18em] text-[#5E584F] hover:text-[#161513] px-2 py-1"
               >
                 Limpiar
               </button>
               <button
                 type="button"
                 onClick={() => setModalComparador(true)}
-                className="px-4 py-2 rounded-full bg-dorado text-[#070A10] font-body text-[10px] font-semibold uppercase tracking-[0.2em] hover:bg-champagne transition-colors"
+                className="px-4 py-2 rounded-full bg-[#161513] text-[#F7F4EE] font-body text-[10px] font-medium uppercase tracking-[0.2em] hover:bg-[#9A783C] transition-colors"
               >
                 Comparar →
               </button>
@@ -792,7 +792,7 @@ export default function PropiedadesDestacadasHome({
       <AnimatePresence>
         {quickViewProp && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060A]/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/55 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -800,7 +800,7 @@ export default function PropiedadesDestacadasHome({
             onClick={() => setQuickViewProp(null)}
           >
             <motion.div
-              className="w-full max-w-4xl rounded-3xl bg-[#0B101B] border border-dorado/30 overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)] text-[#F4EFE6] my-auto max-h-[92vh] overflow-y-auto"
+              className="w-full max-w-4xl rounded-3xl bg-[#FCFBF8] border border-[#161513]/[0.12] overflow-hidden shadow-[0_40px_100px_-20px_rgba(22,21,19,0.35)] text-[#161513] my-auto max-h-[92vh] overflow-y-auto"
               initial={{ scale: 0.96, opacity: 0, y: 18 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 14 }}
@@ -809,9 +809,9 @@ export default function PropiedadesDestacadasHome({
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Columna Izquierda: Galería */}
-                <div className="lg:col-span-6 bg-[#070A10] p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+                <div className="lg:col-span-6 bg-[#F4F0E8] p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#161513]/[0.09]">
                   <div>
-                    <div className="relative aspect-[16/11] rounded-2xl overflow-hidden bg-white/[0.03] mb-3.5 border border-white/10">
+                    <div className="relative aspect-[16/11] rounded-2xl overflow-hidden bg-[#EAE3D6] mb-3.5 border border-[#161513]/[0.08]">
                       <Image
                         src={
                           quickViewProp.imagenes?.[fotoActivaIdx] ||
@@ -823,7 +823,7 @@ export default function PropiedadesDestacadasHome({
                         className="object-cover"
                       />
                       <div className="absolute top-3.5 left-3.5">
-                        <span className="font-body text-[9.5px] uppercase tracking-[0.2em] rounded-full bg-[#070A10]/80 backdrop-blur-md border border-dorado/40 text-champagne px-3 py-1">
+                        <span className="font-body text-[9.5px] font-medium uppercase tracking-[0.2em] rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] text-[#161513] px-3 py-1 shadow-sm">
                           {tipoLabel[quickViewProp.tipo] ?? quickViewProp.tipo}
                         </span>
                       </div>
@@ -839,8 +839,8 @@ export default function PropiedadesDestacadasHome({
                               onClick={() => setFotoActivaIdx(i)}
                               className={`relative h-14 w-20 shrink-0 rounded-xl overflow-hidden border transition-all duration-300 ${
                                 fotoActivaIdx === i
-                                  ? "border-champagne opacity-100"
-                                  : "border-white/15 opacity-50 hover:opacity-90"
+                                  ? "border-[#9A783C] opacity-100"
+                                  : "border-[#161513]/15 opacity-55 hover:opacity-90"
                               }`}
                             >
                               <Image
@@ -856,19 +856,19 @@ export default function PropiedadesDestacadasHome({
                       )}
 
                     <div className="grid grid-cols-2 gap-3 mb-5">
-                      <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
-                        <span className="block font-body text-[9.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/45">
+                      <div className="rounded-2xl bg-[#FCFBF8] border border-[#161513]/[0.08] p-4">
+                        <span className="block font-body text-[9.5px] uppercase tracking-[0.2em] text-[#5E584F]">
                           Condición
                         </span>
-                        <span className="block font-display italic text-xl text-champagne mt-1">
+                        <span className="block font-display italic text-xl text-[#9A783C] mt-1">
                           Valor privado
                         </span>
                       </div>
-                      <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
-                        <span className="block font-body text-[9.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/45">
+                      <div className="rounded-2xl bg-[#FCFBF8] border border-[#161513]/[0.08] p-4">
+                        <span className="block font-body text-[9.5px] uppercase tracking-[0.2em] text-[#5E584F]">
                           Superficie
                         </span>
-                        <span className="block font-display text-xl text-[#F4EFE6] mt-1">
+                        <span className="block font-display text-xl text-[#161513] mt-1">
                           {formatSuperficie(quickViewProp.superficie_m2)}
                         </span>
                       </div>
@@ -877,16 +877,16 @@ export default function PropiedadesDestacadasHome({
                     {quickViewProp.servicios &&
                       quickViewProp.servicios.length > 0 && (
                         <div className="space-y-2 mb-5">
-                          <span className="block font-body text-[9.5px] uppercase tracking-[0.2em] text-champagne/80">
+                          <span className="block font-body text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#9A783C]">
                             Atributos Destacados
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {quickViewProp.servicios.map((srv) => (
                               <div
                                 key={srv}
-                                className="flex items-center gap-2 text-xs font-body text-[#F4EFE6]/75"
+                                className="flex items-center gap-2 text-xs font-body text-[#4E4A43]"
                               >
-                                <span className="text-champagne">✦</span>
+                                <span className="text-[#9A783C]">✦</span>
                                 <span>{srv}</span>
                               </div>
                             ))}
@@ -895,17 +895,17 @@ export default function PropiedadesDestacadasHome({
                       )}
                   </div>
 
-                  <div className="flex items-center gap-2.5 pt-4 border-t border-white/[0.08]">
+                  <div className="flex items-center gap-2.5 pt-4 border-t border-[#161513]/[0.09]">
                     <button
                       type="button"
                       onClick={() => imprimirFichaPropiedad(quickViewProp)}
-                      className="flex-1 py-2.5 px-4 rounded-full border border-white/15 hover:border-champagne text-[#F4EFE6]/80 hover:text-champagne font-body text-[10px] uppercase tracking-[0.2em] transition-colors"
+                      className="flex-1 py-2.5 px-4 rounded-full border border-[#161513]/[0.16] hover:border-[#9A783C] text-[#161513] hover:text-[#9A783C] bg-[#FCFBF8] font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors"
                     >
                       Dossier PDF
                     </button>
                     <Link
                       href={`/proyectos/${quickViewProp.id}`}
-                      className="flex-1 py-2.5 px-4 rounded-full bg-white/[0.06] hover:bg-dorado text-[#F4EFE6] hover:text-[#070A10] text-center font-body text-[10px] uppercase tracking-[0.2em] transition-colors"
+                      className="flex-1 py-2.5 px-4 rounded-full bg-[#161513] hover:bg-[#9A783C] text-[#F7F4EE] text-center font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors"
                     >
                       Abrir Ficha →
                     </Link>
@@ -913,17 +913,17 @@ export default function PropiedadesDestacadasHome({
                 </div>
 
                 {/* Columna Derecha: Descripción + Consulta Privada */}
-                <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+                <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-[#FCFBF8]">
                   <div>
                     <div className="flex items-start justify-between gap-4 mb-4">
                       <div>
-                        <span className="font-body text-[10px] uppercase tracking-[0.2em] text-champagne block mb-1.5">
+                        <span className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A783C] block mb-1.5">
                           {quickViewProp.barrio
                             ? `${quickViewProp.barrio} · `
                             : ""}
                           {quickViewProp.ciudad}, Río Negro
                         </span>
-                        <h3 className="font-display text-2xl sm:text-3xl text-[#F4EFE6] leading-snug">
+                        <h3 className="font-display text-2xl sm:text-3xl text-[#161513] leading-snug">
                           {quickViewProp.titulo}
                         </h3>
                       </div>
@@ -931,26 +931,26 @@ export default function PropiedadesDestacadasHome({
                         type="button"
                         onClick={() => setQuickViewProp(null)}
                         aria-label="Cerrar vista rápida"
-                        className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-[#F4EFE6]/70 shrink-0"
+                        className="w-8 h-8 rounded-full bg-[#EFEAE0] hover:bg-[#E5DDD0] flex items-center justify-center text-[#161513] shrink-0"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     </div>
 
-                    <p className="font-body text-sm text-[#F4EFE6]/65 leading-relaxed mb-6 font-light">
+                    <p className="font-body text-sm text-[#4E4A43] leading-relaxed mb-6 font-normal">
                       {quickViewProp.descripcion_corta ||
                         quickViewProp.descripcion ||
                         "Propiedad seleccionada con auditoría dominial completa y supervisión directa de la Martillera Colegiada Estela Mari Rojas (Mat. 35 RP 2026)."}
                     </p>
                   </div>
 
-                  <div className="pt-5 border-t border-white/[0.08]">
+                  <div className="pt-5 border-t border-[#161513]/[0.09]">
                     {visitaAgendadaOk ? (
-                      <div className="p-5 rounded-2xl bg-dorado/10 border border-dorado/30 text-center space-y-2">
-                        <p className="font-display text-xl text-champagne">
+                      <div className="p-5 rounded-2xl bg-[#EFEAE0] border border-[#9A783C]/30 text-center space-y-2">
+                        <p className="font-display text-xl text-[#9A783C]">
                           Consulta registrada
                         </p>
-                        <p className="font-body text-xs text-[#F4EFE6]/70 leading-relaxed">
+                        <p className="font-body text-xs text-[#4E4A43] leading-relaxed">
                           Abrimos una conversación directa con Estela Mari Rojas
                           para compartirle el valor privado y coordinar su
                           visita.
@@ -961,7 +961,7 @@ export default function PropiedadesDestacadasHome({
                         onSubmit={handleAgendarDesdeQuickView}
                         className="space-y-3"
                       >
-                        <span className="block font-body text-[10px] uppercase tracking-[0.22em] text-champagne">
+                        <span className="block font-body text-[10px] font-medium uppercase tracking-[0.22em] text-[#9A783C]">
                           Consultar Valor Privado o Coordinar Visita
                         </span>
 
@@ -972,7 +972,7 @@ export default function PropiedadesDestacadasHome({
                             value={nombreVisita}
                             onChange={(e) => setNombreVisita(e.target.value)}
                             placeholder="Nombre y Apellido *"
-                            className="w-full rounded-xl bg-white/[0.04] border border-white/12 px-3.5 py-2.5 text-xs font-body text-[#F4EFE6] placeholder:text-[#F4EFE6]/35 focus:border-champagne focus:outline-none"
+                            className="w-full rounded-xl bg-[#F7F4EE] border border-[#161513]/[0.12] px-3.5 py-2.5 text-xs font-body text-[#161513] placeholder:text-[#5E584F] focus:border-[#9A783C] focus:outline-none"
                           />
                           <input
                             type="tel"
@@ -980,7 +980,7 @@ export default function PropiedadesDestacadasHome({
                             value={telefonoVisita}
                             onChange={(e) => setTelefonoVisita(e.target.value)}
                             placeholder="WhatsApp *"
-                            className="w-full rounded-xl bg-white/[0.04] border border-white/12 px-3.5 py-2.5 text-xs font-body text-[#F4EFE6] placeholder:text-[#F4EFE6]/35 focus:border-champagne focus:outline-none"
+                            className="w-full rounded-xl bg-[#F7F4EE] border border-[#161513]/[0.12] px-3.5 py-2.5 text-xs font-body text-[#161513] placeholder:text-[#5E584F] focus:border-[#9A783C] focus:outline-none"
                           />
                         </div>
 
@@ -989,12 +989,12 @@ export default function PropiedadesDestacadasHome({
                             type="date"
                             value={fechaVisita}
                             onChange={(e) => setFechaVisita(e.target.value)}
-                            className="w-full rounded-xl bg-white/[0.04] border border-white/12 px-3.5 py-2.5 text-xs font-body text-[#F4EFE6] focus:border-champagne focus:outline-none"
+                            className="w-full rounded-xl bg-[#F7F4EE] border border-[#161513]/[0.12] px-3.5 py-2.5 text-xs font-body text-[#161513] focus:border-[#9A783C] focus:outline-none"
                           />
                           <select
                             value={horaVisita}
                             onChange={(e) => setHoraVisita(e.target.value)}
-                            className="w-full rounded-xl bg-[#0B101B] border border-white/12 px-3.5 py-2.5 text-xs font-body text-[#F4EFE6] focus:border-champagne focus:outline-none"
+                            className="w-full rounded-xl bg-[#F7F4EE] border border-[#161513]/[0.12] px-3.5 py-2.5 text-xs font-body text-[#161513] focus:border-[#9A783C] focus:outline-none"
                           >
                             <option value="10:00">10:00 hs</option>
                             <option value="11:30">11:30 hs</option>
@@ -1006,7 +1006,7 @@ export default function PropiedadesDestacadasHome({
                         <button
                           type="submit"
                           disabled={enviandoVisita}
-                          className="btn-shimmer w-full py-3.5 px-6 rounded-full text-[#070A10] font-body text-[11px] font-semibold uppercase tracking-[0.22em] disabled:opacity-60"
+                          className="btn-shimmer-ink w-full py-3.5 px-6 rounded-full text-[#F7F4EE] font-body text-[11px] font-medium uppercase tracking-[0.22em] disabled:opacity-60"
                         >
                           {enviandoVisita
                             ? "Enviando solicitud..."
@@ -1026,26 +1026,26 @@ export default function PropiedadesDestacadasHome({
       <AnimatePresence>
         {modalComparador && propiedadesComparadas.length > 0 && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060A]/85 backdrop-blur-md p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/55 backdrop-blur-md p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setModalComparador(false)}
           >
             <motion.div
-              className="w-full max-w-4xl rounded-3xl bg-[#0B101B] border border-dorado/30 p-6 sm:p-8 shadow-2xl text-[#F4EFE6] max-h-[88vh] overflow-auto"
+              className="w-full max-w-4xl rounded-3xl bg-[#FCFBF8] border border-[#161513]/[0.12] p-6 sm:p-8 shadow-2xl text-[#161513] max-h-[88vh] overflow-auto"
               initial={{ scale: 0.96, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 16 }}
               transition={{ duration: 0.4, ease: LUX_EASE }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between pb-5 mb-6 border-b border-white/[0.08]">
+              <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#161513]/[0.1]">
                 <div>
-                  <span className="lux-eyebrow text-[10px] text-champagne">
+                  <span className="lux-eyebrow text-[10px] text-[#9A783C]">
                     Comparativa Privada
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl text-[#F4EFE6] mt-1">
+                  <h3 className="font-display text-2xl sm:text-3xl text-[#161513] mt-1">
                     Propiedades seleccionadas
                   </h3>
                 </div>
@@ -1053,7 +1053,7 @@ export default function PropiedadesDestacadasHome({
                   type="button"
                   onClick={() => setModalComparador(false)}
                   aria-label="Cerrar comparador"
-                  className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-[#F4EFE6]/70"
+                  className="w-9 h-9 rounded-full bg-[#EFEAE0] hover:bg-[#E5DDD0] flex items-center justify-center text-[#161513]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1062,18 +1062,18 @@ export default function PropiedadesDestacadasHome({
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[540px] text-left font-body text-sm">
                   <thead>
-                    <tr className="border-b border-white/[0.08]">
-                      <th className="py-3 pr-4 text-[10px] uppercase tracking-[0.2em] text-[#F4EFE6]/45 font-medium">
+                    <tr className="border-b border-[#161513]/[0.1]">
+                      <th className="py-3 pr-4 text-[10px] uppercase tracking-[0.2em] text-[#5E584F] font-medium">
                         Atributo
                       </th>
                       {propiedadesComparadas.map((p) => (
                         <th
                           key={p.id}
-                          className="py-3 px-4 font-display text-lg font-normal text-[#F4EFE6]"
+                          className="py-3 px-4 font-display text-lg font-normal text-[#161513]"
                         >
                           <Link
                             href={`/proyectos/${p.id}`}
-                            className="hover:text-champagne transition-colors"
+                            className="hover:text-[#9A783C] transition-colors"
                           >
                             {p.titulo}
                           </Link>
@@ -1081,47 +1081,47 @@ export default function PropiedadesDestacadasHome({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.06]">
+                  <tbody className="divide-y divide-[#161513]/[0.08]">
                     <tr>
-                      <td className="py-3.5 pr-4 text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/45">
+                      <td className="py-3.5 pr-4 text-[10px] uppercase tracking-[0.18em] text-[#5E584F]">
                         Condición
                       </td>
                       {propiedadesComparadas.map((p) => (
                         <td
                           key={p.id}
-                          className="py-3.5 px-4 font-display italic text-champagne"
+                          className="py-3.5 px-4 font-display italic text-[#9A783C]"
                         >
                           Valor privado
                         </td>
                       ))}
                     </tr>
                     <tr>
-                      <td className="py-3.5 pr-4 text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/45">
+                      <td className="py-3.5 pr-4 text-[10px] uppercase tracking-[0.18em] text-[#5E584F]">
                         Localidad
                       </td>
                       {propiedadesComparadas.map((p) => (
-                        <td key={p.id} className="py-3.5 px-4 text-[#F4EFE6]/85">
+                        <td key={p.id} className="py-3.5 px-4 text-[#4E4A43]">
                           {p.ciudad}
                           {p.barrio ? ` · ${p.barrio}` : ""}
                         </td>
                       ))}
                     </tr>
                     <tr>
-                      <td className="py-3.5 pr-4 text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/45">
+                      <td className="py-3.5 pr-4 text-[10px] uppercase tracking-[0.18em] text-[#5E584F]">
                         Tipología
                       </td>
                       {propiedadesComparadas.map((p) => (
-                        <td key={p.id} className="py-3.5 px-4 text-[#F4EFE6]/85">
+                        <td key={p.id} className="py-3.5 px-4 text-[#4E4A43]">
                           {tipoLabel[p.tipo] ?? p.tipo}
                         </td>
                       ))}
                     </tr>
                     <tr>
-                      <td className="py-3.5 pr-4 text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/45">
+                      <td className="py-3.5 pr-4 text-[10px] uppercase tracking-[0.18em] text-[#5E584F]">
                         Superficie
                       </td>
                       {propiedadesComparadas.map((p) => (
-                        <td key={p.id} className="py-3.5 px-4 text-[#F4EFE6]/85">
+                        <td key={p.id} className="py-3.5 px-4 text-[#4E4A43]">
                           {formatSuperficie(p.superficie_m2)}
                         </td>
                       ))}

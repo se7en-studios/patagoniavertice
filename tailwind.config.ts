@@ -12,7 +12,20 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
 
-        // ── Luxury Dark Editorial & Champagne Palette ──
+        // ── Light Editorial Architectural Palette (Tono Claro) ──
+        caliza: "#F7F4EE",
+        travertino: "#EFEAE0",
+        marfil: "#FCFBF8",
+        lino: "#EAE3D6",
+        tinta: "#161513",
+        grafito: "#4E4A43",
+        bronce: {
+          DEFAULT: "#9A783C",
+          dark: "#7D5E29",
+          soft: "#B89552",
+        },
+
+        // ── Luxury Dark Editorial & Champagne Palette (preserved) ──
         obsidian: "#070A10",
         midnight: "#0C121E",
         "slate-lux": "#121A2B",

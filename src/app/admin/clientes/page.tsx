@@ -11,15 +11,10 @@ import {
   MessageCircle,
   MapPin,
   DollarSign,
-  Calendar,
-  Tag,
   Edit2,
   Trash2,
   X,
-  FileText,
   Send,
-  Sparkles,
-  CheckCircle2,
   Clock,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";

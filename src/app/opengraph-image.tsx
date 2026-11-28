@@ -21,9 +21,9 @@ export default function Image() {
           justifyContent: "space-between",
           padding: "72px 84px",
           background:
-            "linear-gradient(135deg, #070A10 0%, #0C121E 60%, #121A2B 100%)",
-          color: "#F4EFE6",
-          border: "2px solid rgba(201,168,92,0.35)",
+            "linear-gradient(135deg, #F7F4EE 0%, #EFEAE0 60%, #EAE3D6 100%)",
+          color: "#161513",
+          border: "2px solid rgba(154,120,60,0.35)",
         }}
       >
         <div
@@ -46,7 +46,7 @@ export default function Image() {
               style={{
                 width: 48,
                 height: 2,
-                background: "#DFC27D",
+                background: "#9A783C",
                 display: "flex",
               }}
             />
@@ -56,8 +56,8 @@ export default function Image() {
                 fontSize: 18,
                 letterSpacing: 4,
                 textTransform: "uppercase",
-                color: "#DFC27D",
-                fontWeight: 500,
+                color: "#9A783C",
+                fontWeight: 600,
               }}
             >
               ESTELA MARI ROJAS · MAT. 35 RP 2026
@@ -69,7 +69,7 @@ export default function Image() {
               display: "flex",
               fontSize: 78,
               fontWeight: 600,
-              color: "#F4EFE6",
+              color: "#161513",
               letterSpacing: 3,
               lineHeight: 1.05,
             }}
@@ -81,7 +81,7 @@ export default function Image() {
             style={{
               display: "flex",
               fontSize: 32,
-              color: "#DFC27D",
+              color: "#9A783C",
               marginTop: 14,
             }}
           >
@@ -92,7 +92,7 @@ export default function Image() {
             style={{
               display: "flex",
               fontSize: 23,
-              color: "rgba(244,239,230,0.74)",
+              color: "#4E4A43",
               marginTop: 26,
               lineHeight: 1.45,
             }}
@@ -111,9 +111,9 @@ export default function Image() {
             width: 265,
             height: 285,
             borderRadius: 32,
-            background: "#F4EFE6",
-            border: "3px solid #C9A85C",
-            boxShadow: "0 25px 60px rgba(0,0,0,0.55)",
+            background: "#FCFBF8",
+            border: "2px solid rgba(154,120,60,0.45)",
+            boxShadow: "0 20px 50px rgba(22,21,19,0.12)",
             padding: 28,
           }}
         >

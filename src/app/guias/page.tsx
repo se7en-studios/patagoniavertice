@@ -46,31 +46,31 @@ export default function GuiasIndexPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#070A10] text-[#F4EFE6] pt-36 pb-24">
+    <main className="min-h-screen bg-[#F7F4EE] text-[#161513] pt-36 pb-24">
       <JsonLd data={collectionSchema} />
       <JsonLd data={breadcrumbs} />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <header className="max-w-4xl mb-16">
           <div className="flex items-center gap-3 mb-6">
-            <span className="h-px w-8 bg-dorado/75" />
-            <span className="lux-eyebrow text-[10px] text-champagne">
+            <span className="h-px w-8 bg-bronce/70" />
+            <span className="lux-eyebrow text-[10px] text-bronce">
               Publicaciones &amp; Criterio Patrimonial · Río Negro
             </span>
           </div>
 
           <h1
-            className="lux-display text-[#F4EFE6] mb-6"
+            className="lux-display text-[#161513] mb-6"
             style={{ fontSize: "clamp(2.5rem, 5vw, 4.4rem)" }}
           >
             Informes &amp; guías para operar en{" "}
-            <em className="rd-serif text-champagne">Río Negro.</em>
+            <em className="rd-serif text-bronce">Río Negro.</em>
           </h1>
 
-          <p className="font-body text-[#F4EFE6]/65 text-base sm:text-lg leading-relaxed font-light">
+          <p className="font-body text-[#4E4A43] text-base sm:text-lg leading-relaxed font-light">
             Publicaciones elaboradas por la Martillera y Corredora Pública
             Colegiada{" "}
-            <strong className="text-[#F4EFE6] font-medium">
+            <strong className="text-[#161513] font-medium">
               Estela Mari Rojas
             </strong>{" "}
             (Mat. 35 RP 2026) sobre selección territorial, tasación oficial y
@@ -86,30 +86,30 @@ export default function GuiasIndexPage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-5">
-                  <span className="font-body text-[9.5px] uppercase tracking-[0.2em] text-champagne">
+                  <span className="font-body text-[9.5px] uppercase tracking-[0.2em] text-bronce">
                     0{idx + 1} · {guia.tipo}
                   </span>
-                  <span className="font-body text-[10px] text-[#F4EFE6]/45">
+                  <span className="font-body text-[10px] text-[#5E584F]">
                     {guia.tiempoLectura}
                   </span>
                 </div>
 
-                <h2 className="font-display text-2xl text-[#F4EFE6] group-hover:text-champagne transition-colors leading-snug mb-4">
+                <h2 className="font-display text-2xl text-[#161513] group-hover:text-bronce transition-colors leading-snug mb-4">
                   <Link href={`/guias/${guia.slug}`}>{guia.titulo}</Link>
                 </h2>
 
-                <p className="font-body text-[#F4EFE6]/60 text-sm leading-relaxed mb-6 line-clamp-4 font-light">
+                <p className="font-body text-[#4E4A43] text-sm leading-relaxed mb-6 line-clamp-4 font-light">
                   {guia.respuestaDirecta}
                 </p>
               </div>
 
-              <div className="pt-5 border-t border-white/[0.08] flex items-center justify-between">
-                <span className="font-body text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/40">
+              <div className="pt-5 border-t border-[#161513]/10 flex items-center justify-between">
+                <span className="font-body text-[10px] uppercase tracking-[0.18em] text-[#5E584F]">
                   Mat. 35 RP 2026
                 </span>
                 <Link
                   href={`/guias/${guia.slug}`}
-                  className="font-body text-[10px] uppercase tracking-[0.2em] text-champagne group-hover:text-[#F4EFE6] inline-flex items-center gap-1 transition-colors"
+                  className="font-body text-[10px] uppercase tracking-[0.2em] text-bronce group-hover:text-[#161513] inline-flex items-center gap-1 transition-colors"
                 >
                   <span>Leer informe</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -121,13 +121,13 @@ export default function GuiasIndexPage() {
 
         <div className="mt-16 rounded-3xl lux-surface p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="lux-eyebrow text-champagne text-[10px] block mb-2">
+            <span className="lux-eyebrow text-bronce text-[10px] block mb-2">
               Asesoría Directa · Provincia de Río Negro
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl text-[#F4EFE6] mb-2">
+            <h2 className="font-display text-2xl sm:text-3xl text-[#161513] mb-2">
               ¿Desea evaluar una operación o tasar su inmueble en Río Negro?
             </h2>
-            <p className="font-body text-[#F4EFE6]/60 text-sm font-light">
+            <p className="font-body text-[#4E4A43] text-sm font-light">
               Coordine una entrevista confidencial directamente con Estela Mari
               Rojas.
             </p>
@@ -138,13 +138,13 @@ export default function GuiasIndexPage() {
                 <span>Solicitar Tasación</span>
                 <span aria-hidden="true">Solicitar Tasación</span>
               </span>
-              <span className="rd-btn__icon !w-8 !h-8 !bg-[#070A10] text-champagne">
+              <span className="rd-btn__icon !w-8 !h-8 !bg-[#FCFBF8] text-[#161513]">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </Link>
             <Link
               href="/proyectos"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 h-12 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6] hover:border-champagne hover:text-champagne transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-[#161513]/20 px-6 h-12 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#161513] hover:border-bronce hover:text-bronce transition-colors"
             >
               Ver Cartera
             </Link>

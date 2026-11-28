@@ -36,7 +36,7 @@ export default function MobileCtaBar() {
       initial={false}
       animate={{ y: visible ? 0 : 120, opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.55, ease: LUX_EASE }}
-      className="lg:hidden fixed inset-x-4 z-50 flex items-center overflow-hidden rounded-full border border-dorado/35 bg-[#0A0F1A]/95 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+      className="lg:hidden fixed inset-x-4 z-50 flex items-center overflow-hidden rounded-full border border-[#161513]/[0.14] bg-[#FCFBF8]/95 shadow-[0_20px_48px_-16px_rgba(22,21,19,0.22)] backdrop-blur-2xl"
       style={{
         bottom: "calc(env(safe-area-inset-bottom) + 12px)",
         pointerEvents: visible ? "auto" : "none",
@@ -48,7 +48,7 @@ export default function MobileCtaBar() {
         onClick={() =>
           track("cta_click", { origen: "mobile_bar", accion: "llamar" })
         }
-        className={`${itemCls} text-[#F4EFE6]/85 border-r border-white/10`}
+        className={`${itemCls} text-[#161513]/85 border-r border-[#161513]/[0.1]`}
       >
         Llamar
       </a>
@@ -58,15 +58,15 @@ export default function MobileCtaBar() {
         rel="noopener noreferrer"
         tabIndex={visible ? 0 : -1}
         onClick={() => track("whatsapp_click", { origen: "mobile_bar" })}
-        className={`${itemCls} gap-2 text-[#F4EFE6] border-r border-white/10`}
+        className={`${itemCls} gap-2 text-[#161513] border-r border-[#161513]/[0.1]`}
       >
-        <span className="relative w-5 h-5 rounded-full overflow-hidden ring-1 ring-dorado shrink-0">
+        <span className="relative w-5 h-5 rounded-full overflow-hidden ring-1 ring-[#9A783C] shrink-0">
           <Image
             src="/estela-avatar.jpg"
             alt="Estela Mari Rojas"
             fill
             sizes="20px"
-            className="object-cover"
+            className="object-cover object-top"
           />
         </span>
         <span>WhatsApp</span>
@@ -77,7 +77,7 @@ export default function MobileCtaBar() {
         onClick={() =>
           track("cta_click", { origen: "mobile_bar", accion: "tasar" })
         }
-        className={`${itemCls} bg-dorado text-[#070A10] font-semibold gap-1`}
+        className={`${itemCls} font-semibold gap-1 bg-[#161513] text-[#F7F4EE]`}
       >
         <span>Tasar</span>
         <span aria-hidden="true">↗</span>

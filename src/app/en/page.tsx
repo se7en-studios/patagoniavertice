@@ -65,17 +65,17 @@ export default function EnglishInvestorPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#070A10] text-[#F4EFE6] pt-36 pb-24">
+    <main className="min-h-screen bg-[#F7F4EE] text-[#161513] pt-36 pb-24">
       <JsonLd data={faqSchema} />
 
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 border-b border-white/[0.08]">
-          <span className="lux-eyebrow text-[10px] text-champagne">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 border-b border-[#161513]/10">
+          <span className="lux-eyebrow text-[10px] text-bronce">
             International Private Desk · Río Negro Province, Argentina
           </span>
           <Link
             href="/"
-            className="font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/60 hover:text-champagne transition-colors"
+            className="font-body text-[10.5px] uppercase tracking-[0.2em] text-[#5E584F] hover:text-bronce transition-colors"
           >
             Versión en Español (ES) →
           </Link>
@@ -83,24 +83,24 @@ export default function EnglishInvestorPage() {
 
         <header className="max-w-4xl mb-16">
           <h1
-            className="lux-display text-[#F4EFE6] mb-6"
+            className="lux-display text-[#161513] mb-6"
             style={{ fontSize: "clamp(2.6rem, 5.2vw, 4.6rem)" }}
           >
             Private real estate advisory in{" "}
-            <em className="rd-serif text-champagne">Río Negro, Patagonia.</em>
+            <em className="rd-serif text-bronce">Río Negro, Patagonia.</em>
           </h1>
 
-          <p className="font-body text-[#F4EFE6]/68 text-base sm:text-lg leading-relaxed font-light p-7 rounded-3xl lux-surface">
-            <strong className="text-[#F4EFE6] font-medium">ALTUM SCI</strong> is
+          <p className="font-body text-[#4E4A43] text-base sm:text-lg leading-relaxed font-light p-7 rounded-3xl lux-surface">
+            <strong className="text-[#161513] font-medium">ALTUM SCI</strong> is
             a licensed boutique real estate firm operating exclusively in{" "}
-            <strong className="text-[#F4EFE6] font-medium">
+            <strong className="text-[#161513] font-medium">
               Río Negro Province, Argentina
             </strong>
             , led by Public Broker &amp; Appraiser{" "}
-            <strong className="text-[#F4EFE6] font-medium">
+            <strong className="text-[#161513] font-medium">
               Estela Mari Rojas
             </strong>{" "}
-            (License <strong className="text-champagne">Mat. 35 RP 2026</strong>
+            (License <strong className="text-bronce">Mat. 35 RP 2026</strong>
             ). We represent luxury residences in Cipolletti, Andean estates in
             San Carlos de Bariloche, private ranches in General Roca, and
             strategic assets in Catriel under strict confidentiality.
@@ -126,13 +126,13 @@ export default function EnglishInvestorPage() {
             },
           ].map((item) => (
             <div key={item.num} className="p-8 rounded-3xl lux-surface">
-              <span className="font-display text-2xl text-champagne block mb-4">
+              <span className="font-display text-2xl text-bronce block mb-4">
                 {item.num}
               </span>
-              <h2 className="font-display text-2xl text-[#F4EFE6] mb-3">
+              <h2 className="font-display text-2xl text-[#161513] mb-3">
                 {item.title}
               </h2>
-              <p className="font-body text-sm text-[#F4EFE6]/60 leading-relaxed font-light">
+              <p className="font-body text-sm text-[#4E4A43] leading-relaxed font-light">
                 {item.body}
               </p>
             </div>
@@ -140,17 +140,17 @@ export default function EnglishInvestorPage() {
         </section>
 
         <section className="mb-16">
-          <h2 className="lux-display text-3xl text-[#F4EFE6] mb-6">
+          <h2 className="lux-display text-3xl text-[#161513] mb-6">
             Frequently Asked{" "}
-            <em className="rd-serif text-champagne">Questions</em>
+            <em className="rd-serif text-bronce">Questions</em>
           </h2>
           <div className="space-y-4">
             {EN_FAQS.map((item) => (
               <div key={item.q} className="rounded-2xl lux-surface p-7">
-                <h3 className="font-display text-xl text-[#F4EFE6] mb-2">
+                <h3 className="font-display text-xl text-[#161513] mb-2">
                   {item.q}
                 </h3>
-                <p className="font-body text-[#F4EFE6]/62 text-sm leading-relaxed font-light">
+                <p className="font-body text-[#4E4A43] text-sm leading-relaxed font-light">
                   {item.a}
                 </p>
               </div>
@@ -160,10 +160,10 @@ export default function EnglishInvestorPage() {
 
         <div className="rounded-3xl lux-surface p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <span className="lux-eyebrow text-champagne text-[10px] block mb-2">
+            <span className="lux-eyebrow text-bronce text-[10px] block mb-2">
               Direct Advisory · Estela Mari Rojas (Mat. 35 RP 2026)
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl text-[#F4EFE6]">
+            <h2 className="font-display text-2xl sm:text-3xl text-[#161513]">
               Request a private consultation for Río Negro properties
             </h2>
           </div>
@@ -180,7 +180,7 @@ export default function EnglishInvestorPage() {
                 <span>Private Inquiry</span>
                 <span aria-hidden="true">Private Inquiry</span>
               </span>
-              <span className="rd-btn__icon !w-8 !h-8 !bg-[#070A10] text-champagne">
+              <span className="rd-btn__icon !w-8 !h-8 !bg-[#FCFBF8] text-[#161513]">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </a>

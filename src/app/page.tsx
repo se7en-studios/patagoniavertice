@@ -44,6 +44,10 @@ const ZonasInteractivas = dynamic(
   () => import("@/components/marketing/ZonasInteractivas"),
 );
 const Nosotros = dynamic(() => import("@/components/marketing/Nosotros"));
+const TasadorExpress = dynamic(
+  () => import("@/components/marketing/TasadorExpress"),
+);
+const FAQ = dynamic(() => import("@/components/marketing/FAQ"));
 
 export const revalidate = 60;
 
@@ -64,7 +68,7 @@ export default async function HomePage() {
       <ArchitecturalIntroCurtain />
       <SectionRail />
 
-      {/* 01 · Apertura Arquitectónica */}
+      {/* 01 · Apertura Arquitectónica (Caliza) */}
       <div id="sec-inicio">
         <Hero
           heroConfig={siteConfig.hero}
@@ -72,23 +76,29 @@ export default async function HomePage() {
         />
       </div>
 
-      {/* 02 · Propuesta de Valor & Banda Cinética */}
+      {/* 02 · Propuesta de Valor & Banda Cinética (Travertino) */}
       <PropuestaValor statsCustom={siteConfig.statsManifiesto} />
 
-      {/* 03 · Cartera Seleccionada (Solo Admin / Off-Market Privado) */}
+      {/* 03 · Cartera Seleccionada (Caliza) */}
       <div id="sec-propiedades">
         <PropiedadesDestacadasHome propiedades={propiedadesDestacadas} />
       </div>
 
-      {/* 04 · Territorios Rionegrinos (Recorrido Horizontal al Scroll) */}
+      {/* 04 · Territorios Rionegrinos — Recorrido Horizontal (Travertino) */}
       <div id="sec-zonas">
         <ZonasInteractivas zonasCustom={siteConfig.zonas} />
       </div>
 
-      {/* 05 · Dirección Titular, Práctica Colegiada & Tasación Privada */}
+      {/* 05 · Dirección Titular & Práctica Colegiada (Caliza) */}
       <div id="sec-nosotros">
         <Nosotros perfil={siteConfig.perfil} />
       </div>
+
+      {/* 06 · Tasación Pericial Confidencial Express (Travertino) */}
+      <TasadorExpress />
+
+      {/* 07 · Consultas Habituales sincronizadas con FaqJsonLd (Caliza) */}
+      <FAQ faqsCustom={siteConfig.faqs} />
 
       <FaqJsonLd />
     </>

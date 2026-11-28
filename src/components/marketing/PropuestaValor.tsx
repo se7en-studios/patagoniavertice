@@ -162,44 +162,48 @@ export default function PropuestaValor({
   return (
     <section
       id="sec-propuesta"
-      className="relative bg-[#070A10] text-[#F4EFE6] overflow-hidden"
+      className="relative bg-[#EFEAE0] text-[#161513] overflow-hidden"
     >
       {/* Topografía patagónica interactiva sutil */}
-      <PatagoniaTopographyCanvas className="opacity-45" />
+      <PatagoniaTopographyCanvas variant="light" className="opacity-55" />
 
       {/* Banda tipográfica cinética en direcciones opuestas impulsada por el scroll */}
-      <KineticTypoRibbon topWords={RIBBON_TOP} bottomWords={RIBBON_BOTTOM} />
+      <KineticTypoRibbon
+        variant="light"
+        topWords={RIBBON_TOP}
+        bottomWords={RIBBON_BOTTOM}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
         {/* Cabecera Minimalista · Tesis Central de ALTUM SCI */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
           <div className="lg:col-span-8">
             <div className="flex items-center gap-3 mb-4">
-              <span className="h-px w-8 bg-dorado/75" />
-              <span className="lux-eyebrow text-[10px] text-champagne">
+              <span className="h-px w-8 bg-[#9A783C]" />
+              <span className="lux-eyebrow text-[10px] text-[#9A783C]">
                 Propuesta de Valor · Private Real Estate Office
               </span>
             </div>
             <h2
-              className="lux-display text-[#F4EFE6]"
+              className="lux-display text-[#161513]"
               style={{ fontSize: "clamp(2.35rem, 4.4vw, 3.9rem)" }}
             >
               <SplitLineReveal>No gestionamos volumen.</SplitLineReveal>
               <SplitLineReveal delay={0.1}>
                 Representamos{" "}
-                <em className="rd-serif text-champagne">patrimonio.</em>
+                <em className="rd-serif text-[#9A783C]">patrimonio.</em>
               </SplitLineReveal>
             </h2>
           </div>
 
-          <p className="lg:col-span-4 font-body text-sm lg:text-[15px] text-[#F4EFE6]/60 leading-relaxed font-light">
+          <p className="lg:col-span-4 font-body text-sm lg:text-[15px] text-[#4E4A43] leading-relaxed font-normal">
             Una oficina inmobiliaria privada en la Provincia de Río Negro:
             discreción absoluta, auditoría legal previa y dirección directa de
             su titular.
           </p>
         </div>
 
-        <HairlineReveal className="mb-12" />
+        <HairlineReveal variant="light" className="mb-12" />
 
         {/* Escenario Minimalista en 2 Columnas con Convergencia Lateral al Scroll */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-14">
@@ -209,7 +213,7 @@ export default function PropuestaValor({
             distance={42}
             className="lg:col-span-5"
           >
-            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            <div className="divide-y divide-[#161513]/[0.1] border-y border-[#161513]/[0.1]">
               {PILARES.map((pilar) => {
                 const isActive = pilar.id === activeId;
                 return (
@@ -223,7 +227,7 @@ export default function PropuestaValor({
                     {isActive && (
                       <motion.span
                         layoutId="propuesta-hairline"
-                        className="absolute left-0 top-3 bottom-3 w-[2px] bg-champagne"
+                        className="absolute left-0 top-3 bottom-3 w-[2px] bg-[#9A783C]"
                         transition={{ duration: 0.5, ease: LUX_EASE }}
                       />
                     )}
@@ -234,7 +238,7 @@ export default function PropuestaValor({
                     >
                       <span
                         className={`block font-mono text-[10px] tracking-[0.22em] mb-1.5 ${
-                          isActive ? "text-champagne" : "text-[#F4EFE6]/35"
+                          isActive ? "text-[#9A783C]" : "text-[#5E584F]"
                         }`}
                       >
                         {pilar.num} · {pilar.eyebrow.toUpperCase()}
@@ -242,8 +246,8 @@ export default function PropuestaValor({
                       <h3
                         className={`font-display text-xl sm:text-[1.45rem] leading-snug transition-colors duration-400 ${
                           isActive
-                            ? "text-[#F4EFE6]"
-                            : "text-[#F4EFE6]/50 group-hover:text-[#F4EFE6]/85"
+                            ? "text-[#161513]"
+                            : "text-[#161513]/45 group-hover:text-[#161513]/85"
                         }`}
                       >
                         {pilar.titulo}
@@ -252,8 +256,8 @@ export default function PropuestaValor({
                     <ArrowUpRight
                       className={`w-4 h-4 shrink-0 mt-1 transition-all duration-400 ${
                         isActive
-                          ? "text-champagne translate-x-0.5 -translate-y-0.5"
-                          : "text-[#F4EFE6]/20 group-hover:text-champagne"
+                          ? "text-[#9A783C] translate-x-0.5 -translate-y-0.5"
+                          : "text-[#161513]/25 group-hover:text-[#9A783C]"
                       }`}
                     />
                   </button>
@@ -268,7 +272,7 @@ export default function PropuestaValor({
               <KineticCard3D maxTilt={3} className="rounded-2xl">
                 <div
                   data-cursor="PRIVATE OFFICE"
-                  className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#0B101B] border border-dorado/25"
+                  className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#E5DEC9] border border-[#161513]/[0.1] shadow-[0_28px_70px_-28px_rgba(22,21,19,0.22)]"
                 >
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -288,12 +292,12 @@ export default function PropuestaValor({
                       />
                     </motion.div>
                   </AnimatePresence>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/85 via-transparent to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#161513]/75 via-[#161513]/25 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between">
-                    <span className="font-body text-[10px] uppercase tracking-[0.22em] text-champagne">
+                    <span className="font-body text-[10px] uppercase tracking-[0.22em] text-[#F7F4EE]">
                       {current.pie}
                     </span>
-                    <span className="font-mono text-xs text-[#F4EFE6]/55">
+                    <span className="font-mono text-xs text-[#DFC27D]">
                       {current.num} / 04
                     </span>
                   </div>
@@ -311,10 +315,10 @@ export default function PropuestaValor({
                 className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-1"
               >
                 <div className="max-w-xl space-y-2.5">
-                  <p className="font-body text-sm sm:text-[15px] text-[#F4EFE6]/72 leading-relaxed font-light">
+                  <p className="font-body text-sm sm:text-[15px] text-[#4E4A43] leading-relaxed font-normal">
                     {current.descripcion}
                   </p>
-                  <p className="font-body text-[11px] uppercase tracking-[0.2em] text-champagne">
+                  <p className="font-body text-[11px] font-medium uppercase tracking-[0.2em] text-[#9A783C]">
                     ✦ {current.garantia}
                   </p>
                 </div>
@@ -326,7 +330,7 @@ export default function PropuestaValor({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="lux-btn !h-11 !pl-5 !pr-2"
+                    className="lux-btn lux-btn-ink !h-11 !pl-5 !pr-2"
                   >
                     <span className="rd-roll">
                       <span>Entrevista Privada</span>
@@ -342,14 +346,29 @@ export default function PropuestaValor({
           </div>
         </div>
 
-        {/* Trazado Arquitectónico SVG de la Provincia de Río Negro (GSAP ScrollTrigger) */}
-        <RioNegroBlueprintRoute className="mb-12" />
+        {/* Trazado Arquitectónico SVG Interactivo de la Provincia de Río Negro */}
+        <RioNegroBlueprintRoute
+          variant="light"
+          onSelectEnclave={(_, enclave) => {
+            const idMap: Record<string, string> = {
+              "01": "cipolletti",
+              "02": "general-roca",
+              "03": "catriel",
+              "04": "bariloche",
+            };
+            const zonaId = idMap[enclave.code] ?? "cipolletti";
+            window.dispatchEvent(
+              new CustomEvent("altum:select-zona", { detail: { zonaId } }),
+            );
+          }}
+          className="mb-12"
+        />
 
         {/* Franja Minimalista de 4 Cifras Clave */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-white/[0.08] divide-y sm:divide-y-0 divide-x divide-white/[0.08] mb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-[#161513]/[0.1] divide-y sm:divide-y-0 divide-x divide-[#161513]/[0.1] mb-12 bg-[#FCFBF8]/65 rounded-2xl">
           {metricas.map((m, i) => (
             <div key={i} className="py-7 px-5 text-center">
-              <div className="lux-metric text-champagne text-3xl sm:text-4xl lg:text-[2.75rem]">
+              <div className="lux-metric text-[#9A783C] text-3xl sm:text-4xl lg:text-[2.75rem]">
                 {m.value !== null ? (
                   <AnimatedNumber
                     value={m.value}
@@ -360,7 +379,7 @@ export default function PropuestaValor({
                   m.raw
                 )}
               </div>
-              <p className="font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/50 mt-2.5">
+              <p className="font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#4E4A43] mt-2.5">
                 {m.label}
               </p>
             </div>
@@ -368,10 +387,12 @@ export default function PropuestaValor({
         </div>
 
         {/* Comparativa Minimalista de 3 Líneas con Convergencia Alternada Izquierda/Derecha */}
-        <div className="divide-y divide-white/[0.07] border-b border-white/[0.07]">
-          <div className="hidden md:grid grid-cols-12 pb-3 font-body text-[9.5px] uppercase tracking-[0.24em] text-[#F4EFE6]/40">
+        <div className="divide-y divide-[#161513]/[0.09] border-b border-[#161513]/[0.09]">
+          <div className="hidden md:grid grid-cols-12 pb-3 font-body text-[9.5px] font-medium uppercase tracking-[0.24em] text-[#5E584F]">
             <div className="col-span-3">Estándar</div>
-            <div className="col-span-5 text-champagne">ALTUM SCI · Firma Privada</div>
+            <div className="col-span-5 text-[#9A783C]">
+              ALTUM SCI · Firma Privada
+            </div>
             <div className="col-span-4">Modelo Tradicional</div>
           </div>
 
@@ -382,14 +403,14 @@ export default function PropuestaValor({
               distance={32}
             >
               <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-4 items-center">
-                <div className="md:col-span-3 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/50">
+                <div className="md:col-span-3 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#5E584F]">
                   {row.eje}
                 </div>
-                <div className="md:col-span-5 font-body text-sm text-[#F4EFE6] flex items-center gap-2.5">
-                  <span className="text-champagne text-xs">✦</span>
+                <div className="md:col-span-5 font-body text-sm text-[#161513] font-medium flex items-center gap-2.5">
+                  <span className="text-[#9A783C] text-xs">✦</span>
                   <span>{row.altum}</span>
                 </div>
-                <div className="md:col-span-4 font-body text-xs sm:text-sm text-[#F4EFE6]/38 font-light">
+                <div className="md:col-span-4 font-body text-xs sm:text-sm text-[#5E584F] font-normal">
                   {row.convencional}
                 </div>
               </div>
@@ -400,7 +421,7 @@ export default function PropuestaValor({
         <div className="mt-7 flex justify-end">
           <Link
             href="/servicios"
-            className="font-body text-[10.5px] uppercase tracking-[0.24em] text-champagne hover:text-[#F4EFE6] transition-colors"
+            className="font-body text-[10.5px] font-medium uppercase tracking-[0.24em] text-[#9A783C] hover:text-[#161513] transition-colors"
           >
             Ver metodología completa →
           </Link>

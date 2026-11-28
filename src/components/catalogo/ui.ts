@@ -1,5 +1,5 @@
 export const focusRing =
-  "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-champagne";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronce";
 
 export const tipoLabel: Record<string, string> = {
   venta: "Residencia",

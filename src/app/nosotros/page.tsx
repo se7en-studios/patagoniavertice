@@ -52,31 +52,32 @@ const valores = [
 
 export default function NosotrosPage() {
   return (
-    <main className="bg-[#070A10] text-[#F4EFE6] min-h-screen">
+    <main className="bg-[#F7F4EE] text-[#161513] min-h-screen">
       {/* Hero */}
-      <section className="relative pt-40 pb-28 overflow-hidden border-b border-white/[0.08]">
+      <section className="relative pt-40 pb-28 overflow-hidden border-b border-[#161513]/[0.09]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(840px circle at 75% 15%, rgba(201,168,92,0.10), transparent 60%)",
+              "radial-gradient(840px circle at 75% 15%, rgba(154,120,60,0.09), transparent 60%)",
           }}
         />
         <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 z-10">
           <div className="flex items-center gap-3 mb-6">
-            <span className="h-px w-8 bg-dorado/75" />
-            <span className="lux-eyebrow text-[10px] text-champagne">
+            <span className="h-px w-8 bg-[#9A783C]" />
+            <span className="lux-eyebrow text-[10px] text-[#9A783C]">
               ALTUM SCI · Provincia de Río Negro
             </span>
           </div>
           <h1
-            className="lux-display text-[#F4EFE6] mb-6 max-w-3xl"
+            className="lux-display text-[#161513] mb-6 max-w-3xl"
             style={{ fontSize: "clamp(2.8rem, 5.8vw, 5rem)" }}
           >
-            Dirección &amp; <em className="rd-serif text-champagne">filosofía</em>
+            Dirección &amp;{" "}
+            <em className="rd-serif text-[#9A783C]">filosofía</em>
           </h1>
-          <p className="font-body text-[#F4EFE6]/62 text-base leading-relaxed max-w-xl font-light">
+          <p className="font-body text-[#4E4A43] text-base leading-relaxed max-w-xl font-normal">
             Una firma inmobiliaria boutique dedicada a propiedades seleccionadas
             en la Provincia de Río Negro. Discreción absoluta, rigor jurídico y
             atención personal.
@@ -85,21 +86,21 @@ export default function NosotrosPage() {
       </section>
 
       {/* Historia & Credencial */}
-      <section className="py-24 bg-[#0A0E17]">
+      <section className="py-24 bg-[#EFEAE0]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
             <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-dorado/75" />
-                <span className="lux-eyebrow text-[10px] text-champagne">
+                <span className="h-px w-8 bg-[#9A783C]" />
+                <span className="lux-eyebrow text-[10px] text-[#9A783C]">
                   Identidad de Firma
                 </span>
               </div>
-              <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6]">
+              <h2 className="lux-display text-3xl lg:text-5xl text-[#161513]">
                 Servicio a medida,{" "}
-                <em className="rd-serif text-champagne">calidad sin atajos</em>
+                <em className="rd-serif text-[#9A783C]">calidad sin atajos</em>
               </h2>
-              <div className="space-y-4 font-body text-[#F4EFE6]/65 text-sm lg:text-base leading-relaxed font-light">
+              <div className="space-y-4 font-body text-[#4E4A43] text-sm lg:text-base leading-relaxed font-normal">
                 <p>
                   ALTUM SCI nace del conocimiento profundo del mercado
                   inmobiliario de la Provincia de Río Negro y la convicción de
@@ -118,20 +119,20 @@ export default function NosotrosPage() {
             </div>
 
             <div className="relative">
-              <div className="aspect-[4/5] rounded-3xl overflow-hidden relative border border-dorado/25">
+              <div className="aspect-[4/5] rounded-3xl overflow-hidden relative border border-[#161513]/[0.1] shadow-[0_28px_70px_-28px_rgba(22,21,19,0.22)]">
                 <Image
                   src="/estela-avatar.jpg"
                   alt="Estela Mari Rojas — ALTUM SCI"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="font-display text-2xl text-[#F4EFE6]">
+                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#161513]/55 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] px-5 py-4 shadow-sm">
+                  <p className="font-display text-2xl text-[#161513]">
                     Estela Mari Rojas
                   </p>
-                  <p className="font-body text-xs uppercase tracking-[0.2em] text-champagne mt-1">
+                  <p className="font-body text-xs uppercase tracking-[0.2em] text-[#9A783C] mt-1 font-medium">
                     Martillera &amp; Corredora Pública · Mat. 35 RP 2026
                   </p>
                 </div>
@@ -148,13 +149,13 @@ export default function NosotrosPage() {
                   key={v.titulo}
                   className="p-8 rounded-3xl lux-surface lux-surface-hover"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-white/[0.03] border border-dorado/25 flex items-center justify-center text-champagne mb-6">
+                  <div className="w-11 h-11 rounded-2xl bg-[#EFEAE0] border border-[#9A783C]/25 flex items-center justify-center text-[#9A783C] mb-6">
                     <Icon size={20} strokeWidth={1.5} />
                   </div>
-                  <h3 className="font-display text-[#F4EFE6] text-2xl mb-3">
+                  <h3 className="font-display text-[#161513] text-2xl mb-3">
                     {v.titulo}
                   </h3>
-                  <p className="font-body text-[#F4EFE6]/60 text-sm leading-relaxed font-light">
+                  <p className="font-body text-[#4E4A43] text-sm leading-relaxed font-normal">
                     {v.descripcion}
                   </p>
                 </div>
@@ -164,20 +165,20 @@ export default function NosotrosPage() {
 
           {/* CTA */}
           <div className="mt-20 p-10 sm:p-14 rounded-3xl lux-surface text-center space-y-6">
-            <h2 className="lux-display text-3xl lg:text-4xl text-[#F4EFE6]">
+            <h2 className="lux-display text-3xl lg:text-4xl text-[#161513]">
               Explore nuestra cartera en{" "}
-              <em className="rd-serif text-champagne">Río Negro</em>
+              <em className="rd-serif text-[#9A783C]">Río Negro</em>
             </h2>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
               <Link
                 href="/proyectos"
-                className="btn-shimmer inline-flex items-center justify-center rounded-full px-10 py-4 text-[#070A10] font-body text-[11px] tracking-[0.22em] font-semibold uppercase"
+                className="btn-shimmer-ink inline-flex items-center justify-center rounded-full px-10 py-4 text-[#F7F4EE] font-body text-[11px] tracking-[0.22em] font-medium uppercase"
               >
                 Ver Propiedades
               </Link>
               <Link
                 href="/contacto"
-                className="inline-flex items-center justify-center rounded-full px-10 py-4 border border-white/15 text-[#F4EFE6] font-body text-[11px] tracking-[0.2em] uppercase hover:border-champagne hover:text-champagne transition-colors"
+                className="inline-flex items-center justify-center rounded-full px-10 py-4 border border-[#161513]/[0.18] bg-[#FCFBF8] text-[#161513] font-body text-[11px] font-medium tracking-[0.2em] uppercase hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
               >
                 Contacto Privado
               </Link>

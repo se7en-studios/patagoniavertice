@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 export interface PatagoniaTopographyCanvasProps {
   className?: string;
+  variant?: "dark" | "light";
 }
 
 const CONTOUR_LEVELS = [-0.78, -0.58, -0.39, -0.19, 0.0, 0.19, 0.39, 0.58, 0.78];
@@ -46,14 +47,16 @@ function interpolateEdge(vA: number, vB: number, iso: number): number {
 
 /**
  * Full-bleed lightweight HTML5 canvas rendering subtle animated Patagonian
- * topographic elevation contour lines in delicate champagne gold over obsidian.
+ * topographic elevation contour lines in delicate bronze/champagne tones.
  */
 export function PatagoniaTopographyCanvas({
   className,
+  variant = "dark",
 }: PatagoniaTopographyCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    const isLight = variant === "light";
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -124,7 +127,7 @@ export function PatagoniaTopographyCanvas({
       const haloRadiusSq = haloRadius * haloRadius;
       const activePointer = pointer.strength > 0.004;
 
-      // 1. Soft gravitational champagne halo around the cursor
+      // 1. Soft gravitational halo around the cursor
       if (activePointer) {
         const haloGradient = ctx.createRadialGradient(
           pointer.x,
@@ -134,13 +137,28 @@ export function PatagoniaTopographyCanvas({
           pointer.y,
           haloRadius,
         );
-        const haloAlpha = 0.055 * pointer.strength;
-        haloGradient.addColorStop(0, `rgba(223, 194, 125, ${haloAlpha.toFixed(4)})`);
-        haloGradient.addColorStop(
-          0.45,
-          `rgba(201, 168, 92, ${(haloAlpha * 0.35).toFixed(4)})`,
-        );
-        haloGradient.addColorStop(1, "rgba(223, 194, 125, 0)");
+        const haloAlpha = (isLight ? 0.08 : 0.055) * pointer.strength;
+        if (isLight) {
+          haloGradient.addColorStop(
+            0,
+            `rgba(154, 120, 60, ${haloAlpha.toFixed(4)})`,
+          );
+          haloGradient.addColorStop(
+            0.45,
+            `rgba(184, 149, 82, ${(haloAlpha * 0.38).toFixed(4)})`,
+          );
+          haloGradient.addColorStop(1, "rgba(154, 120, 60, 0)");
+        } else {
+          haloGradient.addColorStop(
+            0,
+            `rgba(223, 194, 125, ${haloAlpha.toFixed(4)})`,
+          );
+          haloGradient.addColorStop(
+            0.45,
+            `rgba(201, 168, 92, ${(haloAlpha * 0.35).toFixed(4)})`,
+          );
+          haloGradient.addColorStop(1, "rgba(223, 194, 125, 0)");
+        }
 
         ctx.fillStyle = haloGradient;
         ctx.fillRect(
@@ -186,14 +204,24 @@ export function PatagoniaTopographyCanvas({
         const iso = CONTOUR_LEVELS[levelIdx];
         const isIndexContour = levelIdx % 3 === 1;
 
-        // Delicate champagne gold opacity strictly within 0.09 - 0.18
-        const alpha = isIndexContour
-          ? 0.17
-          : levelIdx % 2 === 0
-            ? 0.095
-            : 0.125;
-
-        ctx.strokeStyle = `rgba(223, 194, 125, ${alpha})`;
+        if (isLight) {
+          const alpha = isIndexContour
+            ? 0.2
+            : levelIdx % 2 === 0
+              ? 0.1
+              : 0.14;
+          ctx.strokeStyle = isIndexContour
+            ? `rgba(154, 120, 60, ${alpha})`
+            : `rgba(116, 102, 82, ${alpha})`;
+        } else {
+          // Delicate champagne gold opacity strictly within 0.09 - 0.18
+          const alpha = isIndexContour
+            ? 0.17
+            : levelIdx % 2 === 0
+              ? 0.095
+              : 0.125;
+          ctx.strokeStyle = `rgba(223, 194, 125, ${alpha})`;
+        }
         ctx.lineWidth = isIndexContour ? 1.0 : 0.72;
         ctx.beginPath();
 
@@ -453,7 +481,7 @@ export function PatagoniaTopographyCanvas({
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       reducedMotionQuery.removeEventListener("change", handleMotionChange);
     };
-  }, []);
+  }, [variant]);
 
   return (
     <canvas

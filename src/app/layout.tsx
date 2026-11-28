@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "@fontsource/cormorant-garamond/300.css";
 import "@fontsource/cormorant-garamond/300-italic.css";
@@ -18,6 +18,11 @@ const chivoMono = localFont({
   variable: "--font-geist-mono",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#F7F4EE",
+  colorScheme: "light",
+};
 
 const defaultTitle = `${siteName} · ${siteTagline} — Río Negro`;
 const defaultDescription =
@@ -175,7 +180,7 @@ export default function RootLayout({
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
-      <body className="font-body antialiased bg-[#070A10] text-[#F4EFE6] selection:bg-dorado/30 selection:text-[#F4EFE6]">
+      <body className="font-body antialiased bg-[#F7F4EE] text-[#161513] selection:bg-bronce/20 selection:text-[#161513]">
         <AppShell>{children}</AppShell>
       </body>
     </html>

@@ -170,7 +170,7 @@ export default async function PropiedadDetailPage({
   };
 
   return (
-    <main className="bg-[#070A10] text-[#F4EFE6] min-h-screen">
+    <main className="bg-[#F7F4EE] text-[#161513] min-h-screen">
       <style dangerouslySetInnerHTML={{ __html: PRINT_CSS }} />
       <script
         type="application/ld+json"
@@ -182,7 +182,7 @@ export default async function PropiedadDetailPage({
       />
 
       {/* ── Hero Fotográfico Cinematográfico ── */}
-      <section className="print-hero relative h-[68vh] md:h-[78vh] bg-[#070A10] overflow-hidden">
+      <section className="print-hero relative h-[68vh] md:h-[78vh] bg-[#161513] overflow-hidden">
         <Image
           src={cover}
           alt={propiedad.titulo}
@@ -191,14 +191,14 @@ export default async function PropiedadDetailPage({
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070A10] via-[#070A10]/45 to-[#070A10]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/85 via-[#161513]/35 to-[#161513]/40" />
 
         {/* Breadcrumb & Tipología */}
         <div className="absolute top-28 md:top-32 left-0 right-0 z-10">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-3">
             <nav
               aria-label="Breadcrumb"
-              className="px-4 py-2 rounded-full bg-[#070A10]/75 backdrop-blur-xl border border-white/15 text-[#F4EFE6]/80 font-body text-[10px] tracking-[0.2em] uppercase"
+              className="px-4 py-2 rounded-full bg-[#161513]/75 backdrop-blur-xl border border-white/20 text-[#FCFBF8]/90 font-body text-[10px] tracking-[0.2em] uppercase"
             >
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <li>
@@ -225,7 +225,7 @@ export default async function PropiedadDetailPage({
               </ol>
             </nav>
 
-            <span className="px-4 py-1.5 rounded-full bg-[#070A10]/75 backdrop-blur-xl border border-dorado/40 text-champagne font-body text-[10px] tracking-[0.22em] uppercase">
+            <span className="px-4 py-1.5 rounded-full bg-[#161513]/75 backdrop-blur-xl border border-champagne/40 text-champagne font-body text-[10px] tracking-[0.22em] uppercase">
               {propiedad.tipo ? tipoLabel[propiedad.tipo] ?? propiedad.tipo : "Propiedad"}
             </span>
           </div>
@@ -240,7 +240,7 @@ export default async function PropiedadDetailPage({
               {propiedad.barrio && <span>· {propiedad.barrio}</span>}
             </div>
             <h1
-              className="lux-display text-[#F4EFE6] max-w-4xl"
+              className="lux-display text-[#FCFBF8] max-w-4xl"
               style={{
                 fontSize: "clamp(2.35rem, 4.8vw, 4.2rem)",
               }}
@@ -252,7 +252,7 @@ export default async function PropiedadDetailPage({
       </section>
 
       {/* ── Contenido Principal ── */}
-      <section className="py-16 lg:py-24 bg-[#0A0E17]">
+      <section className="py-16 lg:py-24 bg-[#F7F4EE]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Izquierda: Specs, Descripción & Galería */}
@@ -260,39 +260,39 @@ export default async function PropiedadDetailPage({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 sm:p-7 rounded-3xl lux-surface text-center">
                 {propiedad.superficie_m2 && (
                   <div className="space-y-1.5">
-                    <span className="font-body text-[#F4EFE6]/45 text-[9.5px] uppercase tracking-[0.22em] block">
+                    <span className="font-body text-[#5E584F] text-[9.5px] uppercase tracking-[0.22em] block">
                       Superficie
                     </span>
-                    <span className="font-display text-[#F4EFE6] text-2xl">
+                    <span className="font-display text-[#161513] text-2xl">
                       {propiedad.superficie_m2.toLocaleString("es-AR")} m²
                     </span>
                   </div>
                 )}
                 {propiedad.dormitorios && (
                   <div className="space-y-1.5">
-                    <span className="font-body text-[#F4EFE6]/45 text-[9.5px] uppercase tracking-[0.22em] block">
+                    <span className="font-body text-[#5E584F] text-[9.5px] uppercase tracking-[0.22em] block">
                       Dormitorios
                     </span>
-                    <span className="font-display text-[#F4EFE6] text-2xl">
+                    <span className="font-display text-[#161513] text-2xl">
                       {propiedad.dormitorios}
                     </span>
                   </div>
                 )}
                 {propiedad.banos && (
                   <div className="space-y-1.5">
-                    <span className="font-body text-[#F4EFE6]/45 text-[9.5px] uppercase tracking-[0.22em] block">
+                    <span className="font-body text-[#5E584F] text-[9.5px] uppercase tracking-[0.22em] block">
                       Baños
                     </span>
-                    <span className="font-display text-[#F4EFE6] text-2xl">
+                    <span className="font-display text-[#161513] text-2xl">
                       {propiedad.banos}
                     </span>
                   </div>
                 )}
                 <div className="space-y-1.5">
-                  <span className="font-body text-[#F4EFE6]/45 text-[9.5px] uppercase tracking-[0.22em] block">
+                  <span className="font-body text-[#5E584F] text-[9.5px] uppercase tracking-[0.22em] block">
                     Estado
                   </span>
-                  <span className="font-display italic text-champagne text-xl">
+                  <span className="font-display italic text-bronce text-xl">
                     {propiedad.estado
                       ? estadoLabel[propiedad.estado] ?? propiedad.estado
                       : "Disponible"}
@@ -302,32 +302,32 @@ export default async function PropiedadDetailPage({
 
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-dorado/75" />
-                  <span className="lux-eyebrow text-[10px] text-champagne">
+                  <span className="h-px w-8 bg-bronce/70" />
+                  <span className="lux-eyebrow text-[10px] text-bronce">
                     Memoria Descriptiva
                   </span>
                 </div>
-                <h2 className="font-display text-[#F4EFE6] text-3xl lg:text-4xl">
+                <h2 className="font-display text-[#161513] text-3xl lg:text-4xl">
                   Acerca de la propiedad
                 </h2>
-                <div className="font-body text-[#F4EFE6]/70 text-sm lg:text-base leading-relaxed whitespace-pre-line font-light space-y-4">
+                <div className="font-body text-[#4E4A43] text-sm lg:text-base leading-relaxed whitespace-pre-line font-light space-y-4">
                   {propiedad.descripcion}
                 </div>
               </div>
 
               {propiedad.caracteristicas &&
                 propiedad.caracteristicas.length > 0 && (
-                  <div className="space-y-6 pt-8 border-t border-white/[0.08]">
-                    <h3 className="font-display text-[#F4EFE6] text-2xl lg:text-3xl">
+                  <div className="space-y-6 pt-8 border-t border-[#161513]/10">
+                    <h3 className="font-display text-[#161513] text-2xl lg:text-3xl">
                       Atributos &amp; Prestaciones
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       {propiedad.caracteristicas.map((item, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center gap-3 p-4 rounded-2xl lux-surface text-xs font-body text-[#F4EFE6]/82"
+                          className="flex items-center gap-3 p-4 rounded-2xl lux-surface text-xs font-body text-[#4E4A43]"
                         >
-                          <span className="text-champagne">✦</span>
+                          <span className="text-bronce">✦</span>
                           <span>{item}</span>
                         </div>
                       ))}
@@ -336,15 +336,15 @@ export default async function PropiedadDetailPage({
                 )}
 
               {galeria.length > 0 && (
-                <div className="space-y-6 pt-8 border-t border-white/[0.08]">
-                  <h3 className="font-display text-[#F4EFE6] text-2xl lg:text-3xl">
+                <div className="space-y-6 pt-8 border-t border-[#161513]/10">
+                  <h3 className="font-display text-[#161513] text-2xl lg:text-3xl">
                     Galería Fotográfica
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {galeria.map((img, i) => (
                       <div
                         key={i}
-                        className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10"
+                        className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#161513]/10 bg-[#E6DFD3]"
                       >
                         <Image
                           src={img}
@@ -364,19 +364,19 @@ export default async function PropiedadDetailPage({
             <div className="lg:col-span-4">
               <div className="sticky top-28 space-y-6">
                 <div className="p-8 rounded-3xl lux-surface space-y-6">
-                  <div className="border-b border-white/[0.08] pb-6">
-                    <span className="lux-eyebrow text-[9.5px] text-champagne block mb-2">
+                  <div className="border-b border-[#161513]/10 pb-6">
+                    <span className="lux-eyebrow text-[9.5px] text-bronce block mb-2">
                       Condición Comercial
                     </span>
-                    <div className="font-display italic text-3xl lg:text-4xl text-[#F4EFE6]">
+                    <div className="font-display italic text-3xl lg:text-4xl text-[#161513]">
                       Valor privado
                     </div>
-                    <p className="font-body text-[#F4EFE6]/55 text-xs mt-2.5 leading-relaxed font-light">
+                    <p className="font-body text-[#4E4A43] text-xs mt-2.5 leading-relaxed font-light">
                       Por política de confidencialidad, el valor y las
                       condiciones de negociación se informan de manera directa.
                     </p>
                     {propiedad.ubicacion && (
-                      <p className="font-body text-champagne/85 text-xs mt-4 inline-flex items-center gap-1.5">
+                      <p className="font-body text-bronce text-xs mt-4 inline-flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 shrink-0" />
                         <span>{propiedad.ubicacion}</span>
                       </p>
@@ -387,7 +387,7 @@ export default async function PropiedadDetailPage({
                     <WhatsAppLink
                       href={waLink}
                       origen="ficha"
-                      className="btn-shimmer w-full inline-flex items-center justify-center gap-3 py-4 px-6 rounded-full text-[#070A10] font-body text-[11px] font-semibold tracking-[0.2em] uppercase text-center"
+                      className="btn-shimmer-ink w-full inline-flex items-center justify-center gap-3 py-4 px-6 rounded-full text-[#FCFBF8] font-body text-[11px] font-semibold tracking-[0.2em] uppercase text-center"
                     >
                       <span>Consultar Valor Privado</span>
                       <span aria-hidden="true">→</span>
@@ -395,7 +395,7 @@ export default async function PropiedadDetailPage({
 
                     <Link
                       href={`/contacto?propiedad=${encodeURIComponent(propiedad.titulo)}`}
-                      className="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-full border border-white/15 text-[#F4EFE6]/85 font-body text-[10.5px] tracking-[0.2em] uppercase hover:border-champagne hover:text-champagne transition-colors text-center"
+                      className="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-full border border-[#161513]/20 text-[#161513] font-body text-[10.5px] tracking-[0.2em] uppercase hover:border-bronce hover:text-bronce transition-colors text-center"
                     >
                       Coordinar Visita Privada
                     </Link>
@@ -406,24 +406,24 @@ export default async function PropiedadDetailPage({
                       id={propiedad.id}
                       titulo={propiedad.titulo}
                       showLabel
-                      className="py-2.5 px-3 rounded-xl border border-white/12 text-[#F4EFE6]/75 font-body text-[10px] tracking-[0.16em] uppercase hover:border-champagne hover:text-champagne transition-colors"
+                      className="py-2.5 px-3 rounded-xl border border-[#161513]/15 text-[#4E4A43] font-body text-[10px] tracking-[0.16em] uppercase hover:border-bronce hover:text-bronce transition-colors"
                     />
                     <ShareButton
                       titulo={propiedad.titulo}
-                      className="py-2.5 px-3 rounded-xl border border-white/12 text-[#F4EFE6]/75 font-body text-[10px] tracking-[0.16em] uppercase hover:border-champagne hover:text-champagne transition-colors"
+                      className="py-2.5 px-3 rounded-xl border border-[#161513]/15 text-[#4E4A43] font-body text-[10px] tracking-[0.16em] uppercase hover:border-bronce hover:text-bronce transition-colors"
                     />
-                    <PrintButton className="col-span-2 py-2.5 px-3 rounded-xl border border-white/12 text-[#F4EFE6]/75 font-body text-[10px] tracking-[0.16em] uppercase hover:border-champagne hover:text-champagne transition-colors" />
+                    <PrintButton className="col-span-2 py-2.5 px-3 rounded-xl border border-[#161513]/15 text-[#4E4A43] font-body text-[10px] tracking-[0.16em] uppercase hover:border-bronce hover:text-bronce transition-colors" />
                   </div>
 
-                  <div className="pt-5 border-t border-white/[0.08] text-center space-y-1.5">
-                    <span className="inline-flex items-center gap-1.5 font-body text-[#F4EFE6]/45 text-[9.5px] tracking-[0.2em] uppercase">
-                      <ShieldCheck className="w-3.5 h-3.5 text-champagne" />
+                  <div className="pt-5 border-t border-[#161513]/10 text-center space-y-1.5">
+                    <span className="inline-flex items-center gap-1.5 font-body text-[#5E584F] text-[9.5px] tracking-[0.2em] uppercase">
+                      <ShieldCheck className="w-3.5 h-3.5 text-bronce" />
                       Supervisión Colegiada
                     </span>
-                    <p className="font-display text-base text-champagne">
+                    <p className="font-display text-base text-bronce">
                       Estela Mari Rojas · Mat. 35 RP 2026
                     </p>
-                    <p className="font-body text-[#F4EFE6]/40 text-[10.5px]">
+                    <p className="font-body text-[#5E584F] text-[10.5px]">
                       Colegio de Martilleros de Río Negro (IV Circ.)
                     </p>
                   </div>
@@ -436,7 +436,7 @@ export default async function PropiedadDetailPage({
 
       <PropiedadesSimilares items={similares} />
 
-      <p className="print-only px-6 py-4 font-body text-xs text-tierra/70">
+      <p className="print-only px-6 py-4 font-body text-xs text-[#4E4A43]">
         Dossier confidencial generado desde {siteUrl}/proyectos/{propiedad.id} ·
         ALTUM SCI · Provincia de Río Negro · WhatsApp +{WHATSAPP_NUMBER}
       </p>

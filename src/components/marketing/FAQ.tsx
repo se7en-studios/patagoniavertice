@@ -55,33 +55,33 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
 
   return (
     <section
-      className="py-20 lg:py-28 bg-[#070A10] relative overflow-hidden text-[#F4EFE6]"
+      className="py-20 lg:py-28 bg-[#F7F4EE] relative overflow-hidden text-[#161513] border-t border-[#161513]/[0.08]"
       aria-labelledby="faq-heading"
-      id="faq"
+      id="sec-faq"
     >
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Izquierda: Cabecera & Contacto */}
           <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start space-y-6">
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-dorado/75" />
-              <span className="lux-eyebrow text-[10px] text-champagne">
+              <span className="h-px w-8 bg-[#9A783C]" />
+              <span className="lux-eyebrow text-[10px] text-[#9A783C]">
                 Preguntas Frecuentes
               </span>
             </div>
 
             <h2
               id="faq-heading"
-              className="lux-display text-[#F4EFE6]"
+              className="lux-display text-[#161513]"
               style={{ fontSize: "clamp(2.35rem, 4.2vw, 3.6rem)" }}
             >
               <SplitLineReveal>
                 Consultas{" "}
-                <em className="rd-serif text-champagne">habituales</em>
+                <em className="rd-serif text-[#9A783C]">habituales</em>
               </SplitLineReveal>
             </h2>
 
-            <p className="font-body text-[#F4EFE6]/62 text-sm lg:text-base leading-relaxed font-light">
+            <p className="font-body text-[#4E4A43] text-sm lg:text-base leading-relaxed font-normal">
               Protocolo de confidencialidad, adquisiciones a distancia,
               tasaciones oficiales y marco legal en la Provincia de Río Negro.
             </p>
@@ -94,14 +94,14 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                 onChange={(e) => setBusqueda(e.target.value)}
                 aria-label="Buscar en las preguntas frecuentes"
                 placeholder="Buscar consulta (ej: tasación, confidencial, escritura)..."
-                className="w-full rounded-full bg-white/[0.03] border border-white/12 px-6 py-3.5 text-sm font-body text-[#F4EFE6] placeholder:text-[#F4EFE6]/38 focus:outline-none focus:border-champagne transition-colors"
+                className="w-full rounded-full bg-[#FCFBF8] border border-[#161513]/[0.14] px-6 py-3.5 text-sm font-body text-[#161513] placeholder:text-[#5E584F] focus:outline-none focus:border-[#9A783C] transition-colors"
               />
               {busqueda && (
                 <button
                   type="button"
                   onClick={() => setBusqueda("")}
                   aria-label="Borrar búsqueda"
-                  className="absolute right-5 top-1/2 -translate-y-1/2 text-[#F4EFE6]/50 hover:text-[#F4EFE6] text-xs"
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-[#5E584F] hover:text-[#161513] text-xs"
                 >
                   ✕
                 </button>
@@ -113,22 +113,22 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                 href="https://wa.me/5492996095742?text=Hola%20Estela%20(ALTUM%20SCI)%2C%20tengo%20una%20consulta%20privada%20sobre%20operaciones%20en%20R%C3%ADo%20Negro."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 p-4 rounded-2xl lux-surface lux-surface-hover"
+                className="group flex items-center gap-4 p-4 rounded-2xl lux-light-surface lux-light-surface-hover"
               >
-                <div className="relative w-12 h-12 rounded-full overflow-hidden ring-1 ring-dorado/60 shrink-0">
+                <div className="relative w-12 h-12 rounded-full overflow-hidden ring-1 ring-[#9A783C]/65 shrink-0">
                   <Image
                     src="/estela-avatar.jpg"
                     alt="Estela Mari Rojas"
                     fill
                     sizes="48px"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="block font-display text-base text-[#F4EFE6] group-hover:text-champagne transition-colors">
+                  <span className="block font-display text-base text-[#161513] group-hover:text-[#9A783C] transition-colors">
                     ¿Tiene una consulta puntual?
                   </span>
-                  <span className="block font-body text-[10px] uppercase tracking-[0.2em] text-champagne/80 mt-0.5">
+                  <span className="block font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A783C] mt-0.5">
                     Conversar directamente con Estela ↗
                   </span>
                 </div>
@@ -149,16 +149,16 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                       setCategoriaActiva(cat);
                       setOpenIndex(0);
                     }}
-                    className={`relative font-body text-[10.5px] uppercase tracking-[0.2em] px-5 py-2.5 rounded-full border transition-colors duration-400 ${
+                    className={`relative font-body text-[10.5px] font-medium uppercase tracking-[0.2em] px-5 py-2.5 rounded-full border transition-colors duration-400 ${
                       isCatActive
-                        ? "border-champagne text-champagne"
-                        : "border-white/10 bg-white/[0.02] text-[#F4EFE6]/55 hover:text-[#F4EFE6] hover:border-white/25"
+                        ? "border-[#161513] text-[#F7F4EE]"
+                        : "border-[#161513]/[0.14] bg-[#FCFBF8] text-[#4E4A43] hover:text-[#161513] hover:border-[#9A783C]/60"
                     }`}
                   >
                     {isCatActive && (
                       <motion.span
                         layoutId="faq-cat-pill"
-                        className="absolute inset-0 rounded-full bg-dorado/15 -z-0"
+                        className="absolute inset-0 rounded-full bg-[#161513] -z-0"
                         transition={{ duration: 0.45, ease: LUX_EASE }}
                       />
                     )}
@@ -168,7 +168,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
               })}
             </div>
 
-            <div className="divide-y divide-white/[0.08] rounded-3xl lux-surface overflow-hidden">
+            <div className="divide-y divide-[#161513]/[0.09] rounded-3xl lux-light-surface overflow-hidden">
               {filtradas.length > 0 ? (
                 filtradas.map((faq, i) => {
                   const isOpen = openIndex === i;
@@ -184,7 +184,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                         ease: LUX_EASE,
                       }}
                       className={`px-7 py-6 transition-colors duration-400 ${
-                        isOpen ? "bg-white/[0.03]" : "hover:bg-white/[0.02]"
+                        isOpen ? "bg-[#F4F0E8]/70" : "hover:bg-[#F7F4EE]/60"
                       }`}
                     >
                       <button
@@ -194,10 +194,10 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                         aria-expanded={isOpen}
                       >
                         <div className="flex items-baseline gap-4">
-                          <span className="font-display text-base text-champagne/80 shrink-0">
+                          <span className="font-mono text-xs text-[#9A783C] shrink-0">
                             0{i + 1}
                           </span>
-                          <span className="font-display text-[#F4EFE6] group-hover:text-champagne transition-colors duration-400 text-lg sm:text-xl leading-snug">
+                          <span className="font-display text-[#161513] group-hover:text-[#9A783C] transition-colors duration-400 text-lg sm:text-xl leading-snug">
                             {faq.pregunta}
                           </span>
                         </div>
@@ -206,8 +206,8 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                           aria-hidden="true"
                           className={`shrink-0 w-7 h-7 flex items-center justify-center rounded-full text-sm transition-all duration-500 ${
                             isOpen
-                              ? "rotate-45 bg-dorado text-[#070A10]"
-                              : "border border-white/15 text-[#F4EFE6]/70"
+                              ? "rotate-45 bg-[#161513] text-[#F7F4EE]"
+                              : "border border-[#161513]/[0.18] text-[#4E4A43]"
                           }`}
                         >
                           +
@@ -226,7 +226,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                             }}
                             className="overflow-hidden"
                           >
-                            <p className="pt-4 pl-9 font-body text-sm text-[#F4EFE6]/65 leading-relaxed font-light">
+                            <p className="pt-4 pl-9 font-body text-sm text-[#4E4A43] leading-relaxed font-normal">
                               {faq.respuesta}
                             </p>
                           </motion.div>
@@ -236,7 +236,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                   );
                 })
               ) : (
-                <div className="py-14 text-center text-[#F4EFE6]/50 font-body text-sm">
+                <div className="py-14 text-center text-[#5E584F] font-body text-sm">
                   No se encontraron consultas con el término ingresado.
                 </div>
               )}

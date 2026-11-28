@@ -1,65 +1,68 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
 import SumateContent from "@/components/marketing/SumateContent";
+import PatagoniaTopographyCanvas from "@/components/ui/PatagoniaTopographyCanvas";
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://altumsci.com.ar";
 
 export const metadata: Metadata = {
   title: "Sumate al Equipo",
   description:
-    "Desarrollá tu carrera profesional en bienes raíces en Río Negro y la Patagonia. Buscamos martilleros, corredores y agentes comerciales apasionados por el Real Estate.",
+    "Desarrollá tu carrera profesional en bienes raíces en la Provincia de Río Negro. Buscamos martilleros, corredores y asesores patrimoniales.",
   alternates: { canonical: `${siteUrl}/sumate` },
 };
 
 export default function SumatePage() {
   return (
-    <main className="min-h-screen bg-[#FAFAF8]">
-      {/* Hero */}
-      <div
-        className="relative bg-navy-950 pt-40 pb-32 overflow-hidden text-crema"
-        style={{ background: "#060A13" }}
-      >
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=75"
-            alt="Equipo Altum Inmobiliaria en la Patagonia"
-            fill
-            sizes="100vw"
-            className="object-cover opacity-25"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(6,10,19,0.55), rgba(6,10,19,0.95))",
-            }}
-          />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-12 z-10">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="h-px w-10 bg-dorado" />
-            <span className="font-body text-dorado text-[11px] tracking-[0.3em] uppercase">
-              Carrera Inmobiliaria
+    <main className="min-h-screen bg-[#F7F4EE] text-[#161513]">
+      {/* Hero Light Editorial */}
+      <section className="relative pt-40 pb-24 lg:pb-28 overflow-hidden bg-[#F7F4EE] border-b border-[#161513]/10">
+        <PatagoniaTopographyCanvas variant="light" className="opacity-70" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(840px circle at 78% 12%, rgba(154,120,60,0.10), transparent 60%)",
+          }}
+        />
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 z-10">
+          <nav
+            className="flex items-center gap-2 mb-8 font-body text-[10px] tracking-[0.22em] uppercase"
+            aria-label="Breadcrumb"
+          >
+            <Link
+              href="/"
+              className="text-[#5E584F] hover:text-bronce transition-colors"
+            >
+              Inicio
+            </Link>
+            <span className="text-bronce/60">·</span>
+            <span className="text-bronce">Carrera Profesional</span>
+          </nav>
+
+          <div className="flex items-center gap-3 mb-6">
+            <span className="h-px w-8 bg-bronce/70" />
+            <span className="lux-eyebrow text-[10px] text-bronce">
+              Carrera Inmobiliaria · Río Negro
             </span>
           </div>
           <h1
-            className="font-display text-crema font-medium leading-[1.05] mb-6 max-w-3xl"
+            className="lux-display text-[#161513] mb-6 max-w-3xl"
             style={{
-              fontSize: "clamp(2.8rem, 6vw, 5rem)",
-              letterSpacing: "-0.02em",
+              fontSize: "clamp(2.6rem, 5.5vw, 4.6rem)",
             }}
           >
             Construí tu futuro{" "}
-            <span className="italic text-dorado font-normal">con Altum</span>
+            <em className="rd-serif text-bronce">con ALTUM SCI</em>
           </h1>
-          <p className="font-body text-crema/45 text-base leading-relaxed max-w-xl">
-            Somos un equipo comprometido con el desarrollo y la transparencia en
-            Río Negro y la Patagonia. Si buscás un entorno profesional con
-            respaldo legal y comisiones competitivas, queremos conocerte.
+          <p className="font-body text-[#4E4A43] text-base sm:text-lg leading-relaxed max-w-xl font-light">
+            Somos una firma boutique comprometida con la excelencia, la
+            discreción y el rigor legal en la Provincia de Río Negro. Si buscás
+            un entorno profesional con respaldo colegiado, queremos conocerte.
           </p>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-dorado/30 to-transparent" />
-      </div>
+      </section>
 
       <SumateContent />
     </main>

@@ -12,9 +12,9 @@ export default function ScrollProgress() {
   });
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[9998] h-[3px] pointer-events-none">
+    <div className="fixed top-0 left-0 right-0 z-[9998] h-[2.5px] pointer-events-none">
       <motion.div
-        className="h-full origin-left bg-gradient-to-r from-dorado/40 via-dorado to-[#E8D5B7]"
+        className="h-full origin-left bg-gradient-to-r from-[#9A783C]/45 via-[#9A783C] to-[#C9A85C]"
         style={{ scaleX }}
       />
     </div>

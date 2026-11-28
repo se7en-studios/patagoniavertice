@@ -132,11 +132,11 @@ function DesktopTerritorioSlide({
   return (
     <VelocitySkew maxSkew={1.8} className="w-[78vw] max-w-[1060px] shrink-0">
       <KineticCard3D maxTilt={2.5} className="rounded-3xl">
-        <article className="w-full lux-surface rounded-3xl overflow-hidden grid grid-cols-12 min-h-[500px] xl:min-h-[530px] shadow-[0_36px_90px_-30px_rgba(0,0,0,0.92)]">
+        <article className="w-full lux-light-surface rounded-3xl overflow-hidden grid grid-cols-12 min-h-[500px] xl:min-h-[530px] shadow-[0_32px_80px_-30px_rgba(22,21,19,0.2)]">
           {/* Fotografía panorámica con contra-parallax horizontal */}
           <div
             data-cursor="EXPLORAR PLAZA"
-            className="col-span-6 relative overflow-hidden bg-[#070A10]"
+            className="col-span-6 relative overflow-hidden bg-[#EAE3D6]"
           >
             <motion.div
               style={{ x: imgX }}
@@ -146,69 +146,72 @@ function DesktopTerritorioSlide({
                 src={zona.imagen}
                 alt={`${zona.nombre}, Provincia de Río Negro`}
                 fill
+                loading="eager"
                 sizes="(max-width: 1280px) 520px, 640px"
                 className="object-cover"
               />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090D16] via-[#090D16]/25 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0B101B]/65" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/80 via-[#161513]/20 to-transparent" />
 
-            {/* Número monumental + Coordenadas */}
+            {/* Número monumental + Coordenadas en cápsulas de marfil esmerilado */}
             <div className="absolute top-6 left-6 right-6 flex items-center justify-between gap-3">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#070A10]/75 backdrop-blur-md border border-dorado/30 font-display text-lg text-champagne leading-none">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] font-display text-lg text-[#161513] leading-none shadow-sm">
                 0{index + 1}
-                <span className="text-xs text-[#F4EFE6]/50 ml-1">/ 0{total}</span>
+                <span className="text-xs text-[#5E584F] ml-1">/ 0{total}</span>
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-[#070A10]/75 backdrop-blur-md border border-dorado/30 font-mono text-[10px] text-champagne">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] font-mono text-[10px] text-[#9A783C] shadow-sm">
                 {zona.coords}
               </span>
             </div>
 
             <div className="absolute bottom-6 left-6 right-6">
-              <span className="inline-flex items-center gap-1.5 font-body text-[10px] uppercase tracking-[0.22em] text-champagne mb-1.5">
+              <span className="inline-flex items-center gap-1.5 font-body text-[10px] uppercase tracking-[0.22em] text-[#DFC27D] mb-1.5">
                 <MapPin className="w-3 h-3" />
                 {zona.region}
               </span>
-              <h3 className="font-display text-4xl xl:text-[2.75rem] text-[#F4EFE6] leading-tight">
+              <h3 className="font-display text-4xl xl:text-[2.75rem] text-[#FCFBF8] leading-tight">
                 {zona.nombre}
               </h3>
-              <span className="block font-body text-[11px] uppercase tracking-[0.18em] text-[#F4EFE6]/60 mt-1.5">
+              <span className="block font-body text-[11px] uppercase tracking-[0.18em] text-[#FCFBF8]/80 mt-1.5">
                 {zona.enfoque}
               </span>
             </div>
           </div>
 
-          {/* Dossier editorial de la plaza */}
-          <div className="col-span-6 p-9 xl:p-11 flex flex-col justify-between bg-[#0B101B]/95">
+          {/* Dossier editorial de la plaza en Marfil */}
+          <div className="col-span-6 p-9 xl:p-11 flex flex-col justify-between bg-[#FCFBF8]">
             <div className="space-y-5">
-              <span className="lux-eyebrow text-[10px] text-champagne/85 block">
+              <span className="lux-eyebrow text-[10px] text-[#9A783C] block">
                 Plaza Exclusiva · Provincia de Río Negro
               </span>
 
-              <p className="font-editorial italic text-2xl xl:text-[1.75rem] text-champagne leading-snug">
+              <p className="font-editorial italic text-2xl xl:text-[1.75rem] text-[#9A783C] leading-snug">
                 {zona.tagline}
               </p>
 
-              <p className="font-body text-sm text-[#F4EFE6]/68 leading-relaxed font-light">
+              <p className="font-body text-sm text-[#4E4A43] leading-relaxed font-normal">
                 {zona.descripcion}
               </p>
 
-              <div className="grid grid-cols-1 gap-2.5 pt-4 border-t border-white/[0.08]">
+              <div className="grid grid-cols-1 gap-2.5 pt-4 border-t border-[#161513]/[0.09]">
                 {zona.destacados.map((d) => (
                   <div
                     key={d}
-                    className="flex items-start gap-2.5 text-xs font-body text-[#F4EFE6]/82"
+                    className="flex items-start gap-2.5 text-xs font-body text-[#161513]/85"
                   >
-                    <span className="text-champagne mt-0.5 shrink-0">✦</span>
+                    <span className="text-[#9A783C] mt-0.5 shrink-0">✦</span>
                     <span>{d}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-white/[0.08] flex items-center justify-between gap-3">
+            <div className="pt-6 mt-6 border-t border-[#161513]/[0.09] flex items-center justify-between gap-3">
               <MagneticPull strength={0.18}>
-                <Link href={zona.enlace} className="lux-btn !h-11 !pl-5 !pr-2">
+                <Link
+                  href={zona.enlace}
+                  className="lux-btn lux-btn-ink !h-11 !pl-5 !pr-2"
+                >
                   <span className="rd-roll">
                     <span>Explorar {zona.corto}</span>
                     <span aria-hidden="true">Explorar {zona.corto}</span>
@@ -225,7 +228,7 @@ function DesktopTerritorioSlide({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-body text-[10.5px] uppercase tracking-[0.22em] text-champagne hover:text-[#F4EFE6] transition-colors"
+                className="font-body text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#9A783C] hover:text-[#161513] transition-colors"
               >
                 Consulta directa →
               </a>
@@ -307,7 +310,10 @@ export default function ZonasInteractivas({
     if (!trackRef.current) return;
     const rect = trackRef.current.getBoundingClientRect();
     const top = window.scrollY + rect.top;
-    const scrollable = Math.max(1, trackRef.current.offsetHeight - window.innerHeight);
+    const scrollable = Math.max(
+      1,
+      trackRef.current.offsetHeight - window.innerHeight,
+    );
     const ratio =
       zonasFiltradas.length > 1 ? index / (zonasFiltradas.length - 1) : 0;
     window.scrollTo({
@@ -316,8 +322,27 @@ export default function ZonasInteractivas({
     });
   };
 
+  useEffect(() => {
+    const onSelectZona = (event: Event) => {
+      const zonaId = (event as CustomEvent<{ zonaId?: string }>).detail
+        ?.zonaId;
+      if (!zonaId) return;
+      const idx = zonasFiltradas.findIndex((z) => z.id === zonaId);
+      if (idx === -1) return;
+      if (window.innerWidth >= 1024) {
+        scrollToZona(idx);
+      } else {
+        document
+          .getElementById("sec-zonas")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    window.addEventListener("altum:select-zona", onSelectZona);
+    return () => window.removeEventListener("altum:select-zona", onSelectZona);
+  });
+
   return (
-    <section className="relative bg-[#070A10]">
+    <section className="relative bg-[#EFEAE0] text-[#161513]">
       {/* ── DESKTOP (lg+): Galería Horizontal Fijada al Scroll ── */}
       <div
         ref={trackRef}
@@ -332,13 +357,13 @@ export default function ZonasInteractivas({
             reduced ? "relative py-24" : "sticky top-0 h-screen"
           } flex flex-col justify-between overflow-hidden pt-24 pb-10`}
         >
-          {/* Luz ambiental sutil */}
+          {/* Luz ambiental cálida */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(880px circle at 80% 25%, rgba(201,168,92,0.08), transparent 62%)",
+                "radial-gradient(880px circle at 80% 25%, rgba(154,120,60,0.08), transparent 62%)",
             }}
           />
 
@@ -347,18 +372,18 @@ export default function ZonasInteractivas({
             <div className="flex items-end justify-between gap-8 mb-5">
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="h-px w-8 bg-dorado/75" />
-                  <span className="lux-eyebrow text-[10px] text-champagne">
+                  <span className="h-px w-8 bg-[#9A783C]" />
+                  <span className="lux-eyebrow text-[10px] text-[#9A783C]">
                     Recorrido Horizontal · Provincia de Río Negro
                   </span>
                 </div>
                 <h2
-                  className="lux-display text-[#F4EFE6]"
+                  className="lux-display text-[#161513]"
                   style={{ fontSize: "clamp(2.25rem, 3.8vw, 3.45rem)" }}
                 >
                   <SplitLineReveal>
                     Territorios{" "}
-                    <em className="rd-serif text-champagne">rionegrinos</em>
+                    <em className="rd-serif text-[#9A783C]">rionegrinos</em>
                   </SplitLineReveal>
                 </h2>
               </div>
@@ -375,8 +400,8 @@ export default function ZonasInteractivas({
                         onClick={() => scrollToZona(idx)}
                         className={`px-3.5 py-1.5 rounded-full font-body text-[10px] uppercase tracking-[0.2em] border transition-all duration-400 ${
                           isAct
-                            ? "bg-champagne text-[#070A10] border-champagne font-semibold"
-                            : "bg-white/[0.03] text-[#F4EFE6]/60 border-white/10 hover:border-dorado/40 hover:text-[#F4EFE6]"
+                            ? "bg-[#161513] text-[#F7F4EE] border-[#161513] font-medium shadow-sm"
+                            : "bg-[#FCFBF8]/80 text-[#4E4A43] border-[#161513]/[0.12] hover:border-[#9A783C]/50 hover:text-[#161513]"
                         }`}
                       >
                         0{idx + 1} · {z.corto}
@@ -385,20 +410,20 @@ export default function ZonasInteractivas({
                   })}
                 </div>
 
-                <div className="flex items-center gap-3 text-[10px] font-body uppercase tracking-[0.22em] text-[#F4EFE6]/45">
-                  <MoveHorizontal className="w-3.5 h-3.5 text-champagne" />
+                <div className="flex items-center gap-3 text-[10px] font-body uppercase tracking-[0.22em] text-[#5E584F]">
+                  <MoveHorizontal className="w-3.5 h-3.5 text-[#9A783C]" />
                   <span>Desplazamiento horizontal al hacer scroll</span>
-                  <span className="text-champagne font-mono">
+                  <span className="text-[#9A783C] font-mono font-medium">
                     0{activeIndex + 1} / 0{zonasFiltradas.length}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Riel de progreso champán vinculado al scroll */}
-            <div className="relative h-[1.5px] w-full bg-white/[0.08] overflow-hidden rounded-full">
+            {/* Riel de progreso bronce vinculado al scroll */}
+            <div className="relative h-[1.5px] w-full bg-[#161513]/[0.1] overflow-hidden rounded-full">
               <motion.div
-                className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-dorado via-champagne to-dorado origin-left will-change-transform"
+                className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#9A783C] via-[#C9A85C] to-[#9A783C] origin-left will-change-transform"
                 style={{ scaleX: reduced ? 1 : smoothProgress }}
               />
             </div>
@@ -429,21 +454,21 @@ export default function ZonasInteractivas({
       <div className="lg:hidden py-20 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8">
           <div className="flex items-center gap-3 mb-3">
-            <span className="h-px w-8 bg-dorado/75" />
-            <span className="lux-eyebrow text-[10px] text-champagne">
+            <span className="h-px w-8 bg-[#9A783C]" />
+            <span className="lux-eyebrow text-[10px] text-[#9A783C]">
               Presencia Exclusiva · Río Negro
             </span>
           </div>
           <h2
-            className="lux-display text-[#F4EFE6]"
+            className="lux-display text-[#161513]"
             style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)" }}
           >
             <SplitLineReveal>
               Territorios{" "}
-              <em className="rd-serif text-champagne">rionegrinos</em>
+              <em className="rd-serif text-[#9A783C]">rionegrinos</em>
             </SplitLineReveal>
           </h2>
-          <p className="mt-3 inline-flex items-center gap-2 font-body text-[10.5px] uppercase tracking-[0.22em] text-champagne/80">
+          <p className="mt-3 inline-flex items-center gap-2 font-body text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#9A783C]">
             <MoveHorizontal className="w-3.5 h-3.5" />
             Deslizá lateralmente para recorrer
           </p>
@@ -453,49 +478,50 @@ export default function ZonasInteractivas({
           {zonasFiltradas.map((zona, idx) => (
             <article
               key={zona.id}
-              className="snap-center shrink-0 w-[86vw] sm:w-[70vw] lux-surface rounded-3xl overflow-hidden flex flex-col"
+              className="snap-center shrink-0 w-[86vw] sm:w-[70vw] lux-light-surface rounded-3xl overflow-hidden flex flex-col"
             >
-              <div className="relative h-60 bg-[#070A10]">
+              <div className="relative h-60 bg-[#EAE3D6]">
                 <Image
                   src={zona.imagen}
                   alt={`${zona.nombre}, Provincia de Río Negro`}
                   fill
+                  loading="eager"
                   sizes="86vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B101B] via-[#0B101B]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/80 via-[#161513]/20 to-transparent" />
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="font-display text-xl text-champagne">
+                  <span className="px-3 py-1 rounded-full bg-[#FCFBF8]/95 font-display text-lg text-[#161513] shadow-sm">
                     0{idx + 1}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#070A10]/75 border border-dorado/30 font-mono text-[9.5px] text-champagne">
+                  <span className="px-3 py-1 rounded-full bg-[#FCFBF8]/95 border border-[#161513]/[0.08] font-mono text-[9.5px] text-[#9A783C] shadow-sm">
                     {zona.coords}
                   </span>
                 </div>
                 <div className="absolute bottom-4 left-5 right-5">
-                  <span className="font-body text-[9.5px] uppercase tracking-[0.2em] text-champagne">
+                  <span className="font-body text-[9.5px] uppercase tracking-[0.2em] text-[#DFC27D]">
                     {zona.region}
                   </span>
-                  <h3 className="font-display text-2xl text-[#F4EFE6]">
+                  <h3 className="font-display text-2xl text-[#FCFBF8]">
                     {zona.nombre}
                   </h3>
                 </div>
               </div>
 
-              <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div className="p-6 flex-1 flex flex-col justify-between gap-5 bg-[#FCFBF8]">
                 <div className="space-y-3">
-                  <p className="font-display italic text-lg text-champagne">
+                  <p className="font-display italic text-lg text-[#9A783C]">
                     {zona.tagline}
                   </p>
-                  <p className="font-body text-xs text-[#F4EFE6]/68 leading-relaxed font-light">
+                  <p className="font-body text-xs text-[#4E4A43] leading-relaxed font-normal">
                     {zona.descripcion}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                <div className="pt-4 border-t border-[#161513]/[0.09] flex items-center justify-between gap-2">
                   <Link
                     href={zona.enlace}
-                    className="lux-btn !h-10 !pl-4 !pr-1.5 !text-[10px]"
+                    className="lux-btn lux-btn-ink !h-10 !pl-4 !pr-1.5 !text-[10px]"
                   >
                     <span>Explorar {zona.corto}</span>
                     <span className="rd-btn__icon !w-7 !h-7">
@@ -508,7 +534,7 @@ export default function ZonasInteractivas({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-body text-[10px] uppercase tracking-[0.2em] text-champagne"
+                    className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A783C]"
                   >
                     Consultar →
                   </a>

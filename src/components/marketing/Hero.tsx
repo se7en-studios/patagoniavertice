@@ -26,6 +26,7 @@ import { tipoLabel } from "@/components/catalogo/ui";
 import { LUX_EASE } from "@/lib/animation-config";
 import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
 import { KineticCard3D, MagneticPull } from "@/components/ui/KineticCard3D";
+import { EditorialSelect } from "@/components/ui/EditorialSelect";
 
 const WA_HERO =
   "https://wa.me/5492996095742?text=Hola%20Estela%20(ALTUM%20SCI)%2C%20quisiera%20coordinar%20una%20consulta%20privada%20sobre%20propiedades%20en%20la%20Provincia%20de%20R%C3%ADo%20Negro.";
@@ -53,9 +54,36 @@ const ZONAS_RIO_NEGRO = [
   { value: "Viedma", label: "Viedma & Costa Atlántica" },
 ];
 
+const CURATED_GALLERY = [
+  {
+    id: "bariloche-curated",
+    eyebrow: "Cordillera · San Carlos de Bariloche",
+    title: "Arquitectura andina frente al paisaje",
+    image: "/luxury/bariloche-estate.jpg",
+    tag: "Off-Market",
+    href: "/proyectos?ciudad=San+Carlos+de+Bariloche",
+  },
+  {
+    id: "cipolletti-curated",
+    eyebrow: "Alto Valle · Cipolletti",
+    title: "Residencias contemporáneas en barrios privados",
+    image: "/luxury/cipolletti-villa.jpg",
+    tag: "Valor privado",
+    href: "/inmobiliaria-cipoletti",
+  },
+  {
+    id: "roca-curated",
+    eyebrow: "Alto Valle · General Roca",
+    title: "Chacras de autor y alamedas consolidadas",
+    image: "/luxury/roca-chacra.jpg",
+    tag: "Curaduría",
+    href: "/propiedades-rio-negro",
+  },
+];
+
 const DEFAULT_TITLE_LINES = [
-  { text: "Patrimonio inmobiliario", cls: "text-[#F4EFE6] font-light" },
-  { text: "exclusivo en Río Negro.", cls: "rd-serif text-champagne" },
+  { text: "Patrimonio inmobiliario", cls: "text-[#161513] font-light" },
+  { text: "exclusivo en Río Negro.", cls: "rd-serif text-[#9A783C]" },
 ];
 
 export default function Hero({
@@ -77,13 +105,11 @@ export default function Hero({
     damping: 26,
     mass: 0.4,
   });
-  const bgScale = useTransform(smoothScroll, [0, 1], [1.02, 1.16]);
-  const bgY = useTransform(smoothScroll, [0, 1], ["0%", "14%"]);
-  const contentY = useTransform(smoothScroll, [0, 1], [0, -34]);
-  const leftColX = useTransform(smoothScroll, [0, 1], [0, -72]);
-  const rightColX = useTransform(smoothScroll, [0, 1], [0, 76]);
-  const heroFade = useTransform(smoothScroll, [0, 0.85], [1, 0.35]);
-  const searchScale = useTransform(smoothScroll, [0, 1], [1, 0.96]);
+  const contentY = useTransform(smoothScroll, [0, 1], [0, -28]);
+  const leftColX = useTransform(smoothScroll, [0, 1], [0, -48]);
+  const rightColX = useTransform(smoothScroll, [0, 1], [0, 52]);
+  const heroFade = useTransform(smoothScroll, [0, 0.9], [1, 0.42]);
+  const searchScale = useTransform(smoothScroll, [0, 1], [1, 0.97]);
 
   const [operacion, setOperacion] = useState("venta");
   const [tipo, setTipo] = useState("todos");
@@ -91,6 +117,8 @@ export default function Hero({
   const [activeIdx, setActiveIdx] = useState(0);
 
   const featuredSlides = propiedades.slice(0, 3);
+  const slideCount =
+    featuredSlides.length > 0 ? featuredSlides.length : CURATED_GALLERY.length;
 
   const eyebrowText =
     heroConfig?.eyebrow &&
@@ -106,10 +134,10 @@ export default function Hero({
 
   const lines = hasCustomTitle
     ? [
-        { text: heroConfig!.tituloPrincipal!, cls: "text-[#F4EFE6]" },
+        { text: heroConfig!.tituloPrincipal!, cls: "text-[#161513]" },
         {
           text: heroConfig!.tituloCursiva || "en Río Negro.",
-          cls: "rd-serif text-champagne",
+          cls: "rd-serif text-[#9A783C]",
         },
       ]
     : DEFAULT_TITLE_LINES;
@@ -126,89 +154,73 @@ export default function Hero({
   };
 
   useEffect(() => {
-    if (featuredSlides.length <= 1) return;
+    if (slideCount <= 1) return;
     const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % featuredSlides.length);
+      setActiveIdx((prev) => (prev + 1) % slideCount);
     }, 6200);
     return () => clearInterval(timer);
-  }, [featuredSlides.length]);
+  }, [slideCount]);
 
   const currentProp =
     featuredSlides.length > 0
       ? featuredSlides[activeIdx % featuredSlides.length]
       : null;
 
+  const currentCurated =
+    CURATED_GALLERY[activeIdx % CURATED_GALLERY.length];
+
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[98vh] lg:min-h-screen flex flex-col overflow-hidden bg-[#070A10]"
+      className="relative min-h-[96vh] lg:min-h-screen flex flex-col overflow-hidden bg-[#F7F4EE] text-[#161513]"
     >
-      {/* Fondo arquitectónico de lujo con Ken Burns suave y parallax en GPU */}
-      <motion.div
-        style={{ scale: bgScale, y: bgY }}
-        className="absolute inset-0 overflow-hidden will-change-transform"
+      {/* Fondo arquitectónico claro: luz cálida patagónica + topografía en bronce */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            animation: "kenBurnsSlow 28s ease-in-out infinite alternate",
-          }}
-        >
-          <Image
-            src="/luxury/bariloche-estate.jpg"
-            alt="Residencia contemporánea de alta gama en la Provincia de Río Negro"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-70"
-          />
-        </div>
-
-        {/* Veladuras editoriales obsidiana + luz champán */}
-        <div className="absolute inset-0 bg-[#070A10]/45" />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(960px circle at 76% 26%, rgba(223,194,125,0.14), transparent 62%)",
+              "radial-gradient(1040px circle at 82% 18%, rgba(201,168,92,0.13), transparent 58%), radial-gradient(760px circle at 12% 88%, rgba(154,120,60,0.07), transparent 55%)",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070A10]/94 via-[#070A10]/70 to-[#070A10]/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070A10] via-[#070A10]/25 to-[#070A10]/55" />
-        <PatagoniaTopographyCanvas className="opacity-70" />
-        <div className="grain-overlay absolute inset-0 opacity-[0.045]" />
-      </motion.div>
+        <PatagoniaTopographyCanvas variant="light" className="opacity-75" />
+        <div className="grain-overlay absolute inset-0 opacity-[0.025]" />
+      </div>
 
       <motion.div
         style={{ y: contentY }}
-        className="relative z-10 flex-1 flex flex-col justify-end max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full pt-32 md:pt-40 pb-14 md:pb-16 will-change-transform"
+        className="relative z-10 flex-1 flex flex-col justify-between max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full pt-28 md:pt-32 pb-12 md:pb-14 will-change-transform"
       >
-        {/* Encabezado editorial con línea dibujada */}
+        {/* Encabezado editorial con línea arquitectónica */}
         <div
           style={{ "--d": "0.1s" } as React.CSSProperties}
-          className="hero-rise flex items-center justify-between gap-4 text-[#F4EFE6]/65 mb-7 border-b border-dorado/20 pb-4"
+          className="hero-rise flex items-center justify-between gap-4 text-[#4E4A43] mb-8 lg:mb-10 border-b border-[#161513]/[0.1] pb-4"
         >
           <div className="flex items-center gap-3">
-            <span className="h-px w-10 bg-champagne" />
-            <span className="lux-eyebrow text-[10px] text-champagne">
+            <span className="h-px w-10 bg-[#9A783C]" />
+            <span className="lux-eyebrow text-[10px] text-[#9A783C]">
               {eyebrowText}
             </span>
           </div>
-          <span className="hidden sm:inline lux-eyebrow text-[10px] text-[#F4EFE6]/55">
+          <span className="hidden sm:inline lux-eyebrow text-[10px] text-[#5E584F]">
             Provincia de Río Negro · Mat. 35 RP 2026
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-10">
-          {/* Columna Izquierda: Titular Editorial (desliza a la izquierda al scrollear) */}
+        {/* Composición Asimétrica Editorial (Titular + Galería Arquitectónica Viva) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center my-auto pb-9 lg:pb-10">
+          {/* Columna Izquierda: Titular Alta Costura & Acciones */}
           <motion.div
             style={{ x: leftColX, opacity: heroFade }}
-            className="lg:col-span-8 will-change-transform"
+            className="lg:col-span-7 will-change-transform"
           >
             <h1
-              className="lux-display mb-6 max-w-4xl"
+              className="lux-display mb-6 max-w-3xl"
               style={{
-                fontSize: "clamp(2.85rem, min(6.4vw, 9.4vh), 5.6rem)",
+                fontSize: "clamp(2.85rem, min(5.8vw, 8.6vh), 5.35rem)",
               }}
               aria-label={lines.map((l) => l.text).join(" ")}
             >
@@ -221,7 +233,7 @@ export default function Hero({
                   <span
                     className={`hero-line block ${line.cls}`}
                     style={
-                      { "--d": `${0.24 + i * 0.14}s` } as React.CSSProperties
+                      { "--d": `${0.22 + i * 0.14}s` } as React.CSSProperties
                     }
                   >
                     {line.text}
@@ -231,303 +243,305 @@ export default function Hero({
             </h1>
 
             <p
-              style={{ "--d": "0.62s" } as React.CSSProperties}
-              className="hero-rise font-body text-[#F4EFE6]/78 text-base sm:text-lg max-w-xl leading-relaxed font-light"
+              style={{ "--d": "0.56s" } as React.CSSProperties}
+              className="hero-rise font-body text-[#4E4A43] text-base sm:text-[1.06rem] max-w-xl leading-relaxed font-normal"
             >
               Curaduría confidencial de residencias, lotes exclusivos y chacras
               en Cipolletti, San Carlos de Bariloche, General Roca y Catriel,
               bajo dirección personal colegiada y auditoría dominial previa.
             </p>
+
+            {/* Acciones Primarias Editoriales */}
+            <div
+              style={{ "--d": "0.7s" } as React.CSSProperties}
+              className="hero-rise mt-8 flex flex-wrap items-center gap-3.5"
+            >
+              <MagneticPull strength={0.18}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("altum:open-concierge", {
+                        detail: { mode: "adquirir" },
+                      }),
+                    )
+                  }
+                  className="lux-btn lux-btn-ink !h-12 !pl-6 !pr-2"
+                >
+                  <span className="rd-roll">
+                    <span>Cartera Privada</span>
+                    <span aria-hidden="true">Cartera Privada</span>
+                  </span>
+                  <span className="rd-btn__icon !w-8 !h-8" aria-hidden="true">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </button>
+              </MagneticPull>
+
+              <MagneticPull strength={0.16}>
+                <a
+                  href={WA_HERO}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-[#161513] hover:text-[#9A783C] bg-[#FCFBF8] hover:bg-[#FCFBF8] px-4 h-12 rounded-full border border-[#161513]/[0.14] hover:border-[#9A783C]/55 shadow-[0_10px_28px_-16px_rgba(22,21,19,0.18)] transition-all duration-500"
+                >
+                  <span className="relative w-6 h-6 rounded-full overflow-hidden ring-1 ring-[#9A783C]/60 shrink-0">
+                    <Image
+                      src="/estela-avatar.jpg"
+                      alt="Estela Mari Rojas"
+                      fill
+                      sizes="24px"
+                      className="object-cover"
+                    />
+                  </span>
+                  <span className="text-[10.5px] font-medium uppercase tracking-[0.18em]">
+                    {ctaSecundarioText}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#9A783C]" />
+                </a>
+              </MagneticPull>
+            </div>
           </motion.div>
 
-          {/* Columna Derecha (Desktop): desliza a la derecha al scrollear + tilt 3D */}
+          {/* Columna Derecha: Monolito Fotográfico Luminoso + Tarjeta Flotante de Marfil */}
           <motion.div
             style={{ x: rightColX, opacity: heroFade }}
-            className="hidden lg:block lg:col-span-4 will-change-transform"
+            className="lg:col-span-5 will-change-transform"
           >
-            <KineticCard3D maxTilt={4} className="rounded-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.55, ease: LUX_EASE }}
-              className="relative overflow-hidden rounded-3xl bg-[#090E18]/86 border border-dorado/30 p-5 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
-            >
-              {currentProp ? (
-                <>
-                  {featuredSlides.length > 1 && (
+            <div className="relative">
+              {/* Marco arquitectónico desplazado estilo galería */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute -inset-2.5 rounded-[1.85rem] border border-[#9A783C]/25 pointer-events-none"
+              />
+
+              <KineticCard3D maxTilt={3.5} className="rounded-3xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.95, delay: 0.45, ease: LUX_EASE }}
+                  className="relative overflow-hidden rounded-3xl bg-[#EFEAE0] border border-[#161513]/[0.1] shadow-[0_32px_80px_-28px_rgba(22,21,19,0.22)]"
+                >
+                  {/* Barra de progreso editorial en el borde superior */}
+                  {slideCount > 1 && (
                     <motion.div
                       key={`bar-${activeIdx}`}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 6.2, ease: "linear" }}
-                      className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-dorado/40 via-champagne to-dorado/40 origin-left"
+                      className="absolute top-0 left-0 right-0 z-20 h-[2px] bg-gradient-to-r from-[#9A783C]/40 via-[#DFC27D] to-[#9A783C] origin-left"
                     />
                   )}
 
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="lux-eyebrow text-[9.5px] text-champagne">
-                      Selección Privada
-                    </span>
-                    {featuredSlides.length > 1 && (
-                      <div className="flex items-center gap-1.5">
-                        {featuredSlides.map((slide, idx) => (
-                          <button
-                            key={slide.id}
-                            type="button"
-                            onClick={() => setActiveIdx(idx)}
-                            aria-label={`Ver propiedad destacada ${idx + 1}`}
-                            className={`h-1 rounded-full transition-all duration-500 ${
-                              idx === activeIdx % featuredSlides.length
-                                ? "w-6 bg-champagne"
-                                : "w-1.5 bg-white/25 hover:bg-white/45"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentProp.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.55, ease: LUX_EASE }}
-                    >
-                      <Link
-                        href={`/proyectos/${currentProp.id}`}
-                        data-cursor="VER DOSSIER"
-                        className="group block"
+                  {/* Fotografía luminosa y nítida sin oscurecimiento */}
+                  <div
+                    data-cursor={currentProp ? "VER DOSSIER" : "EXPLORAR PLAZA"}
+                    className="relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/4.2] w-full overflow-hidden bg-[#EAE3D6]"
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={currentProp ? currentProp.id : currentCurated.id}
+                        initial={{ opacity: 0, scale: 1.06 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 1.01 }}
+                        transition={{ duration: 0.85, ease: LUX_EASE }}
+                        className="absolute inset-0"
                       >
-                        <div className="relative h-40 w-full rounded-2xl overflow-hidden mb-4 border border-white/10">
-                          <Image
-                            src={coverImage(currentProp.imagenes)}
-                            alt={currentProp.titulo}
-                            fill
-                            sizes="360px"
-                            className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/85 via-transparent to-transparent" />
-                          <span className="absolute bottom-3 left-3 lux-eyebrow text-[9px] text-champagne">
-                            {tipoLabel[currentProp.tipo] ?? currentProp.tipo} ·{" "}
-                            {currentProp.ciudad}
-                          </span>
-                        </div>
+                        <Image
+                          src={
+                            currentProp
+                              ? coverImage(currentProp.imagenes)
+                              : currentCurated.image
+                          }
+                          alt={
+                            currentProp
+                              ? currentProp.titulo
+                              : currentCurated.title
+                          }
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 520px"
+                          className="object-cover"
+                        />
+                      </motion.div>
+                    </AnimatePresence>
 
-                        <h2 className="font-display text-xl text-[#F4EFE6] group-hover:text-champagne transition-colors duration-500 line-clamp-1">
-                          {currentProp.titulo}
-                        </h2>
-                        <div className="mt-2.5 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-body">
-                          <span className="font-display italic text-champagne text-sm">
-                            Valor privado
-                          </span>
-                          <span className="text-[#F4EFE6]/60 group-hover:text-[#F4EFE6] transition-colors inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em]">
-                            Dossier <ArrowUpRight className="w-3.5 h-3.5" />
-                          </span>
+                    {/* Sutil veladura inferior para asentar la ficha flotante */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/40 via-transparent to-[#161513]/10 pointer-events-none" />
+
+                    {/* Indicadores superiores en cápsula de marfil esmerilado */}
+                    <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
+                      <span className="px-3.5 py-1.5 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] font-body text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#161513] shadow-sm">
+                        {currentProp
+                          ? "Selección Privada"
+                          : "Private Office · Río Negro"}
+                      </span>
+
+                      {slideCount > 1 && (
+                        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] shadow-sm">
+                          {Array.from({ length: slideCount }).map((_, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => setActiveIdx(idx)}
+                              aria-label={`Ver destacada ${idx + 1}`}
+                              className={`h-1 rounded-full transition-all duration-500 ${
+                                idx === activeIdx % slideCount
+                                  ? "w-5 bg-[#9A783C]"
+                                  : "w-1.5 bg-[#161513]/25 hover:bg-[#161513]/50"
+                              }`}
+                            />
+                          ))}
                         </div>
-                      </Link>
-                    </motion.div>
-                  </AnimatePresence>
-                </>
-              ) : (
-                <div className="space-y-4">
-                  <div className="relative h-36 w-full rounded-2xl overflow-hidden border border-dorado/20">
-                    <Image
-                      src="/luxury/private-salon.jpg"
-                      alt="Salón Privado ALTUM SCI"
-                      fill
-                      sizes="360px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#090E18] via-[#090E18]/25 to-transparent" />
-                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between">
-                      <span className="lux-eyebrow text-[9px] text-champagne">
-                        Private Office · Río Negro
-                      </span>
-                      <span className="font-body text-[9px] uppercase tracking-[0.2em] text-[#F4EFE6]/60">
-                        Off-Market
-                      </span>
+                      )}
+                    </div>
+
+                    {/* Ficha flotante de Marfil Cálido dentro del marco */}
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={currentProp ? currentProp.id : currentCurated.id}
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.45, ease: LUX_EASE }}
+                          className="rounded-2xl bg-[#FCFBF8]/95 backdrop-blur-xl border border-[#161513]/[0.1] p-4 shadow-[0_18px_40px_-18px_rgba(22,21,19,0.28)]"
+                        >
+                          <Link
+                            href={
+                              currentProp
+                                ? `/proyectos/${currentProp.id}`
+                                : currentCurated.href
+                            }
+                            className="group block"
+                          >
+                            <div className="flex items-center justify-between gap-2 mb-1.5">
+                              <span className="font-body text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#9A783C] truncate">
+                                {currentProp
+                                  ? `${tipoLabel[currentProp.tipo] ?? currentProp.tipo} · ${currentProp.ciudad}`
+                                  : currentCurated.eyebrow}
+                              </span>
+                              <span className="font-display italic text-sm text-[#9A783C] shrink-0">
+                                {currentProp
+                                  ? "Valor privado"
+                                  : currentCurated.tag}
+                              </span>
+                            </div>
+
+                            <div className="flex items-end justify-between gap-3">
+                              <h2 className="font-display text-xl sm:text-[1.35rem] text-[#161513] group-hover:text-[#9A783C] transition-colors duration-400 leading-snug line-clamp-1">
+                                {currentProp
+                                  ? currentProp.titulo
+                                  : currentCurated.title}
+                              </h2>
+                              <span className="w-7 h-7 rounded-full bg-[#161513] text-[#F7F4EE] group-hover:bg-[#9A783C] transition-colors duration-400 flex items-center justify-center shrink-0">
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                              </span>
+                            </div>
+                          </Link>
+                        </motion.div>
+                      </AnimatePresence>
                     </div>
                   </div>
-
-                  <p className="font-display text-[1.45rem] text-[#F4EFE6] leading-snug">
-                    Discreción absoluta en cada operación{" "}
-                    <em className="rd-serif text-champagne">patrimonial.</em>
-                  </p>
-
-                  <p className="font-body text-xs text-[#F4EFE6]/62 leading-relaxed font-light">
-                    Valores reservados bajo consulta directa. Auditoría legal
-                    previa y representación exclusiva en Río Negro.
-                  </p>
-
-                  <a
-                    href={WA_HERO}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-between w-full pt-3.5 border-t border-white/[0.08] text-[10px] uppercase tracking-[0.22em] text-champagne hover:text-[#F4EFE6] transition-colors duration-400"
-                  >
-                    <span>Solicitar acceso privado</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </div>
-              )}
-            </motion.div>
-            </KineticCard3D>
+                </motion.div>
+              </KineticCard3D>
+            </div>
           </motion.div>
         </div>
 
-        {/* Buscador Arquitectónico Dark Glass */}
+        {/* Buscador Arquitectónico en Marfil Cálido */}
         <motion.div
           style={{ scale: searchScale }}
-          className="w-full max-w-5xl will-change-transform"
+          className="relative z-30 w-full will-change-transform"
         >
           <div
-            style={{ "--d": "0.78s" } as React.CSSProperties}
-            className="hero-rise [--rise:20px] rounded-2xl md:rounded-full border border-dorado/25 bg-[#090E18]/86 backdrop-blur-2xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.9)] p-2.5"
+            style={{ "--d": "0.8s" } as React.CSSProperties}
+            className="hero-rise [--rise:18px] rounded-2xl md:rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/95 backdrop-blur-xl shadow-[0_24px_60px_-28px_rgba(22,21,19,0.16)] p-2.5"
           >
-          <div className="grid grid-cols-1 md:grid-cols-12 items-center divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
-            <div className="md:col-span-3 px-4 py-2.5">
-              <label
-                htmlFor="hero-op"
-                className="flex items-center gap-1.5 font-body text-[9.5px] uppercase tracking-[0.22em] text-champagne/85 mb-1"
-              >
-                <Compass className="w-3 h-3 text-dorado" />
-                <span>Operación</span>
-              </label>
-              <select
-                id="hero-op"
-                value={operacion}
-                onChange={(e) => setOperacion(e.target.value)}
-                className="w-full bg-transparent font-body text-sm text-[#F4EFE6] focus:outline-none cursor-pointer [&>option]:bg-[#0B101B] [&>option]:text-[#F4EFE6]"
-              >
-                {OPERACIONES.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-12 items-center divide-y md:divide-y-0 md:divide-x divide-[#161513]/[0.08]">
+              <div className="md:col-span-3 px-4 py-2">
+                <EditorialSelect
+                  id="hero-op"
+                  label="Operación"
+                  value={operacion}
+                  options={OPERACIONES}
+                  onChange={setOperacion}
+                  icon={<Compass className="w-3 h-3 text-[#9A783C]" />}
+                />
+              </div>
 
-            <div className="md:col-span-4 px-4 py-2.5">
-              <label
-                htmlFor="hero-tipo"
-                className="flex items-center gap-1.5 font-body text-[9.5px] uppercase tracking-[0.22em] text-champagne/85 mb-1"
-              >
-                <Building2 className="w-3 h-3 text-dorado" />
-                <span>Tipología</span>
-              </label>
-              <select
-                id="hero-tipo"
-                value={tipo}
-                onChange={(e) => setTipo(e.target.value)}
-                className="w-full bg-transparent font-body text-sm text-[#F4EFE6] focus:outline-none cursor-pointer [&>option]:bg-[#0B101B] [&>option]:text-[#F4EFE6]"
-              >
-                {TIPOS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+              <div className="md:col-span-4 px-4 py-2">
+                <EditorialSelect
+                  id="hero-tipo"
+                  label="Tipología"
+                  value={tipo}
+                  options={TIPOS}
+                  onChange={setTipo}
+                  icon={<Building2 className="w-3 h-3 text-[#9A783C]" />}
+                />
+              </div>
 
-            <div className="md:col-span-3 px-4 py-2.5">
-              <label
-                htmlFor="hero-zona"
-                className="flex items-center gap-1.5 font-body text-[9.5px] uppercase tracking-[0.22em] text-champagne/85 mb-1"
-              >
-                <MapPin className="w-3 h-3 text-dorado" />
-                <span>Río Negro</span>
-              </label>
-              <select
-                id="hero-zona"
-                value={zona}
-                onChange={(e) => setZona(e.target.value)}
-                className="w-full bg-transparent font-body text-sm text-[#F4EFE6] focus:outline-none cursor-pointer [&>option]:bg-[#0B101B] [&>option]:text-[#F4EFE6]"
-              >
-                {ZONAS_RIO_NEGRO.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+              <div className="md:col-span-3 px-4 py-2">
+                <EditorialSelect
+                  id="hero-zona"
+                  label="Río Negro"
+                  value={zona}
+                  options={ZONAS_RIO_NEGRO}
+                  onChange={setZona}
+                  icon={<MapPin className="w-3 h-3 text-[#9A783C]" />}
+                />
+              </div>
 
-            <div className="md:col-span-2 pt-2.5 md:pt-0 md:pl-2.5">
-              <MagneticPull className="w-full" strength={0.18}>
-                <button
-                  type="button"
-                  onClick={handleSearch}
-                  className="lux-btn w-full justify-between !h-11 !pl-5 !pr-1.5"
-                >
-                  <span className="rd-roll">
-                    <span>Explorar</span>
-                    <span aria-hidden="true">Explorar</span>
-                  </span>
-                  <span className="rd-btn__icon !w-7 !h-7">
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </button>
-              </MagneticPull>
+              <div className="md:col-span-2 pt-2.5 md:pt-0 md:pl-2.5">
+                <MagneticPull className="w-full" strength={0.18}>
+                  <button
+                    type="button"
+                    onClick={handleSearch}
+                    className="lux-btn lux-btn-ink w-full justify-between !h-11 !pl-5 !pr-1.5"
+                  >
+                    <span className="rd-roll">
+                      <span>Explorar</span>
+                      <span aria-hidden="true">Explorar</span>
+                    </span>
+                    <span className="rd-btn__icon !w-7 !h-7">
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+                </MagneticPull>
+              </div>
             </div>
-          </div>
           </div>
         </motion.div>
 
-        {/* Barra Inferior + Indicador de Scroll */}
+        {/* Barra Inferior de Credencial Colegiada + Indicador de Scroll */}
         <div
           style={{ "--d": "0.94s" } as React.CSSProperties}
-          className="hero-rise mt-7 flex flex-wrap items-center justify-between gap-y-3 font-body text-xs text-[#F4EFE6]/70 pt-5 border-t border-white/[0.1] max-w-5xl"
+          className="hero-rise mt-6 flex flex-wrap items-center justify-between gap-y-3 font-body text-xs text-[#4E4A43] pt-4 border-t border-[#161513]/[0.09]"
         >
-          <span className="inline-flex items-center gap-2.5 text-[#F4EFE6]/85">
-            <ShieldCheck className="w-4 h-4 text-champagne" />
+          <span className="inline-flex items-center gap-2.5 text-[#161513]/80">
+            <ShieldCheck className="w-4 h-4 text-[#9A783C]" />
             <span>
               Estela Mari Rojas · Martillera Pública Colegiada · Mat. 35 RP 2026
             </span>
           </span>
 
-          <div className="flex items-center gap-4">
-            <a
-              href="#sec-propuesta"
-              className="hidden md:inline-flex items-center gap-2.5 text-[10px] uppercase tracking-[0.24em] text-[#F4EFE6]/55 hover:text-champagne transition-colors"
-            >
-              <span>Descubrir</span>
-              <span className="relative h-5 w-px bg-white/20 overflow-hidden">
-                <motion.span
-                  animate={{ y: ["-100%", "100%"] }}
-                  transition={{
-                    duration: 1.9,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute inset-x-0 h-3 bg-champagne"
-                />
-              </span>
-            </a>
-
-            <MagneticPull strength={0.18}>
-              <a
-                href={WA_HERO}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-[#F4EFE6] hover:text-champagne bg-[#090E18]/75 hover:bg-[#090E18] px-4 py-2 rounded-full border border-dorado/30 hover:border-champagne transition-all duration-500 backdrop-blur-md"
-              >
-                <span className="relative w-5 h-5 rounded-full overflow-hidden ring-1 ring-dorado/80 shrink-0">
-                  <Image
-                    src="/estela-avatar.jpg"
-                    alt="Estela Mari Rojas"
-                    fill
-                    sizes="20px"
-                    className="object-cover"
-                  />
-                </span>
-                <span className="text-[10.5px] uppercase tracking-[0.18em]">
-                  {ctaSecundarioText}
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 text-champagne" />
-              </a>
-            </MagneticPull>
-          </div>
+          <a
+            href="#sec-propuesta"
+            className="hidden md:inline-flex items-center gap-2.5 text-[10px] font-medium uppercase tracking-[0.24em] text-[#5E584F] hover:text-[#9A783C] transition-colors"
+          >
+            <span>Descubrir</span>
+            <span className="relative h-5 w-px bg-[#161513]/15 overflow-hidden">
+              <motion.span
+                animate={{ y: ["-100%", "100%"] }}
+                transition={{
+                  duration: 1.9,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute inset-x-0 h-3 bg-[#9A783C]"
+              />
+            </span>
+          </a>
         </div>
       </motion.div>
     </section>

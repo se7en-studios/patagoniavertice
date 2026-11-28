@@ -9,6 +9,8 @@ const STOPS = [
   { id: "sec-propiedades", label: "Cartera" },
   { id: "sec-zonas", label: "Río Negro" },
   { id: "sec-nosotros", label: "Dirección" },
+  { id: "sec-tasador", label: "Tasación" },
+  { id: "sec-faq", label: "FAQ" },
 ];
 
 export default function SectionRail() {
@@ -53,9 +55,9 @@ export default function SectionRail() {
         pointerEvents: visible ? "auto" : "none",
       }}
     >
-      <div className="rounded-full bg-[#0A0F1A]/80 backdrop-blur-xl border border-dorado/20 px-2.5 py-4 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.75)]">
-        <div className="mb-3 pb-2 border-b border-white/[0.08] text-center">
-          <span className="block font-body text-[9px] font-medium text-champagne tracking-[0.16em]">
+      <div className="rounded-full bg-[#FCFBF8]/90 backdrop-blur-xl border border-[#161513]/[0.1] px-2.5 py-4 shadow-[0_18px_40px_-18px_rgba(22,21,19,0.18)]">
+        <div className="mb-3 pb-2 border-b border-[#161513]/[0.08] text-center">
+          <span className="block font-body text-[9px] font-medium text-[#9A783C] tracking-[0.16em]">
             0{active + 1}
           </span>
         </div>
@@ -63,14 +65,14 @@ export default function SectionRail() {
         <ol className="relative grid gap-3.5 justify-items-center">
           <span
             aria-hidden="true"
-            className="absolute bottom-1 left-1/2 -translate-x-1/2 top-1 w-px bg-white/15"
+            className="absolute bottom-1 left-1/2 -translate-x-1/2 top-1 w-px bg-[#161513]/[0.12]"
           />
           <motion.span
             aria-hidden="true"
             initial={false}
             animate={{ scaleY: progressRatio }}
             transition={{ type: "spring", stiffness: 100, damping: 26 }}
-            className="absolute bottom-1 left-1/2 -translate-x-1/2 top-1 w-px bg-champagne origin-top"
+            className="absolute bottom-1 left-1/2 -translate-x-1/2 top-1 w-px bg-[#9A783C] origin-top"
           />
 
           {STOPS.map((s, i) => {
@@ -88,13 +90,13 @@ export default function SectionRail() {
                     aria-hidden="true"
                     className={`relative z-10 block size-2 rounded-full border transition-all duration-500 ${
                       isCurrent
-                        ? "scale-125 border-champagne bg-champagne ring-4 ring-dorado/20"
+                        ? "scale-125 border-[#9A783C] bg-[#9A783C] ring-4 ring-[#9A783C]/15"
                         : isPast
-                          ? "border-dorado/70 bg-dorado/70"
-                          : "border-white/30 bg-[#070A10] group-hover:border-champagne"
+                          ? "border-[#9A783C]/70 bg-[#9A783C]/70"
+                          : "border-[#161513]/25 bg-[#FCFBF8] group-hover:border-[#9A783C]"
                     }`}
                   />
-                  <span className="pointer-events-none absolute left-6 whitespace-nowrap rounded-full bg-[#0A0F1A]/95 text-[#F4EFE6] border border-dorado/30 px-3.5 py-1 font-body text-[9.5px] uppercase tracking-[0.2em] opacity-0 shadow-xl transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+                  <span className="pointer-events-none absolute left-6 whitespace-nowrap rounded-full bg-[#161513]/95 text-[#F7F4EE] border border-[#9A783C]/30 px-3.5 py-1 font-body text-[9.5px] uppercase tracking-[0.2em] opacity-0 shadow-lg transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
                     {s.label}
                   </span>
                 </a>

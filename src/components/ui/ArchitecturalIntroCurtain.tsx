@@ -75,23 +75,23 @@ export function ArchitecturalIntroCurtain() {
         isParting ? "pointer-events-none" : "pointer-events-auto"
       }`}
     >
-      {/* Top obsidian architectural shutter */}
+      {/* Top alabaster architectural shutter */}
       <motion.div
         initial={{ y: "0%" }}
         animate={{ y: isParting ? "-100%" : "0%" }}
         transition={{ duration: 0.67, ease: CURTAIN_EASE }}
-        className="absolute inset-x-0 top-0 h-1/2 bg-[#070A10] border-b border-[#DFC27D]/15 will-change-transform"
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#F7F4EE] border-b border-[#9A783C]/20 will-change-transform"
       />
 
-      {/* Bottom obsidian architectural shutter */}
+      {/* Bottom alabaster architectural shutter */}
       <motion.div
         initial={{ y: "0%" }}
         animate={{ y: isParting ? "100%" : "0%" }}
         transition={{ duration: 0.67, ease: CURTAIN_EASE }}
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#070A10] border-t border-[#DFC27D]/15 will-change-transform"
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#F7F4EE] border-t border-[#9A783C]/20 will-change-transform"
       />
 
-      {/* Center champagne hairline + subtle brand signature */}
+      {/* Center antique bronze hairline + subtle brand signature */}
       <motion.div
         initial={{ opacity: 1 }}
         animate={{ opacity: isParting ? 0 : 1 }}
@@ -102,7 +102,7 @@ export function ArchitecturalIntroCurtain() {
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: isParting ? 0 : 1, y: isParting ? -4 : 0 }}
           transition={{ duration: 0.36, ease: CURTAIN_EASE }}
-          className="mb-3 font-body text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.38em] text-[#DFC27D]/90 will-change-transform"
+          className="mb-3 font-body text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.38em] text-[#9A783C] will-change-transform"
         >
           ALTUM SCI · RÍO NEGRO
         </motion.span>
@@ -113,7 +113,7 @@ export function ArchitecturalIntroCurtain() {
             animate={{ scaleX: 1, opacity: 1 }}
             transition={{ duration: 0.44, ease: CURTAIN_EASE }}
             style={{ transformOrigin: "left center" }}
-            className="h-full w-full bg-gradient-to-r from-[#DFC27D]/25 via-[#DFC27D] to-[#C9A85C]/40 will-change-transform"
+            className="h-full w-full bg-gradient-to-r from-[#9A783C]/20 via-[#9A783C] to-[#9A783C]/30 will-change-transform"
           />
         </div>
       </motion.div>

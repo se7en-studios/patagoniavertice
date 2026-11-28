@@ -190,7 +190,7 @@ export default function CustomCursor() {
         className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:flex items-center justify-center will-change-transform"
       >
         <span
-          className={`block w-1.5 h-1.5 rounded-full bg-champagne shadow-[0_0_10px_rgba(223,194,125,0.45)] transition-[transform,opacity] duration-200 ease-out ${
+          className={`block w-1.5 h-1.5 rounded-full bg-[#9A783C] shadow-[0_0_8px_rgba(154,120,60,0.45)] transition-[transform,opacity] duration-200 ease-out ${
             !visible || label
               ? "opacity-0 scale-50"
               : isPressed
@@ -207,24 +207,24 @@ export default function CustomCursor() {
         style={{ transform: OFFSCREEN_TRANSFORM }}
         className="fixed top-0 left-0 pointer-events-none z-[9998] hidden md:flex items-center justify-center will-change-transform"
       >
-        {/* Outer architectural ring / champagne halo */}
+        {/* Outer architectural ring / antique bronze halo */}
         <span
           className={`block w-7 h-7 rounded-full border transition-[transform,opacity,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             !visible || label
-              ? "opacity-0 scale-50 border-dorado/40 bg-transparent"
+              ? "opacity-0 scale-50 border-[#9A783C]/40 bg-transparent"
               : isInteractive
                 ? isPressed
-                  ? "opacity-100 scale-[1.45] border-champagne/85 bg-dorado/[0.12] shadow-[0_0_26px_rgba(201,168,92,0.28)]"
-                  : "opacity-100 scale-[1.68] border-champagne/75 bg-dorado/[0.08] shadow-[0_0_24px_rgba(201,168,92,0.22)]"
+                  ? "opacity-100 scale-[1.45] border-[#9A783C]/85 bg-[#9A783C]/[0.12] shadow-[0_0_20px_rgba(154,120,60,0.22)]"
+                  : "opacity-100 scale-[1.68] border-[#9A783C]/70 bg-[#9A783C]/[0.08] shadow-[0_0_18px_rgba(154,120,60,0.16)]"
                 : isPressed
-                  ? "opacity-85 scale-[0.86] border-champagne/65 bg-dorado/[0.05]"
-                  : "opacity-80 scale-100 border-dorado/45 bg-dorado/[0.02]"
+                  ? "opacity-85 scale-[0.86] border-[#9A783C]/65 bg-[#9A783C]/[0.06]"
+                  : "opacity-80 scale-100 border-[#9A783C]/45 bg-[#9A783C]/[0.02]"
           }`}
         />
 
-        {/* Obsidian-glass editorial pill for [data-cursor] targets */}
+        {/* Ink-glass editorial pill for [data-cursor] targets */}
         <span
-          className={`absolute flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#070A10]/[0.92] border border-champagne/55 text-champagne shadow-[0_14px_34px_rgba(0,0,0,0.68)] backdrop-blur-xl transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#161513]/[0.92] border border-[#DFC27D]/50 text-[#F7F4EE] shadow-[0_14px_30px_rgba(22,21,19,0.28)] backdrop-blur-xl transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             visible && label
               ? isPressed
                 ? "opacity-100 scale-[0.94]"
@@ -237,7 +237,7 @@ export default function CustomCursor() {
           </span>
           <span
             aria-hidden="true"
-            className="font-body text-[10px] leading-none text-champagne/90"
+            className="font-body text-[10px] leading-none text-[#DFC27D]"
           >
             ↗
           </span>

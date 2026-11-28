@@ -131,13 +131,13 @@ button:focus-visible .rd-roll > span + span {
   transform: translateY(0);
 }
 
-/* Botón Editorial de Lujo con Cortina de Seda Champán (.rd-btn / .lux-btn) */
+/* Botón Editorial de Lujo con Cortina de Seda Bronce (.rd-btn / .lux-btn) */
 .rd-btn,
 .lux-btn {
-  --btn-bg: rgba(201, 168, 92, 0.95);
-  --btn-fg: #070a10;
-  --btn-hover-bg: #f4efe6;
-  --btn-hover-fg: #070a10;
+  --btn-bg: #161513;
+  --btn-fg: #f7f4ee;
+  --btn-hover-bg: #9a783c;
+  --btn-hover-fg: #fcfbf8;
   background: var(--btn-bg);
   height: 3.1rem;
   color: var(--btn-fg);
@@ -146,6 +146,7 @@ button:focus-visible .rd-roll > span + span {
   text-transform: uppercase;
   white-space: nowrap;
   isolation: isolate;
+  box-shadow: 0 14px 32px -18px rgba(22, 21, 19, 0.42);
   transition:
     transform 0.55s var(--ease-out),
     color 0.45s var(--ease-out),
@@ -183,21 +184,42 @@ button:focus-visible .rd-roll > span + span {
 .lux-btn:hover,
 .lux-btn:focus-visible {
   color: var(--btn-hover-fg);
+  box-shadow: 0 18px 38px -16px rgba(154, 120, 60, 0.45);
 }
 
-.lux-btn-outline {
-  --btn-bg: rgba(255, 255, 255, 0.02);
-  --btn-fg: #f4efe6;
-  --btn-hover-bg: #c9a85c;
-  --btn-hover-fg: #070a10;
-  border: 1px solid rgba(201, 168, 92, 0.35);
+.lux-btn-ink {
+  --btn-bg: #161513;
+  --btn-fg: #f7f4ee;
+  --btn-hover-bg: #9a783c;
+  --btn-hover-fg: #fcfbf8;
 }
-.lux-btn-outline:hover {
-  border-color: #c9a85c;
+
+.lux-btn-outline,
+.lux-btn-outline-light {
+  --btn-bg: rgba(252, 251, 248, 0.78);
+  --btn-fg: #161513;
+  --btn-hover-bg: #161513;
+  --btn-hover-fg: #f7f4ee;
+  border: 1px solid rgba(22, 21, 19, 0.16);
+  box-shadow: none;
+}
+.lux-btn-outline:hover,
+.lux-btn-outline-light:hover {
+  border-color: #161513;
+}
+.lux-btn-outline .rd-btn__icon,
+.lux-btn-outline-light .rd-btn__icon {
+  background: rgba(154, 120, 60, 0.12);
+  color: #9a783c;
+}
+.lux-btn-outline:hover .rd-btn__icon,
+.lux-btn-outline-light:hover .rd-btn__icon {
+  background: rgba(247, 244, 238, 0.16);
+  color: #dfc27d;
 }
 
 .rd-btn__icon {
-  background: rgba(7, 10, 16, 0.92);
+  background: rgba(247, 244, 238, 0.14);
   width: 2.2rem;
   height: 2.2rem;
   color: #dfc27d;
@@ -212,6 +234,8 @@ button:focus-visible .rd-roll > span + span {
 }
 .rd-btn:hover .rd-btn__icon,
 .lux-btn:hover .rd-btn__icon {
+  background: #161513;
+  color: #f7f4ee;
   transform: translate(1px, -1px);
 }
 

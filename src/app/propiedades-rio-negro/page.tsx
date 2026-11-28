@@ -113,15 +113,15 @@ export default function PropiedadesRioNegro() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#070A10] text-[#F4EFE6]">
+      <main className="min-h-screen bg-[#F7F4EE] text-[#161513]">
         {/* Hero */}
-        <section className="relative pt-40 pb-24 lg:pb-32 overflow-hidden border-b border-white/[0.08]">
+        <section className="relative pt-40 pb-24 lg:pb-32 overflow-hidden bg-[#F7F4EE] border-b border-[#161513]/10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(840px circle at 78% 12%, rgba(201,168,92,0.10), transparent 60%)",
+                "radial-gradient(840px circle at 78% 12%, rgba(154,120,60,0.10), transparent 60%)",
             }}
           />
           <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 z-10">
@@ -131,34 +131,34 @@ export default function PropiedadesRioNegro() {
             >
               <Link
                 href="/"
-                className="text-[#F4EFE6]/40 hover:text-champagne transition-colors"
+                className="text-[#5E584F] hover:text-bronce transition-colors"
               >
                 Inicio
               </Link>
-              <span className="text-dorado/40">·</span>
-              <span className="text-champagne">Provincia de Río Negro</span>
+              <span className="text-bronce/60">·</span>
+              <span className="text-bronce">Provincia de Río Negro</span>
             </nav>
 
             <div className="flex items-center gap-3 mb-6">
-              <span className="h-px w-8 bg-dorado/75" />
-              <span className="lux-eyebrow text-[10px] text-champagne">
+              <span className="h-px w-8 bg-bronce/70" />
+              <span className="lux-eyebrow text-[10px] text-bronce">
                 Cobertura Exclusiva · Provincia de Río Negro
               </span>
             </div>
 
             <h1
-              className="lux-display text-[#F4EFE6] mb-6"
+              className="lux-display text-[#161513] mb-6"
               style={{ fontSize: "clamp(2.6rem, 5.5vw, 4.6rem)" }}
             >
               Propiedades en{" "}
-              <em className="rd-serif text-champagne">Río Negro</em>
+              <em className="rd-serif text-bronce">Río Negro</em>
             </h1>
 
-            <p className="font-body text-[#F4EFE6]/68 text-base sm:text-lg leading-relaxed max-w-2xl mb-10 font-light">
-              <strong className="text-[#F4EFE6] font-medium">ALTUM SCI</strong>{" "}
+            <p className="font-body text-[#4E4A43] text-base sm:text-lg leading-relaxed max-w-2xl mb-10 font-light">
+              <strong className="text-[#161513] font-medium">ALTUM SCI</strong>{" "}
               representa y tasa residencias, lotes y chacras exclusivamente en
               la{" "}
-              <strong className="text-[#F4EFE6] font-medium">
+              <strong className="text-[#161513] font-medium">
                 Provincia de Río Negro
               </strong>
               , con respaldo colegiado de la Martillera Estela Mari Rojas (Mat.
@@ -176,13 +176,13 @@ export default function PropiedadesRioNegro() {
                   <span>Consultar Cartera Privada</span>
                   <span aria-hidden="true">Consultar Cartera Privada</span>
                 </span>
-                <span className="rd-btn__icon !w-8 !h-8 !bg-[#070A10] text-champagne">
+                <span className="rd-btn__icon !w-8 !h-8 !bg-[#FCFBF8] text-[#161513]">
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
               </a>
               <Link
                 href="/proyectos"
-                className="inline-flex items-center justify-center rounded-full px-7 h-12 border border-white/15 text-[#F4EFE6]/85 font-body text-[10.5px] uppercase tracking-[0.2em] hover:border-champagne hover:text-champagne transition-colors"
+                className="inline-flex items-center justify-center rounded-full px-7 h-12 border border-[#161513]/20 text-[#161513] font-body text-[10.5px] uppercase tracking-[0.2em] hover:border-bronce hover:text-bronce transition-colors"
               >
                 Explorar Propiedades
               </Link>
@@ -191,17 +191,17 @@ export default function PropiedadesRioNegro() {
         </section>
 
         {/* Ciudades de Río Negro */}
-        <section className="py-24 bg-[#0A0E17]">
+        <section className="py-24 bg-[#EFEAE0]">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div className="flex items-center gap-3 mb-5">
-              <span className="h-px w-8 bg-dorado/75" />
-              <span className="lux-eyebrow text-[10px] text-champagne">
+              <span className="h-px w-8 bg-bronce/70" />
+              <span className="lux-eyebrow text-[10px] text-bronce">
                 Presencia Territorial
               </span>
             </div>
-            <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6] mb-14">
+            <h2 className="lux-display text-3xl lg:text-5xl text-[#161513] mb-14">
               Localidades de{" "}
-              <em className="rd-serif text-champagne">Río Negro</em>
+              <em className="rd-serif text-bronce">Río Negro</em>
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -213,18 +213,18 @@ export default function PropiedadesRioNegro() {
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-4">
-                      <h3 className="font-display text-[#F4EFE6] text-2xl group-hover:text-champagne transition-colors">
+                      <h3 className="font-display text-[#161513] text-2xl group-hover:text-bronce transition-colors">
                         {c.nombre}
                       </h3>
-                      <span className="font-body text-[9.5px] tracking-[0.18em] uppercase px-3 py-1 rounded-full text-champagne border border-dorado/25 shrink-0">
+                      <span className="font-body text-[9.5px] tracking-[0.18em] uppercase px-3 py-1 rounded-full text-bronce border border-bronce/30 bg-[#F7F4EE] shrink-0">
                         {c.etiqueta}
                       </span>
                     </div>
-                    <p className="font-body text-[#F4EFE6]/60 text-sm leading-relaxed mb-6 font-light">
+                    <p className="font-body text-[#4E4A43] text-sm leading-relaxed mb-6 font-light">
                       {c.descripcion}
                     </p>
                   </div>
-                  <span className="font-body text-[10px] tracking-[0.22em] uppercase text-champagne/80 group-hover:text-champagne transition-colors">
+                  <span className="font-body text-[10px] tracking-[0.22em] uppercase text-bronce group-hover:text-[#7D5E29] transition-colors">
                     Explorar →
                   </span>
                 </Link>
@@ -234,11 +234,11 @@ export default function PropiedadesRioNegro() {
         </section>
 
         {/* Tipologías */}
-        <section className="py-24 bg-[#070A10] border-t border-white/[0.08]">
+        <section className="py-24 bg-[#F7F4EE] border-t border-[#161513]/10">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-            <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6] mb-14">
+            <h2 className="lux-display text-3xl lg:text-5xl text-[#161513] mb-14">
               Tipologías{" "}
-              <em className="rd-serif text-champagne">seleccionadas</em>
+              <em className="rd-serif text-bronce">seleccionadas</em>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {tiposPropiedad.map((t) => (
@@ -246,13 +246,13 @@ export default function PropiedadesRioNegro() {
                   key={t.tipo}
                   className="p-7 rounded-3xl lux-surface space-y-3"
                 >
-                  <span className="font-display text-xl text-champagne">
+                  <span className="font-display text-xl text-bronce">
                     {t.num}
                   </span>
-                  <h3 className="font-display text-[#F4EFE6] text-2xl">
+                  <h3 className="font-display text-[#161513] text-2xl">
                     {t.tipo}
                   </h3>
-                  <p className="font-body text-[#F4EFE6]/60 text-sm leading-relaxed font-light">
+                  <p className="font-body text-[#4E4A43] text-sm leading-relaxed font-light">
                     {t.descripcion}
                   </p>
                 </div>

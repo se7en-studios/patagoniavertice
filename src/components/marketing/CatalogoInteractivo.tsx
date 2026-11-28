@@ -33,13 +33,13 @@ export interface ItemPropiedad {
 
 const estadoBadge: Record<string, string> = {
   disponible:
-    "bg-[#070A10]/80 text-champagne border border-dorado/40 backdrop-blur-md",
+    "bg-[#161513]/80 text-champagne border border-champagne/40 backdrop-blur-md",
   en_construccion:
-    "bg-[#070A10]/80 text-[#F4EFE6]/85 border border-white/20 backdrop-blur-md",
+    "bg-[#161513]/80 text-[#FCFBF8]/90 border border-white/25 backdrop-blur-md",
   reservado:
-    "bg-[#141923]/90 text-[#F4EFE6]/60 border border-white/15 backdrop-blur-md",
+    "bg-[#161513]/85 text-[#FCFBF8]/75 border border-white/20 backdrop-blur-md",
   vendido:
-    "bg-[#111A14]/90 text-emerald-300 border border-emerald-500/30 backdrop-blur-md",
+    "bg-[#12261C]/90 text-emerald-200 border border-emerald-400/35 backdrop-blur-md",
 };
 
 const CIUDADES_RIO_NEGRO = [
@@ -59,9 +59,9 @@ const ORDENES = [
   { id: "sup_desc", label: "Mayor superficie" },
 ] as const;
 
-const fieldClass = `w-full bg-[#070A10]/85 border border-white/12 rounded-xl px-4 py-2.5 text-xs font-body text-[#F4EFE6] placeholder:text-[#F4EFE6]/35 focus:outline-none focus:border-champagne ${focusRing} transition-colors [&>option]:bg-[#0B101B] [&>option]:text-[#F4EFE6]`;
+const fieldClass = `w-full bg-[#F7F4EE] border border-[#161513]/15 rounded-xl px-4 py-2.5 text-xs font-body text-[#161513] placeholder:text-[#5E584F]/70 focus:outline-none focus:border-bronce ${focusRing} transition-colors [&>option]:bg-[#FCFBF8] [&>option]:text-[#161513]`;
 const labelClass =
-  "block font-body text-[9.5px] tracking-[0.22em] uppercase text-champagne/80 mb-2";
+  "block font-body text-[9.5px] tracking-[0.22em] uppercase text-bronce mb-2";
 
 interface Filtros {
   q: string;
@@ -263,17 +263,17 @@ export default function CatalogoInteractivo({
     return (
       <div className="lux-surface rounded-3xl p-10 sm:p-16 text-center max-w-3xl mx-auto space-y-6">
         <div className="inline-flex items-center gap-3">
-          <span className="h-px w-8 bg-dorado/75" />
-          <span className="lux-eyebrow text-[10px] text-champagne">
+          <span className="h-px w-8 bg-bronce/70" />
+          <span className="lux-eyebrow text-[10px] text-bronce">
             Cartera Privada · Provincia de Río Negro
           </span>
-          <span className="h-px w-8 bg-dorado/75" />
+          <span className="h-px w-8 bg-bronce/70" />
         </div>
-        <h2 className="lux-display text-3xl sm:text-4xl text-[#F4EFE6]">
+        <h2 className="lux-display text-3xl sm:text-4xl text-[#161513]">
           Propiedades en{" "}
-          <em className="rd-serif text-champagne">curaduría confidencial.</em>
+          <em className="rd-serif text-bronce">curaduría confidencial.</em>
         </h2>
-        <p className="font-body text-sm sm:text-base text-[#F4EFE6]/62 max-w-xl mx-auto leading-relaxed font-light">
+        <p className="font-body text-sm sm:text-base text-[#4E4A43] max-w-xl mx-auto leading-relaxed font-light">
           Nuestro portfolio se gestiona exclusivamente desde dirección. Muchas
           residencias, chacras y lotes en Río Negro se presentan únicamente de
           manera reservada.
@@ -288,13 +288,13 @@ export default function CatalogoInteractivo({
               <span>Solicitar Cartera Privada</span>
               <span aria-hidden="true">Solicitar Cartera Privada</span>
             </span>
-            <span className="rd-btn__icon !w-8 !h-8 !bg-[#070A10] text-champagne">
+            <span className="rd-btn__icon !w-8 !h-8 !bg-[#FCFBF8] text-[#161513]">
               <ArrowUpRight className="w-4 h-4" />
             </span>
           </WhatsAppLink>
           <Link
             href="/contacto"
-            className="inline-flex items-center justify-center rounded-full border border-white/15 hover:border-champagne px-6 h-12 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#F4EFE6]/80 hover:text-champagne transition-colors"
+            className="inline-flex items-center justify-center rounded-full border border-[#161513]/20 hover:border-bronce px-6 h-12 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#161513] hover:text-bronce transition-colors"
           >
             Enviar Requerimiento
           </Link>
@@ -305,7 +305,7 @@ export default function CatalogoInteractivo({
 
   return (
     <div className="space-y-10">
-      {/* ── Barra de Filtros Dark Luxury (sin rangos de precio) ── */}
+      {/* ── Barra de Filtros Editorial Claro (sin rangos de precio) ── */}
       <form
         onSubmit={(e) => e.preventDefault()}
         className="lux-surface rounded-3xl p-6 lg:p-8 space-y-6"
@@ -317,7 +317,7 @@ export default function CatalogoInteractivo({
               Buscar propiedad o barrio
             </label>
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-champagne/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-bronce absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <DebouncedInput
                 id="filtro-q"
                 type="search"
@@ -406,7 +406,7 @@ export default function CatalogoInteractivo({
             {chips.map((c) => (
               <li
                 key={c.clave.join()}
-                className="inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1 rounded-full bg-dorado/15 text-champagne border border-dorado/35 font-body text-xs"
+                className="inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1 rounded-full bg-bronce/10 text-bronce border border-bronce/30 font-body text-xs"
               >
                 <span>{c.label}</span>
                 <button
@@ -415,7 +415,7 @@ export default function CatalogoInteractivo({
                     setParams(Object.fromEntries(c.clave.map((k) => [k, null])))
                   }
                   aria-label={`Quitar filtro: ${c.label}`}
-                  className={`px-1.5 py-0.5 hover:text-[#F4EFE6] ${focusRing}`}
+                  className={`px-1.5 py-0.5 hover:text-[#161513] ${focusRing}`}
                 >
                   ✕
                 </button>
@@ -424,10 +424,10 @@ export default function CatalogoInteractivo({
           </ul>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/[0.08] font-body text-xs text-[#F4EFE6]/60">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-[#161513]/10 font-body text-xs text-[#5E584F]">
           <span role="status" aria-live="polite" className="inline-flex items-center gap-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-champagne" />
-            Mostrando <strong className="text-[#F4EFE6]">{propiedadesFiltradas.length}</strong> de{" "}
+            <ShieldCheck className="w-3.5 h-3.5 text-bronce" />
+            Mostrando <strong className="text-[#161513]">{propiedadesFiltradas.length}</strong> de{" "}
             {propiedadesIniciales.length} propiedades en Río Negro
           </span>
 
@@ -438,8 +438,8 @@ export default function CatalogoInteractivo({
               onClick={() => setParams({ fav: filtros.fav ? null : "1" })}
               className={`px-4 py-2 rounded-full border font-body text-[10px] tracking-[0.18em] uppercase transition-colors ${focusRing} ${
                 filtros.fav
-                  ? "bg-dorado/20 text-champagne border-champagne"
-                  : "border-white/15 text-[#F4EFE6]/70 hover:border-champagne hover:text-champagne"
+                  ? "bg-[#161513] text-[#FCFBF8] border-[#161513]"
+                  : "border-[#161513]/15 text-[#4E4A43] hover:border-bronce hover:text-bronce"
               }`}
             >
               {filtros.fav ? "✓ " : ""}Favoritos ({favIds.length})
@@ -447,13 +447,13 @@ export default function CatalogoInteractivo({
             <ShareButton
               titulo="Cartera ALTUM SCI — Río Negro"
               label="Compartir búsqueda"
-              className="px-4 py-2 rounded-full border border-white/15 text-[#F4EFE6]/70 font-body text-[10px] tracking-[0.18em] uppercase hover:border-champagne hover:text-champagne transition-colors"
+              className="px-4 py-2 rounded-full border border-[#161513]/15 text-[#4E4A43] font-body text-[10px] tracking-[0.18em] uppercase hover:border-bronce hover:text-bronce transition-colors"
             />
             {chips.length > 0 && (
               <button
                 type="button"
                 onClick={limpiarFiltros}
-                className={`px-3 py-2 text-champagne hover:underline text-[10.5px] tracking-[0.18em] uppercase ${focusRing}`}
+                className={`px-3 py-2 text-bronce hover:underline text-[10.5px] tracking-[0.18em] uppercase ${focusRing}`}
               >
                 Limpiar filtros
               </button>
@@ -494,7 +494,7 @@ export default function CatalogoInteractivo({
                     <div>
                       <div
                         data-cursor="VER DOSSIER"
-                        className="relative aspect-[16/11] overflow-hidden bg-[#070A10]"
+                        className="relative aspect-[16/11] overflow-hidden bg-[#E6DFD3]"
                       >
                         <Image
                           src={imagen}
@@ -503,10 +503,10 @@ export default function CatalogoInteractivo({
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                           className="object-cover group-hover:scale-[1.06] transition-transform duration-1000 ease-out"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#090D16] via-[#090D16]/20 to-black/25" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/75 via-[#161513]/20 to-black/20" />
 
                         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
-                          <span className="px-3.5 py-1.5 rounded-full bg-[#070A10]/75 text-champagne border border-dorado/35 font-body text-[9.5px] uppercase tracking-[0.2em] backdrop-blur-md">
+                          <span className="px-3.5 py-1.5 rounded-full bg-[#161513]/75 text-champagne border border-champagne/35 font-body text-[9.5px] uppercase tracking-[0.2em] backdrop-blur-md">
                             {p.tipo
                               ? (tipoLabel[p.tipo] ?? p.tipo)
                               : "Propiedad"}
@@ -527,26 +527,26 @@ export default function CatalogoInteractivo({
                         <FavoriteButton
                           id={p.id}
                           titulo={p.titulo}
-                          className="absolute bottom-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#070A10]/80 text-champagne border border-dorado/35 hover:bg-dorado hover:text-[#070A10] transition-colors"
+                          className="absolute bottom-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#161513]/80 text-champagne border border-champagne/35 hover:bg-champagne hover:text-[#161513] transition-colors"
                         />
                       </div>
 
                       <div className="p-6 sm:p-7 space-y-3">
-                        <div className="flex items-center justify-between gap-2 text-[10.5px] font-body text-champagne/85 uppercase tracking-[0.18em]">
+                        <div className="flex items-center justify-between gap-2 text-[10.5px] font-body text-bronce uppercase tracking-[0.18em]">
                           <span className="inline-flex items-center gap-1.5 truncate">
                             <MapPin className="w-3 h-3 shrink-0" />
                             {p.ciudad}
                             {p.barrio ? ` · ${p.barrio}` : ""}
                           </span>
                           {p.superficie_m2 ? (
-                            <span className="inline-flex items-center gap-1 text-[#F4EFE6]/60 shrink-0">
+                            <span className="inline-flex items-center gap-1 text-[#5E584F] shrink-0">
                               <Maximize2 className="w-3 h-3" />
                               {p.superficie_m2.toLocaleString("es-AR")} m²
                             </span>
                           ) : null}
                         </div>
 
-                        <h2 className="font-display text-[#F4EFE6] text-2xl leading-snug group-hover:text-champagne transition-colors duration-400">
+                        <h2 className="font-display text-[#161513] text-2xl leading-snug group-hover:text-bronce transition-colors duration-400">
                           <Link
                             href={`/proyectos/${p.id}`}
                             className={focusRing}
@@ -555,13 +555,13 @@ export default function CatalogoInteractivo({
                           </Link>
                         </h2>
 
-                        <p className="font-body text-[#F4EFE6]/58 text-xs leading-relaxed line-clamp-3 font-light">
+                        <p className="font-body text-[#4E4A43] text-xs leading-relaxed line-clamp-3 font-light">
                           {p.descripcion}
                         </p>
                       </div>
                     </div>
 
-                    <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-white/[0.08] space-y-2.5 mt-2">
+                    <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-[#161513]/10 space-y-2.5 mt-2">
                       <div className="grid grid-cols-2 gap-2.5">
                         <Link
                           href={`/proyectos/${p.id}`}
@@ -571,7 +571,7 @@ export default function CatalogoInteractivo({
                             <span>Ver Dossier</span>
                             <span aria-hidden="true">Ver Dossier</span>
                           </span>
-                          <span className="rd-btn__icon !w-6 !h-6 !bg-[#070A10] text-champagne">
+                          <span className="rd-btn__icon !w-6 !h-6 !bg-[#FCFBF8] text-[#161513]">
                             <ArrowUpRight className="w-3 h-3" />
                           </span>
                         </Link>
@@ -581,7 +581,7 @@ export default function CatalogoInteractivo({
                           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                             `Hola Estela (ALTUM SCI), solicito información y valor privado de la propiedad: ${p.titulo} (${p.ciudad}, Río Negro).`,
                           )}`}
-                          className={`inline-flex items-center justify-center h-10 px-3 rounded-full border border-dorado/40 text-champagne hover:bg-dorado hover:text-[#070A10] font-body text-[9.5px] uppercase tracking-[0.2em] transition-colors duration-400 ${focusRing}`}
+                          className={`inline-flex items-center justify-center h-10 px-3 rounded-full border border-bronce/45 text-bronce hover:bg-[#161513] hover:text-[#FCFBF8] hover:border-[#161513] font-body text-[9.5px] uppercase tracking-[0.2em] transition-colors duration-400 ${focusRing}`}
                         >
                           Consultar
                         </WhatsAppLink>
@@ -600,8 +600,8 @@ export default function CatalogoInteractivo({
                           }
                           className={`py-2 px-3 rounded-xl border font-body text-[9.5px] tracking-[0.18em] uppercase transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${focusRing} ${
                             enComparador
-                              ? "bg-dorado/20 text-champagne border-champagne"
-                              : "border-white/10 text-[#F4EFE6]/60 hover:border-white/25 hover:text-[#F4EFE6]"
+                              ? "bg-bronce/15 text-bronce border-bronce"
+                              : "border-[#161513]/15 text-[#5E584F] hover:border-bronce hover:text-bronce"
                           }`}
                         >
                           {enComparador ? "✓ En lista" : "+ Comparar"}
@@ -609,7 +609,7 @@ export default function CatalogoInteractivo({
                         <ShareButton
                           titulo={p.titulo}
                           path={`/proyectos/${p.id}`}
-                          className="py-2 px-3 rounded-xl border border-white/10 text-[#F4EFE6]/60 font-body text-[9.5px] tracking-[0.18em] uppercase hover:border-white/25 hover:text-[#F4EFE6] transition-colors"
+                          className="py-2 px-3 rounded-xl border border-[#161513]/15 text-[#5E584F] font-body text-[9.5px] tracking-[0.18em] uppercase hover:border-bronce hover:text-bronce transition-colors"
                         />
                       </div>
                     </div>
@@ -621,12 +621,12 @@ export default function CatalogoInteractivo({
         </motion.ul>
       ) : (
         <div className="lux-surface rounded-3xl p-12 lg:p-16 text-center space-y-5">
-          <p className="font-display text-2xl sm:text-3xl text-[#F4EFE6]">
+          <p className="font-display text-2xl sm:text-3xl text-[#161513]">
             {sinFavoritos
               ? "Todavía no guardaste favoritos"
               : "No encontramos propiedades con esos criterios"}
           </p>
-          <p className="font-body text-[#F4EFE6]/60 text-sm max-w-xl mx-auto font-light">
+          <p className="font-body text-[#4E4A43] text-sm max-w-xl mx-auto font-light">
             {sinFavoritos
               ? "Seleccioná el corazón en cualquier propiedad de la cartera para guardarla aquí."
               : "Probá ajustando los filtros o escribinos directamente para acceder a propiedades reservadas off-market en Río Negro."}
@@ -635,14 +635,14 @@ export default function CatalogoInteractivo({
             <button
               type="button"
               onClick={limpiarFiltros}
-              className={`px-6 py-3 rounded-full border border-white/15 text-[#F4EFE6]/85 font-body text-[10px] tracking-[0.2em] uppercase hover:border-champagne hover:text-champagne transition-colors ${focusRing}`}
+              className={`px-6 py-3 rounded-full border border-[#161513]/20 text-[#161513] font-body text-[10px] tracking-[0.2em] uppercase hover:border-bronce hover:text-bronce transition-colors ${focusRing}`}
             >
               Ver toda la cartera
             </button>
             <WhatsAppLink
               origen="catalogo"
               href={waPrivado}
-              className={`px-6 py-3 rounded-full bg-dorado text-[#070A10] font-body text-[10px] font-semibold tracking-[0.2em] uppercase hover:bg-champagne transition-colors ${focusRing}`}
+              className={`px-6 py-3 rounded-full bg-[#161513] text-[#FCFBF8] font-body text-[10px] font-semibold tracking-[0.2em] uppercase hover:bg-bronce transition-colors ${focusRing}`}
             >
               Consultar Cartera Off-Market
             </WhatsAppLink>

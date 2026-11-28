@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play } from "lucide-react";
 
@@ -67,11 +68,12 @@ export function VideoPlayer({
             >
               {/* Poster opcional */}
               {poster && (
-                <img
+                <Image
                   src={poster}
                   alt=""
-                  className="absolute inset-0 w-full h-full object-cover"
-                  loading="lazy"
+                  fill
+                  sizes="400px"
+                  className="object-cover"
                 />
               )}
               <div className="absolute inset-0 bg-navy-900/70" />

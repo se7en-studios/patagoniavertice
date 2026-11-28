@@ -61,8 +61,9 @@ export default async function Image({
         width: "100%",
         height: "100%",
         display: "flex",
-        background: "#070A10",
-        color: "#F4EFE6",
+        background: "linear-gradient(135deg, #F7F4EE 0%, #EFEAE0 100%)",
+        color: "#161513",
+        border: "2px solid rgba(154,120,60,0.35)",
       }}
     >
       {photo && (
@@ -87,9 +88,10 @@ export default async function Image({
         <div
           style={{
             display: "flex",
-            fontSize: 24,
-            color: "#DFC27D",
+            fontSize: 22,
+            color: "#9A783C",
             letterSpacing: 4,
+            fontWeight: 600,
           }}
         >
           {siteName} · RÍO NEGRO
@@ -98,7 +100,8 @@ export default async function Image({
           style={{
             display: "flex",
             fontSize: photo ? 48 : 64,
-            fontWeight: 500,
+            fontWeight: 600,
+            color: "#161513",
             marginTop: 24,
             lineHeight: 1.12,
           }}
@@ -110,7 +113,7 @@ export default async function Image({
             display: "flex",
             fontSize: 28,
             marginTop: 20,
-            opacity: 0.72,
+            color: "#4E4A43",
           }}
         >
           {ciudad}
@@ -118,9 +121,9 @@ export default async function Image({
         <div
           style={{
             display: "flex",
-            fontSize: 32,
+            fontSize: 30,
             marginTop: 32,
-            color: "#DFC27D",
+            color: "#9A783C",
             fontStyle: "italic",
           }}
         >

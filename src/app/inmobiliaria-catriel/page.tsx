@@ -47,7 +47,7 @@ const serviciosCatriel = [
 
 export default function InmobiliariaCatrielPage() {
   return (
-    <main className="bg-[#070A10] text-[#F4EFE6] min-h-screen">
+    <main className="bg-[#F7F4EE] text-[#161513] min-h-screen">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Inmobiliaria Catriel", path: "/inmobiliaria-catriel" },
@@ -55,13 +55,13 @@ export default function InmobiliariaCatrielPage() {
       />
 
       {/* Hero */}
-      <section className="relative pt-40 pb-24 lg:pb-32 overflow-hidden border-b border-white/[0.08]">
+      <section className="relative pt-40 pb-24 lg:pb-32 overflow-hidden bg-[#F7F4EE] border-b border-[#161513]/10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(840px circle at 78% 12%, rgba(201,168,92,0.10), transparent 60%)",
+              "radial-gradient(840px circle at 78% 12%, rgba(154,120,60,0.10), transparent 60%)",
           }}
         />
         <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 z-10">
@@ -71,33 +71,33 @@ export default function InmobiliariaCatrielPage() {
           >
             <Link
               href="/"
-              className="text-[#F4EFE6]/40 hover:text-champagne transition-colors"
+              className="text-[#5E584F] hover:text-bronce transition-colors"
             >
               Inicio
             </Link>
-            <span className="text-dorado/40">·</span>
-            <span className="text-champagne">Catriel · Río Negro</span>
+            <span className="text-bronce/60">·</span>
+            <span className="text-bronce">Catriel · Río Negro</span>
           </nav>
 
           <div className="flex items-center gap-3 mb-6">
-            <span className="h-px w-8 bg-dorado/75" />
-            <span className="lux-eyebrow text-[10px] text-champagne">
+            <span className="h-px w-8 bg-bronce/70" />
+            <span className="lux-eyebrow text-[10px] text-bronce">
               Norte Rionegrino · Provincia de Río Negro
             </span>
           </div>
 
           <h1
-            className="lux-display text-[#F4EFE6] mb-6 max-w-4xl"
+            className="lux-display text-[#161513] mb-6 max-w-4xl"
             style={{ fontSize: "clamp(2.6rem, 5.5vw, 4.6rem)" }}
           >
             Inmobiliaria en{" "}
-            <em className="rd-serif text-champagne">Catriel</em>
+            <em className="rd-serif text-bronce">Catriel</em>
           </h1>
 
-          <p className="font-body text-[#F4EFE6]/68 text-base sm:text-lg leading-relaxed max-w-2xl mb-10 font-light">
-            <strong className="text-[#F4EFE6] font-medium">ALTUM SCI</strong>{" "}
+          <p className="font-body text-[#4E4A43] text-base sm:text-lg leading-relaxed max-w-2xl mb-10 font-light">
+            <strong className="text-[#161513] font-medium">ALTUM SCI</strong>{" "}
             brinda representación inmobiliaria confidencial en{" "}
-            <strong className="text-[#F4EFE6] font-medium">
+            <strong className="text-[#161513] font-medium">
               Catriel, Provincia de Río Negro
             </strong>
             : residencias, activos corporativos y tasaciones periciales bajo
@@ -116,13 +116,13 @@ export default function InmobiliariaCatrielPage() {
                 <span>Consultar en Catriel</span>
                 <span aria-hidden="true">Consultar en Catriel</span>
               </span>
-              <span className="rd-btn__icon !w-8 !h-8 !bg-[#070A10] text-champagne">
+              <span className="rd-btn__icon !w-8 !h-8 !bg-[#FCFBF8] text-[#161513]">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </a>
             <Link
               href="/proyectos?ciudad=Catriel"
-              className="inline-flex items-center justify-center rounded-full px-7 h-12 border border-white/15 text-[#F4EFE6]/85 font-body text-[10.5px] uppercase tracking-[0.2em] hover:border-champagne hover:text-champagne transition-colors"
+              className="inline-flex items-center justify-center rounded-full px-7 h-12 border border-[#161513]/20 text-[#161513] font-body text-[10.5px] uppercase tracking-[0.2em] hover:border-bronce hover:text-bronce transition-colors"
             >
               Ver Cartera en Catriel
             </Link>
@@ -131,17 +131,17 @@ export default function InmobiliariaCatrielPage() {
       </section>
 
       {/* Servicios */}
-      <section className="py-24 bg-[#0A0E17]">
+      <section className="py-24 bg-[#EFEAE0]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center gap-3 mb-5">
-            <span className="h-px w-8 bg-dorado/75" />
-            <span className="lux-eyebrow text-[10px] text-champagne">
+            <span className="h-px w-8 bg-bronce/70" />
+            <span className="lux-eyebrow text-[10px] text-bronce">
               Soluciones Patrimoniales
             </span>
           </div>
-          <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6] mb-14">
+          <h2 className="lux-display text-3xl lg:text-5xl text-[#161513] mb-14">
             Servicios en{" "}
-            <em className="rd-serif text-champagne">Catriel</em>
+            <em className="rd-serif text-bronce">Catriel</em>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -150,13 +150,13 @@ export default function InmobiliariaCatrielPage() {
                 key={s.titulo}
                 className="p-8 lg:p-10 rounded-3xl lux-surface lux-surface-hover"
               >
-                <span className="block font-display text-2xl text-champagne mb-4">
+                <span className="block font-display text-2xl text-bronce mb-4">
                   {s.num}
                 </span>
-                <h3 className="font-display text-[#F4EFE6] text-2xl mb-3">
+                <h3 className="font-display text-[#161513] text-2xl mb-3">
                   {s.titulo}
                 </h3>
-                <p className="font-body text-[#F4EFE6]/62 text-sm leading-relaxed font-light">
+                <p className="font-body text-[#4E4A43] text-sm leading-relaxed font-light">
                   {s.descripcion}
                 </p>
               </div>
@@ -166,13 +166,13 @@ export default function InmobiliariaCatrielPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-[#070A10] border-t border-white/[0.08] text-center">
+      <section className="py-24 bg-[#F7F4EE] border-t border-[#161513]/10 text-center">
         <div className="max-w-2xl mx-auto px-6 space-y-6">
-          <h2 className="lux-display text-3xl lg:text-5xl text-[#F4EFE6]">
+          <h2 className="lux-display text-3xl lg:text-5xl text-[#161513]">
             ¿Desea tasar o representar una propiedad en{" "}
-            <em className="rd-serif text-champagne">Catriel</em>?
+            <em className="rd-serif text-bronce">Catriel</em>?
           </h2>
-          <p className="font-body text-[#F4EFE6]/60 text-sm sm:text-base font-light">
+          <p className="font-body text-[#4E4A43] text-sm sm:text-base font-light">
             Evaluación confidencial con la Martillera Estela Mari Rojas (Mat. 35
             RP 2026).
           </p>
@@ -180,7 +180,7 @@ export default function InmobiliariaCatrielPage() {
             href="https://wa.me/5492996095742?text=Hola%20Estela%20(ALTUM%20SCI)%2C%20solicito%20tasaci%C3%B3n%20en%20Catriel."
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shimmer inline-flex items-center justify-center rounded-full px-10 py-4 font-body text-[#070A10] text-[11px] font-semibold tracking-[0.22em] uppercase"
+            className="btn-shimmer-ink inline-flex items-center justify-center rounded-full px-10 py-4 font-body text-[#FCFBF8] text-[11px] font-semibold tracking-[0.22em] uppercase"
           >
             Solicitar Tasación Privada
           </a>

@@ -73,7 +73,10 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 export interface RioNegroBlueprintRouteProps {
   /** Optional active enclave index (0..3) to highlight in sync with external state. */
   activeIndex?: number;
+  /** Optional callback triggered when the user selects an enclave on the route. */
+  onSelectEnclave?: (index: number, enclave: RioNegroEnclave) => void;
   className?: string;
+  variant?: "dark" | "light";
 }
 
 /**
@@ -83,8 +86,11 @@ export interface RioNegroBlueprintRouteProps {
  */
 export function RioNegroBlueprintRoute({
   activeIndex,
+  onSelectEnclave,
   className = "",
+  variant = "dark",
 }: RioNegroBlueprintRouteProps) {
+  const isLight = variant === "light";
   const uid = useId().replace(/:/g, "");
   const strokeGradId = `rn-stroke-${uid}`;
   const fillGradId = `rn-fill-${uid}`;
@@ -263,21 +269,31 @@ export function RioNegroBlueprintRoute({
       ref={containerRef}
       role="region"
       aria-label="Ruta territorial y perfil de elevación de la Provincia de Río Negro: Cipolletti, General Roca, Catriel y Bariloche"
-      className={`relative w-full h-24 sm:h-28 overflow-hidden rounded-2xl border border-[#DFC27D]/15 bg-[#080C14]/90 backdrop-blur-sm select-none ${className}`}
+      className={`relative w-full h-24 sm:h-28 overflow-hidden rounded-2xl border backdrop-blur-sm select-none ${
+        isLight
+          ? "border-[#161513]/[0.1] bg-[#FCFBF8]/95 shadow-[0_16px_44px_-28px_rgba(22,21,19,0.14)]"
+          : "border-[#DFC27D]/15 bg-[#080C14]/90"
+      } ${className}`}
     >
       {/* Subtle architectural corner telemetry */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute top-2 left-3.5 z-10 font-mono text-[8.5px] tracking-[0.26em] uppercase text-[#DFC27D]/45"
+        className={`pointer-events-none hidden sm:flex items-center gap-1.5 absolute top-2 left-3.5 z-10 font-mono text-[8.5px] tracking-[0.26em] uppercase ${
+          isLight ? "text-[#9A783C]/80" : "text-[#DFC27D]/45"
+        }`}
       >
-        <span className="text-[#DFC27D]/70">✦</span>
+        <span className={isLight ? "text-[#9A783C]" : "text-[#DFC27D]/70"}>
+          ✦
+        </span>
         <span>Provincia de Río Negro</span>
       </div>
 
       {/* Subtle architectural horizontal datum line */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[60%] h-px bg-gradient-to-r from-transparent via-[#DFC27D]/12 to-transparent"
+        className={`pointer-events-none absolute inset-x-0 top-[60%] h-px bg-gradient-to-r from-transparent ${
+          isLight ? "via-[#161513]/10" : "via-[#DFC27D]/15"
+        } to-transparent`}
       />
 
       {/* Organic Patagonian elevation curve (SVG vector layer) */}
@@ -289,14 +305,34 @@ export function RioNegroBlueprintRoute({
       >
         <defs>
           <linearGradient id={strokeGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#C9A85C" stopOpacity="0.65" />
-            <stop offset="45%" stopColor="#DFC27D" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#F0DCAA" stopOpacity="1" />
+            {isLight ? (
+              <>
+                <stop offset="0%" stopColor="#9A783C" stopOpacity="0.6" />
+                <stop offset="50%" stopColor="#9A783C" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#7D5E29" stopOpacity="1" />
+              </>
+            ) : (
+              <>
+                <stop offset="0%" stopColor="#C9A85C" stopOpacity="0.65" />
+                <stop offset="45%" stopColor="#DFC27D" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#F0DCAA" stopOpacity="1" />
+              </>
+            )}
           </linearGradient>
           <linearGradient id={fillGradId} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#DFC27D" stopOpacity="0.11" />
-            <stop offset="68%" stopColor="#DFC27D" stopOpacity="0.02" />
-            <stop offset="100%" stopColor="#DFC27D" stopOpacity="0" />
+            {isLight ? (
+              <>
+                <stop offset="0%" stopColor="#9A783C" stopOpacity="0.12" />
+                <stop offset="68%" stopColor="#9A783C" stopOpacity="0.025" />
+                <stop offset="100%" stopColor="#9A783C" stopOpacity="0" />
+              </>
+            ) : (
+              <>
+                <stop offset="0%" stopColor="#DFC27D" stopOpacity="0.11" />
+                <stop offset="68%" stopColor="#DFC27D" stopOpacity="0.02" />
+                <stop offset="100%" stopColor="#DFC27D" stopOpacity="0" />
+              </>
+            )}
           </linearGradient>
         </defs>
 
@@ -311,17 +347,17 @@ export function RioNegroBlueprintRoute({
         <path
           d={ELEVATION_ROUTE_PATH}
           fill="none"
-          stroke="rgba(223, 194, 125, 0.14)"
+          stroke={isLight ? "rgba(22, 21, 19, 0.1)" : "rgba(223, 194, 125, 0.14)"}
           strokeWidth="1"
         />
 
-        {/* Scrubbed razor-thin champagne elevation path */}
+        {/* Scrubbed razor-thin elevation path */}
         <path
           ref={routePathRef}
           d={ELEVATION_ROUTE_PATH}
           fill="none"
           stroke={`url(#${strokeGradId})`}
-          strokeWidth="1.25"
+          strokeWidth="1.35"
           strokeLinecap="round"
         />
       </svg>
@@ -346,13 +382,17 @@ export function RioNegroBlueprintRoute({
                   dropRefs.current[idx] = el;
                 }}
                 className={`absolute left-1/2 top-3 -translate-x-1/2 w-px transition-colors duration-500 ${
-                  isActive
-                    ? "h-7 sm:h-8 bg-gradient-to-b from-[#DFC27D]/70 to-transparent"
-                    : "h-5 sm:h-6 bg-gradient-to-b from-[#DFC27D]/28 to-transparent"
+                  isLight
+                    ? isActive
+                      ? "h-7 sm:h-8 bg-gradient-to-b from-[#9A783C]/75 to-transparent"
+                      : "h-5 sm:h-6 bg-gradient-to-b from-[#9A783C]/35 to-transparent"
+                    : isActive
+                      ? "h-7 sm:h-8 bg-gradient-to-b from-[#DFC27D]/70 to-transparent"
+                      : "h-5 sm:h-6 bg-gradient-to-b from-[#DFC27D]/30 to-transparent"
                 }`}
               />
 
-              {/* Geometric golden waypoint ring & crisp diamond star (zero pulsing) */}
+              {/* Geometric golden/bronze waypoint ring & crisp diamond star */}
               <svg
                 width="24"
                 height="24"
@@ -364,26 +404,30 @@ export function RioNegroBlueprintRoute({
                   cx="12"
                   cy="12"
                   r={RING_RADIUS}
-                  fill="#080C14"
-                  fillOpacity="0.88"
-                  stroke="rgba(223, 194, 125, 0.18)"
+                  fill={isLight ? "#FCFBF8" : "#080C14"}
+                  fillOpacity="0.92"
+                  stroke={
+                    isLight
+                      ? "rgba(22, 21, 19, 0.14)"
+                      : "rgba(223, 194, 125, 0.18)"
+                  }
                   strokeWidth="0.75"
                 />
 
-                {/* Active outer architectural halo (static transition, never pulsing) */}
+                {/* Active outer architectural halo */}
                 <circle
                   cx="12"
                   cy="12"
                   r="11.5"
                   fill="none"
-                  stroke="#DFC27D"
+                  stroke={isLight ? "#9A783C" : "#DFC27D"}
                   strokeWidth="0.75"
                   className={`transition-opacity duration-500 ${
                     isActive ? "opacity-80" : "opacity-0"
                   }`}
                 />
 
-                {/* Scrubbed champagne waypoint ring */}
+                {/* Scrubbed waypoint ring */}
                 <circle
                   ref={(el) => {
                     ringRefs.current[idx] = el;
@@ -392,7 +436,7 @@ export function RioNegroBlueprintRoute({
                   cy="12"
                   r={RING_RADIUS}
                   fill="none"
-                  stroke="#DFC27D"
+                  stroke={isLight ? "#9A783C" : "#DFC27D"}
                   strokeWidth={isActive ? "1.35" : "1"}
                   transform="rotate(-90 12 12)"
                 />
@@ -403,7 +447,15 @@ export function RioNegroBlueprintRoute({
                     diamondRefs.current[idx] = el;
                   }}
                   d="M12 7.8 L13.05 10.95 L16.2 12 L13.05 13.05 L12 16.2 L10.95 13.05 L7.8 12 L10.95 10.95 Z"
-                  fill={isActive ? "#F4EFE6" : "#DFC27D"}
+                  fill={
+                    isLight
+                      ? isActive
+                        ? "#161513"
+                        : "#9A783C"
+                      : isActive
+                        ? "#F4EFE6"
+                        : "#DFC27D"
+                  }
                   className="transition-colors duration-500"
                 />
               </svg>
@@ -417,29 +469,33 @@ export function RioNegroBlueprintRoute({
         {RIO_NEGRO_ENCLAVES.map((enclave, idx) => {
           const isActive = hasActive && activeIndex === idx;
           const isMutedByActive = hasActive && activeIndex !== idx;
+          const interactive = typeof onSelectEnclave === "function";
 
-          return (
-            <div
-              key={enclave.code}
-              ref={(el) => {
-                labelRefs.current[idx] = el;
-              }}
-              aria-current={isActive ? "location" : undefined}
-              className="flex flex-col items-center text-center min-w-0 px-0.5"
-            >
+          const inner = (
+            <>
               <div
                 className={`flex items-center justify-center gap-1 leading-none transition-colors duration-500 ${
-                  isActive
-                    ? "text-[#DFC27D]"
-                    : isMutedByActive
-                      ? "text-[#F4EFE6]/55"
-                      : "text-[#F4EFE6]/90"
+                  isLight
+                    ? isActive
+                      ? "text-[#9A783C]"
+                      : isMutedByActive
+                        ? "text-[#161513]/45"
+                        : "text-[#161513] group-hover:text-[#9A783C]"
+                    : isActive
+                      ? "text-[#DFC27D]"
+                      : isMutedByActive
+                        ? "text-[#F4EFE6]/55"
+                        : "text-[#F4EFE6]/90 group-hover:text-[#DFC27D]"
                 }`}
               >
-                <span className="font-mono text-[8.5px] sm:text-[9.5px] text-[#DFC27D]/85 tracking-[0.08em]">
+                <span
+                  className={`font-mono text-[8.5px] sm:text-[9.5px] tracking-[0.08em] ${
+                    isLight ? "text-[#9A783C]" : "text-[#DFC27D]/85"
+                  }`}
+                >
                   {enclave.code}
                 </span>
-                <span className="font-display text-[9px] sm:text-[10.5px] md:text-[11px] font-light tracking-[0.12em] sm:tracking-[0.16em] uppercase truncate">
+                <span className="font-display text-[9px] sm:text-[10.5px] md:text-[11px] font-medium tracking-[0.12em] sm:tracking-[0.16em] uppercase truncate">
                   <span className="sm:hidden">{enclave.shortName}</span>
                   <span className="hidden sm:inline">{enclave.name}</span>
                 </span>
@@ -447,11 +503,17 @@ export function RioNegroBlueprintRoute({
 
               <span
                 className={`mt-1 font-mono text-[8px] sm:text-[9px] tracking-[0.06em] leading-none transition-colors duration-500 ${
-                  isActive
-                    ? "text-[#F4EFE6]/85"
-                    : isMutedByActive
-                      ? "text-[#F4EFE6]/32"
-                      : "text-[#F4EFE6]/50"
+                  isLight
+                    ? isActive
+                      ? "text-[#161513]/85"
+                      : isMutedByActive
+                        ? "text-[#161513]/35"
+                        : "text-[#5E584F]"
+                    : isActive
+                      ? "text-[#F4EFE6]/85"
+                      : isMutedByActive
+                        ? "text-[#F4EFE6]/35"
+                        : "text-[#F4EFE6]/50"
                 }`}
               >
                 <span className="sm:hidden">{enclave.shortCoords}</span>
@@ -463,10 +525,47 @@ export function RioNegroBlueprintRoute({
                 aria-hidden="true"
                 className={`mt-1 block h-px transition-all duration-500 ${
                   isActive
-                    ? "w-7 sm:w-9 bg-[#DFC27D] opacity-100"
-                    : "w-3 bg-[#DFC27D]/25 opacity-0"
+                    ? isLight
+                      ? "w-7 sm:w-9 bg-[#9A783C] opacity-100"
+                      : "w-7 sm:w-9 bg-[#DFC27D] opacity-100"
+                    : "w-3 bg-[#9A783C]/25 opacity-0 group-hover:opacity-60 group-hover:w-6"
                 }`}
               />
+            </>
+          );
+
+          if (interactive) {
+            return (
+              <div
+                key={enclave.code}
+                ref={(el) => {
+                  labelRefs.current[idx] = el;
+                }}
+                className="flex flex-col items-center justify-end h-full min-w-0 px-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectEnclave(idx, enclave)}
+                  aria-current={isActive ? "location" : undefined}
+                  aria-label={`Explorar ${enclave.name} (${enclave.coords})`}
+                  className="group w-full h-full flex flex-col items-center justify-end text-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9A783C] rounded-xl cursor-pointer"
+                >
+                  {inner}
+                </button>
+              </div>
+            );
+          }
+
+          return (
+            <div
+              key={enclave.code}
+              ref={(el) => {
+                labelRefs.current[idx] = el;
+              }}
+              aria-current={isActive ? "location" : undefined}
+              className="flex flex-col items-center text-center min-w-0 px-0.5"
+            >
+              {inner}
             </div>
           );
         })}

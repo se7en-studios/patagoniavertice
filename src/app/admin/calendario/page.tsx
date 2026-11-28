@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   CalendarDays,
@@ -15,7 +15,6 @@ import {
   Edit2,
   Trash2,
   X,
-  CheckCircle2,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";
 import {
@@ -130,13 +129,7 @@ function CalendarioCRMContent() {
     notas: "",
   });
 
-  useEffect(() => {
-    if (searchParams.get("action") === "new") {
-      abrirNuevo(fechaSeleccionada);
-    }
-  }, [searchParams, fechaSeleccionada]);
-
-  const abrirNuevo = (fecha = fechaSeleccionada) => {
+  const abrirNuevo = useCallback((fecha = fechaSeleccionada) => {
     setEditingId(null);
     setForm({
       titulo: "",
@@ -152,7 +145,13 @@ function CalendarioCRMContent() {
       notas: "",
     });
     setModalOpen(true);
-  };
+  }, [fechaSeleccionada]);
+
+  useEffect(() => {
+    if (searchParams.get("action") === "new") {
+      abrirNuevo(fechaSeleccionada);
+    }
+  }, [searchParams, fechaSeleccionada, abrirNuevo]);
 
   const abrirEdicion = (ev: EventoCalendario) => {
     setEditingId(ev.id);

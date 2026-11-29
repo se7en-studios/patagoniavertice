@@ -304,7 +304,7 @@ export default function AdminLayout({
                           className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums ${
                             active
                               ? "bg-[#161513] text-[#F7F4EE]"
-                              : "bg-white/[0.07] text-[#4E4A43]"
+                              : "bg-[#EFEAE0] text-[#4E4A43]"
                           }`}
                         >
                           {badge}

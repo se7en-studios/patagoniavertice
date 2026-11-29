@@ -101,6 +101,9 @@ export default function AdminLeadsPage() {
   const [apiError, setApiError] = useState<string | null>(null);
   const [vista, setVista] = useState<"lista" | "kanban">("lista");
   const [filtroEstado, setFiltroEstado] = useState("todos");
+  const [filtroOrigen, setFiltroOrigen] = useState<
+    "todos" | "tasacion_oficial" | "contacto"
+  >("todos");
   const [busqueda, setBusqueda] = useState("");
   const [notificacion, setNotificacion] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<{
@@ -262,9 +265,24 @@ export default function AdminLeadsPage() {
     return c;
   }, [leads]);
 
+  const tasacionesCount = useMemo(
+    () =>
+      leads.filter(
+        (l) =>
+          l.origen === "tasacion_oficial" ||
+          l.tipo_consulta === "tasacion_oficial",
+      ).length,
+    [leads],
+  );
+
   const leadsFiltrados = leads.filter((l) => {
     if (filtroEstado !== "todos" && (l.estado || "nuevo") !== filtroEstado)
       return false;
+    const esTasacion =
+      l.origen === "tasacion_oficial" ||
+      l.tipo_consulta === "tasacion_oficial";
+    if (filtroOrigen === "tasacion_oficial" && !esTasacion) return false;
+    if (filtroOrigen === "contacto" && esTasacion) return false;
     if (busqueda) {
       const q = busqueda.toLowerCase();
       const detStr = l.detalle ? Object.values(l.detalle).join(" ") : "";
@@ -389,48 +407,81 @@ export default function AdminLeadsPage() {
       <AdminErrorBanner message={apiError} onRetry={cargarLeads} />
 
       {/* Filtros */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-2">
-        <div className="flex flex-wrap items-center gap-1">
-          {[
-            { id: "todos", label: "Todos", dot: "bg-crema/50" },
-            ...ESTADOS,
-          ].map((tab) => {
-            const active = filtroEstado === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setFiltroEstado(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[12px] transition-colors ${
-                  active
-                    ? "bg-[#EAE3D6] text-[#161513]"
-                    : "text-[#5E584F] hover:text-[#161513] hover:bg-[#F7F4EE]"
-                }`}
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${tab.dot}`} />
-                {tab.label}
-                <span
-                  className={`rounded-md px-1.5 text-[10px] tabular-nums ${
-                    active
-                      ? "bg-[#9A783C]/15 text-[#9A783C]"
-                      : "bg-[#EFEAE0] text-[#5E584F]"
-                  }`}
-                >
-                  {conteo[tab.id] ?? 0}
-                </span>
-              </button>
-            );
-          })}
+      <div className="space-y-2.5 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-2.5">
+        <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-[#161513]/[0.07]">
+          {(
+            [
+              { id: "todos", label: `Todos los orígenes (${leads.length})` },
+              {
+                id: "tasacion_oficial",
+                label: `Tasación Oficial 48 hs (${tasacionesCount})`,
+              },
+              {
+                id: "contacto",
+                label: `Consultas generales (${leads.length - tasacionesCount})`,
+              },
+            ] as const
+          ).map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              onClick={() => setFiltroOrigen(o.id)}
+              className={`rounded-xl px-3 py-1.5 text-xs transition-colors ${
+                filtroOrigen === o.id
+                  ? o.id === "tasacion_oficial"
+                    ? "bg-[#9A783C] text-[#FCFBF8] font-semibold"
+                    : "bg-[#161513] text-[#F7F4EE] font-semibold"
+                  : "bg-[#F7F4EE] text-[#4E4A43] hover:text-[#161513]"
+              }`}
+            >
+              {o.label}
+            </button>
+          ))}
         </div>
 
-        <label className="relative block lg:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E584F]" />
-          <input
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            placeholder="Buscar por nombre, mail o mensaje…"
-            className="w-full rounded-xl border border-[#161513]/[0.09] bg-[#F7F4EE] py-2.5 pl-9 pr-3 text-[13px] text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
-          />
-        </label>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1">
+            {[
+              { id: "todos", label: "Todos", dot: "bg-[#5E584F]" },
+              ...ESTADOS,
+            ].map((tab) => {
+              const active = filtroEstado === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setFiltroEstado(tab.id)}
+                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[12px] transition-colors ${
+                    active
+                      ? "bg-[#EAE3D6] text-[#161513]"
+                      : "text-[#5E584F] hover:text-[#161513] hover:bg-[#F7F4EE]"
+                  }`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${tab.dot}`} />
+                  {tab.label}
+                  <span
+                    className={`rounded-md px-1.5 text-[10px] tabular-nums ${
+                      active
+                        ? "bg-[#9A783C]/15 text-[#9A783C]"
+                        : "bg-[#EFEAE0] text-[#5E584F]"
+                    }`}
+                  >
+                    {conteo[tab.id] ?? 0}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <label className="relative block lg:w-72">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E584F]" />
+            <input
+              value={busqueda}
+              onChange={(e) => setBusqueda(e.target.value)}
+              placeholder="Buscar por nombre, mail o mensaje…"
+              className="w-full rounded-xl border border-[#161513]/[0.09] bg-[#F7F4EE] py-2.5 pl-9 pr-3 text-[13px] text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
+            />
+          </label>
+        </div>
       </div>
 
       {/* Contenido */}

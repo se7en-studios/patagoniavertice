@@ -624,7 +624,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                             href={generarRecordatorioWA(ev)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 px-3 py-1 text-[11px] font-semibold text-[#2fe074] hover:bg-[#25D366] hover:text-[#04240e] transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600/10 border border-emerald-700/30 px-3 py-1 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-700 hover:text-white transition-colors"
                           >
                             <MessageCircle className="h-3 w-3" />
                             <span>Recordar por WA</span>

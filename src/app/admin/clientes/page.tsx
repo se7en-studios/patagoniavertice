@@ -772,7 +772,13 @@ function ClientesCRMContent() {
                   Propiedades Compatibles ({matchesCliente.length})
                 </span>
                 <Link
-                  href="/admin/dossier"
+                  href={`/admin/dossier?cliente=${encodeURIComponent(clienteDetalle.id)}${
+                    matchesCliente.length > 0
+                      ? `&propiedades=${encodeURIComponent(
+                          matchesCliente.map((m) => m.propiedad.id).join(","),
+                        )}`
+                      : ""
+                  }`}
                   className="inline-flex items-center gap-0.5 text-[10.5px] font-medium text-[#9A783C] hover:underline"
                 >
                   Armar dossier

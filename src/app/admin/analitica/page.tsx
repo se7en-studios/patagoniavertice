@@ -13,9 +13,11 @@ import {
   CheckCircle2,
   CalendarDays,
   RefreshCw,
+  Download,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";
 import { Propiedad } from "@/lib/supabase/types";
+import { exportCsv } from "@/components/admin/AdminUI";
 
 interface LeadRow {
   id: string;
@@ -213,6 +215,20 @@ export default function AdminAnaliticaPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              exportCsv(
+                `altum-analitica-${new Date().toISOString().slice(0, 10)}.csv`,
+                ["Plaza Río Negro", "Demanda (Clientes + Leads)", "Propiedades en Cartera"],
+                plazasData.map((p) => [p.nombre, p.demanda, p.propiedades]),
+              )
+            }
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#161513]/[0.14] bg-[#FCFBF8] px-3.5 py-2 text-xs font-medium text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Exportar CSV
+          </button>
           <button
             type="button"
             onClick={cargar}

@@ -159,6 +159,12 @@ export default function EnglishInternationalPage() {
             >
               <span>Browse curated portfolio</span>
             </Link>
+            <Link
+              href="/tasaciones"
+              className="inline-flex items-center gap-2.5 px-6 py-4 rounded-full border border-[#9A783C]/40 bg-[#9A783C]/10 text-[#9A783C] font-body text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-[#9A783C] hover:text-[#FCFBF8] transition-colors"
+            >
+              <span>Official valuations · 48h</span>
+            </Link>
           </div>
 
           {/* 3 Pillars */}

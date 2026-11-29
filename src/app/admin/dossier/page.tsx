@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { Suspense, useState, useEffect, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   FileText,
   Printer,
@@ -15,9 +16,11 @@ import {
   Sparkles,
   User,
   Lock,
+  Copy,
 } from "lucide-react";
 import { Propiedad } from "@/lib/supabase/types";
 import { useCRM } from "@/lib/use-crm";
+import { matchPropiedadesParaCliente } from "@/lib/matching";
 
 const CURATED_FALLBACK: Propiedad[] = [
   {
@@ -90,7 +93,8 @@ const CURATED_FALLBACK: Propiedad[] = [
   },
 ];
 
-export default function AdminDossierPage() {
+function AdminDossierContent() {
+  const searchParams = useSearchParams();
   const { clientes } = useCRM();
   const [propiedades, setPropiedades] = useState<Propiedad[]>([]);
   const [loadingProps, setLoadingProps] = useState(true);
@@ -107,9 +111,16 @@ export default function AdminDossierPage() {
   const [busqueda, setBusqueda] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
+  const [prefilledFromUrl, setPrefilledFromUrl] = useState(false);
 
   useEffect(() => {
     let active = true;
+    const urlPropsParam = searchParams.get("propiedades") || "";
+    const urlPropIds = urlPropsParam
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
     fetch("/api/admin/propiedades")
       .then((r) => r.json())
       .then((json) => {
@@ -117,7 +128,14 @@ export default function AdminDossierPage() {
         const list: Propiedad[] = Array.isArray(json.data) ? json.data : [];
         if (list.length > 0) {
           setPropiedades(list);
-          setSelectedIds(list.slice(0, 2).map((p) => p.id));
+          const matchedFromUrl = urlPropIds.filter((id) =>
+            list.some((p) => p.id === id),
+          );
+          setSelectedIds(
+            matchedFromUrl.length > 0
+              ? matchedFromUrl
+              : list.slice(0, 2).map((p) => p.id),
+          );
           setUsingFallback(false);
         } else {
           setPropiedades(CURATED_FALLBACK);
@@ -137,7 +155,21 @@ export default function AdminDossierPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (prefilledFromUrl || clientes.length === 0) return;
+    const urlCliente = searchParams.get("cliente");
+    if (!urlCliente) return;
+    const found = clientes.find((c) => c.id === urlCliente);
+    if (found) {
+      setClienteId(found.id);
+      setDestinatarioNombre(found.nombre);
+      setDestinatarioTelefono(found.telefono || "");
+      setDestinatarioZona(found.zona_interes || "Provincia de Río Negro");
+      setPrefilledFromUrl(true);
+    }
+  }, [clientes, searchParams, prefilledFromUrl]);
 
   const handleSelectCliente = (id: string) => {
     setClienteId(id);
@@ -148,6 +180,21 @@ export default function AdminDossierPage() {
       setDestinatarioTelefono(c.telefono || "");
       setDestinatarioZona(c.zona_interes || "Provincia de Río Negro");
     }
+  };
+
+  const handleAutoMatchCliente = () => {
+    const c = clientes.find((item) => item.id === clienteId);
+    if (!c) {
+      setToast("Seleccioná primero un cliente del CRM para buscar compatibles.");
+      return;
+    }
+    const matches = matchPropiedadesParaCliente(c, propiedades, 3);
+    if (matches.length === 0) {
+      setToast("No se encontraron propiedades compatibles en el catálogo actual.");
+      return;
+    }
+    setSelectedIds(matches.map((m) => m.propiedad.id));
+    setToast(`Seleccionadas ${matches.length} propiedad(es) compatibles para ${c.nombre}.`);
   };
 
   const toggleProp = (id: string) => {
@@ -220,6 +267,31 @@ export default function AdminDossierPage() {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  const handleCopySummary = async () => {
+    if (seleccionadas.length === 0) {
+      setToast("Seleccioná al menos una propiedad antes de copiar.");
+      return;
+    }
+    const primerNombre = destinatarioNombre.trim().split(" ")[0] || "Hola";
+    const itemsText = seleccionadas
+      .map((p, idx) => {
+        const valor =
+          incluirPrecioPrivado && p.precio
+            ? ` · ${p.moneda || "USD"} ${p.precio.toLocaleString("es-AR")} (Privado)`
+            : " · Valor privado";
+        const sup = p.superficie_m2 ? ` · ${p.superficie_m2} m²` : "";
+        return `${idx + 1}. ${p.titulo} (${p.ciudad}, Río Negro${sup}${valor})`;
+      })
+      .join("\n");
+    const text = `Hola ${primerNombre}, te comparto el dossier privado ${codigoDossier} preparado por Estela Mari Rojas (ALTUM SCI · Mat. 35 RP 2026):\n\n${itemsText}\n\n${notaPersonal}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setToast("Resumen del dossier copiado al portapapeles.");
+    } catch {
+      setToast("No se pudo copiar automáticamente al portapapeles.");
+    }
+  };
+
   return (
     <div className="space-y-6">
       {toast && (
@@ -282,6 +354,24 @@ export default function AdminDossierPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {clienteId !== "custom" && (
+            <button
+              type="button"
+              onClick={handleAutoMatchCliente}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#9A783C]/45 bg-[#9A783C]/10 px-3.5 py-2.5 text-xs font-semibold text-[#9A783C] hover:bg-[#9A783C] hover:text-[#FCFBF8] transition-colors"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              Auto-elegir compatibles
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleCopySummary}
+            className="inline-flex items-center gap-2 rounded-xl border border-[#161513]/[0.14] bg-[#FCFBF8] px-3.5 py-2.5 text-xs font-medium text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+          >
+            <Copy className="h-3.5 w-3.5" />
+            Copiar resumen
+          </button>
           <button
             type="button"
             onClick={handleWhatsAppShare}
@@ -635,5 +725,17 @@ export default function AdminDossierPage() {
         </section>
       </div>
     </div>
+  );
+}
+
+export default function AdminDossierPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="h-64 rounded-3xl bg-[#F7F4EE] animate-pulse" />
+      }
+    >
+      <AdminDossierContent />
+    </Suspense>
   );
 }

@@ -53,7 +53,7 @@ const CATEGORIAS: { id: CategoriaTarea; label: string; badge: string }[] = [
   {
     id: "marketing",
     label: "Publicación & Web",
-    badge: "bg-pink-500/15 text-pink-300 border-pink-500/30",
+    badge: "bg-pink-500/15 text-pink-800 border-pink-500/30",
   },
 ];
 
@@ -102,6 +102,9 @@ function TareasCRMContent() {
   const [vista, setVista] = useState<"kanban" | "lista">("kanban");
   const [filtroCategoria, setFiltroCategoria] = useState<string>("todas");
   const [filtroPrioridad, setFiltroPrioridad] = useState<string>("todas");
+  const [filtroFecha, setFiltroFecha] = useState<
+    "todas" | "vencidas" | "hoy" | "semana"
+  >("todas");
   const [busqueda, setBusqueda] = useState("");
   const [quickTitle, setQuickTitle] = useState("");
 
@@ -110,6 +113,9 @@ function TareasCRMContent() {
   const [nuevaSubtareaTexto, setNuevaSubtareaTexto] = useState("");
 
   const hoyISO = new Date().toISOString().split("T")[0];
+  const semanaISO = new Date(Date.now() + 7 * 86400000)
+    .toISOString()
+    .split("T")[0];
 
   const [form, setForm] = useState({
     titulo: "",
@@ -215,12 +221,28 @@ function TareasCRMContent() {
     router.replace("/admin/tareas");
   };
 
+  const vencidasCount = tareas.filter(
+    (t) => t.estado !== "completada" && t.fecha_vencimiento < hoyISO,
+  ).length;
+
   const tareasFiltradas = useMemo(() => {
     return tareas.filter((t) => {
       if (filtroCategoria !== "todas" && t.categoria !== filtroCategoria)
         return false;
       if (filtroPrioridad !== "todas" && t.prioridad !== filtroPrioridad)
         return false;
+      if (filtroFecha === "vencidas") {
+        if (t.estado === "completada" || t.fecha_vencimiento >= hoyISO)
+          return false;
+      } else if (filtroFecha === "hoy") {
+        if (t.fecha_vencimiento !== hoyISO) return false;
+      } else if (filtroFecha === "semana") {
+        if (
+          t.fecha_vencimiento < hoyISO ||
+          t.fecha_vencimiento > semanaISO
+        )
+          return false;
+      }
       if (busqueda.trim()) {
         const q = busqueda.toLowerCase();
         const match = [
@@ -235,7 +257,15 @@ function TareasCRMContent() {
       }
       return true;
     });
-  }, [tareas, filtroCategoria, filtroPrioridad, busqueda]);
+  }, [
+    tareas,
+    filtroCategoria,
+    filtroPrioridad,
+    filtroFecha,
+    busqueda,
+    hoyISO,
+    semanaISO,
+  ]);
 
   const totalPendientes = tareas.filter((t) => t.estado !== "completada").length;
   const urgentesCount = tareas.filter(
@@ -310,10 +340,11 @@ function TareasCRMContent() {
                 completada ? "pendiente" : "completada",
               )
             }
+            aria-label={completada ? "Marcar pendiente" : "Marcar completada"}
             className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
               completada
-                ? "border-emerald-400 bg-emerald-400 text-[#04140c]"
-                : "border-white/25 hover:border-[#9A783C]"
+                ? "border-emerald-600 bg-emerald-600 text-white"
+                : "border-[#161513]/30 bg-[#FCFBF8] hover:border-[#9A783C]"
             }`}
           >
             {completada && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
@@ -395,7 +426,11 @@ function TareasCRMContent() {
             }`}
           >
             <Calendar className="h-3 w-3" />
-            {esHoy ? "Hoy" : t.fecha_vencimiento}
+            {vencida
+              ? `Vencida · ${t.fecha_vencimiento}`
+              : esHoy
+                ? "Hoy"
+                : t.fecha_vencimiento}
             {t.hora ? ` · ${t.hora}` : ""}
           </span>
         </div>
@@ -526,57 +561,96 @@ function TareasCRMContent() {
       </div>
 
       {/* Filtros */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            onClick={() => setFiltroCategoria("todas")}
-            className={`rounded-xl px-3 py-1.5 text-xs transition-colors ${
-              filtroCategoria === "todas"
-                ? "bg-white/[0.1] text-[#161513] font-semibold"
-                : "text-[#5E584F] hover:text-[#161513]"
-            }`}
-          >
-            Todas
-          </button>
-          {CATEGORIAS.map((cat) => (
+      <div className="space-y-3 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#161513]/[0.07]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: "todas", label: "Todas las fechas" },
+                { id: "vencidas", label: `Vencidas (${vencidasCount})` },
+                { id: "hoy", label: "Hoy" },
+                { id: "semana", label: "Próximos 7 días" },
+              ] as const
+            ).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setFiltroFecha(f.id)}
+                className={`rounded-xl px-3 py-1.5 text-xs transition-colors ${
+                  filtroFecha === f.id
+                    ? f.id === "vencidas"
+                      ? "bg-red-700 text-white font-semibold"
+                      : "bg-[#9A783C] text-[#FCFBF8] font-semibold"
+                    : "bg-[#F7F4EE] text-[#4E4A43] hover:text-[#161513]"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          {filtroFecha !== "todas" && (
             <button
-              key={cat.id}
-              onClick={() => setFiltroCategoria(cat.id)}
+              type="button"
+              onClick={() => setFiltroFecha("todas")}
+              className="text-[11px] text-[#9A783C] hover:underline"
+            >
+              Limpiar filtro de fecha
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              onClick={() => setFiltroCategoria("todas")}
               className={`rounded-xl px-3 py-1.5 text-xs transition-colors ${
-                filtroCategoria === cat.id
+                filtroCategoria === "todas"
                   ? "bg-[#161513] text-[#F7F4EE] font-semibold"
                   : "text-[#5E584F] hover:text-[#161513]"
               }`}
             >
-              {cat.label}
+              Todas
             </button>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <select
-            value={filtroPrioridad}
-            onChange={(e) => setFiltroPrioridad(e.target.value)}
-            className="rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
-          >
-            <option value="todas">Todas las prioridades</option>
-            {PRIORIDADES.map((p) => (
-              <option key={p.id} value={p.id}>
-                Prioridad {p.label}
-              </option>
+            {CATEGORIAS.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setFiltroCategoria(cat.id)}
+                className={`rounded-xl px-3 py-1.5 text-xs transition-colors ${
+                  filtroCategoria === cat.id
+                    ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+                    : "text-[#5E584F] hover:text-[#161513]"
+                }`}
+              >
+                {cat.label}
+              </button>
             ))}
-          </select>
+          </div>
 
-          <label className="relative block sm:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5E584F]" />
-            <input
-              type="text"
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar pendiente..."
-              className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] py-2 pl-8 pr-3 text-xs text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
-            />
-          </label>
+          <div className="flex items-center gap-2">
+            <select
+              value={filtroPrioridad}
+              onChange={(e) => setFiltroPrioridad(e.target.value)}
+              className="rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
+            >
+              <option value="todas">Todas las prioridades</option>
+              {PRIORIDADES.map((p) => (
+                <option key={p.id} value={p.id}>
+                  Prioridad {p.label}
+                </option>
+              ))}
+            </select>
+
+            <label className="relative block sm:w-64">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5E584F]" />
+              <input
+                type="text"
+                value={busqueda}
+                onChange={(e) => setBusqueda(e.target.value)}
+                placeholder="Buscar pendiente..."
+                className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] py-2 pl-8 pr-3 text-xs text-[#161513] placeholder:text-[#5E584F]/70 focus:border-[#9A783C] focus:outline-none"
+              />
+            </label>
+          </div>
         </div>
       </div>
 

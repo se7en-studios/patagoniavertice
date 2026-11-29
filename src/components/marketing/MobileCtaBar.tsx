@@ -15,7 +15,9 @@ const itemCls =
 const SHOW_AFTER_PX = 420;
 
 export default function MobileCtaBar() {
-  const isHome = usePathname() === "/";
+  const pathname = usePathname() || "";
+  const isHome = pathname === "/";
+  const isPropertyDetail = /^\/proyectos\/[^/]+$/.test(pathname);
   const [visible, setVisible] = useState(!isHome);
 
   useEffect(() => {
@@ -28,6 +30,8 @@ export default function MobileCtaBar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [isHome]);
+
+  if (isPropertyDetail) return null;
 
   return (
     <m.nav

@@ -283,6 +283,120 @@ export default function AdminDashboardPage() {
         ))}
       </section>
 
+      {/* Agenda de Hoy & Alertas */}
+      {(() => {
+        const tareasVencidasOHoy = tareasPendientes.filter(
+          (t) => t.fecha_vencimiento && t.fecha_vencimiento <= hoyISO,
+        );
+        const clientesSeguimiento = clientes.filter(
+          (c) =>
+            c.proximo_contacto &&
+            c.proximo_contacto <= hoyISO &&
+            c.estado !== "operacion_cerrada" &&
+            c.estado !== "pausado",
+        );
+        const totalAlertas =
+          eventosHoy.length +
+          tareasVencidasOHoy.length +
+          clientesSeguimiento.length;
+
+        return (
+          <section className="rounded-3xl border border-[#9A783C]/30 bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-5 lg:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#161513]/[0.08]">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#9A783C]/[0.12] text-[#9A783C]">
+                  <Clock className="h-4 w-4" />
+                </span>
+                <div>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A783C]">
+                    Prioridad del Día
+                  </span>
+                  <h2 className="font-display text-xl text-[#161513] font-medium leading-tight">
+                    Agenda de hoy &amp; vencimientos
+                  </h2>
+                </div>
+              </div>
+              <span
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
+                  totalAlertas > 0
+                    ? "bg-amber-500/15 text-amber-800 border border-amber-500/30"
+                    : "bg-emerald-500/15 text-emerald-800 border border-emerald-500/30"
+                }`}
+              >
+                {totalAlertas > 0
+                  ? `${totalAlertas} punto(s) de atención hoy`
+                  : "Todo al día"}
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <Link
+                href="/admin/calendario"
+                className="group rounded-2xl border border-[#161513]/[0.08] bg-[#F7F4EE]/80 p-4 hover:border-[#9A783C]/45 transition-colors"
+              >
+                <div className="flex items-center justify-between text-xs font-semibold text-[#161513]">
+                  <span>Visitas de hoy</span>
+                  <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] text-sky-800">
+                    {eventosHoy.length}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-[#5E584F] truncate">
+                  {eventosHoy.length > 0
+                    ? `${eventosHoy[0].hora_inicio} hs · ${eventosHoy[0].titulo}`
+                    : "Sin recorridas ni firmas agendadas hoy."}
+                </p>
+              </Link>
+
+              <Link
+                href="/admin/tareas"
+                className="group rounded-2xl border border-[#161513]/[0.08] bg-[#F7F4EE]/80 p-4 hover:border-[#9A783C]/45 transition-colors"
+              >
+                <div className="flex items-center justify-between text-xs font-semibold text-[#161513]">
+                  <span>Tareas vencidas / hoy</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] ${
+                      tareasVencidasOHoy.length > 0
+                        ? "bg-red-500/15 text-red-700"
+                        : "bg-emerald-500/15 text-emerald-800"
+                    }`}
+                  >
+                    {tareasVencidasOHoy.length}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-[#5E584F] truncate">
+                  {tareasVencidasOHoy.length > 0
+                    ? tareasVencidasOHoy[0].titulo
+                    : "Sin vencimientos pendientes."}
+                </p>
+              </Link>
+
+              <Link
+                href="/admin/clientes"
+                className="group rounded-2xl border border-[#161513]/[0.08] bg-[#F7F4EE]/80 p-4 hover:border-[#9A783C]/45 transition-colors"
+              >
+                <div className="flex items-center justify-between text-xs font-semibold text-[#161513]">
+                  <span>Seguimientos de clientes</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] ${
+                      clientesSeguimiento.length > 0
+                        ? "bg-amber-500/15 text-amber-800"
+                        : "bg-emerald-500/15 text-emerald-800"
+                    }`}
+                  >
+                    {clientesSeguimiento.length}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-[#5E584F] truncate">
+                  {clientesSeguimiento.length > 0
+                    ? `${clientesSeguimiento[0].nombre} (${clientesSeguimiento[0].zona_interes})`
+                    : "Todos los contactos están al día."}
+                </p>
+              </Link>
+            </div>
+          </section>
+        );
+      })()}
+
       {/* FILA CRM OPERATIVO: TAREAS URGENTES + AGENDA DE VISITAS + CARTERA ACTIVA */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Tareas Pendientes con Check Directo */}

@@ -254,10 +254,28 @@ function ClientesCRMContent() {
     [clienteDetalle, propiedades],
   );
 
+  const [soloVencidos, setSoloVencidos] = useState(false);
+  const hoyISO = new Date().toISOString().slice(0, 10);
+
+  const esSeguimientoVencido = (c: ClienteCRM) =>
+    Boolean(
+      c.proximo_contacto &&
+        c.proximo_contacto < hoyISO &&
+        c.estado !== "operacion_cerrada" &&
+        c.estado !== "pausado",
+    );
+
+  const seguimientosVencidosCount = useMemo(
+    () => clientes.filter(esSeguimientoVencido).length,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [clientes, hoyISO],
+  );
+
   const clientesFiltrados = useMemo(() => {
     return clientes.filter((c) => {
       if (filtroTipo !== "todos" && c.tipo !== filtroTipo) return false;
       if (filtroEstado !== "todos" && c.estado !== filtroEstado) return false;
+      if (soloVencidos && !esSeguimientoVencido(c)) return false;
       if (busqueda.trim()) {
         const q = busqueda.toLowerCase();
         const match = [
@@ -275,7 +293,8 @@ function ClientesCRMContent() {
       }
       return true;
     });
-  }, [clientes, filtroTipo, filtroEstado, busqueda]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clientes, filtroTipo, filtroEstado, soloVencidos, busqueda, hoyISO]);
 
   // Métricas de cartera
   const totalCarteraUSD = useMemo(
@@ -436,6 +455,17 @@ function ClientesCRMContent() {
               {t.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setSoloVencidos((v) => !v)}
+            className={`rounded-xl px-3.5 py-2 text-xs transition-colors border ${
+              soloVencidos
+                ? "border-amber-600/50 bg-amber-500/15 text-amber-900 font-semibold"
+                : "border-transparent text-[#4E4A43] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
+            }`}
+          >
+            Seguimiento vencido ({seguimientosVencidosCount})
+          </button>
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -497,6 +527,7 @@ function ClientesCRMContent() {
                 ESTADOS_CLIENTE[0];
               const cleanPhone = c.telefono.replace(/\D/g, "");
               const isSelected = clienteActivoId === c.id;
+              const vencido = esSeguimientoVencido(c);
 
               return (
                 <article
@@ -504,7 +535,7 @@ function ClientesCRMContent() {
                   onClick={() => setClienteActivoId(c.id)}
                   className={`group rounded-2xl border p-5 transition-all cursor-pointer ${
                     isSelected
-                      ? "border-[#9A783C] bg-[#101935] shadow-[0_14px_34px_-16px_rgba(201,168,76,0.35)]"
+                      ? "border-[#9A783C] bg-[#EFEAE0]/90 ring-1 ring-[#9A783C]/60 shadow-[0_14px_34px_-16px_rgba(154,120,60,0.32)]"
                       : "border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] hover:border-[#9A783C]/45"
                   }`}
                 >
@@ -524,12 +555,17 @@ function ClientesCRMContent() {
                           >
                             {tipoObj.label}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFEAE0] px-2.5 py-0.5 text-[10px] text-[#4E4A43]">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCFBF8] border border-[#161513]/[0.08] px-2.5 py-0.5 text-[10px] text-[#4E4A43]">
                             <span
                               className={`h-1.5 w-1.5 rounded-full ${estadoObj.dot}`}
                             />
                             {estadoObj.label}
                           </span>
+                          {vencido && (
+                            <span className="rounded-full bg-amber-500/15 border border-amber-600/30 px-2.5 py-0.5 text-[10px] font-semibold text-amber-900">
+                              Seguimiento vencido
+                            </span>
+                          )}
                         </div>
 
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#4E4A43]">
@@ -555,7 +591,7 @@ function ClientesCRMContent() {
                             {c.etiquetas.map((tag) => (
                               <span
                                 key={tag}
-                                className="rounded-md bg-[#EFEAE0]/80 border border-[#161513]/[0.08] px-2 py-0.5 text-[10px] text-[#4E4A43]"
+                                className="rounded-md bg-[#FCFBF8] border border-[#161513]/[0.1] px-2 py-0.5 text-[10px] text-[#4E4A43]"
                               >
                                 #{tag}
                               </span>
@@ -578,7 +614,7 @@ function ClientesCRMContent() {
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Escribir por WhatsApp"
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 px-3 py-2 text-xs font-semibold text-[#2fe074] hover:bg-[#25D366] hover:text-[#04240e] transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600/10 border border-emerald-700/30 px-3 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-700 hover:text-white transition-colors"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           <span className="hidden md:inline">WhatsApp</span>
@@ -586,7 +622,7 @@ function ClientesCRMContent() {
                       )}
                       <button
                         onClick={() => abrirEdicion(c)}
-                        className="rounded-xl border border-[#161513]/[0.12] p-2 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+                        className="rounded-xl border border-[#161513]/[0.12] bg-[#FCFBF8] p-2 text-[#4E4A43] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
                         title="Editar ficha"
                       >
                         <Edit2 className="h-3.5 w-3.5" />

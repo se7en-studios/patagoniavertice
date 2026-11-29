@@ -407,21 +407,23 @@ export default async function PropiedadDetailPage({
                 );
               })()}
 
-              {propiedad.maps_url && (
-                <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#161513]/10 bg-[#FCFBF8] p-6">
-                  <div>
-                    <p className="font-body text-[10px] uppercase tracking-[0.24em] text-[#9A783C]">
-                      Ubicación de Entorno · Río Negro
-                    </p>
-                    <p className="font-display text-xl text-[#161513] mt-1">
-                      {propiedad.barrio
-                        ? `${propiedad.barrio}, ${propiedad.ciudad}`
-                        : propiedad.ciudad}
-                    </p>
-                    <p className="font-body text-xs text-[#5E584F] mt-0.5">
-                      Referencia de zona para resguardar la privacidad exacta del inmueble.
-                    </p>
-                  </div>
+              <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#161513]/10 bg-[#FCFBF8] p-6">
+                <div>
+                  <p className="font-body text-[10px] uppercase tracking-[0.24em] text-[#9A783C]">
+                    Ubicación de Entorno · Provincia de Río Negro
+                  </p>
+                  <p className="font-display text-xl text-[#161513] mt-1">
+                    {propiedad.barrio
+                      ? `${propiedad.barrio}, ${propiedad.ciudad}`
+                      : propiedad.ciudad}
+                  </p>
+                  <p className="font-body text-xs text-[#5E584F] mt-0.5">
+                    {propiedad.ubicacion
+                      ? `${propiedad.ubicacion} · Dirección exacta reservada por confidencialidad.`
+                      : "Referencia de zona para resguardar la privacidad exacta del inmueble."}
+                  </p>
+                </div>
+                {propiedad.maps_url ? (
                   <a
                     href={propiedad.maps_url}
                     target="_blank"
@@ -431,8 +433,17 @@ export default async function PropiedadDetailPage({
                     <MapPin className="h-3.5 w-3.5 text-[#9A783C]" />
                     <span>Ver entorno en mapa</span>
                   </a>
-                </div>
-              )}
+                ) : (
+                  <WhatsAppLink
+                    href={waLink}
+                    origen="ficha"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#161513]/20 bg-[#F7F4EE] px-5 py-2.5 font-body text-[10.5px] uppercase tracking-[0.2em] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-[#9A783C]" />
+                    <span>Solicitar ubicación exacta</span>
+                  </WhatsAppLink>
+                )}
+              </div>
             </div>
 
             {/* Derecha: Tarjeta Privada Sticky (sin precios públicos) */}
@@ -510,6 +521,35 @@ export default async function PropiedadDetailPage({
       </section>
 
       <PropiedadesSimilares items={similares} />
+
+      {/* Barra fija móvil exclusiva de la ficha (reemplaza MobileCtaBar en /proyectos/[id]) */}
+      <nav
+        aria-label="Acciones rápidas de la propiedad"
+        className="no-print lg:hidden fixed inset-x-4 z-50 flex items-center gap-2 rounded-full border border-[#161513]/[0.14] bg-[#FCFBF8]/95 p-1.5 shadow-[0_20px_48px_-16px_rgba(22,21,19,0.22)] backdrop-blur-2xl"
+        style={{ bottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
+      >
+        <div className="pl-3 pr-1 min-w-0 flex-1">
+          <p className="font-display italic text-sm text-[#161513] leading-tight truncate">
+            Valor privado
+          </p>
+          <p className="font-body text-[9.5px] uppercase tracking-[0.16em] text-[#5E584F] truncate">
+            {propiedad.ciudad} · Río Negro
+          </p>
+        </div>
+        <Link
+          href={`/contacto?propiedad=${encodeURIComponent(propiedad.titulo)}`}
+          className="shrink-0 rounded-full border border-[#161513]/20 px-3.5 py-2.5 font-body text-[10px] uppercase tracking-[0.18em] text-[#161513]"
+        >
+          Visita
+        </Link>
+        <WhatsAppLink
+          href={waLink}
+          origen="ficha"
+          className="shrink-0 rounded-full bg-[#161513] px-4 py-2.5 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F7F4EE]"
+        >
+          Consulta privada
+        </WhatsAppLink>
+      </nav>
 
       <p className="print-only px-6 py-4 font-body text-xs text-[#4E4A43]">
         Dossier confidencial generado desde {siteUrl}/proyectos/{propiedad.id} ·

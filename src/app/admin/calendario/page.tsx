@@ -64,8 +64,8 @@ const TIPOS_EVENTO: {
   {
     id: "recordatorio",
     label: "Recordatorio Interno",
-    badge: "bg-white/10 text-[#4E4A43] border-[#161513]/15",
-    dot: "bg-crema/50",
+    badge: "bg-[#EFEAE0] text-[#4E4A43] border-[#161513]/15",
+    dot: "bg-[#5E584F]",
   },
 ];
 
@@ -114,6 +114,7 @@ function CalendarioCRMContent() {
   const [mesActual, setMesActual] = useState(hoy.getMonth());
   const [anioActual, setAnioActual] = useState(hoy.getFullYear());
   const [fechaSeleccionada, setFechaSeleccionada] = useState<string>(hoyISO);
+  const [filtroTipo, setFiltroTipo] = useState<TipoEvento | "todos">("todos");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
@@ -214,6 +215,7 @@ function CalendarioCRMContent() {
   const eventosPorDia = useMemo(() => {
     const map: Record<string, EventoCalendario[]> = {};
     for (const ev of eventos) {
+      if (filtroTipo !== "todos" && ev.tipo !== filtroTipo) continue;
       if (!map[ev.fecha]) map[ev.fecha] = [];
       map[ev.fecha].push(ev);
     }
@@ -221,20 +223,25 @@ function CalendarioCRMContent() {
       map[k].sort((a, b) => a.hora_inicio.localeCompare(b.hora_inicio));
     }
     return map;
-  }, [eventos]);
+  }, [eventos, filtroTipo]);
 
   const eventosDelDiaSeleccionado = eventosPorDia[fechaSeleccionada] || [];
 
   const proximosEventos = useMemo(() => {
     return [...eventos]
-      .filter((e) => e.fecha >= hoyISO && e.estado !== "cancelado")
+      .filter(
+        (e) =>
+          e.fecha >= hoyISO &&
+          e.estado !== "cancelado" &&
+          (filtroTipo === "todos" || e.tipo === filtroTipo),
+      )
       .sort((a, b) =>
         `${a.fecha} ${a.hora_inicio}`.localeCompare(
           `${b.fecha} ${b.hora_inicio}`,
         ),
       )
       .slice(0, 8);
-  }, [eventos, hoyISO]);
+  }, [eventos, hoyISO, filtroTipo]);
 
   const irMesAnterior = () => {
     if (mesActual === 0) {
@@ -288,6 +295,36 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
           <Plus className="h-4 w-4" strokeWidth={2.2} />
           <span>Agendar compromiso</span>
         </button>
+      </div>
+
+      {/* Filtro rápido por tipo de compromiso */}
+      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] p-2.5">
+        <button
+          type="button"
+          onClick={() => setFiltroTipo("todos")}
+          className={`rounded-xl px-3.5 py-1.5 text-xs transition-colors ${
+            filtroTipo === "todos"
+              ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+              : "text-[#4E4A43] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
+          }`}
+        >
+          Todos ({eventos.length})
+        </button>
+        {TIPOS_EVENTO.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setFiltroTipo(t.id)}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs transition-colors ${
+              filtroTipo === t.id
+                ? "bg-[#161513] text-[#F7F4EE] font-semibold"
+                : "text-[#4E4A43] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
+            }`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${t.dot}`} />
+            {t.label}
+          </button>
+        ))}
       </div>
 
       {/* Layout Principal: Calendario Mensual (7 cols) + Agenda Lateral (5 cols) */}
@@ -353,7 +390,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                 return (
                   <div
                     key={`empty-${idx}`}
-                    className="h-20 sm:h-24 rounded-2xl bg-white/[0.01]"
+                    className="h-20 sm:h-24 rounded-2xl bg-[#F7F4EE]/40"
                   />
                 );
               }
@@ -371,7 +408,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                       ? "border-[#9A783C] bg-[#9A783C]/[0.12] shadow-[0_0_20px_rgba(201,168,76,0.2)]"
                       : esHoy
                         ? "border-[#9A783C]/45 bg-[#EFEAE0]/80"
-                        : "border-[#161513]/[0.07] bg-[#EFEAE0]/70 hover:border-white/20"
+                        : "border-[#161513]/[0.07] bg-[#EFEAE0]/70 hover:border-[#9A783C]/45"
                   }`}
                 >
                   <div className="flex items-center justify-between w-full">

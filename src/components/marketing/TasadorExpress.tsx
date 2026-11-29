@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { m, AnimatePresence, MotionConfig } from "framer-motion";
 import {
   Home,
@@ -248,6 +249,14 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                   </p>
                 </div>
               </div>
+
+              <Link
+                href="/tasaciones"
+                className="inline-flex items-center gap-2 font-body text-[11px] uppercase tracking-[0.2em] text-[#9A783C] hover:text-[#161513] transition-colors pt-1"
+              >
+                <span>¿Dictamen para banco o sucesión? Ir a Tasaciones Oficiales</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
             {/* Columna Derecha: Formulario Elegante en 2 Pasos */}

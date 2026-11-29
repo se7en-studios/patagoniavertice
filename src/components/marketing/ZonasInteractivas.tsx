@@ -113,6 +113,25 @@ const ZONAS_RIO_NEGRO: ZonaInfo[] = [
     enlace: "/inmobiliaria-catriel",
     enfoque: "Activos Corporativos & Desarrollo",
   },
+  {
+    id: "viedma-las-grutas",
+    nombre: "Viedma & Las Grutas",
+    corto: "Costa Atlántica",
+    region: "Costa Atlántica · Río Negro",
+    coords: "40°48'S · 62°59'W",
+    tagline: "Residencias costeras, frente al mar y capital provincial",
+    descripcion:
+      "Del valle inferior del río Negro en Viedma a los acantilados de Las Grutas: propiedades residenciales consolidadas, terrenos frente al golfo y renta estacional planificada.",
+    destacados: [
+      "Residencias consolidadas en Viedma y balnearios",
+      "Lotes estratégicos con proyección costera en Las Grutas",
+      "Acompañamiento notarial y registral en la capital provincial",
+      "Evaluación técnica de rentabilidad estacional y patrimonial",
+    ],
+    imagen: "/luxury/bariloche-estate.jpg",
+    enlace: "/inmobiliaria-viedma-las-grutas",
+    enfoque: "Costa Atlántica & Renta Estacional",
+  },
 ];
 
 function DesktopTerritorioSlide({

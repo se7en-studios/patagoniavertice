@@ -525,12 +525,40 @@ export default function Hero({
               </div>
             </div>
           </div>
+
+          {/* Accesos rápidos por perfil de visitante */}
+          <div className="mt-3.5 flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <span className="font-body text-[10px] uppercase tracking-[0.22em] text-[#5E584F] mr-1">
+              Accesos directos:
+            </span>
+            <Link
+              href="/tasaciones"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+            >
+              <span>Tasación Oficial 48 hs</span>
+              <ArrowUpRight className="h-3 w-3 text-[#9A783C]" />
+            </Link>
+            <Link
+              href="/servicios"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+            >
+              <span>Calculadora de Escrituración RN</span>
+              <ArrowUpRight className="h-3 w-3 text-[#9A783C]" />
+            </Link>
+            <Link
+              href="/guias"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+            >
+              <span>Guías de Inversión</span>
+              <ArrowUpRight className="h-3 w-3 text-[#9A783C]" />
+            </Link>
+          </div>
         </m.div>
 
         {/* Barra Inferior de Credencial Colegiada + Indicador de Scroll */}
         <div
           style={{ "--d": "0.94s" } as React.CSSProperties}
-          className="hero-rise mt-6 flex flex-wrap items-center justify-between gap-y-3 font-body text-xs text-[#4E4A43] pt-4 border-t border-[#161513]/[0.09]"
+          className="hero-rise mt-5 flex flex-wrap items-center justify-between gap-y-3 font-body text-xs text-[#4E4A43] pt-4 border-t border-[#161513]/[0.09]"
         >
           <span className="inline-flex items-center gap-2.5 text-[#161513]/80">
             <ShieldCheck className="w-4 h-4 text-[#9A783C]" />

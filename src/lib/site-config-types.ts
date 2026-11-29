@@ -397,6 +397,19 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       enlace: "/inmobiliaria-catriel",
       activo: true,
     },
+    {
+      id: "viedma-las-grutas",
+      nombre: "Viedma & Las Grutas",
+      provincia: "Río Negro",
+      destacado: "Costa Atlántica Patagónica",
+      descripcion:
+        "Capital provincial sobre el río Negro y el balneario patagónico más consolidado, con residencias costeras y lotes de proyección.",
+      tipoInversion: "Costa Atlántica & Residencias",
+      imagen: "/luxury/bariloche-estate.jpg",
+      coords: "40°48′S · 62°59′O",
+      enlace: "/inmobiliaria-viedma-las-grutas",
+      activo: true,
+    },
   ],
   faqs: [
     {

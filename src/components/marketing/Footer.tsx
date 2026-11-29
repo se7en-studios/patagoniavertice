@@ -23,6 +23,8 @@ const navLinks = [
   { href: "/", label: "Inicio" },
   { href: "/proyectos", label: "Cartera" },
   { href: "/servicios", label: "Servicios" },
+  { href: "/tasaciones", label: "Tasaciones Oficiales" },
+  { href: "/guias", label: "Guías de Inversión" },
   { href: "/nosotros", label: "Dirección" },
   { href: "/contacto", label: "Contacto Privado" },
 ];

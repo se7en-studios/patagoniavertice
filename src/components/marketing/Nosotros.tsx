@@ -217,6 +217,62 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
             </Link>
           ))}
         </div>
+
+        {/* Prueba social discreta · Experiencias Reservadas */}
+        <div className="mt-14 pt-12 border-t border-[#161513]/[0.1]">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="lux-eyebrow text-[10px] text-[#9A783C] block mb-2">
+                Confianza Verificada · Identidad Reservada
+              </span>
+              <h3 className="font-display text-2xl sm:text-3xl text-[#161513]">
+                Experiencias en{" "}
+                <em className="rd-serif text-[#9A783C]">Río Negro.</em>
+              </h3>
+            </div>
+            <p className="font-body text-xs text-[#5E584F] max-w-md">
+              Por política de confidencialidad de oficina privada, reservamos
+              los apellidos y direcciones exactas de cada operación cerrada.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                cita: "Vendimos nuestra casa en barrio cerrado sin exponer fotos ni valores en portales. Estela filtró cada interesado y llegamos a la escritura con toda la documentación auditada.",
+                cliente: "Familia M. R.",
+                operacion: "Cipolletti · Residencia privada",
+              },
+              {
+                cita: "Compramos en Bariloche viviendo fuera de la provincia. Coordinó recorridas en vivo, revisión dominial con escribanía local y firma con total tranquilidad.",
+                cliente: "Arq. S. L.",
+                operacion: "San Carlos de Bariloche · Operación remota",
+              },
+              {
+                cita: "Necesitábamos una tasación oficial seria para una sucesión familiar de chacra. El dictamen colegiado en 48 hs ordenó el acuerdo entre herederos sin conflictos.",
+                cliente: "Dr. C. G.",
+                operacion: "General Roca · Tasación pericial",
+              },
+            ].map((item) => (
+              <figure
+                key={item.cliente}
+                className="flex flex-col justify-between rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8]/90 p-6 shadow-[0_14px_38px_-28px_rgba(22,21,19,0.14)]"
+              >
+                <blockquote className="font-display italic text-lg leading-relaxed text-[#161513]">
+                  “{item.cita}”
+                </blockquote>
+                <figcaption className="mt-5 pt-4 border-t border-[#161513]/[0.08]">
+                  <p className="font-body text-xs font-semibold text-[#161513]">
+                    {item.cliente}
+                  </p>
+                  <p className="font-body text-[10.5px] uppercase tracking-[0.16em] text-[#9A783C] mt-0.5">
+                    {item.operacion}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

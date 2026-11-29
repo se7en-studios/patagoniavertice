@@ -192,7 +192,7 @@ export default function Hero({
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <div
-          className="absolute inset-0"
+          className="altum-aura-breathe absolute inset-0"
           style={{
             background:
               "radial-gradient(1040px circle at 82% 18%, rgba(201,168,92,0.13), transparent 58%), radial-gradient(760px circle at 12% 88%, rgba(154,120,60,0.07), transparent 55%)",
@@ -345,7 +345,7 @@ export default function Hero({
                     />
                   )}
 
-                  {/* Fotografía luminosa y nítida sin oscurecimiento */}
+                  {/* Fotografía luminosa con revelado arquitectónico clip-path y Ken Burns suave */}
                   <div
                     data-cursor={currentProp ? "VER DOSSIER" : "EXPLORAR PLAZA"}
                     className="relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/4.2] w-full overflow-hidden bg-[#EAE3D6]"
@@ -353,10 +353,26 @@ export default function Hero({
                     <AnimatePresence mode="wait">
                       <m.div
                         key={currentProp ? currentProp.id : currentCurated.id}
-                        initial={{ opacity: 0, scale: 1.06 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 1.01 }}
-                        transition={{ duration: 0.85, ease: LUX_EASE }}
+                        initial={{
+                          opacity: 0.2,
+                          clipPath: "inset(0% 0% 100% 0%)",
+                          scale: 1.07,
+                        }}
+                        animate={{
+                          opacity: 1,
+                          clipPath: "inset(0% 0% 0% 0%)",
+                          scale: 1,
+                        }}
+                        exit={{
+                          opacity: 0,
+                          clipPath: "inset(100% 0% 0% 0%)",
+                          scale: 1.02,
+                        }}
+                        transition={{
+                          clipPath: { duration: 0.9, ease: LUX_EASE },
+                          opacity: { duration: 0.65, ease: LUX_EASE },
+                          scale: { duration: 6.2, ease: "linear" },
+                        }}
                         className="absolute inset-0"
                       >
                         <Image
@@ -385,10 +401,16 @@ export default function Hero({
 
                     {/* Indicadores superiores en cápsula de marfil esmerilado */}
                     <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
-                      <span className="px-3.5 py-1.5 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] font-body text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#161513] shadow-sm">
-                        {currentProp
-                          ? "Selección Privada"
-                          : "Private Office · Río Negro"}
+                      <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] font-body text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#161513] shadow-sm">
+                        <span className="font-mono text-[#9A783C]">
+                          0{(activeIdx % slideCount) + 1}/0{slideCount}
+                        </span>
+                        <span className="h-2.5 w-px bg-[#161513]/15" />
+                        <span>
+                          {currentProp
+                            ? "Selección Privada"
+                            : "Private Office · Río Negro"}
+                        </span>
                       </span>
 
                       {slideCount > 1 && (
@@ -533,21 +555,21 @@ export default function Hero({
             </span>
             <Link
               href="/tasaciones"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+              className="altum-pill-sheen inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
             >
               <span>Tasación Oficial 48 hs</span>
               <ArrowUpRight className="h-3 w-3 text-[#9A783C]" />
             </Link>
             <Link
               href="/servicios"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+              className="altum-pill-sheen inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
             >
               <span>Calculadora de Escrituración RN</span>
               <ArrowUpRight className="h-3 w-3 text-[#9A783C]" />
             </Link>
             <Link
               href="/guias"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
+              className="altum-pill-sheen inline-flex items-center gap-1.5 rounded-full border border-[#161513]/[0.11] bg-[#FCFBF8]/80 px-3.5 py-1.5 font-body text-[10.5px] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] transition-colors"
             >
               <span>Guías de Inversión</span>
               <ArrowUpRight className="h-3 w-3 text-[#9A783C]" />

@@ -495,3 +495,51 @@ html[data-motion="ninguna"] *::after {
   animation-duration: 0.01ms !important;
   transition-duration: 0.01ms !important;
 }
+
+/* ── Estética & Animaciones Innovadoras v11 ── */
+@keyframes altum-aura-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(12px, -8px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.altum-aura-breathe {
+  animation: altum-aura-breathe 11s ease-in-out infinite;
+}
+
+.altum-pill-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.altum-pill-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(154, 120, 60, 0.16) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.altum-pill-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .altum-aura-breathe {
+    animation: none;
+  }
+  .altum-pill-sheen::after {
+    display: none;
+  }
+}
+

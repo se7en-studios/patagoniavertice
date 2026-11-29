@@ -3,6 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { m } from "framer-motion";
+import { LUX_EASE } from "@/lib/animation-config";
+import { AuraSpotlightCard } from "@/components/ui/AuraSpotlightCard";
 import {
   SplitLineReveal,
   HairlineReveal,
@@ -226,8 +229,10 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
                 Confianza Verificada · Identidad Reservada
               </span>
               <h3 className="font-display text-2xl sm:text-3xl text-[#161513]">
-                Experiencias en{" "}
-                <em className="rd-serif text-[#9A783C]">Río Negro.</em>
+                <SplitLineReveal>
+                  Experiencias en{" "}
+                  <em className="rd-serif text-[#9A783C]">Río Negro.</em>
+                </SplitLineReveal>
               </h3>
             </div>
             <p className="font-body text-xs text-[#5E584F] max-w-md">
@@ -253,23 +258,34 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
                 cliente: "Dr. C. G.",
                 operacion: "General Roca · Tasación pericial",
               },
-            ].map((item) => (
-              <figure
+            ].map((item, idx) => (
+              <m.div
                 key={item.cliente}
-                className="flex flex-col justify-between rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8]/90 p-6 shadow-[0_14px_38px_-28px_rgba(22,21,19,0.14)]"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.75,
+                  delay: idx * 0.12,
+                  ease: LUX_EASE,
+                }}
               >
-                <blockquote className="font-display italic text-lg leading-relaxed text-[#161513]">
-                  “{item.cita}”
-                </blockquote>
-                <figcaption className="mt-5 pt-4 border-t border-[#161513]/[0.08]">
-                  <p className="font-body text-xs font-semibold text-[#161513]">
-                    {item.cliente}
-                  </p>
-                  <p className="font-body text-[10.5px] uppercase tracking-[0.16em] text-[#9A783C] mt-0.5">
-                    {item.operacion}
-                  </p>
-                </figcaption>
-              </figure>
+                <AuraSpotlightCard className="h-full rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8]/90 shadow-[0_14px_38px_-28px_rgba(22,21,19,0.14)] hover:border-[#9A783C]/40 transition-colors duration-500">
+                  <figure className="flex h-full flex-col justify-between p-6">
+                    <blockquote className="font-display italic text-lg leading-relaxed text-[#161513]">
+                      “{item.cita}”
+                    </blockquote>
+                    <figcaption className="mt-5 pt-4 border-t border-[#161513]/[0.08]">
+                      <p className="font-body text-xs font-semibold text-[#161513]">
+                        {item.cliente}
+                      </p>
+                      <p className="font-body text-[10.5px] uppercase tracking-[0.16em] text-[#9A783C] mt-0.5">
+                        {item.operacion}
+                      </p>
+                    </figcaption>
+                  </figure>
+                </AuraSpotlightCard>
+              </m.div>
             ))}
           </div>
         </div>

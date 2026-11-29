@@ -16,6 +16,7 @@ import { KineticCard3D, MagneticPull } from "@/components/ui/KineticCard3D";
 import { GsapApertureReveal } from "@/components/ui/GsapApertureReveal";
 import { RioNegroBlueprintRoute } from "@/components/ui/RioNegroBlueprintRoute";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
+import { AuraSpotlightCard } from "@/components/ui/AuraSpotlightCard";
 import { LUX_EASE } from "@/lib/animation-config";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import type { StatManifiesto } from "@/lib/site-config-types";
@@ -364,27 +365,29 @@ export default function PropuestaValor({
           className="mb-12"
         />
 
-        {/* Franja Minimalista de 4 Cifras Clave */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-[#161513]/[0.1] divide-y sm:divide-y-0 divide-x divide-[#161513]/[0.1] mb-12 bg-[#FCFBF8]/65 rounded-2xl">
-          {metricas.map((m, i) => (
-            <div key={i} className="py-7 px-5 text-center">
-              <div className="lux-metric text-[#9A783C] text-3xl sm:text-4xl lg:text-[2.75rem]">
-                {m.value !== null ? (
-                  <AnimatedNumber
-                    value={m.value}
-                    prefix={m.prefix}
-                    suffix={m.suffix}
-                  />
-                ) : (
-                  m.raw
-                )}
+        {/* Franja Minimalista de 4 Cifras Clave con halo bronce reactivo */}
+        <AuraSpotlightCard className="border-y border-[#161513]/[0.1] mb-12 bg-[#FCFBF8]/75 rounded-2xl">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-x divide-[#161513]/[0.1]">
+            {metricas.map((m, i) => (
+              <div key={i} className="py-7 px-5 text-center">
+                <div className="lux-metric text-[#9A783C] text-3xl sm:text-4xl lg:text-[2.75rem]">
+                  {m.value !== null ? (
+                    <AnimatedNumber
+                      value={m.value}
+                      prefix={m.prefix}
+                      suffix={m.suffix}
+                    />
+                  ) : (
+                    m.raw
+                  )}
+                </div>
+                <p className="font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#4E4A43] mt-2.5">
+                  {m.label}
+                </p>
               </div>
-              <p className="font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#4E4A43] mt-2.5">
-                {m.label}
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </AuraSpotlightCard>
 
         {/* Comparativa Minimalista de 3 Líneas con Convergencia Alternada Izquierda/Derecha */}
         <div className="divide-y divide-[#161513]/[0.09] border-b border-[#161513]/[0.09]">

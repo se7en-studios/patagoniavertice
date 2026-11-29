@@ -154,7 +154,7 @@ async function run() {
   }
 
   console.log(
-    "ADMIN QA PASSED: 401 guard, ?next= redirect, invalid/valid PIN, /api/admin/health, full property modal fields, all 7 admin routes, Admin ⌘K, and logout.",
+    "ADMIN QA PASSED: 401 guard, ?next= redirect, invalid/valid PIN, /api/admin/health, full property modal fields, all 9 admin routes, Admin ⌘K, and logout.",
   );
 }
 

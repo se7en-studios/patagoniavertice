@@ -102,6 +102,15 @@ export default function CommandPalette() {
         },
       },
       {
+        id: "act-tasaciones-oficiales",
+        group: "Acciones rápidas",
+        label: "Tasaciones Oficiales 48 hs",
+        hint: "/tasaciones · Dictamen pericial firmado (Mat. 35 RP 2026)",
+        keywords: "tasaciones oficiales 48 hs tasar dictamen pericial sucesion valor",
+        icon: "scale",
+        run: go("/tasaciones"),
+      },
+      {
         id: "act-tasador",
         group: "Acciones rápidas",
         label: "Solicitar Tasación Pericial Express",

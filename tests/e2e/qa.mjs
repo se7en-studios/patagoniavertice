@@ -7,6 +7,7 @@ const ROUTES = [
   "/",
   "/proyectos",
   "/proyectos?zona=bariloche",
+  "/tasaciones",
   "/servicios",
   "/nosotros",
   "/contacto",

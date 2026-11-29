@@ -6,13 +6,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpRight, MapPin, Maximize2, Search, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, MapPin, Maximize2, Scale, Search, ShieldCheck } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { useFavorites } from "@/lib/favorites";
 import FavoriteButton from "@/components/catalogo/FavoriteButton";
 import ShareButton from "@/components/catalogo/ShareButton";
 import WhatsAppLink from "@/components/catalogo/WhatsAppLink";
-import CompareBar, { MAX_COMPARE } from "@/components/catalogo/CompareBar";
+import ComparadorPropiedades, {
+  MAX_COMPARE,
+} from "@/components/marketing/ComparadorPropiedades";
 import { estadoLabel, focusRing, tipoLabel } from "@/components/catalogo/ui";
 import { LUX_EASE } from "@/lib/animation-config";
 
@@ -28,6 +30,11 @@ export interface ItemPropiedad {
   precio?: number | null;
   moneda?: string;
   superficie_m2?: number | null;
+  dormitorios?: number | null;
+  banos?: number | null;
+  ambientes?: string | null;
+  etiqueta_exclusiva?: string | null;
+  caracteristicas?: string[] | null;
   created_at?: string;
 }
 
@@ -614,13 +621,23 @@ export default function CatalogoInteractivo({
                               ? `Quitar ${p.titulo} de la comparación`
                               : `Agregar ${p.titulo} a la comparación`
                           }
-                          className={`py-2 px-3 rounded-xl border font-body text-[9.5px] tracking-[0.18em] uppercase transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${focusRing} ${
+                          className={`inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border font-body text-[9.5px] tracking-[0.18em] uppercase transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${focusRing} ${
                             enComparador
-                              ? "bg-bronce/15 text-bronce border-bronce"
-                              : "border-[#161513]/15 text-[#5E584F] hover:border-bronce hover:text-bronce"
+                              ? "bg-[#9A783C]/15 text-[#9A783C] border-[#9A783C]"
+                              : "border-[#161513]/15 text-[#5E584F] hover:border-[#9A783C] hover:text-[#9A783C]"
                           }`}
                         >
-                          {enComparador ? "✓ En lista" : "+ Comparar"}
+                          {enComparador ? (
+                            <>
+                              <Check className="w-3 h-3 shrink-0" />
+                              <span>En lista</span>
+                            </>
+                          ) : (
+                            <>
+                              <Scale className="w-3 h-3 shrink-0" />
+                              <span>Comparar</span>
+                            </>
+                          )}
                         </button>
                         <ShareButton
                           titulo={p.titulo}
@@ -666,7 +683,7 @@ export default function CatalogoInteractivo({
         </div>
       )}
 
-      <CompareBar
+      <ComparadorPropiedades
         items={seleccionadas}
         onRemove={(id) => setComparar((prev) => prev.filter((x) => x !== id))}
         onClear={() => setComparar([])}

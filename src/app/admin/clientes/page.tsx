@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   Users,
@@ -16,6 +17,8 @@ import {
   X,
   Send,
   Clock,
+  Sparkles,
+  ArrowUpRight,
 } from "lucide-react";
 import { useCRM } from "@/lib/use-crm";
 import {
@@ -24,6 +27,8 @@ import {
   NotaCliente,
   TipoCliente,
 } from "@/lib/crm-types";
+import type { Propiedad } from "@/lib/supabase/types";
+import { matchPropiedadesParaCliente } from "@/lib/matching";
 import { exportCsv } from "@/components/admin/AdminUI";
 import { WhatsAppTemplatesMenu } from "@/components/admin/WhatsAppTemplatesMenu";
 
@@ -216,9 +221,37 @@ function ClientesCRMContent() {
     router.replace("/admin/clientes");
   };
 
+  const [propiedades, setPropiedades] = useState<Propiedad[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/propiedades")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!active || !json) return;
+        if (Array.isArray(json.data)) {
+          setPropiedades(json.data as Propiedad[]);
+        }
+      })
+      .catch(() => {
+        // Fallback silencioso si Firestore no está configurado
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const clienteDetalle = useMemo(
     () => clientes.find((c) => c.id === clienteActivoId) || null,
     [clientes, clienteActivoId],
+  );
+
+  const matchesCliente = useMemo(
+    () =>
+      clienteDetalle
+        ? matchPropiedadesParaCliente(clienteDetalle, propiedades, 3)
+        : [],
+    [clienteDetalle, propiedades],
   );
 
   const clientesFiltrados = useMemo(() => {
@@ -693,6 +726,50 @@ function ClientesCRMContent() {
                   </button>
                 ))}
               </div>
+            </div>
+
+            {/* Propiedades Compatibles (Matching automático) */}
+            <div className="space-y-2.5 pt-2 border-t border-[#161513]/[0.12]">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#9A783C] font-semibold">
+                  <Sparkles className="h-3 w-3" />
+                  Propiedades Compatibles ({matchesCliente.length})
+                </span>
+                <Link
+                  href="/admin/dossier"
+                  className="inline-flex items-center gap-0.5 text-[10.5px] font-medium text-[#9A783C] hover:underline"
+                >
+                  Armar dossier
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </div>
+              {matchesCliente.length === 0 ? (
+                <p className="rounded-xl bg-[#F7F4EE] border border-[#161513]/[0.08] px-3 py-2.5 text-[11px] text-[#5E584F]">
+                  Sin coincidencias en el catálogo actual para esta búsqueda.
+                </p>
+              ) : (
+                <div className="space-y-1.5">
+                  {matchesCliente.map((m) => (
+                    <div
+                      key={m.propiedad.id}
+                      className="rounded-xl border border-[#161513]/[0.08] bg-[#F7F4EE] px-3 py-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-[#161513] truncate">
+                          {m.propiedad.titulo}
+                        </span>
+                        <span className="shrink-0 rounded-md bg-[#9A783C]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#9A783C]">
+                          {m.score}%
+                        </span>
+                      </div>
+                      <p className="text-[10.5px] text-[#5E584F] truncate">
+                        {m.propiedad.ciudad}
+                        {m.razones.length ? ` · ${m.razones.slice(0, 2).join(" · ")}` : ""}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Bitácora de Seguimiento */}

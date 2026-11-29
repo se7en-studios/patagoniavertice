@@ -13,6 +13,7 @@ const STATIC: Entry[] = [
   ["", "weekly", 1],
   ["/en", "weekly", 0.9],
   ["/proyectos", "weekly", 0.95],
+  ["/tasaciones", "weekly", 0.9],
   ["/guias", "weekly", 0.85],
   ["/propiedades-rio-negro", "monthly", 0.85],
   ["/inmobiliaria-cipolletti", "monthly", 0.85],

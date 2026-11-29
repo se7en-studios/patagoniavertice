@@ -6,6 +6,7 @@ import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCa
 import { RioNegroBlueprintRoute } from "@/components/ui/RioNegroBlueprintRoute";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { getSiteConfig } from "@/lib/site-config";
+import { CalculadoraEscrituracionRN } from "@/components/marketing/CalculadoraEscrituracionRN";
 
 export const dynamic = "force-dynamic";
 
@@ -217,6 +218,13 @@ export default async function ServiciosPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ── Calculadora de Escrituración ── */}
+      <section className="py-24 bg-[#F7F4EE] border-t border-[#161513]/[0.09]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <CalculadoraEscrituracionRN />
         </div>
       </section>
 

@@ -37,6 +37,7 @@ import {
 } from "@/lib/site-config-types";
 import AdminImageField from "@/components/admin/AdminImageField";
 import { AdminConfirmModal } from "@/components/admin/AdminUI";
+import CmsBackupCard from "@/components/admin/CmsBackupCard";
 
 type TabId =
   | "estetica"
@@ -1540,6 +1541,18 @@ export default function AdminConfiguracionPage() {
                   </ul>
                 )}
               </section>
+
+              <CmsBackupCard
+                config={config}
+                onImportConfig={(cfg) => {
+                  updateConfig(() => mergeSiteConfig(cfg));
+                  setMensaje({
+                    tipo: "ok",
+                    texto:
+                      "Backup JSON cargado en el editor. Pulsá Publicar cambios para aplicarlo en vivo.",
+                  });
+                }}
+              />
             </div>
           )}
         </div>

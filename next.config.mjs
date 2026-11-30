@@ -11,6 +11,11 @@ const staticAssetHeaders = ["/videos/:path*", "/luxury/:path*"].map(
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Incrusta el CSS en el HTML: elimina las hojas que bloqueaban el primer
+    // pintado (≈740 ms en Lighthouse mobile).
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

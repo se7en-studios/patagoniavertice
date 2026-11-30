@@ -103,24 +103,28 @@ export function KineticCard3D({
     rawGlowOpacity.set(0);
   };
 
-  if (!interactive) {
-    return <div className={cn("relative", className)}>{children}</div>;
-  }
-
+  // Siempre el mismo elemento raíz: cambiar de <div> a <m.div> al detectar el
+  // puntero remontaría a los hijos (p. ej. la imagen LCP del Hero).
   return (
     <m.div
       ref={cardRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      style={{
-        transformPerspective: 1100,
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-      }}
-      className={cn("relative will-change-transform", className)}
+      onPointerMove={interactive ? handlePointerMove : undefined}
+      onPointerLeave={interactive ? handlePointerLeave : undefined}
+      style={
+        interactive
+          ? {
+              transformPerspective: 1100,
+              rotateX,
+              rotateY,
+              transformStyle: "preserve-3d",
+            }
+          : undefined
+      }
+      className={cn("relative", interactive && "will-change-transform", className)}
     >
       {children}
+      {interactive && (
+        <>
 
       {/* Champagne specular surface sheen */}
       <m.div
@@ -146,6 +150,8 @@ export function KineticCard3D({
         }}
         className="pointer-events-none absolute inset-0 z-20 rounded-[inherit]"
       />
+        </>
+      )}
     </m.div>
   );
 }

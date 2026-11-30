@@ -188,6 +188,8 @@ export default function Footer() {
                 <img
                   src={logoSrc}
                   alt="ALTUM SCI"
+                  width={180}
+                  height={211}
                   className="h-7 w-auto object-contain"
                 />
               </div>

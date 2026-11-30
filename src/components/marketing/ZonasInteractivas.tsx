@@ -170,7 +170,6 @@ function DesktopTerritorioSlide({
                 src={zona.imagen}
                 alt={`${zona.nombre}, Provincia de Río Negro`}
                 fill
-                loading="eager"
                 sizes="(max-width: 1280px) 520px, 640px"
                 className="object-cover"
               />

@@ -1,10 +1,16 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { coverImage } from "@/lib/property-images";
-import { m, AnimatePresence} from "framer-motion";
+import {
+  m,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import { ArrowUpRight, MapPin, Maximize2, ShieldCheck, X } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
@@ -48,11 +54,24 @@ function formatSuperficie(m2?: number | null): string {
 }
 
 const CATEGORIAS_TAB = [
-  { id: "todas", label: "Toda la Cartera" },
-  { id: "residencial", label: "Residencias & Casas" },
-  { id: "lotes", label: "Lotes & Desarrollos" },
-  { id: "chacras", label: "Chacras & Campos" },
+  { id: "todas", label: "Todas" },
+  { id: "residencial", label: "Residencias" },
+  { id: "lotes", label: "Lotes y desarrollos" },
+  { id: "chacras", label: "Chacras" },
 ];
+
+/** true sólo en desktop (lg+), tras montar: evita mismatch de hidratación. */
+function useEsDesktop() {
+  const [esDesktop, setEsDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setEsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return esDesktop;
+}
 
 export default function PropiedadesDestacadasHome({
   propiedades,
@@ -82,6 +101,44 @@ export default function PropiedadesDestacadasHome({
   const [modalComparador, setModalComparador] = useState(false);
 
   const reduced = useSafeReducedMotion();
+  const esDesktop = useEsDesktop();
+  const lateralActivo = esDesktop && !reduced;
+
+  // Carrusel móvil (snap) + indicador de posición
+  const gridRef = useRef<HTMLDivElement>(null);
+  const carruselRef = useRef<HTMLDivElement>(null);
+  const [slideActivo, setSlideActivo] = useState(0);
+
+  const onCarruselScroll = () => {
+    const el = carruselRef.current;
+    if (!el || esDesktop) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    if (!first) return;
+    const paso = first.offsetWidth + 16;
+    const idx = Math.round(el.scrollLeft / paso);
+    setSlideActivo((prev) => (prev === idx ? prev : idx));
+  };
+
+  // Desktop: deslizamiento lateral ligado al scroll, en damero (izquierda / derecha)
+  const { scrollYProgress: gridProgress } = useScroll({
+    target: gridRef,
+    offset: ["start end", "end 75%"],
+  });
+  const gridSmooth = useSpring(gridProgress, {
+    stiffness: 80,
+    damping: 24,
+    mass: 0.5,
+  });
+  const xIzq0 = useTransform(gridSmooth, [0, 0.42], [-96, 0]);
+  const xDer0 = useTransform(gridSmooth, [0, 0.42], [96, 0]);
+  const xIzq1 = useTransform(gridSmooth, [0.4, 0.9], [-96, 0]);
+  const xDer1 = useTransform(gridSmooth, [0.4, 0.9], [96, 0]);
+
+  const cambiarTab = (id: string) => {
+    setTabActiva(id);
+    setSlideActivo(0);
+    carruselRef.current?.scrollTo({ left: 0 });
+  };
 
   // Estrictamente las propiedades publicadas desde el panel admin (sin fallback demo)
   const listaBase = useMemo(() => {
@@ -134,7 +191,8 @@ export default function PropiedadesDestacadasHome({
 
   const handleAgendarDesdeQuickView = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!quickViewProp || !nombreVisita.trim() || !telefonoVisita.trim()) return;
+    if (!quickViewProp || !nombreVisita.trim() || !telefonoVisita.trim())
+      return;
     setEnviandoVisita(true);
 
     await guardarLeadAltum({
@@ -146,7 +204,9 @@ export default function PropiedadesDestacadasHome({
           : "venta",
       origen: "quick-view-propiedad",
       mensaje: `Consulta privada para "${quickViewProp.titulo}" (${quickViewProp.ciudad}).${
-        fechaVisita ? ` Fecha solicitada: ${fechaVisita} (${horaVisita} hs).` : ""
+        fechaVisita
+          ? ` Fecha solicitada: ${fechaVisita} (${horaVisita} hs).`
+          : ""
       }`,
       detalle: {
         propiedad: quickViewProp.titulo,
@@ -244,7 +304,7 @@ export default function PropiedadesDestacadasHome({
 
   return (
     <section
-      className="py-16 lg:py-24 relative overflow-hidden bg-[#F7F4EE] text-[#161513] border-y border-[#161513]/[0.08]"
+      className="py-14 lg:py-24 relative overflow-hidden bg-[#F7F4EE] text-[#161513] border-y border-[#161513]/[0.08]"
       id="propiedades-destacadas"
     >
       {/* Luz ambiental cálida sutil */}
@@ -258,26 +318,37 @@ export default function PropiedadesDestacadasHome({
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        {/* Cabecera Editorial de Lujo */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 pb-8 border-b border-[#161513]/[0.1]">
+        {/* Cabecera editorial */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8 mb-7 lg:mb-12 pb-6 lg:pb-8 border-b border-[#161513]/[0.1]">
           <div>
-            <m.div
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: LUX_EASE }}
-              className="flex items-center gap-3 mb-4"
-            >
-              <span className="h-px w-8 bg-[#9A783C]" />
-              <span className="lux-eyebrow text-[10px] text-[#9A783C]">
-                Cartera Seleccionada · Provincia de Río Negro
-              </span>
-            </m.div>
+            <div className="flex items-center justify-between gap-3 mb-2 lg:mb-4">
+              <m.div
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: LUX_EASE }}
+                className="flex items-center gap-3"
+              >
+                <span className="h-px w-8 bg-[#9A783C]" />
+                <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                  Cartera seleccionada
+                </span>
+              </m.div>
+              {listaBase.length > 0 && (
+                <Link
+                  href="/proyectos"
+                  className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] font-body text-[11px] font-medium uppercase tracking-[0.18em] text-[#161513] hover:text-[#9A783C]"
+                >
+                  Ver todo
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#9A783C]" />
+                </Link>
+              )}
+            </div>
 
             <h2
               className="lux-display text-[#161513]"
               style={{
-                fontSize: "clamp(2.35rem, 4.4vw, 3.85rem)",
+                fontSize: "clamp(2.15rem, 4.4vw, 3.85rem)",
               }}
             >
               <SplitLineReveal>
@@ -286,13 +357,13 @@ export default function PropiedadesDestacadasHome({
               </SplitLineReveal>
             </h2>
 
-            <p className="font-body text-[#4E4A43] text-sm lg:text-base max-w-xl mt-4 font-normal leading-relaxed">
-              Activos verificados en la Provincia de Río Negro. Valores y
-              carpetas técnicas disponibles únicamente bajo consulta directa.
+            <p className="font-body text-[#4E4A43] text-[15px] lg:text-base max-w-xl mt-3 lg:mt-4 font-normal leading-relaxed">
+              Activos verificados en Río Negro. Valores y carpetas técnicas,
+              sólo bajo consulta directa.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+          <div className="hidden lg:flex flex-wrap items-center gap-3 self-start lg:self-auto">
             {compararIds.length > 0 && (
               <button
                 type="button"
@@ -307,8 +378,8 @@ export default function PropiedadesDestacadasHome({
               className="lux-btn lux-btn-outline-light !h-11 !pl-6 !pr-2"
             >
               <span className="rd-roll">
-                <span>Catálogo Completo</span>
-                <span aria-hidden="true">Catálogo Completo</span>
+                <span>Catálogo completo</span>
+                <span aria-hidden="true">Catálogo completo</span>
               </span>
               <span className="rd-btn__icon !w-7 !h-7">
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -318,421 +389,489 @@ export default function PropiedadesDestacadasHome({
         </div>
 
         {/* Contenido: Cartera Real del Admin o Estado Vacío Privado */}
-        {listaBase.length > 0 ? (
-          <>
-            {/* Tabs con subrayado bronce animado */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-10 border-b border-[#161513]/[0.09] pb-4">
-              <div className="flex flex-wrap items-center gap-6">
-                {CATEGORIAS_TAB.map((tab) => {
-                  const isTabActive = tabActiva === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setTabActiva(tab.id)}
-                      className={`relative pb-3 font-body text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-400 ${
-                        isTabActive
-                          ? "text-[#9A783C]"
-                          : "text-[#5E584F] hover:text-[#161513]"
-                      }`}
-                    >
-                      <span>{tab.label}</span>
-                      {isTabActive && (
-                        <m.span
-                          layoutId="prop-tab-hairline"
-                          className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] bg-[#9A783C]"
-                          transition={{
-                            duration: 0.55,
-                            ease: LUX_EASE,
-                          }}
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <span className="font-body text-[10px] uppercase tracking-[0.22em] text-[#5E584F] hidden md:inline-block">
-                {listaFiltrada.length}{" "}
-                {listaFiltrada.length === 1
-                  ? "propiedad publicada"
-                  : "propiedades publicadas"}
-              </span>
-            </div>
-
-            {listaFiltrada.length > 0 ? (
-              <m.div
-                layout
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-              >
-                <AnimatePresence mode="popLayout">
-                  {listaFiltrada.map((p, idx) => {
-                    const isComparando = compararIds.includes(p.id);
-                    const detailHref = `/proyectos/${p.id}`;
-                    const fotosCard =
-                      p.imagenes && p.imagenes.length > 0
-                        ? p.imagenes
-                        : [coverImage(p.imagenes)];
-                    const currentCardIdx = cardFotoIdx[p.id] ?? 0;
-                    const currentCardSrc =
-                      fotosCard[currentCardIdx % fotosCard.length] ||
-                      coverImage(p.imagenes);
-
+        <div ref={gridRef}>
+          {listaBase.length > 0 ? (
+            <>
+              {/* Tabs con subrayado bronce animado (fila deslizable en móvil) */}
+              <div className="flex items-center justify-between gap-4 mb-6 lg:mb-10 border-b border-[#161513]/[0.09]">
+                <div
+                  role="tablist"
+                  aria-label="Filtrar cartera"
+                  className="flex flex-nowrap items-center gap-6 overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  {CATEGORIAS_TAB.map((tab) => {
+                    const isTabActive = tabActiva === tab.id;
                     return (
-                      <m.article
-                        layout
-                        key={p.id}
-                        initial={
-                          reduced ? false : { opacity: 0, y: 28, scale: 0.99 }
-                        }
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.97 }}
-                        transition={{
-                          duration: 0.75,
-                          delay: reduced ? 0 : (idx % 3) * 0.09,
-                          ease: LUX_EASE,
-                        }}
-                        onMouseMove={handleCardMouseMove}
-                        className="group relative flex flex-col rounded-3xl lux-light-surface lux-light-surface-hover overflow-hidden"
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isTabActive}
+                        onClick={() => cambiarTab(tab.id)}
+                        className={`relative shrink-0 whitespace-nowrap min-h-[44px] py-3 font-body text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-400 ${
+                          isTabActive
+                            ? "text-[#9A783C]"
+                            : "text-[#5E584F] hover:text-[#161513]"
+                        }`}
                       >
-                        {/* Brillo especular cálido sutil */}
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                          style={{
-                            background:
-                              "radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgba(154,120,60,0.08), transparent 65%)",
-                          }}
-                        />
-
-                        {/* Fotografía Editorial */}
-                        <div
-                          data-cursor="VER DOSSIER"
-                          className="relative aspect-[16/11] overflow-hidden bg-[#EAE3D6]"
-                        >
-                          <Image
-                            src={currentCardSrc}
-                            alt={p.titulo}
-                            fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.06] cursor-pointer"
-                            onClick={() => abrirQuickView(p)}
+                        <span>{tab.label}</span>
+                        {isTabActive && (
+                          <m.span
+                            layoutId="prop-tab-hairline"
+                            className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#9A783C]"
+                            transition={{
+                              duration: 0.55,
+                              ease: LUX_EASE,
+                            }}
                           />
-
-                          {/* Controles de Carrusel Inline */}
-                          {fotosCard.length > 1 && (
-                            <>
-                              <button
-                                type="button"
-                                aria-label="Foto anterior"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setCardFotoIdx((prev) => ({
-                                    ...prev,
-                                    [p.id]:
-                                      ((prev[p.id] ?? 0) -
-                                        1 +
-                                        fotosCard.length) %
-                                      fotosCard.length,
-                                  }));
-                                }}
-                                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FCFBF8]/90 backdrop-blur-md hover:bg-[#161513] hover:text-[#F7F4EE] text-[#161513] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-all duration-400 border border-[#161513]/10"
-                              >
-                                ‹
-                              </button>
-                              <button
-                                type="button"
-                                aria-label="Siguiente foto"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setCardFotoIdx((prev) => ({
-                                    ...prev,
-                                    [p.id]:
-                                      ((prev[p.id] ?? 0) + 1) %
-                                      fotosCard.length,
-                                  }));
-                                }}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FCFBF8]/90 backdrop-blur-md hover:bg-[#161513] hover:text-[#F7F4EE] text-[#161513] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-all duration-400 border border-[#161513]/10"
-                              >
-                                ›
-                              </button>
-                              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FCFBF8]/85 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-400">
-                                {fotosCard.map((_, dotIdx) => (
-                                  <span
-                                    key={dotIdx}
-                                    className={`block h-1 rounded-full transition-all duration-300 ${
-                                      dotIdx ===
-                                      currentCardIdx % fotosCard.length
-                                        ? "w-4 bg-[#9A783C]"
-                                        : "w-1 bg-[#161513]/30"
-                                    }`}
-                                  />
-                                ))}
-                              </div>
-                            </>
-                          )}
-
-                          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#161513]/75 via-[#161513]/20 to-transparent pointer-events-none" />
-
-                          {/* Tipología */}
-                          <div className="absolute top-4 left-4">
-                            <span className="font-body text-[9.5px] font-medium uppercase tracking-[0.22em] rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] text-[#161513] px-3.5 py-1.5 shadow-sm">
-                              {tipoLabel[p.tipo] ?? p.tipo}
-                            </span>
-                          </div>
-
-                          {/* Comparar */}
-                          <button
-                            type="button"
-                            onClick={() => toggleComparar(p.id)}
-                            className={`absolute top-4 right-4 font-body text-[9.5px] uppercase tracking-[0.18em] rounded-full px-3 py-1.5 backdrop-blur-md transition-all duration-400 ${
-                              isComparando
-                                ? "bg-[#161513] text-[#F7F4EE] font-medium"
-                                : "bg-[#FCFBF8]/90 text-[#161513]/85 border border-[#161513]/[0.08] hover:border-[#9A783C] hover:text-[#9A783C]"
-                            }`}
-                          >
-                            {isComparando ? "✓ En lista" : "+ Comparar"}
-                          </button>
-
-                          {/* Ubicación & Condición Privada (sin precio) */}
-                          <div className="absolute bottom-3.5 left-5 right-5 flex items-end justify-between gap-2 pointer-events-none">
-                            <span className="inline-flex items-center gap-1.5 font-body text-xs text-[#FCFBF8]">
-                              <MapPin className="w-3.5 h-3.5 text-[#DFC27D]" />
-                              {p.ciudad.split(",")[0]}
-                            </span>
-                            <span className="font-display italic text-sm text-[#DFC27D]">
-                              Valor privado
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Cuerpo Editorial */}
-                        <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-[#FCFBF8]">
-                          <div>
-                            <div className="flex items-center justify-between gap-2 mb-2.5 text-[11px] font-body text-[#5E584F]">
-                              <span className="truncate uppercase tracking-[0.16em]">
-                                {p.barrio ? p.barrio : "Provincia de Río Negro"}
-                              </span>
-                              <span className="inline-flex items-center gap-1 text-[#9A783C] font-medium shrink-0">
-                                <Maximize2 className="w-3 h-3" />
-                                {formatSuperficie(p.superficie_m2)}
-                              </span>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={() => abrirQuickView(p)}
-                              className="text-left w-full"
-                            >
-                              <h3 className="font-display text-[#161513] text-2xl leading-snug group-hover:text-[#9A783C] transition-colors duration-500 mb-6 line-clamp-2">
-                                {p.titulo}
-                              </h3>
-                            </button>
-                          </div>
-
-                          <div className="flex items-center gap-2.5 pt-4 border-t border-[#161513]/[0.09]">
-                            <button
-                              type="button"
-                              onClick={() => abrirQuickView(p)}
-                              className="lux-btn lux-btn-ink flex-1 justify-between !h-10 !pl-5 !pr-1.5 !text-[10px]"
-                            >
-                              <span className="rd-roll">
-                                <span>Vista Privada</span>
-                                <span aria-hidden="true">Vista Privada</span>
-                              </span>
-                              <span className="rd-btn__icon !w-7 !h-7">
-                                <ArrowUpRight className="w-3.5 h-3.5" />
-                              </span>
-                            </button>
-
-                            <Link
-                              href={detailHref}
-                              className="inline-flex items-center justify-center px-4 h-10 rounded-full border border-[#161513]/[0.15] text-[#4E4A43] hover:text-[#9A783C] hover:border-[#9A783C] font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors duration-400"
-                            >
-                              Dossier
-                            </Link>
-                          </div>
-                        </div>
-                      </m.article>
+                        )}
+                      </button>
                     );
                   })}
-                </AnimatePresence>
-              </m.div>
-            ) : (
-              <div className="lux-light-surface rounded-3xl p-12 text-center space-y-4">
-                <p className="font-display text-2xl text-[#161513]">
-                  No hay propiedades publicadas en esta categoría actualmente.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setTabActiva("todas")}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#161513]/20 px-6 py-2.5 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] hover:bg-[#161513] hover:text-[#F7F4EE] transition-colors duration-400"
-                >
-                  Ver toda la cartera
-                </button>
+                </div>
+
+                <span className="font-body text-[10px] uppercase tracking-[0.22em] text-[#5E584F] hidden md:inline-block shrink-0">
+                  {listaFiltrada.length}{" "}
+                  {listaFiltrada.length === 1
+                    ? "propiedad publicada"
+                    : "propiedades publicadas"}
+                </span>
               </div>
-            )}
-          </>
-        ) : (
-          /* Estado Editorial Cartera Privada / Off-Market (cuando aún no se publicaron propiedades en el Admin) */
-          <div className="lux-light-surface rounded-3xl p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center overflow-hidden">
-            <ScrollLateralGlide
-              direction="left"
-              distance={46}
-              className="lg:col-span-6 space-y-6"
-            >
-              <div className="space-y-6">
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-[#9A783C]" />
-                  <span className="lux-eyebrow text-[10px] text-[#9A783C]">
-                    Cartera Off-Market · Provincia de Río Negro
-                  </span>
-                </div>
 
-                {/* Selector interactivo de perfil privado */}
-                <div className="inline-flex p-1 rounded-full bg-[#EFEAE0] border border-[#161513]/[0.09]">
-                  {(
-                    [
-                      { id: "adquirir", label: "Busco adquirir" },
-                      { id: "vender", label: "Deseo vender" },
-                    ] as const
-                  ).map((modo) => (
-                    <button
-                      key={modo.id}
-                      type="button"
-                      onClick={() => setModoPrivado(modo.id)}
-                      className={`relative px-5 py-2 rounded-full font-body text-[10px] uppercase tracking-[0.2em] transition-colors duration-400 ${
-                        modoPrivado === modo.id
-                          ? "text-[#F7F4EE] font-medium"
-                          : "text-[#4E4A43] hover:text-[#161513]"
-                      }`}
-                    >
-                      {modoPrivado === modo.id && (
-                        <m.span
-                          layoutId="cartera-modo-pill"
-                          className="absolute inset-0 rounded-full bg-[#161513]"
-                          transition={{ duration: 0.5, ease: LUX_EASE }}
-                        />
-                      )}
-                      <span className="relative z-10">{modo.label}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <AnimatePresence mode="wait">
+              {listaFiltrada.length > 0 ? (
+                <div>
                   <m.div
-                    key={modoPrivado}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.45, ease: LUX_EASE }}
-                    className="space-y-4"
+                    ref={carruselRef}
+                    layoutScroll
+                    onScroll={onCarruselScroll}
+                    className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 scroll-px-6 sm:-mx-8 sm:px-8 sm:scroll-px-8 md:mx-0 md:px-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                   >
-                    <h3 className="lux-display text-3xl sm:text-4xl text-[#161513]">
-                      {modoPrivado === "adquirir" ? (
-                        <>
-                          Propiedades en{" "}
-                          <em className="rd-serif text-[#9A783C]">
-                            curaduría reservada.
-                          </em>
-                        </>
-                      ) : (
-                        <>
-                          Comercialización con{" "}
-                          <em className="rd-serif text-[#9A783C]">
-                            discreción absoluta.
-                          </em>
-                        </>
-                      )}
-                    </h3>
+                    <AnimatePresence mode="popLayout">
+                      {listaFiltrada.map((p, idx) => {
+                        const isComparando = compararIds.includes(p.id);
+                        const detailHref = `/proyectos/${p.id}`;
+                        const fotosCard =
+                          p.imagenes && p.imagenes.length > 0
+                            ? p.imagenes
+                            : [coverImage(p.imagenes)];
+                        const currentCardIdx = cardFotoIdx[p.id] ?? 0;
+                        const currentCardSrc =
+                          fotosCard[currentCardIdx % fotosCard.length] ||
+                          coverImage(p.imagenes);
+                        // Damero lateral en desktop: las tarjetas entran alternando desde izquierda y derecha
+                        const fila = Math.floor(idx / 3) > 0 ? 1 : 0;
+                        const desdeIzquierda = (idx + fila) % 2 === 0;
+                        const xLateral = lateralActivo
+                          ? fila === 0
+                            ? desdeIzquierda
+                              ? xIzq0
+                              : xDer0
+                            : desdeIzquierda
+                              ? xIzq1
+                              : xDer1
+                          : undefined;
 
-                    <p className="font-body text-sm sm:text-base text-[#4E4A43] leading-relaxed max-w-xl font-normal">
-                      {modoPrivado === "adquirir"
-                        ? "Nuestra cartera pública refleja únicamente activos publicados desde dirección. Gran parte de las residencias, chacras y lotes de categoría en Río Negro se presentan de forma privada a compradores calificados."
-                        : "Representamos propietarios en Río Negro que prefieren no exponer su inmueble en portales masivos. Realizamos auditoría previa, valuación confidencial y presentación directa a nuestra base privada."}
-                    </p>
+                        return (
+                          <m.article
+                            layout
+                            key={p.id}
+                            initial={
+                              reduced
+                                ? false
+                                : { opacity: 0, y: 24, scale: 0.99 }
+                            }
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.97 }}
+                            transition={{
+                              duration: 0.75,
+                              delay: reduced ? 0 : (idx % 3) * 0.09,
+                              ease: LUX_EASE,
+                            }}
+                            style={xLateral ? { x: xLateral } : undefined}
+                            onMouseMove={handleCardMouseMove}
+                            className={`group relative flex flex-col shrink-0 w-[84vw] max-w-[380px] md:max-w-none md:w-auto snap-center rounded-3xl lux-light-surface lux-light-surface-hover overflow-hidden ${
+                              xLateral ? "will-change-transform" : ""
+                            }`}
+                          >
+                            {/* Brillo especular cálido sutil */}
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                              style={{
+                                background:
+                                  "radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgba(154,120,60,0.08), transparent 65%)",
+                              }}
+                            />
+
+                            {/* Fotografía Editorial */}
+                            <div
+                              data-cursor="VER DOSSIER"
+                              className="relative aspect-[4/3] md:aspect-[16/11] overflow-hidden bg-[#EAE3D6]"
+                            >
+                              <Image
+                                src={currentCardSrc}
+                                alt={p.titulo}
+                                fill
+                                sizes="(max-width: 768px) 84vw, (max-width: 1200px) 50vw, 33vw"
+                                className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.06] cursor-pointer"
+                                onClick={() => abrirQuickView(p)}
+                              />
+
+                              {/* Controles de Carrusel Inline */}
+                              {fotosCard.length > 1 && (
+                                <>
+                                  <button
+                                    type="button"
+                                    aria-label="Foto anterior"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setCardFotoIdx((prev) => ({
+                                        ...prev,
+                                        [p.id]:
+                                          ((prev[p.id] ?? 0) -
+                                            1 +
+                                            fotosCard.length) %
+                                          fotosCard.length,
+                                      }));
+                                    }}
+                                    className="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FCFBF8]/90 backdrop-blur-md hover:bg-[#161513] hover:text-[#F7F4EE] text-[#161513] items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-all duration-400 border border-[#161513]/10"
+                                  >
+                                    ‹
+                                  </button>
+                                  <button
+                                    type="button"
+                                    aria-label="Siguiente foto"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setCardFotoIdx((prev) => ({
+                                        ...prev,
+                                        [p.id]:
+                                          ((prev[p.id] ?? 0) + 1) %
+                                          fotosCard.length,
+                                      }));
+                                    }}
+                                    className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FCFBF8]/90 backdrop-blur-md hover:bg-[#161513] hover:text-[#F7F4EE] text-[#161513] items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-all duration-400 border border-[#161513]/10"
+                                  >
+                                    ›
+                                  </button>
+                                  <div className="hidden md:flex absolute top-4 left-1/2 -translate-x-1/2 z-20 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FCFBF8]/85 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+                                    {fotosCard.map((_, dotIdx) => (
+                                      <span
+                                        key={dotIdx}
+                                        className={`block h-1 rounded-full transition-all duration-300 ${
+                                          dotIdx ===
+                                          currentCardIdx % fotosCard.length
+                                            ? "w-4 bg-[#9A783C]"
+                                            : "w-1 bg-[#161513]/30"
+                                        }`}
+                                      />
+                                    ))}
+                                  </div>
+                                </>
+                              )}
+
+                              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#161513]/75 via-[#161513]/20 to-transparent pointer-events-none" />
+
+                              {/* Tipología */}
+                              <div className="absolute top-4 left-4">
+                                <span className="font-body text-[9.5px] font-medium uppercase tracking-[0.22em] rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] text-[#161513] px-3.5 py-1.5 shadow-sm">
+                                  {tipoLabel[p.tipo] ?? p.tipo}
+                                </span>
+                              </div>
+
+                              {/* Comparar */}
+                              <button
+                                type="button"
+                                onClick={() => toggleComparar(p.id)}
+                                className={`hidden md:block absolute top-4 right-4 font-body text-[9.5px] uppercase tracking-[0.18em] rounded-full px-3 py-1.5 backdrop-blur-md transition-all duration-400 ${
+                                  isComparando
+                                    ? "bg-[#161513] text-[#F7F4EE] font-medium"
+                                    : "bg-[#FCFBF8]/90 text-[#161513]/85 border border-[#161513]/[0.08] hover:border-[#9A783C] hover:text-[#9A783C]"
+                                }`}
+                              >
+                                {isComparando ? "✓ En lista" : "+ Comparar"}
+                              </button>
+
+                              {/* Ubicación & Condición Privada (sin precio) */}
+                              <div className="absolute bottom-3.5 left-5 right-5 flex items-end justify-between gap-2 pointer-events-none">
+                                <span className="inline-flex items-center gap-1.5 font-body text-xs text-[#FCFBF8]">
+                                  <MapPin className="w-3.5 h-3.5 text-[#DFC27D]" />
+                                  {p.ciudad.split(",")[0]}
+                                </span>
+                                <span className="font-display italic text-sm text-[#DFC27D]">
+                                  Valor privado
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Cuerpo Editorial */}
+                            <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between bg-[#FCFBF8]">
+                              <div>
+                                <div className="flex items-center justify-between gap-2 mb-2 text-[11px] font-body text-[#5E584F]">
+                                  <span className="truncate uppercase tracking-[0.16em]">
+                                    {p.barrio ? p.barrio : "Río Negro"}
+                                  </span>
+                                  <span className="inline-flex items-center gap-1 text-[#9A783C] font-medium shrink-0">
+                                    <Maximize2 className="w-3 h-3" />
+                                    {formatSuperficie(p.superficie_m2)}
+                                  </span>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() => abrirQuickView(p)}
+                                  className="text-left w-full"
+                                >
+                                  <h3 className="font-display text-[#161513] text-[1.4rem] sm:text-2xl leading-snug group-hover:text-[#9A783C] transition-colors duration-500 mb-4 sm:mb-6 line-clamp-2">
+                                    {p.titulo}
+                                  </h3>
+                                </button>
+                              </div>
+
+                              <div className="flex items-center gap-2.5 pt-4 border-t border-[#161513]/[0.09]">
+                                <button
+                                  type="button"
+                                  onClick={() => abrirQuickView(p)}
+                                  className="lux-btn lux-btn-ink flex-1 justify-between !h-11 md:!h-10 !pl-5 !pr-1.5 !text-[10px]"
+                                >
+                                  <span className="rd-roll">
+                                    <span>Vista privada</span>
+                                    <span aria-hidden="true">
+                                      Vista privada
+                                    </span>
+                                  </span>
+                                  <span className="rd-btn__icon !w-7 !h-7">
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                  </span>
+                                </button>
+
+                                <Link
+                                  href={detailHref}
+                                  className="inline-flex items-center justify-center px-4 h-11 md:h-10 rounded-full border border-[#161513]/[0.15] text-[#4E4A43] hover:text-[#9A783C] hover:border-[#9A783C] font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors duration-400"
+                                >
+                                  Dossier
+                                </Link>
+                              </div>
+                            </div>
+                          </m.article>
+                        );
+                      })}
+                    </AnimatePresence>
                   </m.div>
-                </AnimatePresence>
 
-                <HairlineReveal variant="light" />
-
-                <div className="pt-1 flex flex-wrap items-center gap-4">
-                  <MagneticPull strength={0.18}>
-                    <a
-                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                        modoPrivado === "adquirir"
-                          ? "Hola Estela (ALTUM SCI), quisiera consultar por propiedades disponibles en cartera privada en la Provincia de Río Negro."
-                          : "Hola Estela (ALTUM SCI), deseo conversar de manera confidencial sobre la representación de venta de mi propiedad en Río Negro.",
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="lux-btn lux-btn-ink !h-12 !pl-6 !pr-2"
-                    >
-                      <span className="rd-roll">
-                        <span>
-                          {modoPrivado === "adquirir"
-                            ? "Solicitar Cartera Privada"
-                            : "Representar mi Propiedad"}
-                        </span>
-                        <span aria-hidden="true">
-                          {modoPrivado === "adquirir"
-                            ? "Solicitar Cartera Privada"
-                            : "Representar mi Propiedad"}
-                        </span>
-                      </span>
-                      <span className="rd-btn__icon !w-8 !h-8">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    </a>
-                  </MagneticPull>
-                  <Link
-                    href="/contacto"
-                    className="inline-flex items-center justify-center rounded-full border border-[#161513]/[0.16] hover:border-[#9A783C] px-6 h-12 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] hover:text-[#9A783C] bg-[#FCFBF8] transition-colors duration-400"
-                  >
-                    Enviar Requerimiento
-                  </Link>
-                </div>
-              </div>
-            </ScrollLateralGlide>
-
-            <div className="lg:col-span-6">
-              <div className="relative">
-                {/* Marco arquitectónico desplazado */}
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:block absolute -inset-2.5 rounded-3xl border border-[#9A783C]/25 pointer-events-none"
-                />
-                <GsapApertureReveal direction="right">
-                  <KineticCard3D maxTilt={3.5} className="rounded-2xl">
-                    <ParallaxImageFrame
-                      className="aspect-[16/11] rounded-2xl border border-[#161513]/[0.1] shadow-[0_28px_70px_-28px_rgba(22,21,19,0.22)]"
-                      intensity={16}
-                      horizontalShift={16}
-                    >
-                      <Image
-                        src="/luxury/cipolletti-villa.jpg"
-                        alt="Residencia contemporánea de alta gama en Río Negro"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 620px"
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#161513]/80 via-[#161513]/25 to-transparent" />
-                      <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs font-body text-[#FCFBF8]">
-                        <span className="inline-flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-[#DFC27D]" />
-                          Auditoría Colegiada · Mat. 35 RP 2026
-                        </span>
-                        <span className="font-editorial italic text-[#DFC27D] text-base">
-                          Valor privado
-                        </span>
+                  {/* Indicador de posición del carrusel (sólo móvil) */}
+                  {listaFiltrada.length > 1 && (
+                    <div className="md:hidden mt-5 flex items-center justify-between gap-4">
+                      <div
+                        className="flex items-center gap-1.5"
+                        aria-hidden="true"
+                      >
+                        {listaFiltrada.map((p, i) => (
+                          <span
+                            key={p.id}
+                            className={`block h-[3px] rounded-full transition-all duration-500 ${
+                              i === slideActivo
+                                ? "w-7 bg-[#9A783C]"
+                                : "w-2.5 bg-[#161513]/20"
+                            }`}
+                          />
+                        ))}
                       </div>
-                    </ParallaxImageFrame>
-                  </KineticCard3D>
-                </GsapApertureReveal>
+                      <span className="font-body text-[11px] tabular-nums tracking-[0.18em] text-[#5E584F]">
+                        <span className="text-[#161513] font-medium">
+                          {String(slideActivo + 1).padStart(2, "0")}
+                        </span>{" "}
+                        / {String(listaFiltrada.length).padStart(2, "0")}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="lux-light-surface rounded-3xl p-8 sm:p-12 text-center space-y-4">
+                  <p className="font-display text-xl sm:text-2xl text-[#161513]">
+                    No hay propiedades publicadas en esta categoría.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => cambiarTab("todas")}
+                    className="inline-flex items-center gap-2 min-h-[44px] rounded-full border border-[#161513]/20 px-6 py-2.5 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] hover:bg-[#161513] hover:text-[#F7F4EE] transition-colors duration-400"
+                  >
+                    Ver toda la cartera
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            /* Estado Cartera Privada / Off-Market (cuando aún no se publicaron propiedades en el Admin) */
+            <div className="lux-light-surface rounded-3xl p-4 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-12 items-center overflow-hidden">
+              <ScrollLateralGlide
+                direction="left"
+                distance={46}
+                className="order-2 lg:order-1 lg:col-span-6 px-1 pb-1 sm:p-0"
+              >
+                <div className="space-y-4 sm:space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                      Cartera off-market
+                    </span>
+
+                    {/* Selector interactivo de perfil privado */}
+                    <div className="inline-flex p-1 rounded-full bg-[#EFEAE0] border border-[#161513]/[0.09]">
+                      {(
+                        [
+                          { id: "adquirir", label: "Compro" },
+                          { id: "vender", label: "Vendo" },
+                        ] as const
+                      ).map((modo) => (
+                        <button
+                          key={modo.id}
+                          type="button"
+                          aria-pressed={modoPrivado === modo.id}
+                          onClick={() => setModoPrivado(modo.id)}
+                          className={`relative min-h-[40px] px-5 rounded-full font-body text-[10.5px] uppercase tracking-[0.2em] transition-colors duration-400 ${
+                            modoPrivado === modo.id
+                              ? "text-[#F7F4EE] font-medium"
+                              : "text-[#4E4A43] hover:text-[#161513]"
+                          }`}
+                        >
+                          {modoPrivado === modo.id && (
+                            <m.span
+                              layoutId="cartera-modo-pill"
+                              className="absolute inset-0 rounded-full bg-[#161513]"
+                              transition={{ duration: 0.5, ease: LUX_EASE }}
+                            />
+                          )}
+                          <span className="relative z-10">{modo.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <AnimatePresence mode="wait" initial={false}>
+                    <m.div
+                      key={modoPrivado}
+                      initial={{
+                        opacity: 0,
+                        x: modoPrivado === "vender" ? 14 : -14,
+                      }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{
+                        opacity: 0,
+                        x: modoPrivado === "vender" ? -10 : 10,
+                      }}
+                      transition={{ duration: 0.45, ease: LUX_EASE }}
+                      className="space-y-3 sm:space-y-4"
+                    >
+                      <h3 className="lux-display text-[1.85rem] leading-[1.08] sm:text-4xl text-[#161513]">
+                        {modoPrivado === "adquirir" ? (
+                          <>
+                            Lo mejor no siempre{" "}
+                            <em className="rd-serif text-[#9A783C]">
+                              está publicado.
+                            </em>
+                          </>
+                        ) : (
+                          <>
+                            Venda con{" "}
+                            <em className="rd-serif text-[#9A783C]">
+                              discreción absoluta.
+                            </em>
+                          </>
+                        )}
+                      </h3>
+
+                      <p className="font-body text-[15px] sm:text-base text-[#4E4A43] leading-relaxed max-w-xl font-normal">
+                        {modoPrivado === "adquirir"
+                          ? "Residencias, chacras y lotes de categoría en Río Negro que se presentan en forma privada, sólo a compradores calificados."
+                          : "Presentamos su propiedad sin exponerla en portales: auditoría previa, valuación confidencial y compradores calificados."}
+                      </p>
+                    </m.div>
+                  </AnimatePresence>
+
+                  <HairlineReveal variant="light" className="hidden sm:block" />
+
+                  <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-4">
+                    <MagneticPull strength={0.18} className="w-full sm:w-auto">
+                      <a
+                        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                          modoPrivado === "adquirir"
+                            ? "Hola Estela (ALTUM SCI), quisiera consultar por propiedades disponibles en cartera privada en la Provincia de Río Negro."
+                            : "Hola Estela (ALTUM SCI), deseo conversar de manera confidencial sobre la representación de venta de mi propiedad en Río Negro.",
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="lux-btn lux-btn-ink w-full sm:w-auto justify-between !h-12 !pl-6 !pr-2"
+                      >
+                        <span className="rd-roll">
+                          <span>
+                            {modoPrivado === "adquirir"
+                              ? "Solicitar cartera privada"
+                              : "Representar mi propiedad"}
+                          </span>
+                          <span aria-hidden="true">
+                            {modoPrivado === "adquirir"
+                              ? "Solicitar cartera privada"
+                              : "Representar mi propiedad"}
+                          </span>
+                        </span>
+                        <span className="rd-btn__icon !w-8 !h-8">
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      </a>
+                    </MagneticPull>
+                    <Link
+                      href="/contacto"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:h-12 sm:rounded-full sm:border sm:border-[#161513]/[0.16] sm:hover:border-[#9A783C] sm:px-6 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] hover:text-[#9A783C] sm:bg-[#FCFBF8] transition-colors duration-400"
+                    >
+                      Enviar requerimiento
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#9A783C] sm:hidden" />
+                    </Link>
+                  </div>
+                </div>
+              </ScrollLateralGlide>
+
+              <div className="order-1 lg:order-2 lg:col-span-6">
+                <div className="relative">
+                  {/* Marco arquitectónico desplazado */}
+                  <div
+                    aria-hidden="true"
+                    className="hidden sm:block absolute -inset-2.5 rounded-3xl border border-[#9A783C]/25 pointer-events-none"
+                  />
+                  <GsapApertureReveal direction="right">
+                    <KineticCard3D maxTilt={3.5} className="rounded-2xl">
+                      <ParallaxImageFrame
+                        className="aspect-[16/9] sm:aspect-[16/11] rounded-2xl border border-[#161513]/[0.1] shadow-[0_28px_70px_-28px_rgba(22,21,19,0.22)]"
+                        intensity={16}
+                        horizontalShift={16}
+                      >
+                        <Image
+                          src="/luxury/cipolletti-villa.jpg"
+                          alt="Residencia contemporánea de alta gama en Río Negro"
+                          fill
+                          sizes="(max-width: 1024px) 92vw, 620px"
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-[#161513]/80 via-[#161513]/25 to-transparent" />
+                        <div className="absolute bottom-3.5 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6 flex items-center justify-between gap-3 text-xs font-body text-[#FCFBF8]">
+                          <span className="inline-flex items-center gap-2">
+                            <ShieldCheck className="w-4 h-4 text-[#DFC27D] shrink-0" />
+                            <span className="hidden sm:inline">
+                              Auditoría colegiada · Mat. 35 RP 2026
+                            </span>
+                            <span className="sm:hidden">Títulos auditados</span>
+                          </span>
+                          <span className="font-editorial italic text-[#DFC27D] text-base">
+                            Valor privado
+                          </span>
+                        </div>
+                      </ParallaxImageFrame>
+                    </KineticCard3D>
+                  </GsapApertureReveal>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Barra Flotante de Comparación */}

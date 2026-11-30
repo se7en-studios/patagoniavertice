@@ -1,40 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { m, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import {
-  SplitLineReveal,
-  HairlineReveal,
-  ScrollLateralGlide,
-  KineticTypoRibbon,
-} from "@/components/ui/LuxuryMotion";
+  m,
+  AnimatePresence,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useLenis } from "lenis/react";
+import { ArrowUpRight } from "lucide-react";
+import { SplitLineReveal, HairlineReveal } from "@/components/ui/LuxuryMotion";
 import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
-import { KineticCard3D, MagneticPull } from "@/components/ui/KineticCard3D";
-import { GsapApertureReveal } from "@/components/ui/GsapApertureReveal";
+import { MagneticPull } from "@/components/ui/KineticCard3D";
 import { RioNegroBlueprintRoute } from "@/components/ui/RioNegroBlueprintRoute";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
-import { AuraSpotlightCard } from "@/components/ui/AuraSpotlightCard";
 import { LUX_EASE } from "@/lib/animation-config";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
+import { LUXURY_BLUR_DATA_URL } from "@/lib/luxury-images";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
+import { track } from "@/lib/analytics";
 import type { StatManifiesto } from "@/lib/site-config-types";
-
-const RIBBON_TOP = [
-  "ALTUM SCI",
-  "Cipolletti",
-  "San Carlos de Bariloche",
-  "General Roca",
-  "Catriel",
-];
-
-const RIBBON_BOTTOM = [
-  "Provincia de Río Negro",
-  "Patrimonio Reservado",
-  "Auditoría Dominial",
-  "Firma Colegiada · Mat. 35 RP",
-];
 
 interface ValorPilar {
   id: string;
@@ -42,6 +32,7 @@ interface ValorPilar {
   eyebrow: string;
   titulo: string;
   descripcion: string;
+  breve: string;
   garantia: string;
   imagen: string;
   pie: string;
@@ -51,44 +42,49 @@ const PILARES: ValorPilar[] = [
   {
     id: "discrecion",
     num: "01",
-    eyebrow: "Discreción Patrimonial",
+    eyebrow: "Discreción",
     titulo: "Sin exposición masiva ni precios públicos",
     descripcion:
-      "Operamos bajo estándar de oficina privada: valores reservados para entrevistas directas, compradores previamente calificados y cartera off-market en toda la Provincia de Río Negro.",
-    garantia: "Reserva absoluta para propietarios e inversores",
+      "Operamos como oficina privada: valores reservados para entrevistas directas, compradores calificados antes de cada visita y cartera off-market en toda la Provincia de Río Negro.",
+    breve:
+      "Valores reservados y compradores calificados antes de cada visita.",
+    garantia: "Su propiedad no circula en portales",
     imagen: "/luxury/private-salon.jpg",
-    pie: "Private Office · Acceso bajo entrevista",
+    pie: "Oficina privada · Acceso bajo entrevista",
   },
   {
     id: "auditoria",
     num: "02",
-    eyebrow: "Auditoría Jurídica Previa",
+    eyebrow: "Auditoría previa",
     titulo: "Certeza dominial antes de la primera visita",
     descripcion:
       "Cada propiedad se verifica antes de presentarse: escritura, planos, mensuras y libre deuda auditados personalmente por dirección colegiada (Mat. 35 RP 2026).",
-    garantia: "Cero sorpresas jurídicas hasta la escritura",
+    breve: "Escritura, planos, mensura y libre deuda revisados antes de mostrar.",
+    garantia: "Cero sorpresas hasta la escritura",
     imagen: "/luxury/cipolletti-villa.jpg",
-    pie: "Estándar ALTUM · Verificación previa integral",
+    pie: "Verificación dominial integral",
   },
   {
     id: "territorio",
     num: "03",
-    eyebrow: "Dominio Provincial",
-    titulo: "Especialización exclusiva en Río Negro",
+    eyebrow: "Territorio",
+    titulo: "Especialistas exclusivos en Río Negro",
     descripcion:
-      "Foco dedicado en Cipolletti, San Carlos de Bariloche, General Roca y Catriel. Valuaciones basadas en escrituras reales, red local de escribanos y lectura fina de cada enclave.",
-    garantia: "Del Alto Valle a la Cordillera rionegrina",
+      "Foco en Cipolletti, San Carlos de Bariloche, General Roca, Catriel y la costa atlántica. Valuaciones sobre escrituras reales, red local de escribanos y lectura fina de cada enclave.",
+    breve: "Valuaciones sobre escrituras reales, del Alto Valle a la Cordillera.",
+    garantia: "Precio de mercado real, no de portal",
     imagen: "/luxury/bariloche-estate.jpg",
     pie: "Provincia de Río Negro · Presencia territorial",
   },
   {
     id: "direccion",
     num: "04",
-    eyebrow: "Dirección Titular Directa",
-    titulo: "Trato personal con la titular, presencial o remoto",
+    eyebrow: "Trato directo",
+    titulo: "Usted habla siempre con la titular",
     descripcion:
-      "Sin rotación de agentes ni sub-franquicias. Estela Mari Rojas conduce cada etapa —desde la entrevista inicial o recorrido remoto en vivo hasta la entrega de posesión.",
-    garantia: "Interlocución única con firma matriculada",
+      "Sin rotación de agentes ni sub-franquicias. Estela Mari Rojas conduce cada etapa —de la entrevista inicial o recorrido remoto en vivo hasta la entrega de posesión.",
+    breve: "Estela Mari Rojas conduce cada etapa, presencial o a distancia.",
+    garantia: "Un único interlocutor matriculado",
     imagen: "/luxury/roca-chacra.jpg",
     pie: "Estela Mari Rojas · Mat. 35 RP 2026",
   },
@@ -96,15 +92,15 @@ const PILARES: ValorPilar[] = [
 
 const METRICAS_BASE = [
   { value: 100, prefix: "", suffix: "%", label: "Provincia de Río Negro" },
-  { value: 12, prefix: "+", suffix: " años", label: "Práctica Colegiada" },
-  { value: 48, prefix: "", suffix: " hs", label: "Dictamen Pericial" },
-  { value: 0, prefix: "", suffix: "", label: "Intermediarios · Trato Directo" },
+  { value: 12, prefix: "+", suffix: " años", label: "Práctica colegiada" },
+  { value: 48, prefix: "", suffix: " hs", label: "Tasación firmada" },
+  { value: 0, prefix: "", suffix: "", label: "Intermediarios" },
 ];
 
-const DIFERENCIAL_MINIMAL = [
+const DIFERENCIAL = [
   {
-    eje: "Dirección",
-    altum: "Titular matriculada en cada etapa (Mat. 35 RP)",
+    eje: "Quién lo atiende",
+    altum: "La titular matriculada, en cada etapa",
     convencional: "Agentes rotativos o sub-franquicias",
   },
   {
@@ -113,26 +109,453 @@ const DIFERENCIAL_MINIMAL = [
     convencional: "Exposición masiva sin filtro previo",
   },
   {
-    eje: "Seguridad Legal",
-    altum: "Auditoría dominial previa a la visita",
+    eje: "Seguridad legal",
+    altum: "Auditoría dominial antes de la visita",
     convencional: "Revisión recién al momento de reservar",
   },
 ];
 
 function parseStat(raw: string) {
-  const m = raw.trim().match(/^([^0-9]*)(\d+)(.*)$/);
-  if (!m) return { prefix: "", num: null as number | null, suffix: raw };
-  return { prefix: m[1] || "", num: Number(m[2]), suffix: m[3] || "" };
+  const match = raw.trim().match(/^([^0-9]*)(\d+)(.*)$/);
+  if (!match) return { prefix: "", num: null as number | null, suffix: raw };
+  return {
+    prefix: match[1] || "",
+    num: Number(match[2]),
+    suffix: match[3] || "",
+  };
 }
+
+function whatsappHref(tema: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hola Estela (ALTUM SCI), quisiera agendar una entrevista privada sobre ${tema.toLowerCase()} en Río Negro.`,
+  )}`;
+}
+
+/* ───────────────────────── Desktop · Scrollytelling ───────────────────────── */
+
+/** Distancia (px) desde el borde superior a la que se ancla el panel (bajo la navbar). */
+const STICKY_TOP = 112;
+
+function PilaresScrolly() {
+  const reduced = useSafeReducedMotion();
+  const lenis = useLenis();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const lastScrollIdx = useRef(0);
+
+  // Progreso del tramo fijado: 0 cuando el panel se ancla, 1 cuando se libera.
+  const progress = useMotionValue(0);
+  const railFill = useSpring(progress, { stiffness: 120, damping: 28, mass: 0.4 });
+  const { scrollY } = useScroll();
+
+  const measure = useCallback(() => {
+    const track = trackRef.current;
+    const panel = panelRef.current;
+    if (!track || !panel) return null;
+    const rect = track.getBoundingClientRect();
+    return { rect, travel: Math.max(1, rect.height - panel.offsetHeight) };
+  }, []);
+
+  useMotionValueEvent(scrollY, "change", () => {
+    if (reduced) return;
+    const mm = measure();
+    if (!mm || mm.rect.height === 0) return;
+    const v = Math.min(1, Math.max(0, (STICKY_TOP - mm.rect.top) / mm.travel));
+    progress.set(v);
+    const idx = Math.min(PILARES.length - 1, Math.floor(v * PILARES.length));
+    if (idx !== lastScrollIdx.current) {
+      lastScrollIdx.current = idx;
+      setActive(idx);
+    }
+  });
+
+  const goTo = useCallback(
+    (idx: number) => {
+      setActive(idx);
+      const mm = measure();
+      if (reduced || !mm) return;
+      const target =
+        window.scrollY +
+        mm.rect.top -
+        STICKY_TOP +
+        ((idx + 0.5) / PILARES.length) * mm.travel;
+      lastScrollIdx.current = idx;
+      if (lenis) lenis.scrollTo(target, { duration: 1.1 });
+      else window.scrollTo({ top: target, behavior: "smooth" });
+    },
+    [lenis, measure, reduced],
+  );
+
+  const current = PILARES[active];
+  const fromLeft = active % 2 === 0;
+
+  return (
+    <div ref={trackRef} className="relative hidden lg:block mt-12">
+      <div
+        ref={panelRef}
+        className={reduced ? "" : "sticky"}
+        style={reduced ? undefined : { top: STICKY_TOP }}
+      >
+        <div className="grid w-full grid-cols-12 gap-12 items-center">
+          {/* Índice editorial de pilares con riel de progreso */}
+          <div className="col-span-5 relative">
+            <div
+              aria-hidden="true"
+              className="absolute left-0 top-0 bottom-0 w-px bg-[#161513]/[0.12]"
+            />
+            {!reduced && (
+              <m.div
+                aria-hidden="true"
+                style={{ scaleY: railFill }}
+                className="absolute left-0 top-0 bottom-0 w-px origin-top bg-[#9A783C] will-change-transform"
+              />
+            )}
+
+            <ol className="space-y-1">
+              {PILARES.map((pilar, idx) => {
+                const isActive = idx === active;
+                return (
+                  <li key={pilar.id}>
+                    <button
+                      type="button"
+                      onClick={() => goTo(idx)}
+                      onMouseEnter={() => setActive(idx)}
+                      aria-current={isActive ? "step" : undefined}
+                      className="group relative w-full text-left py-4 pl-7 pr-2 flex items-start justify-between gap-4"
+                    >
+                      {isActive && (
+                        <m.span
+                          layoutId="propuesta-hairline"
+                          aria-hidden="true"
+                          className="absolute -left-[1px] top-3 bottom-3 w-[3px] rounded-full bg-[#9A783C]"
+                          transition={{ duration: 0.5, ease: LUX_EASE }}
+                        />
+                      )}
+                      <div>
+                        <span
+                          className={`block font-mono text-[11px] tracking-[0.2em] mb-1.5 transition-colors duration-500 ${
+                            isActive ? "text-[#9A783C]" : "text-[#5E584F]/70"
+                          }`}
+                        >
+                          {pilar.num} · {pilar.eyebrow.toUpperCase()}
+                        </span>
+                        <h3
+                          className={`font-display text-[1.6rem] leading-[1.15] transition-colors duration-500 ${
+                            isActive
+                              ? "text-[#161513]"
+                              : "text-[#161513]/35 group-hover:text-[#161513]/75"
+                          }`}
+                        >
+                          {pilar.titulo}
+                        </h3>
+                        <div
+                          className={`grid transition-[grid-template-rows,opacity] duration-500 ${
+                            isActive
+                              ? "grid-rows-[1fr] opacity-100"
+                              : "grid-rows-[0fr] opacity-0"
+                          }`}
+                        >
+                          <p className="overflow-hidden font-body text-[13px] font-medium uppercase tracking-[0.16em] text-[#9A783C] pt-2">
+                            ✦ {pilar.garantia}
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowUpRight
+                        className={`w-4 h-4 shrink-0 mt-1 transition-all duration-500 ${
+                          isActive
+                            ? "text-[#9A783C] translate-x-0.5 -translate-y-0.5"
+                            : "text-[#161513]/20 group-hover:text-[#9A783C]"
+                        }`}
+                      />
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          {/* Escenario fijo con entradas laterales alternadas (clip-path) */}
+          <div className="col-span-7">
+            <div
+              data-cursor="OFICINA PRIVADA"
+              className="relative aspect-[16/10] max-h-[52vh] w-full rounded-2xl overflow-hidden bg-[#E5DEC9] border border-[#161513]/[0.1] shadow-[0_28px_70px_-28px_rgba(22,21,19,0.25)]"
+            >
+              <AnimatePresence initial={false}>
+                <m.div
+                  key={current.id}
+                  initial={
+                    reduced
+                      ? { opacity: 0 }
+                      : {
+                          clipPath: fromLeft
+                            ? "inset(0% 100% 0% 0%)"
+                            : "inset(0% 0% 0% 100%)",
+                          zIndex: 2,
+                        }
+                  }
+                  animate={
+                    reduced
+                      ? { opacity: 1 }
+                      : { clipPath: "inset(0% 0% 0% 0%)", zIndex: 2 }
+                  }
+                  exit={
+                    reduced
+                      ? { opacity: 0 }
+                      : { zIndex: 1, x: fromLeft ? "6%" : "-6%" }
+                  }
+                  transition={{ duration: reduced ? 0.2 : 0.95, ease: LUX_EASE }}
+                  className="absolute inset-0 will-change-[clip-path,transform]"
+                >
+                  <m.div
+                    initial={reduced ? false : { scale: 1.12, x: fromLeft ? "-4%" : "4%" }}
+                    animate={{ scale: 1, x: "0%" }}
+                    transition={{ duration: 1.3, ease: LUX_EASE }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={current.imagen}
+                      alt={current.titulo}
+                      fill
+                      sizes="(min-width: 1280px) 720px, 58vw"
+                      placeholder="blur"
+                      blurDataURL={LUXURY_BLUR_DATA_URL}
+                      className="object-cover"
+                    />
+                  </m.div>
+                </m.div>
+              </AnimatePresence>
+              <div className="absolute inset-x-0 bottom-0 z-[3] h-28 bg-gradient-to-t from-[#161513]/75 via-[#161513]/25 to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-5 right-5 z-[4] flex items-center justify-between">
+                <span className="font-body text-[11px] uppercase tracking-[0.2em] text-[#F7F4EE]">
+                  {current.pie}
+                </span>
+                <span className="font-mono text-xs text-[#DFC27D]">
+                  {current.num} / 0{PILARES.length}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-end justify-between gap-8 min-h-[104px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <m.p
+                  key={current.id}
+                  initial={{ opacity: 0, x: fromLeft ? -18 : 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: fromLeft ? 12 : -12 }}
+                  transition={{ duration: 0.45, ease: LUX_EASE }}
+                  className="max-w-xl font-body text-[15px] text-[#4E4A43] leading-relaxed"
+                >
+                  {current.descripcion}
+                </m.p>
+              </AnimatePresence>
+
+              <MagneticPull className="shrink-0">
+                <a
+                  href={whatsappHref(current.eyebrow)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    track("whatsapp_click", {
+                      origen: "propuesta",
+                      pilar: current.id,
+                    })
+                  }
+                  className="lux-btn lux-btn-ink !h-11 !pl-5 !pr-2"
+                >
+                  <span className="rd-roll">
+                    <span>Entrevista privada</span>
+                    <span aria-hidden="true">Entrevista privada</span>
+                  </span>
+                  <span className="rd-btn__icon !w-7 !h-7">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+              </MagneticPull>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Recorrido de scroll durante el cual el panel permanece fijo */}
+      {!reduced && <div aria-hidden="true" className="h-[130vh]" />}
+    </div>
+  );
+}
+
+/* ───────────────────────── Mobile · Carrusel snap ───────────────────────── */
+
+function PilaresCarrusel() {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [idx, setIdx] = useState(0);
+
+  const onScroll = () => {
+    const el = railRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if (el.scrollLeft >= max - 4) {
+      setIdx(PILARES.length - 1);
+      return;
+    }
+    const first = el.children[0] as HTMLElement | undefined;
+    const second = el.children[1] as HTMLElement | undefined;
+    if (!first || !second) return;
+    const step = second.offsetLeft - first.offsetLeft;
+    setIdx(Math.min(PILARES.length - 1, Math.round(el.scrollLeft / step)));
+  };
+
+  const goTo = (i: number) => {
+    const el = railRef.current;
+    const card = el?.children[i] as HTMLElement | undefined;
+    if (!el || !card) return;
+    const first = el.children[0] as HTMLElement;
+    el.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: "smooth" });
+  };
+
+  return (
+    <div className="lg:hidden">
+      <div
+        ref={railRef}
+        onScroll={onScroll}
+        role="region"
+        aria-roledescription="carrusel"
+        aria-label="Cuatro motivos para elegir ALTUM SCI"
+        className="relative -mx-6 sm:-mx-8 px-6 sm:px-8 scroll-px-6 sm:scroll-px-8 flex gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {PILARES.map((pilar) => (
+          <article
+            key={pilar.id}
+            className="snap-start shrink-0 w-[84vw] sm:w-[58vw] rounded-2xl overflow-hidden bg-[#FCFBF8] border border-[#161513]/[0.08] shadow-[0_18px_40px_-30px_rgba(22,21,19,0.35)]"
+          >
+            <div className="relative aspect-[16/10] bg-[#E5DEC9]">
+              <Image
+                src={pilar.imagen}
+                alt={pilar.titulo}
+                fill
+                sizes="(max-width: 640px) 84vw, 58vw"
+                placeholder="blur"
+                blurDataURL={LUXURY_BLUR_DATA_URL}
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#161513]/55 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 font-display text-[2.1rem] leading-none text-[#F7F4EE]">
+                {pilar.num}
+              </span>
+              <span className="absolute bottom-4 right-4 font-body text-[11px] uppercase tracking-[0.18em] text-[#DFC27D]">
+                {pilar.eyebrow}
+              </span>
+            </div>
+            <div className="px-5 pt-4 pb-5">
+              <h3 className="font-display text-[1.45rem] leading-[1.15] text-[#161513]">
+                {pilar.titulo}
+              </h3>
+              <p className="mt-2 font-body text-[15px] leading-[1.5] text-[#4E4A43]">
+                {pilar.breve}
+              </p>
+              <p className="mt-3 font-body text-[13px] font-medium text-[#9A783C]">
+                ✦ {pilar.garantia}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Indicador de progreso segmentado (zonas táctiles de 44px) */}
+      <div className="mt-2 flex items-center gap-4">
+        <div className="flex flex-1 gap-1.5">
+          {PILARES.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Ver motivo ${p.num}: ${p.eyebrow}`}
+              aria-current={i === idx ? "true" : undefined}
+              className="h-11 flex-1 flex items-center"
+            >
+              <span className="relative block h-[2px] w-full overflow-hidden rounded-full bg-[#161513]/[0.12]">
+                <span
+                  className={`absolute inset-0 origin-left bg-[#9A783C] transition-transform duration-500 ${
+                    i <= idx ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </span>
+            </button>
+          ))}
+        </div>
+        <span className="font-mono text-xs text-[#5E584F] tabular-nums">
+          {PILARES[idx].num} / 0{PILARES.length}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ───────────────────────── Comparativa ───────────────────────── */
+
+function ComparativaFila({
+  row,
+  idx,
+}: {
+  row: (typeof DIFERENCIAL)[number];
+  idx: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useSafeReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 98%", "start 62%"],
+  });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.5 });
+  // Toda la fila entra desde un mismo lado (alternando por fila); las columnas
+  // se abren en abanico para no superponerse durante el recorrido.
+  const sign = idx % 2 === 0 ? -1 : 1;
+  const d = 150;
+  const xEje = useTransform(p, [0, 1], [sign * d * (sign < 0 ? 1 : 0.7), 0]);
+  const x = useTransform(p, [0, 1], [sign * d * 0.85, 0]);
+  const xOpp = useTransform(p, [0, 1], [sign * d * (sign < 0 ? 0.7 : 1), 0]);
+  const opacity = useTransform(p, [0, 0.7], [0, 1]);
+  const line = useTransform(p, [0.2, 1], [0, 1]);
+
+  return (
+    <div ref={ref} className="relative">
+      <div className="grid grid-cols-12 gap-6 py-5 items-center">
+        <m.div
+          style={reduced ? undefined : { x: xEje, opacity }}
+          className="col-span-3 font-body text-[12px] font-medium uppercase tracking-[0.2em] text-[#5E584F] will-change-transform"
+        >
+          {row.eje}
+        </m.div>
+        <m.div
+          style={reduced ? undefined : { x, opacity }}
+          className="col-span-5 font-display text-[1.45rem] leading-snug text-[#161513] flex items-center gap-3 will-change-transform"
+        >
+          <span className="text-[#9A783C] text-sm">✦</span>
+          <span>{row.altum}</span>
+        </m.div>
+        <m.div
+          style={reduced ? undefined : { x: xOpp, opacity }}
+          className="col-span-4 font-body text-sm text-[#5E584F]/80 line-through decoration-[#161513]/25 will-change-transform"
+        >
+          {row.convencional}
+        </m.div>
+      </div>
+      <m.div
+        aria-hidden="true"
+        style={reduced ? undefined : { scaleX: line }}
+        className={`absolute bottom-0 inset-x-0 h-px bg-[#161513]/[0.1] ${
+          sign < 0 ? "origin-left" : "origin-right"
+        }`}
+      />
+    </div>
+  );
+}
+
+/* ───────────────────────── Sección ───────────────────────── */
 
 export default function PropuestaValor({
   statsCustom,
 }: {
   statsCustom?: StatManifiesto[];
 }) {
-  const [activeId, setActiveId] = useState(PILARES[0].id);
-  const current = PILARES.find((p) => p.id === activeId) ?? PILARES[0];
-
   const cleanStats = (statsCustom ?? []).filter((s) => {
     const t = `${s.valor} ${s.etiqueta} ${s.detalle}`.toLowerCase();
     return (
@@ -155,39 +578,31 @@ export default function PropuestaValor({
             label: s.etiqueta,
           };
         })
-      : METRICAS_BASE.map((m) => ({
-          ...m,
-          raw: `${m.prefix}${m.value}${m.suffix}`,
+      : METRICAS_BASE.map((mt) => ({
+          ...mt,
+          raw: `${mt.prefix}${mt.value}${mt.suffix}`,
         }));
 
   return (
     <section
       id="sec-propuesta"
-      className="relative bg-[#EFEAE0] text-[#161513] overflow-hidden"
+      className="relative bg-[#EFEAE0] text-[#161513] overflow-x-clip"
     >
-      {/* Topografía patagónica interactiva sutil */}
       <PatagoniaTopographyCanvas variant="light" className="opacity-55" />
 
-      {/* Banda tipográfica cinética en direcciones opuestas impulsada por el scroll */}
-      <KineticTypoRibbon
-        variant="light"
-        topWords={RIBBON_TOP}
-        bottomWords={RIBBON_BOTTOM}
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
-        {/* Cabecera Minimalista · Tesis Central de ALTUM SCI */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 lg:py-28">
+        {/* Tesis central */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end">
           <div className="lg:col-span-8">
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-3 lg:mb-4">
               <span className="h-px w-8 bg-[#9A783C]" />
-              <span className="lux-eyebrow text-[10px] text-[#9A783C]">
-                Propuesta de Valor · Private Real Estate Office
+              <span className="lux-eyebrow text-[11px] text-[#9A783C]">
+                Por qué ALTUM
               </span>
             </div>
             <h2
               className="lux-display text-[#161513]"
-              style={{ fontSize: "clamp(2.35rem, 4.4vw, 3.9rem)" }}
+              style={{ fontSize: "clamp(2.05rem, 4.4vw, 3.9rem)" }}
             >
               <SplitLineReveal>No gestionamos volumen.</SplitLineReveal>
               <SplitLineReveal delay={0.1}>
@@ -197,237 +612,110 @@ export default function PropuestaValor({
             </h2>
           </div>
 
-          <p className="lg:col-span-4 font-body text-sm lg:text-[15px] text-[#4E4A43] leading-relaxed font-normal">
-            Una oficina inmobiliaria privada en la Provincia de Río Negro:
-            discreción absoluta, auditoría legal previa y dirección directa de
-            su titular.
+          <p className="lg:col-span-4 font-body text-[15px] text-[#4E4A43] leading-relaxed">
+            Oficina inmobiliaria privada en Río Negro: discreción, auditoría
+            legal previa y trato directo con su titular.
           </p>
         </div>
 
-        <HairlineReveal variant="light" className="mb-12" />
+        <HairlineReveal variant="light" className="mt-6 mb-6 lg:mt-12 lg:mb-0" />
 
-        {/* Escenario Minimalista en 2 Columnas con Convergencia Lateral al Scroll */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-14">
-          {/* Lista Editorial de 4 Pilares (Izquierda) */}
-          <ScrollLateralGlide
-            direction="left"
-            distance={42}
-            className="lg:col-span-5"
-          >
-            <div className="divide-y divide-[#161513]/[0.1] border-y border-[#161513]/[0.1]">
-              {PILARES.map((pilar) => {
-                const isActive = pilar.id === activeId;
-                return (
-                  <button
-                    key={pilar.id}
-                    type="button"
-                    onClick={() => setActiveId(pilar.id)}
-                    onMouseEnter={() => setActiveId(pilar.id)}
-                    className="group relative w-full text-left py-5 sm:py-6 flex items-start justify-between gap-4 transition-colors duration-400"
-                  >
-                    {isActive && (
-                      <m.span
-                        layoutId="propuesta-hairline"
-                        className="absolute left-0 top-3 bottom-3 w-[2px] bg-[#9A783C]"
-                        transition={{ duration: 0.5, ease: LUX_EASE }}
-                      />
-                    )}
-                    <div
-                      className={`transition-all duration-400 ${
-                        isActive ? "pl-5" : "pl-1 group-hover:pl-3"
-                      }`}
-                    >
-                      <span
-                        className={`block font-mono text-[10px] tracking-[0.22em] mb-1.5 ${
-                          isActive ? "text-[#9A783C]" : "text-[#5E584F]"
-                        }`}
-                      >
-                        {pilar.num} · {pilar.eyebrow.toUpperCase()}
-                      </span>
-                      <h3
-                        className={`font-display text-xl sm:text-[1.45rem] leading-snug transition-colors duration-400 ${
-                          isActive
-                            ? "text-[#161513]"
-                            : "text-[#161513]/45 group-hover:text-[#161513]/85"
-                        }`}
-                      >
-                        {pilar.titulo}
-                      </h3>
-                    </div>
-                    <ArrowUpRight
-                      className={`w-4 h-4 shrink-0 mt-1 transition-all duration-400 ${
-                        isActive
-                          ? "text-[#9A783C] translate-x-0.5 -translate-y-0.5"
-                          : "text-[#161513]/25 group-hover:text-[#9A783C]"
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </ScrollLateralGlide>
+        {/* Pilares: scrollytelling (desktop) · carrusel (mobile) */}
+        <PilaresScrolly />
+        <PilaresCarrusel />
 
-          {/* Escenario Visual con Apertura GSAP ScrollTrigger + Tilt 3D (Derecha) */}
-          <div className="lg:col-span-7 space-y-6">
-            <GsapApertureReveal direction="right">
-              <KineticCard3D maxTilt={3} className="rounded-2xl">
-                <div
-                  data-cursor="PRIVATE OFFICE"
-                  className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#E5DEC9] border border-[#161513]/[0.1] shadow-[0_28px_70px_-28px_rgba(22,21,19,0.22)]"
-                >
-                  <AnimatePresence mode="wait">
-                    <m.div
-                      key={current.id}
-                      initial={{ opacity: 0, scale: 1.05 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.01 }}
-                      transition={{ duration: 0.75, ease: LUX_EASE }}
-                      className="absolute inset-0"
-                    >
-                      <Image
-                        src={current.imagen}
-                        alt={current.titulo}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 720px"
-                        className="object-cover"
-                      />
-                    </m.div>
-                  </AnimatePresence>
-                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#161513]/75 via-[#161513]/25 to-transparent" />
-                  <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between">
-                    <span className="font-body text-[10px] uppercase tracking-[0.22em] text-[#F7F4EE]">
-                      {current.pie}
-                    </span>
-                    <span className="font-mono text-xs text-[#DFC27D]">
-                      {current.num} / 04
-                    </span>
-                  </div>
-                </div>
-              </KineticCard3D>
-            </GsapApertureReveal>
-
-            <AnimatePresence mode="wait">
-              <m.div
-                key={current.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.45, ease: LUX_EASE }}
-                className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-1"
-              >
-                <div className="max-w-xl space-y-2.5">
-                  <p className="font-body text-sm sm:text-[15px] text-[#4E4A43] leading-relaxed font-normal">
-                    {current.descripcion}
-                  </p>
-                  <p className="font-body text-[11px] font-medium uppercase tracking-[0.2em] text-[#9A783C]">
-                    ✦ {current.garantia}
-                  </p>
-                </div>
-
-                <MagneticPull className="shrink-0 self-start sm:self-end">
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                      `Hola Estela (ALTUM SCI), quisiera agendar una entrevista privada sobre ${current.eyebrow} en Río Negro.`,
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="lux-btn lux-btn-ink !h-11 !pl-5 !pr-2"
-                  >
-                    <span className="rd-roll">
-                      <span>Entrevista Privada</span>
-                      <span aria-hidden="true">Entrevista Privada</span>
-                    </span>
-                    <span className="rd-btn__icon !w-7 !h-7">
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </span>
-                  </a>
-                </MagneticPull>
-              </m.div>
-            </AnimatePresence>
-          </div>
+        {/* Trazado territorial (sólo desktop) */}
+        <div className="hidden lg:block mt-16">
+          <RioNegroBlueprintRoute
+            variant="light"
+            onSelectEnclave={(_, enclave) => {
+              const idMap: Record<string, string> = {
+                "01": "cipolletti",
+                "02": "general-roca",
+                "03": "catriel",
+                "04": "bariloche",
+              };
+              const zonaId = idMap[enclave.code] ?? "cipolletti";
+              window.dispatchEvent(
+                new CustomEvent("altum:select-zona", { detail: { zonaId } }),
+              );
+            }}
+          />
         </div>
 
-        {/* Trazado Arquitectónico SVG Interactivo de la Provincia de Río Negro */}
-        <RioNegroBlueprintRoute
-          variant="light"
-          onSelectEnclave={(_, enclave) => {
-            const idMap: Record<string, string> = {
-              "01": "cipolletti",
-              "02": "general-roca",
-              "03": "catriel",
-              "04": "bariloche",
-            };
-            const zonaId = idMap[enclave.code] ?? "cipolletti";
-            window.dispatchEvent(
-              new CustomEvent("altum:select-zona", { detail: { zonaId } }),
-            );
-          }}
-          className="mb-12"
-        />
-
-        {/* Franja Minimalista de 4 Cifras Clave con halo bronce reactivo */}
-        <AuraSpotlightCard className="border-y border-[#161513]/[0.1] mb-12 bg-[#FCFBF8]/75 rounded-2xl">
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-x divide-[#161513]/[0.1]">
-            {metricas.map((m, i) => (
-              <div key={i} className="py-7 px-5 text-center">
-                <div className="lux-metric text-[#9A783C] text-3xl sm:text-4xl lg:text-[2.75rem]">
-                  {m.value !== null ? (
-                    <AnimatedNumber
-                      value={m.value}
-                      prefix={m.prefix}
-                      suffix={m.suffix}
-                    />
-                  ) : (
-                    m.raw
-                  )}
-                </div>
-                <p className="font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#4E4A43] mt-2.5">
-                  {m.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </AuraSpotlightCard>
-
-        {/* Comparativa Minimalista de 3 Líneas con Convergencia Alternada Izquierda/Derecha */}
-        <div className="divide-y divide-[#161513]/[0.09] border-b border-[#161513]/[0.09]">
-          <div className="hidden md:grid grid-cols-12 pb-3 font-body text-[9.5px] font-medium uppercase tracking-[0.24em] text-[#5E584F]">
-            <div className="col-span-3">Estándar</div>
-            <div className="col-span-5 text-[#9A783C]">
-              ALTUM SCI · Firma Privada
-            </div>
-            <div className="col-span-4">Modelo Tradicional</div>
-          </div>
-
-          {DIFERENCIAL_MINIMAL.map((row, idx) => (
-            <ScrollLateralGlide
-              key={row.eje}
-              direction={idx % 2 === 0 ? "left" : "right"}
-              distance={32}
+        {/* Cifras clave · 2×2 en mobile, 4 en línea en desktop */}
+        <div className="mt-6 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-[#161513]/[0.08] bg-[#161513]/[0.08]">
+          {metricas.map((mt, i) => (
+            <div
+              key={i}
+              className="bg-[#FCFBF8]/90 py-3.5 px-3 lg:py-7 lg:px-5 text-center"
             >
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-4 items-center">
-                <div className="md:col-span-3 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#5E584F]">
-                  {row.eje}
-                </div>
-                <div className="md:col-span-5 font-body text-sm text-[#161513] font-medium flex items-center gap-2.5">
-                  <span className="text-[#9A783C] text-xs">✦</span>
-                  <span>{row.altum}</span>
-                </div>
-                <div className="md:col-span-4 font-body text-xs sm:text-sm text-[#5E584F] font-normal">
-                  {row.convencional}
-                </div>
+              <div className="lux-metric text-[#9A783C] text-[1.85rem] leading-none lg:text-[2.75rem]">
+                {mt.value !== null ? (
+                  <AnimatedNumber
+                    value={mt.value}
+                    prefix={mt.prefix}
+                    suffix={mt.suffix}
+                  />
+                ) : (
+                  mt.raw
+                )}
               </div>
-            </ScrollLateralGlide>
+              <p className="font-body text-[12px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.2em] text-[#4E4A43] mt-2 lg:mt-2.5">
+                {mt.label}
+              </p>
+            </div>
           ))}
         </div>
 
-        <div className="mt-7 flex justify-end">
-          <Link
-            href="/servicios"
-            className="font-body text-[10.5px] font-medium uppercase tracking-[0.24em] text-[#9A783C] hover:text-[#161513] transition-colors"
-          >
-            Ver metodología completa →
-          </Link>
+        {/* Comparativa ALTUM vs. modelo tradicional */}
+        <div className="mt-8 lg:mt-16">
+          <div className="flex items-baseline justify-between gap-4 mb-2">
+            <h3 className="font-display text-[1.5rem] lg:text-[2rem] leading-tight text-[#161513]">
+              ALTUM <span className="text-[#5E584F]/70">vs.</span>{" "}
+              <em className="rd-serif text-[#5E584F]/80">lo tradicional</em>
+            </h3>
+            <Link
+              href="/servicios"
+              className="hidden lg:inline-flex shrink-0 items-center min-h-[44px] font-body text-[12px] font-medium uppercase tracking-[0.18em] text-[#9A783C] hover:text-[#161513] transition-colors"
+            >
+              Metodología →
+            </Link>
+          </div>
+
+          {/* Mobile: pares compactos */}
+          <ul className="lg:hidden divide-y divide-[#161513]/[0.09] border-y border-[#161513]/[0.09]">
+            {DIFERENCIAL.map((row) => (
+              <li key={row.eje} className="py-3">
+                <span className="sr-only">{row.eje}: </span>
+                <p className="flex gap-2 font-body text-[15px] font-medium leading-snug text-[#161513]">
+                  <span className="text-[#9A783C]" aria-hidden="true">
+                    ✦
+                  </span>
+                  <span>
+                    <span className="sr-only">ALTUM: </span>
+                    {row.altum}
+                  </span>
+                </p>
+                <p className="mt-0.5 pl-[1.35rem] font-body text-[13.5px] leading-snug text-[#5E584F]/75 line-through decoration-[#161513]/25">
+                  <span className="sr-only">Modelo tradicional: </span>
+                  {row.convencional}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          {/* Desktop: filas que convergen desde lados opuestos */}
+          <div className="hidden lg:block border-t border-[#161513]/[0.1]">
+            <div className="grid grid-cols-12 gap-6 pt-3 pb-1 font-body text-[11px] font-medium uppercase tracking-[0.22em] text-[#5E584F]">
+              <div className="col-span-3">Criterio</div>
+              <div className="col-span-5 text-[#9A783C]">ALTUM SCI</div>
+              <div className="col-span-4">Modelo tradicional</div>
+            </div>
+            {DIFERENCIAL.map((row, idx) => (
+              <ComparativaFila key={row.eje} row={row} idx={idx} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

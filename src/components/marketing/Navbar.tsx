@@ -10,6 +10,7 @@ import { WHATSAPP_URL } from "@/lib/constants";
 import { LUX_EASE } from "@/lib/animation-config";
 import { useFavorites } from "@/lib/favorites";
 import { useSiteConfig } from "@/components/marketing/SiteConfigContext";
+import { publicLogoSrc } from "@/lib/logo";
 
 const links = [
   { href: "/", label: "Inicio" },
@@ -73,7 +74,7 @@ export default function Navbar() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={siteConfig.perfil.logoUrl || "/logo-altum-crop.png"}
+              src={publicLogoSrc(siteConfig.perfil.logoUrl)}
               alt="ALTUM SCI — Inmobiliaria en Río Negro"
               width={180}
               height={211}

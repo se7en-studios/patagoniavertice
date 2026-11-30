@@ -12,7 +12,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { useLenis } from "lenis/react";
+import { useSmoothScroll } from "@/components/ui/SmoothScroll";
 import { ArrowUpRight } from "lucide-react";
 import { SplitLineReveal, HairlineReveal } from "@/components/ui/LuxuryMotion";
 import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCanvas";
@@ -138,7 +138,7 @@ const STICKY_TOP = 112;
 
 function PilaresScrolly() {
   const reduced = useSafeReducedMotion();
-  const lenis = useLenis();
+  const lenis = useSmoothScroll();
   const trackRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);

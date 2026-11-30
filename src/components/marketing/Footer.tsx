@@ -18,6 +18,7 @@ import { PatagoniaTopographyCanvas } from "@/components/ui/PatagoniaTopographyCa
 import { MagneticPull } from "@/components/ui/KineticCard3D";
 import { SplitLineReveal, HairlineReveal } from "@/components/ui/LuxuryMotion";
 import { useSiteConfig } from "@/components/marketing/SiteConfigContext";
+import { publicLogoSrc } from "@/lib/logo";
 
 const navLinks = [
   { href: "/", label: "Inicio" },
@@ -43,7 +44,7 @@ export default function Footer() {
   const waDigits = (perfil.whatsapp || "5492996095742").replace(/\D/g, "");
   const waHref = waDigits ? `https://wa.me/${waDigits}` : WHATSAPP_URL;
   const telHref = `tel:+${(perfil.telefono || "5492996095742").replace(/\D/g, "")}`;
-  const logoSrc = perfil.logoUrl || "/logo-altum-crop.png";
+  const logoSrc = publicLogoSrc(perfil.logoUrl);
   const avatarSrc = perfil.foto || "/estela-avatar.jpg";
   const redes = [
     { label: "Instagram", href: perfil.redes?.instagram?.trim() },

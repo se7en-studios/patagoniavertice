@@ -686,3 +686,13 @@ html[data-motion="ninguna"] *::after {
   }
 }
 
+
+/* Performance en touch: `will-change` permanente en decenas de elementos creaba
+   ~80 capas de composición y ~600 ms de "Layerize" al cargar en mobile. Sin él,
+   el navegador promueve la capa sólo mientras el transform está cambiando. */
+@media (pointer: coarse) {
+  .will-change-transform,
+  .will-change-\[clip-path\2c transform\] {
+    will-change: auto;
+  }
+}

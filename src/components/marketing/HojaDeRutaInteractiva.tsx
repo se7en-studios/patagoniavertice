@@ -18,7 +18,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { useLenis } from "lenis/react";
+import { useSmoothScroll } from "@/components/ui/SmoothScroll";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -536,7 +536,7 @@ function useEtapaFill(progress: MotionValue<number>, i: number) {
 
 export default function HojaDeRutaInteractiva() {
   const reduced = useSafeReducedMotion();
-  const lenis = useLenis();
+  const lenis = useSmoothScroll();
   const [activeId, setActiveId] = useState<string>(ESCENARIOS[0].id);
   const [activePanel, setActivePanel] = useState(0);
   const escIndex = Math.max(

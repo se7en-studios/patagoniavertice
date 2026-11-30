@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { gsap as GsapType } from "gsap";
 
 export interface RioNegroEnclave {
   readonly code: string;
@@ -114,148 +113,159 @@ export function RioNegroBlueprintRoute({
     const containerEl = containerRef.current;
     const routePathEl = routePathRef.current;
     if (!containerEl || !routePathEl) return;
+    // Oculto (p. ej. `hidden lg:block` en mobile): no descargar GSAP.
+    if (containerEl.getClientRects().length === 0) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+    // GSAP + ScrollTrigger (~115 KB) se cargan bajo demanda, fuera del bundle inicial.
+    let ctx: ReturnType<typeof GsapType.context> | undefined;
+    let cancelled = false;
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ default: gsap }, { ScrollTrigger }]) => {
+        if (cancelled) return;
+        gsap.registerPlugin(ScrollTrigger);
 
-    const totalLength = routePathEl.getTotalLength();
+        const totalLength = routePathEl.getTotalLength();
 
-    const ctx = gsap.context(() => {
-      gsap.set(routePathEl, {
-        strokeDasharray: totalLength,
-        strokeDashoffset: totalLength,
-      });
+        ctx = gsap.context(() => {
+          gsap.set(routePathEl, {
+            strokeDasharray: totalLength,
+            strokeDashoffset: totalLength,
+          });
 
-      if (fillPathRef.current) {
-        gsap.set(fillPathRef.current, { opacity: 0 });
-      }
+          if (fillPathRef.current) {
+            gsap.set(fillPathRef.current, { opacity: 0 });
+          }
 
-      ringRefs.current.forEach((ringEl) => {
-        if (!ringEl) return;
-        gsap.set(ringEl, {
-          strokeDasharray: RING_CIRCUMFERENCE,
-          strokeDashoffset: RING_CIRCUMFERENCE,
-        });
-      });
+          ringRefs.current.forEach((ringEl) => {
+            if (!ringEl) return;
+            gsap.set(ringEl, {
+              strokeDasharray: RING_CIRCUMFERENCE,
+              strokeDashoffset: RING_CIRCUMFERENCE,
+            });
+          });
 
-      diamondRefs.current.forEach((diamondEl) => {
-        if (!diamondEl) return;
-        gsap.set(diamondEl, {
-          opacity: 0.22,
-          scale: 0.65,
-          transformOrigin: "12px 12px",
-        });
-      });
+          diamondRefs.current.forEach((diamondEl) => {
+            if (!diamondEl) return;
+            gsap.set(diamondEl, {
+              opacity: 0.22,
+              scale: 0.65,
+              transformOrigin: "12px 12px",
+            });
+          });
 
-      dropRefs.current.forEach((dropEl) => {
-        if (!dropEl) return;
-        gsap.set(dropEl, {
-          scaleY: 0,
-          opacity: 0,
-          transformOrigin: "top center",
-        });
-      });
+          dropRefs.current.forEach((dropEl) => {
+            if (!dropEl) return;
+            gsap.set(dropEl, {
+              scaleY: 0,
+              opacity: 0,
+              transformOrigin: "top center",
+            });
+          });
 
-      labelRefs.current.forEach((labelEl) => {
-        if (!labelEl) return;
-        gsap.set(labelEl, {
-          opacity: 0.36,
-          y: 4,
-        });
-      });
+          labelRefs.current.forEach((labelEl) => {
+            if (!labelEl) return;
+            gsap.set(labelEl, {
+              opacity: 0.36,
+              y: 4,
+            });
+          });
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerEl,
-          start: "top 88%",
-          end: "top 28%",
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      });
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: containerEl,
+              start: "top 88%",
+              end: "top 28%",
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+            },
+          });
 
-      tl.to(
-        routePathEl,
-        {
-          strokeDashoffset: 0,
-          duration: 1,
-          ease: "none",
-        },
-        0,
-      );
-
-      if (fillPathRef.current) {
-        tl.to(
-          fillPathRef.current,
-          {
-            opacity: 1,
-            duration: 0.85,
-            ease: "power1.out",
-          },
-          0.08,
-        );
-      }
-
-      RIO_NEGRO_ENCLAVES.forEach((enclave, idx) => {
-        const ringEl = ringRefs.current[idx];
-        const diamondEl = diamondRefs.current[idx];
-        const dropEl = dropRefs.current[idx];
-        const labelEl = labelRefs.current[idx];
-
-        if (ringEl) {
           tl.to(
-            ringEl,
+            routePathEl,
             {
               strokeDashoffset: 0,
-              duration: 0.16,
-              ease: "power2.out",
+              duration: 1,
+              ease: "none",
             },
-            Math.max(0, enclave.scrubAt - 0.03),
+            0,
           );
-        }
 
-        if (diamondEl) {
-          tl.to(
-            diamondEl,
-            {
-              opacity: 1,
-              scale: 1,
-              duration: 0.14,
-              ease: "power2.out",
-            },
-            Math.max(0, enclave.scrubAt - 0.01),
-          );
-        }
+          if (fillPathRef.current) {
+            tl.to(
+              fillPathRef.current,
+              {
+                opacity: 1,
+                duration: 0.85,
+                ease: "power1.out",
+              },
+              0.08,
+            );
+          }
 
-        if (dropEl) {
-          tl.to(
-            dropEl,
-            {
-              scaleY: 1,
-              opacity: 1,
-              duration: 0.14,
-              ease: "power2.out",
-            },
-            enclave.scrubAt,
-          );
-        }
+          RIO_NEGRO_ENCLAVES.forEach((enclave, idx) => {
+            const ringEl = ringRefs.current[idx];
+            const diamondEl = diamondRefs.current[idx];
+            const dropEl = dropRefs.current[idx];
+            const labelEl = labelRefs.current[idx];
 
-        if (labelEl) {
-          tl.to(
-            labelEl,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.16,
-              ease: "power2.out",
-            },
-            enclave.scrubAt,
-          );
-        }
-      });
-    }, containerRef);
+            if (ringEl) {
+              tl.to(
+                ringEl,
+                {
+                  strokeDashoffset: 0,
+                  duration: 0.16,
+                  ease: "power2.out",
+                },
+                Math.max(0, enclave.scrubAt - 0.03),
+              );
+            }
+
+            if (diamondEl) {
+              tl.to(
+                diamondEl,
+                {
+                  opacity: 1,
+                  scale: 1,
+                  duration: 0.14,
+                  ease: "power2.out",
+                },
+                Math.max(0, enclave.scrubAt - 0.01),
+              );
+            }
+
+            if (dropEl) {
+              tl.to(
+                dropEl,
+                {
+                  scaleY: 1,
+                  opacity: 1,
+                  duration: 0.14,
+                  ease: "power2.out",
+                },
+                enclave.scrubAt,
+              );
+            }
+
+            if (labelEl) {
+              tl.to(
+                labelEl,
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.16,
+                  ease: "power2.out",
+                },
+                enclave.scrubAt,
+              );
+            }
+          });
+        }, containerRef);
+      },
+    );
 
     return () => {
-      ctx.revert();
+      cancelled = true;
+      ctx?.revert();
     };
   }, []);
 
@@ -347,7 +357,9 @@ export function RioNegroBlueprintRoute({
         <path
           d={ELEVATION_ROUTE_PATH}
           fill="none"
-          stroke={isLight ? "rgba(22, 21, 19, 0.1)" : "rgba(223, 194, 125, 0.14)"}
+          stroke={
+            isLight ? "rgba(22, 21, 19, 0.1)" : "rgba(223, 194, 125, 0.14)"
+          }
           strokeWidth="1"
         />
 

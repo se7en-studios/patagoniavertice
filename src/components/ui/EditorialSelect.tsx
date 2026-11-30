@@ -67,7 +67,7 @@ export function EditorialSelect({
     <div ref={rootRef} className="relative">
       <span
         id={`${id}-label`}
-        className="flex items-center gap-1.5 font-body text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#9A783C] mb-1"
+        className="flex items-center gap-1.5 font-body text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#7D5E29] mb-1"
       >
         {icon}
         <span>{label}</span>

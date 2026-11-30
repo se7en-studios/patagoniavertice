@@ -52,7 +52,9 @@ export function AnimatedNumber({
   const finalLabel = `${prefix}${value.toLocaleString("es-AR")}${suffix}`;
 
   return (
-    <span ref={ref} aria-label={finalLabel}>
+    <span ref={ref}>
+      {/* Valor final para lectores de pantalla; el conteo animado queda oculto */}
+      <span className="sr-only">{finalLabel}</span>
       <span aria-hidden="true">
         {prefix}
         {count.toLocaleString("es-AR")}

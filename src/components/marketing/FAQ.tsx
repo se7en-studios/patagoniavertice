@@ -68,7 +68,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
             <div className="order-1 space-y-3 lg:space-y-6">
               <div className="flex items-center gap-3">
                 <span className="h-px w-8 bg-[#9A783C]" />
-                <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
                   Preguntas frecuentes
                 </span>
               </div>
@@ -138,10 +138,10 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="block font-display text-[1.1rem] sm:text-base text-[#161513] group-hover:text-[#9A783C] transition-colors">
+                  <span className="block font-display text-[1.1rem] sm:text-base text-[#161513] group-hover:text-[#7D5E29] transition-colors">
                     ¿Tiene una consulta puntual?
                   </span>
-                  <span className="block font-body text-[10.5px] sm:text-[10px] font-medium uppercase tracking-[0.18em] text-[#9A783C] mt-0.5">
+                  <span className="block font-body text-[10.5px] sm:text-[10px] font-medium uppercase tracking-[0.18em] text-[#7D5E29] mt-0.5">
                     Hablar con Estela ↗
                   </span>
                 </div>
@@ -156,14 +156,16 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
               aria-label="Categorías"
               className="flex flex-nowrap lg:flex-wrap gap-2 overflow-x-auto lg:overflow-visible -mx-6 px-6 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 pb-1 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {categorias.map((cat) => {
+              {categorias.map((cat, idx) => {
                 const isCatActive = categoriaActiva === cat;
                 return (
                   <button
                     key={cat}
                     type="button"
                     role="tab"
+                    id={`faq-tab-${idx}`}
                     aria-selected={isCatActive}
+                    aria-controls="faq-tabpanel"
                     onClick={() => {
                       setCategoriaActiva(cat);
                       setOpenIndex(0);
@@ -187,7 +189,12 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
               })}
             </div>
 
-            <div className="divide-y divide-[#161513]/[0.09] rounded-3xl lux-light-surface overflow-hidden">
+            <div
+              role="tabpanel"
+              id="faq-tabpanel"
+              aria-labelledby={`faq-tab-${Math.max(0, categorias.indexOf(categoriaActiva))}`}
+              className="divide-y divide-[#161513]/[0.09] rounded-3xl lux-light-surface overflow-hidden"
+            >
               {filtradas.length > 0 ? (
                 filtradas.map((faq, i) => {
                   const isOpen = openIndex === i;
@@ -215,7 +222,7 @@ export default function FAQ({ faqsCustom }: { faqsCustom?: FaqLandingItem[] }) {
                         aria-controls={panelId}
                       >
                         <span className="flex items-baseline gap-3 sm:gap-4">
-                          <span className="hidden sm:inline font-mono text-xs text-[#9A783C] shrink-0">
+                          <span className="hidden sm:inline font-mono text-xs text-[#7D5E29] shrink-0">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <span className="font-display text-[#161513] group-hover:text-[#9A783C] transition-colors duration-400 text-[1.15rem] sm:text-xl leading-snug">

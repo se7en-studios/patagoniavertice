@@ -330,14 +330,14 @@ export default function PropiedadesDestacadasHome({
                 className="flex items-center gap-3"
               >
                 <span className="h-px w-8 bg-[#9A783C]" />
-                <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
                   Cartera seleccionada
                 </span>
               </m.div>
               {listaBase.length > 0 && (
                 <Link
                   href="/proyectos"
-                  className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] font-body text-[11px] font-medium uppercase tracking-[0.18em] text-[#161513] hover:text-[#9A783C]"
+                  className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] font-body text-[11px] font-medium uppercase tracking-[0.18em] text-[#161513] hover:text-[#7D5E29]"
                 >
                   Ver todo
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#9A783C]" />
@@ -368,7 +368,7 @@ export default function PropiedadesDestacadasHome({
               <button
                 type="button"
                 onClick={() => setModalComparador(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#9A783C]/45 bg-[#9A783C]/10 text-[#9A783C] px-5 py-2.5 font-body text-[10px] font-medium uppercase tracking-[0.2em] hover:bg-[#161513] hover:border-[#161513] hover:text-[#F7F4EE] transition-colors duration-400"
+                className="inline-flex items-center gap-2 rounded-full border border-[#9A783C]/45 bg-[#9A783C]/10 text-[#7D5E29] px-5 py-2.5 font-body text-[10px] font-medium uppercase tracking-[0.2em] hover:bg-[#161513] hover:border-[#161513] hover:text-[#F7F4EE] transition-colors duration-400"
               >
                 <span>Comparar ({compararIds.length})</span>
               </button>
@@ -397,6 +397,19 @@ export default function PropiedadesDestacadasHome({
                 <div
                   role="tablist"
                   aria-label="Filtrar cartera"
+                  onKeyDown={(e) => {
+                    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                    e.preventDefault();
+                    const ids = CATEGORIAS_TAB.map((t) => t.id);
+                    const cur = ids.indexOf(tabActiva);
+                    const next =
+                      ids[
+                        (cur + (e.key === "ArrowRight" ? 1 : -1) + ids.length) %
+                          ids.length
+                      ];
+                    cambiarTab(next);
+                    document.getElementById(`prop-tab-${next}`)?.focus();
+                  }}
                   className="flex flex-nowrap items-center gap-6 overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                   {CATEGORIAS_TAB.map((tab) => {
@@ -406,11 +419,14 @@ export default function PropiedadesDestacadasHome({
                         key={tab.id}
                         type="button"
                         role="tab"
+                        id={`prop-tab-${tab.id}`}
                         aria-selected={isTabActive}
+                        aria-controls="prop-tabpanel"
+                        tabIndex={isTabActive ? 0 : -1}
                         onClick={() => cambiarTab(tab.id)}
                         className={`relative shrink-0 whitespace-nowrap min-h-[44px] py-3 font-body text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-400 ${
                           isTabActive
-                            ? "text-[#9A783C]"
+                            ? "text-[#7D5E29]"
                             : "text-[#5E584F] hover:text-[#161513]"
                         }`}
                       >
@@ -438,6 +454,11 @@ export default function PropiedadesDestacadasHome({
                 </span>
               </div>
 
+              <div
+                role="tabpanel"
+                id="prop-tabpanel"
+                aria-labelledby={`prop-tab-${tabActiva}`}
+              >
               {listaFiltrada.length > 0 ? (
                 <div>
                   <m.div
@@ -586,7 +607,7 @@ export default function PropiedadesDestacadasHome({
                                 className={`hidden md:block absolute top-4 right-4 font-body text-[9.5px] uppercase tracking-[0.18em] rounded-full px-3 py-1.5 backdrop-blur-md transition-all duration-400 ${
                                   isComparando
                                     ? "bg-[#161513] text-[#F7F4EE] font-medium"
-                                    : "bg-[#FCFBF8]/90 text-[#161513]/85 border border-[#161513]/[0.08] hover:border-[#9A783C] hover:text-[#9A783C]"
+                                    : "bg-[#FCFBF8]/90 text-[#161513]/85 border border-[#161513]/[0.08] hover:border-[#9A783C] hover:text-[#7D5E29]"
                                 }`}
                               >
                                 {isComparando ? "✓ En lista" : "+ Comparar"}
@@ -611,7 +632,7 @@ export default function PropiedadesDestacadasHome({
                                   <span className="truncate uppercase tracking-[0.16em]">
                                     {p.barrio ? p.barrio : "Río Negro"}
                                   </span>
-                                  <span className="inline-flex items-center gap-1 text-[#9A783C] font-medium shrink-0">
+                                  <span className="inline-flex items-center gap-1 text-[#7D5E29] font-medium shrink-0">
                                     <Maximize2 className="w-3 h-3" />
                                     {formatSuperficie(p.superficie_m2)}
                                   </span>
@@ -647,7 +668,7 @@ export default function PropiedadesDestacadasHome({
 
                                 <Link
                                   href={detailHref}
-                                  className="inline-flex items-center justify-center px-4 h-11 md:h-10 rounded-full border border-[#161513]/[0.15] text-[#4E4A43] hover:text-[#9A783C] hover:border-[#9A783C] font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors duration-400"
+                                  className="inline-flex items-center justify-center px-4 h-11 md:h-10 rounded-full border border-[#161513]/[0.15] text-[#4E4A43] hover:text-[#7D5E29] hover:border-[#9A783C] font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors duration-400"
                                 >
                                   Dossier
                                 </Link>
@@ -700,6 +721,7 @@ export default function PropiedadesDestacadasHome({
                   </button>
                 </div>
               )}
+              </div>
             </>
           ) : (
             /* Estado Cartera Privada / Off-Market (cuando aún no se publicaron propiedades en el Admin) */
@@ -711,7 +733,7 @@ export default function PropiedadesDestacadasHome({
               >
                 <div className="space-y-4 sm:space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                    <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
                       Cartera off-market
                     </span>
 
@@ -821,7 +843,7 @@ export default function PropiedadesDestacadasHome({
                     </MagneticPull>
                     <Link
                       href="/contacto"
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:h-12 sm:rounded-full sm:border sm:border-[#161513]/[0.16] sm:hover:border-[#9A783C] sm:px-6 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] hover:text-[#9A783C] sm:bg-[#FCFBF8] transition-colors duration-400"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:h-12 sm:rounded-full sm:border sm:border-[#161513]/[0.16] sm:hover:border-[#9A783C] sm:px-6 font-body text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#161513] hover:text-[#7D5E29] sm:bg-[#FCFBF8] transition-colors duration-400"
                     >
                       Enviar requerimiento
                       <ArrowUpRight className="w-3.5 h-3.5 text-[#9A783C] sm:hidden" />
@@ -885,7 +907,7 @@ export default function PropiedadesDestacadasHome({
             className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-2xl rounded-2xl bg-[#FCFBF8]/95 border border-[#161513]/[0.14] px-4 py-3 text-[#161513] shadow-[0_24px_60px_-18px_rgba(22,21,19,0.28)] backdrop-blur-2xl flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-2.5 overflow-x-auto">
-              <span className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A783C] shrink-0">
+              <span className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#7D5E29] shrink-0">
                 Selección ({compararIds.length}/3)
               </span>
               <div className="flex items-center gap-1.5">
@@ -1000,7 +1022,7 @@ export default function PropiedadesDestacadasHome({
                         <span className="block font-body text-[9.5px] uppercase tracking-[0.2em] text-[#5E584F]">
                           Condición
                         </span>
-                        <span className="block font-display italic text-xl text-[#9A783C] mt-1">
+                        <span className="block font-display italic text-xl text-[#7D5E29] mt-1">
                           Valor privado
                         </span>
                       </div>
@@ -1017,7 +1039,7 @@ export default function PropiedadesDestacadasHome({
                     {quickViewProp.servicios &&
                       quickViewProp.servicios.length > 0 && (
                         <div className="space-y-2 mb-5">
-                          <span className="block font-body text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#9A783C]">
+                          <span className="block font-body text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#7D5E29]">
                             Atributos Destacados
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1026,7 +1048,7 @@ export default function PropiedadesDestacadasHome({
                                 key={srv}
                                 className="flex items-center gap-2 text-xs font-body text-[#4E4A43]"
                               >
-                                <span className="text-[#9A783C]">✦</span>
+                                <span className="text-[#7D5E29]">✦</span>
                                 <span>{srv}</span>
                               </div>
                             ))}
@@ -1039,7 +1061,7 @@ export default function PropiedadesDestacadasHome({
                     <button
                       type="button"
                       onClick={() => imprimirFichaPropiedad(quickViewProp)}
-                      className="flex-1 py-2.5 px-4 rounded-full border border-[#161513]/[0.16] hover:border-[#9A783C] text-[#161513] hover:text-[#9A783C] bg-[#FCFBF8] font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors"
+                      className="flex-1 py-2.5 px-4 rounded-full border border-[#161513]/[0.16] hover:border-[#9A783C] text-[#161513] hover:text-[#7D5E29] bg-[#FCFBF8] font-body text-[10px] font-medium uppercase tracking-[0.2em] transition-colors"
                     >
                       Dossier PDF
                     </button>
@@ -1057,7 +1079,7 @@ export default function PropiedadesDestacadasHome({
                   <div>
                     <div className="flex items-start justify-between gap-4 mb-4">
                       <div>
-                        <span className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A783C] block mb-1.5">
+                        <span className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#7D5E29] block mb-1.5">
                           {quickViewProp.barrio
                             ? `${quickViewProp.barrio} · `
                             : ""}
@@ -1087,7 +1109,7 @@ export default function PropiedadesDestacadasHome({
                   <div className="pt-5 border-t border-[#161513]/[0.09]">
                     {visitaAgendadaOk ? (
                       <div className="p-5 rounded-2xl bg-[#EFEAE0] border border-[#9A783C]/30 text-center space-y-2">
-                        <p className="font-display text-xl text-[#9A783C]">
+                        <p className="font-display text-xl text-[#7D5E29]">
                           Consulta registrada
                         </p>
                         <p className="font-body text-xs text-[#4E4A43] leading-relaxed">
@@ -1101,7 +1123,7 @@ export default function PropiedadesDestacadasHome({
                         onSubmit={handleAgendarDesdeQuickView}
                         className="space-y-3"
                       >
-                        <span className="block font-body text-[10px] font-medium uppercase tracking-[0.22em] text-[#9A783C]">
+                        <span className="block font-body text-[10px] font-medium uppercase tracking-[0.22em] text-[#7D5E29]">
                           Consultar Valor Privado o Coordinar Visita
                         </span>
 
@@ -1182,7 +1204,7 @@ export default function PropiedadesDestacadasHome({
             >
               <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#161513]/[0.1]">
                 <div>
-                  <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                  <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
                     Comparativa Privada
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl text-[#161513] mt-1">
@@ -1213,7 +1235,7 @@ export default function PropiedadesDestacadasHome({
                         >
                           <Link
                             href={`/proyectos/${p.id}`}
-                            className="hover:text-[#9A783C] transition-colors"
+                            className="hover:text-[#7D5E29] transition-colors"
                           >
                             {p.titulo}
                           </Link>
@@ -1229,7 +1251,7 @@ export default function PropiedadesDestacadasHome({
                       {propiedadesComparadas.map((p) => (
                         <td
                           key={p.id}
-                          className="py-3.5 px-4 font-display italic text-[#9A783C]"
+                          className="py-3.5 px-4 font-display italic text-[#7D5E29]"
                         >
                           Valor privado
                         </td>

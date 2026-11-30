@@ -126,7 +126,7 @@ const ESCENARIOS: Escenario[] = [
         paso: "03",
         titulo: "Presentación a compradores calificados",
         detalle:
-          "Activamos nuestra cartera de inversores verificados y filtramos cada consulta antes de coordinar una visita a tu propiedad.",
+          "Activamos nuestra cartera de inversores verificados y filtramos cada consulta antes de coordinar una visita a su propiedad.",
       },
       {
         paso: "04",
@@ -155,7 +155,7 @@ const ESCENARIOS: Escenario[] = [
         paso: "01",
         titulo: "Videollamada de estrategia territorial",
         detalle:
-          "Analizamos en vivo las diferencias entre Alto Valle, Cordillera y Costa Atlántica según tu objetivo patrimonial o de renta.",
+          "Analizamos en vivo las diferencias entre Alto Valle, Cordillera y Costa Atlántica según su objetivo patrimonial o de renta.",
       },
       {
         paso: "02",
@@ -173,7 +173,7 @@ const ESCENARIOS: Escenario[] = [
         paso: "04",
         titulo: "Posesión y gestión posterior",
         detalle:
-          "Si lo necesitás, continuamos con la administración y el seguimiento de tu propiedad en Río Negro.",
+          "Si lo necesita, continuamos con la administración y el seguimiento de su propiedad en Río Negro.",
       },
     ],
     waTexto:
@@ -301,7 +301,7 @@ function SelectorEscenarios({
                 : "border border-[#161513]/15 bg-[#FCFBF8] text-[#4E4A43] hover:border-[#9A783C]/60 hover:text-[#161513]"
             }`}
           >
-            <span className={active ? "text-[#DFC27D]" : "text-[#9A783C]"}>
+            <span className={active ? "text-[#DFC27D]" : "text-[#7D5E29]"}>
               {iconFor(esc.id)}
             </span>
             <span className="whitespace-nowrap">{esc.label}</span>
@@ -352,10 +352,10 @@ function PanelEtapa({
         </span>
 
         <div className="relative flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9A783C]/35 text-[#9A783C]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9A783C]/35 text-[#7D5E29]">
             <Icono className="h-4 w-4" strokeWidth={1.5} />
           </span>
-          <span className="lux-eyebrow text-[11px] text-[#9A783C]">
+          <span className="lux-eyebrow text-[11px] text-[#7D5E29]">
             Etapa {etapa.paso}
           </span>
         </div>
@@ -397,7 +397,7 @@ function PanelCierre({ escenario }: { escenario: Escenario }) {
       </span>
 
       <div className="relative">
-        <span className="lux-eyebrow mb-2 block text-[11px] text-[#9A783C] sm:mb-0">
+        <span className="lux-eyebrow mb-2 block text-[11px] text-[#7D5E29] sm:mb-0">
           {escenario.eyebrow}
         </span>
         <h3 className="mt-2 hidden font-display text-[1.6rem] font-light leading-[1.12] text-[#161513] sm:block lg:text-[2.1rem]">
@@ -420,7 +420,7 @@ function PanelCierre({ escenario }: { escenario: Escenario }) {
               key={doc}
               className="flex items-start gap-2.5 font-body text-[15px] leading-snug text-[#4E4A43]"
             >
-              <span aria-hidden="true" className="mt-px text-[#9A783C]">
+              <span aria-hidden="true" className="mt-px text-[#7D5E29]">
                 ✦
               </span>
               <span>{doc}</span>
@@ -454,7 +454,7 @@ function PanelCierre({ escenario }: { escenario: Escenario }) {
               escenario: escenario.id,
             })
           }
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#161513]/20 bg-[#FCFBF8] px-5 py-3 font-body text-[11px] uppercase tracking-[0.18em] text-[#161513] transition-colors hover:border-[#9A783C] hover:text-[#9A783C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A783C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EFEAE0]"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#161513]/20 bg-[#FCFBF8] px-5 py-3 font-body text-[11px] uppercase tracking-[0.18em] text-[#161513] transition-colors hover:border-[#9A783C] hover:text-[#7D5E29] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A783C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EFEAE0]"
         >
           <Calendar className="h-3.5 w-3.5 text-[#9A783C]" />
           <span>Agendar reunión privada</span>
@@ -651,7 +651,7 @@ export default function HojaDeRutaInteractiva() {
         <div className="max-w-2xl">
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-[#9A783C]" />
-            <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+            <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
               Protocolo operativo
             </span>
           </div>
@@ -659,12 +659,12 @@ export default function HojaDeRutaInteractiva() {
             className="lux-display text-[#161513]"
             style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.6rem)" }}
           >
-            Tu hoja de ruta{" "}
+            Su hoja de ruta{" "}
             <em className="rd-serif text-[#9A783C]">paso a paso.</em>
           </h2>
         </div>
         <p className="max-w-md font-body text-[15px] font-light leading-relaxed text-[#4E4A43]">
-          Elegí tu situación y recorré cada etapa: qué hacemos, qué
+          Elija su situación y recorra cada etapa: qué hacemos, qué
           documentación hace falta y en cuánto tiempo, siempre bajo matrícula
           colegiada en Río Negro.
         </p>

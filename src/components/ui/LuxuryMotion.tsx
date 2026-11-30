@@ -110,10 +110,12 @@ export function ScrollLateralGlide({
     [0, 0.3, 0.72, 1],
     [sign * distance, 0, 0, -sign * Math.round(distance * 0.45)],
   );
+  // Entra desde 0 (no desde un valor parcial) y no se desvanece al salir:
+  // así el texto nunca queda "semi-transparente" con contraste insuficiente.
   const opacity = useTransform(
     smoothProgress,
     [0, 0.2, 0.85, 1],
-    [0.35, 1, 1, 0.78],
+    [0, 1, 1, 1],
   );
 
   return (

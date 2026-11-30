@@ -144,8 +144,8 @@ export default function TasadorExpress() {
   });
   const xTitulo = useTransform(entrada, [0, 1], [-90, 0]);
   const xForm = useTransform(entrada, [0, 1], [90, 0]);
-  const opTitulo = useTransform(entrada, [0, 0.6], [0.35, 1]);
-  const opForm = useTransform(entrada, [0.1, 0.7], [0.35, 1]);
+  const opTitulo = useTransform(entrada, [0, 0.6], [0, 1]);
+  const opForm = useTransform(entrada, [0.1, 0.7], [0, 1]);
 
   // Al pasar al paso 2 en móvil, alinear el inicio del formulario (el paso 2 es más corto)
   const irAPaso2 = () => {
@@ -184,7 +184,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
   const solicitarTasacion = async () => {
     if (!nombre.trim() || !telefono.trim()) {
       setError(
-        "Por favor completá tu nombre y WhatsApp para coordinar el dictamen.",
+        "Por favor, complete su nombre y WhatsApp para coordinar el dictamen.",
       );
       return;
     }
@@ -246,7 +246,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
               <div className="order-1 space-y-3 lg:space-y-7">
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-[#9A783C]" />
-                  <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                  <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
                     Tasación confidencial
                   </span>
                 </div>
@@ -284,7 +284,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                   >
                     <span className="inline-flex items-center gap-2.5">
                       <ShieldCheck className="w-4 h-4 text-[#9A783C] shrink-0" />
-                      <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                      <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
                         Criterio en {localidad.split(" / ")[0]}
                       </span>
                     </span>
@@ -328,7 +328,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                           <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[#5E584F]">
                             Entregable
                           </span>
-                          <span className="text-[#9A783C] font-medium mt-0.5 block">
+                          <span className="text-[#7D5E29] font-medium mt-0.5 block">
                             {perfilZona.modalidad}
                           </span>
                         </div>
@@ -360,7 +360,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
 
                 <Link
                   href="/tasaciones"
-                  className="inline-flex items-center gap-2 min-h-[44px] font-body text-[11px] uppercase tracking-[0.18em] text-[#9A783C] hover:text-[#161513] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] font-body text-[11px] uppercase tracking-[0.18em] text-[#7D5E29] hover:text-[#161513] transition-colors"
                 >
                   <span>¿Para banco o sucesión? Tasaciones oficiales</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -379,7 +379,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
               <div className="lux-light-surface rounded-3xl p-5 sm:p-10">
                 <div className="flex items-center justify-between gap-4 border-b border-[#161513]/[0.09] pb-4 mb-5 sm:pb-5 sm:mb-7">
                   <div>
-                    <span className="lux-eyebrow text-[10px] text-[#9A783C] block">
+                    <span className="lux-eyebrow text-[10px] text-[#7D5E29] block">
                       Paso {step} de 2
                     </span>
                     <h3 className="font-display text-[1.4rem] sm:text-2xl text-[#161513] mt-1 leading-tight">
@@ -413,7 +413,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                       role="status"
                       aria-live="polite"
                     >
-                      <span className="inline-flex w-12 h-12 rounded-full bg-[#EFEAE0] border border-[#9A783C]/40 text-[#9A783C] items-center justify-center text-lg">
+                      <span className="inline-flex w-12 h-12 rounded-full bg-[#EFEAE0] border border-[#9A783C]/40 text-[#7D5E29] items-center justify-center text-lg">
                         ✓
                       </span>
                       <h4 className="font-display text-3xl text-[#161513]">
@@ -504,7 +504,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                               >
                                 <Icon
                                   className={`w-4 h-4 shrink-0 ${
-                                    active ? "text-[#DFC27D]" : "text-[#9A783C]"
+                                    active ? "text-[#DFC27D]" : "text-[#7D5E29]"
                                   }`}
                                   strokeWidth={1.6}
                                 />
@@ -595,7 +595,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                       <div className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#161513]/[0.09] flex items-center justify-between gap-3 text-[14px] sm:text-xs font-body text-[#4E4A43]">
                         <span className="min-w-0">
                           {TIPOS_INMUEBLE.find((t) => t.id === tipo)?.label} ·{" "}
-                          <strong className="text-[#9A783C] font-medium">
+                          <strong className="text-[#7D5E29] font-medium">
                             {localidad}
                           </strong>{" "}
                           · {superficie}
@@ -603,7 +603,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                         <button
                           type="button"
                           onClick={() => setStep(1)}
-                          className="shrink-0 min-h-[44px] text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A783C] hover:text-[#161513] underline underline-offset-4"
+                          className="shrink-0 min-h-[44px] text-[10px] font-medium uppercase tracking-[0.2em] text-[#7D5E29] hover:text-[#161513] underline underline-offset-4"
                         >
                           Editar
                         </button>
@@ -658,7 +658,7 @@ Mi nombre es ${nombre.trim()}. ¿Cuándo podríamos coordinar el relevamiento?`;
                         <button
                           type="button"
                           onClick={() => setStep(1)}
-                          className="min-h-[48px] px-6 py-3 rounded-full border border-[#161513]/[0.18] bg-[#FCFBF8] text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] font-body text-[10.5px] font-medium uppercase tracking-[0.2em] transition-colors"
+                          className="min-h-[48px] px-6 py-3 rounded-full border border-[#161513]/[0.18] bg-[#FCFBF8] text-[#161513] hover:border-[#9A783C] hover:text-[#7D5E29] font-body text-[10.5px] font-medium uppercase tracking-[0.2em] transition-colors"
                         >
                           ← Volver
                         </button>

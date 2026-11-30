@@ -9,6 +9,7 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 import "./styles/typography.css";
 import AppShell from "@/components/marketing/AppShell";
+import { INTRO_BOOT_SCRIPT } from "@/components/ui/ArchitecturalIntroCurtain";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { contact, siteName, siteTagline, siteUrl } from "@/lib/seo";
 
@@ -182,8 +183,12 @@ export default async function RootLayout({
       lang="es"
       className={chivoMono.variable}
       data-motion={siteConfig.theme.motionLevel}
+      // El script de la cortina puede agregar data-altum-intro antes de hidratar.
+      suppressHydrationWarning
     >
       <head>
+        {/* Decide la cortina de intro antes del primer pintado (ver ArchitecturalIntroCurtain). */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
         <link rel="dns-prefetch" href="https://wa.me" />
         <style
           id="altum-theme-vars"

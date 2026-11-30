@@ -10,6 +10,20 @@ export interface PatagoniaTopographyCanvasProps {
 
 const CONTOUR_LEVELS = [-0.78, -0.58, -0.39, -0.19, 0.0, 0.19, 0.39, 0.58, 0.78];
 
+/** Techo de densidad de píxeles: el trazo es de 0,7–1px, más DPR no se percibe. */
+const MAX_DPR = 1.5;
+/** Cadencia del dibujo: la topografía se mueve muy lento, 30/24 fps alcanzan. */
+const FRAME_MS_DESKTOP = 1000 / 30;
+const FRAME_MS_COMPACT = 1000 / 24;
+
+type IdleWindow = Window & {
+  requestIdleCallback?: (
+    cb: () => void,
+    opts?: { timeout: number },
+  ) => number;
+  cancelIdleCallback?: (id: number) => void;
+};
+
 /**
  * Computes a smooth multi-octave topographic elevation scalar inspired by
  * Río Negro's Cordillera and Alto Valle basins (no external noise dependencies).
@@ -68,10 +82,18 @@ export function PatagoniaTopographyCanvas({
     );
 
     let reducedMotion = reducedMotionQuery.matches;
-    let isVisible = true;
+    // Pantallas táctiles / angostas: menos celdas y menos fps.
+    const compact =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 768;
+    const frameInterval = compact ? FRAME_MS_COMPACT : FRAME_MS_DESKTOP;
+    // No compite con el arranque (hidratación / LCP): empieza en idle.
+    let started = false;
+    let isVisible = false;
     let isDocumentVisible = !document.hidden;
     let rafId: number | null = null;
     let lastTimestamp = 0;
+    let lastRender = 0;
     let elapsedTime = 0;
 
     let width = 0;
@@ -101,13 +123,15 @@ export function PatagoniaTopographyCanvas({
       const rect = canvas.getBoundingClientRect();
       width = Math.max(1, Math.round(rect.width));
       height = Math.max(1, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
 
       // Keep cell density architectural and lightweight across mobile & 4K viewports
-      cellSize = Math.max(18, Math.min(28, Math.round(width / 62)));
+      cellSize = compact
+        ? Math.max(26, Math.min(34, Math.round(width / 13)))
+        : Math.max(18, Math.min(28, Math.round(width / 62)));
       cols = Math.ceil(width / cellSize) + 2;
       rows = Math.ceil(height / cellSize) + 2;
       field = new Float32Array(cols * rows);
@@ -335,10 +359,17 @@ export function PatagoniaTopographyCanvas({
         return;
       }
 
+      // Limitar fps: saltear frames hasta cumplir el intervalo.
+      if (lastRender !== 0 && now - lastRender < frameInterval - 1) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+      lastRender = now;
+
       if (lastTimestamp === 0) {
         lastTimestamp = now;
       }
-      const dt = Math.min((now - lastTimestamp) * 0.001, 0.05);
+      const dt = Math.min((now - lastTimestamp) * 0.001, 0.08);
       lastTimestamp = now;
       elapsedTime += dt;
 
@@ -364,10 +395,17 @@ export function PatagoniaTopographyCanvas({
     };
 
     const startLoop = () => {
-      if (reducedMotion || !isVisible || !isDocumentVisible || rafId !== null) {
+      if (
+        !started ||
+        reducedMotion ||
+        !isVisible ||
+        !isDocumentVisible ||
+        rafId !== null
+      ) {
         return;
       }
       lastTimestamp = 0;
+      lastRender = 0;
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -434,6 +472,7 @@ export function PatagoniaTopographyCanvas({
 
     const resizeObserver = new ResizeObserver(() => {
       allocateGrid();
+      if (!started) return;
       if (reducedMotion || !isVisible) {
         renderFrame(reducedMotion ? 0.8 : elapsedTime);
       }
@@ -449,7 +488,8 @@ export function PatagoniaTopographyCanvas({
           stopLoop();
         }
       },
-      { threshold: 0 },
+      // Pequeño margen para que ya esté dibujando al entrar en pantalla.
+      { threshold: 0, rootMargin: "120px 0px" },
     );
 
     allocateGrid();
@@ -464,14 +504,29 @@ export function PatagoniaTopographyCanvas({
     document.addEventListener("visibilitychange", handleVisibilityChange);
     reducedMotionQuery.addEventListener("change", handleMotionChange);
 
-    if (reducedMotion) {
-      // Crisp single static frame when reduced motion is preferred
-      renderFrame(0.8);
+    const boot = () => {
+      started = true;
+      if (reducedMotion) {
+        // Crisp single static frame when reduced motion is preferred
+        renderFrame(0.8);
+      } else {
+        // Sólo arranca el rAF si está en (o cerca de) la pantalla.
+        startLoop();
+      }
+    };
+
+    const idleWindow = window as IdleWindow;
+    let idleId: number | null = null;
+    let timeoutId: number | null = null;
+    if (typeof idleWindow.requestIdleCallback === "function") {
+      idleId = idleWindow.requestIdleCallback(boot, { timeout: 2500 });
     } else {
-      startLoop();
+      timeoutId = window.setTimeout(boot, 1200);
     }
 
     return () => {
+      if (idleId !== null) idleWindow.cancelIdleCallback?.(idleId);
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
       stopLoop();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();

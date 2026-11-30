@@ -60,7 +60,7 @@ export default function SectionRail() {
     >
       <div className="rounded-full bg-[#FCFBF8]/90 backdrop-blur-xl border border-[#161513]/[0.1] px-2.5 py-4 shadow-[0_18px_40px_-18px_rgba(22,21,19,0.18)]">
         <div className="mb-3 pb-2 border-b border-[#161513]/[0.08] text-center">
-          <span className="block font-body text-[9px] font-medium text-[#9A783C] tracking-[0.16em]">
+          <span className="block font-body text-[9px] font-medium text-[#7D5E29] tracking-[0.16em]">
             0{active + 1}
           </span>
         </div>

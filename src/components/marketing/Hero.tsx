@@ -201,6 +201,11 @@ const STATIC_X = { x: 0 };
 const STATIC_CLIP = { clipPath: "inset(0% 0% 0% 0% round 1.5rem)" };
 const STATIC_SCALE = { scale: 1 };
 
+/** Ancho real de la banda fotográfica: 100vw menos el gutter (20px/32px por lado)
+    en mobile/tablet; columna de ~460px en desktop. */
+const HERO_IMAGE_SIZES =
+  "(min-width: 1024px) 460px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)";
+
 export default function Hero({
   heroConfig,
   propiedades = [],
@@ -241,6 +246,26 @@ export default function Hero({
     mass: 0.4,
   });
 
+  /* LCP: el HTML inicial y el primer render pintan la fotografía SIN clip-path,
+     desplazamiento ni escala. La coreografía de scroll se "arma" recién después
+     de hidratar, saltando el resorte al valor medido para que no haya un
+     revelado artificial al cargar (la foto ya está pintada y estable). */
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        enter.jump(frameProgress.get());
+        setArmed(true);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [enter, frameProgress]);
+  const staticFrame = reduced || !armed;
+
   // En mobile el contenido se lee de a bloques: la salida lateral arranca recién
   // cuando el bloque ya está dejando la pantalla (p > 0.45).
   const desktopRef = useRef(false);
@@ -263,6 +288,12 @@ export default function Hero({
   const [zona, setZona] = useState("todas");
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
+  // La ficha del primer slide se pinta ya visible; sólo anima a partir del 2.º.
+  const [rotated, setRotated] = useState(false);
+  const goTo = (idx: number) => {
+    setRotated(true);
+    setActiveIdx(idx);
+  };
 
   const featuredSlides = propiedades.slice(0, 3);
   const curatedGallery =
@@ -321,6 +352,7 @@ export default function Hero({
   useEffect(() => {
     if (slideCount <= 1 || reduced) return;
     const timer = setInterval(() => {
+      setRotated(true);
       setActiveIdx((prev) => (prev + 1) % slideCount);
     }, 6200);
     return () => clearInterval(timer);
@@ -350,7 +382,7 @@ export default function Hero({
         <div className="grain-overlay absolute inset-0 opacity-[0.025]" />
       </div>
 
-      <div className="relative z-10 flex-1 flex flex-col max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 pt-[5.75rem] sm:pt-28 lg:pt-[7.5rem]">
+      <div className="relative z-10 flex-1 flex flex-col max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 pt-[5.75rem] sm:pt-28 lg:pt-[7.5rem] pb-10 lg:pb-0">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.66fr)] gap-7 lg:gap-14 items-center lg:my-auto">
           {/* ─── Columna de propuesta de valor (sale hacia la izquierda) ─── */}
           <m.div
@@ -526,11 +558,11 @@ export default function Hero({
           <div ref={frameRef} className="mt-1 lg:mt-0">
             <div
               style={{ "--d": "0.4s", "--rise": "28px" } as React.CSSProperties}
-              className="hero-rise"
+              className="hero-shift"
             >
               <m.div
                 key={`frame-${motionKey}`}
-                style={reduced ? STATIC_X : { x: frame.x }}
+                style={staticFrame ? STATIC_X : { x: frame.x }}
                 className="relative will-change-transform"
               >
                 <div
@@ -540,7 +572,9 @@ export default function Hero({
 
                 <KineticCard3D maxTilt={3} className="rounded-3xl">
                   <m.div
-                    style={reduced ? STATIC_CLIP : { clipPath: frame.clipPath }}
+                    style={
+                      staticFrame ? STATIC_CLIP : { clipPath: frame.clipPath }
+                    }
                     className="relative overflow-hidden rounded-3xl border border-[#161513]/[0.08] shadow-[0_32px_80px_-28px_rgba(22,21,19,0.24)]"
                   >
                     <div
@@ -552,7 +586,9 @@ export default function Hero({
                       {/* Crossfade apilado: nunca queda un hueco vacío entre fotografías */}
                       <m.div
                         style={
-                          reduced ? STATIC_SCALE : { scale: frame.imageScale }
+                          staticFrame
+                            ? STATIC_SCALE
+                            : { scale: frame.imageScale }
                         }
                         className="absolute inset-0 will-change-transform"
                       >
@@ -572,12 +608,15 @@ export default function Hero({
                             >
                               <Image
                                 src={s.image}
-                                alt={isActive ? s.title : ""}
+                                alt={`${s.title} — ${s.eyebrow}`}
                                 fill
                                 priority={idx === 0}
-                                placeholder="blur"
-                                blurDataURL={LUXURY_BLUR_DATA_URL}
-                                sizes="(max-width: 1024px) 100vw, 520px"
+                                fetchPriority={idx === 0 ? "high" : "low"}
+                                placeholder={idx === 0 ? "empty" : "blur"}
+                                blurDataURL={
+                                  idx === 0 ? undefined : LUXURY_BLUR_DATA_URL
+                                }
+                                sizes={HERO_IMAGE_SIZES}
                                 className="object-cover"
                               />
                             </div>
@@ -586,6 +625,13 @@ export default function Hero({
                       </m.div>
 
                       <div className="absolute inset-0 z-[2] bg-gradient-to-t from-[#161513]/45 via-transparent to-[#161513]/10 pointer-events-none" />
+                      {/* Revelado de entrada: un velo cálido se disuelve sobre la foto
+                          (la imagen ya está pintada debajo → no retrasa el LCP). */}
+                      <div
+                        aria-hidden="true"
+                        style={{ "--d": "0.4s" } as React.CSSProperties}
+                        className="hero-veil absolute inset-0 z-[2] pointer-events-none bg-[linear-gradient(135deg,#EFE6D4_0%,#E2D3B6_55%,#CDB892_100%)]"
+                      />
 
                       {slideCount > 1 && !reduced && (
                         <m.div
@@ -617,10 +663,10 @@ export default function Hero({
                               <button
                                 key={s.id}
                                 type="button"
-                                onClick={() => setActiveIdx(idx)}
+                                onClick={() => goTo(idx)}
                                 aria-label={`Ver destacada ${idx + 1}`}
                                 aria-current={idx === activeIdx % slideCount}
-                                className="group flex h-8 items-center px-1.5 first:pl-3 last:pr-3"
+                                className="group flex h-9 min-w-[28px] items-center justify-center px-1 first:pl-2.5 last:pr-2.5 lg:h-10 lg:min-w-[32px]"
                               >
                                 <span
                                   className={`block h-1 rounded-full transition-all duration-500 ${
@@ -639,7 +685,9 @@ export default function Hero({
                       <div className="absolute bottom-2.5 left-2.5 right-2.5 lg:bottom-3.5 lg:left-3.5 lg:right-3.5 z-[3]">
                         <m.div
                           key={current?.id}
-                          initial={reduced ? false : { opacity: 0, y: 8 }}
+                          initial={
+                            reduced || !rotated ? false : { opacity: 0, y: 8 }
+                          }
                           animate={{ opacity: 1, y: 0 }}
                           transition={{
                             duration: 0.5,
@@ -808,12 +856,12 @@ export default function Hero({
       {/* ─── Titular gigante de fondo: se desliza a izquierda y derecha con el scroll ─── */}
       <div
         aria-hidden="true"
-        className="relative z-0 mt-8 lg:mt-8 select-none overflow-hidden pointer-events-none"
+        className="relative z-0 mt-8 hidden select-none overflow-hidden pointer-events-none lg:block"
       >
         <m.div
           key={`giant-a-${motionKey}`}
           style={reduced ? STATIC_X : { x: giantX }}
-          className="flex whitespace-nowrap font-display font-light leading-[0.86] tracking-[-0.03em] text-[19vw] lg:text-[8.5vw] will-change-transform"
+          className="flex whitespace-nowrap font-display font-light leading-[0.86] tracking-[-0.03em] text-[8.5vw] will-change-transform"
         >
           {[...GIANT_WORDS, ...GIANT_WORDS].map((w, i) => (
             <span key={`${w}-${i}`} className="inline-flex items-center">

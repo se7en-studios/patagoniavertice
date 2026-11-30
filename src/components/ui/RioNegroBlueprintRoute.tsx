@@ -279,10 +279,10 @@ export function RioNegroBlueprintRoute({
       <div
         aria-hidden="true"
         className={`pointer-events-none hidden sm:flex items-center gap-1.5 absolute top-2 left-3.5 z-10 font-mono text-[8.5px] tracking-[0.26em] uppercase ${
-          isLight ? "text-[#9A783C]/80" : "text-[#DFC27D]/45"
+          isLight ? "text-[#7D5E29]" : "text-[#DFC27D]/45"
         }`}
       >
-        <span className={isLight ? "text-[#9A783C]" : "text-[#DFC27D]/70"}>
+        <span className={isLight ? "text-[#7D5E29]" : "text-[#DFC27D]/70"}>
           ✦
         </span>
         <span>Provincia de Río Negro</span>
@@ -477,20 +477,20 @@ export function RioNegroBlueprintRoute({
                 className={`flex items-center justify-center gap-1 leading-none transition-colors duration-500 ${
                   isLight
                     ? isActive
-                      ? "text-[#9A783C]"
+                      ? "text-[#7D5E29]"
                       : isMutedByActive
-                        ? "text-[#161513]/45"
-                        : "text-[#161513] group-hover:text-[#9A783C]"
+                        ? "text-[#161513]/60"
+                        : "text-[#161513] group-hover:text-[#7D5E29]"
                     : isActive
                       ? "text-[#DFC27D]"
                       : isMutedByActive
-                        ? "text-[#F4EFE6]/55"
+                        ? "text-[#F4EFE6]/65"
                         : "text-[#F4EFE6]/90 group-hover:text-[#DFC27D]"
                 }`}
               >
                 <span
                   className={`font-mono text-[8.5px] sm:text-[9.5px] tracking-[0.08em] ${
-                    isLight ? "text-[#9A783C]" : "text-[#DFC27D]/85"
+                    isLight ? "text-[#7D5E29]" : "text-[#DFC27D]/85"
                   }`}
                 >
                   {enclave.code}
@@ -507,13 +507,13 @@ export function RioNegroBlueprintRoute({
                     ? isActive
                       ? "text-[#161513]/85"
                       : isMutedByActive
-                        ? "text-[#161513]/35"
+                        ? "text-[#161513]/60"
                         : "text-[#5E584F]"
                     : isActive
                       ? "text-[#F4EFE6]/85"
                       : isMutedByActive
-                        ? "text-[#F4EFE6]/35"
-                        : "text-[#F4EFE6]/50"
+                        ? "text-[#F4EFE6]/55"
+                        : "text-[#F4EFE6]/60"
                 }`}
               >
                 <span className="sm:hidden">{enclave.shortCoords}</span>
@@ -547,9 +547,9 @@ export function RioNegroBlueprintRoute({
                   type="button"
                   onClick={() => onSelectEnclave(idx, enclave)}
                   aria-current={isActive ? "location" : undefined}
-                  aria-label={`Explorar ${enclave.name} (${enclave.coords})`}
-                  className="group w-full h-full flex flex-col items-center justify-end text-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9A783C] rounded-xl cursor-pointer"
+                  className="group w-full h-full flex flex-col items-center justify-end text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D5E29] rounded-xl cursor-pointer"
                 >
+                  <span className="sr-only">Explorar </span>
                   {inner}
                 </button>
               </div>

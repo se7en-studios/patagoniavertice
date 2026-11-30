@@ -134,7 +134,7 @@ function AccionPrimaria({ accion, camino }: { accion: Accion; camino: string }) 
 
 function AccionSecundaria({ accion, camino }: { accion: Accion; camino: string }) {
   const className =
-    "group/sec inline-flex min-h-11 items-center gap-2 font-body text-[13px] font-semibold text-[#161513] underline decoration-[#9A783C]/40 underline-offset-[6px] transition-colors hover:text-[#9A783C] hover:decoration-[#9A783C]";
+    "group/sec inline-flex min-h-11 items-center gap-2 font-body text-[13px] font-semibold text-[#161513] underline decoration-[#9A783C]/40 underline-offset-[6px] transition-colors hover:text-[#7D5E29] hover:decoration-[#9A783C]";
   const onTrack = () =>
     track("cta_click", { seccion: "caminos", camino, accion: accion.label });
   const inner = (
@@ -206,7 +206,7 @@ function CaminoCard({ camino }: { camino: Camino }) {
             key={b}
             className="flex gap-3 font-body text-[15px] leading-[1.45] text-[#161513] lg:text-[14.5px]"
           >
-            <span className="mt-[3px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-[#9A783C]/[0.12] text-[#9A783C]">
+            <span className="mt-[3px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-[#9A783C]/[0.12] text-[#7D5E29]">
               <Check className="h-3 w-3" strokeWidth={2.2} />
             </span>
             {b}
@@ -246,7 +246,7 @@ function TarjetaConvergente({
   const x = useTransform(progress, [0, 1], [fromX, 0]);
   const y = useTransform(progress, [0, 1], [fromY, 0]);
   const rotate = useTransform(progress, [0, 1], [fromRotate, 0]);
-  const opacity = useTransform(progress, [0, 0.55, 1], [0.15, 0.85, 1]);
+  const opacity = useTransform(progress, [0, 0.55, 1], [0, 0.85, 1]);
 
   return (
     <m.div
@@ -284,7 +284,7 @@ export default function CaminosValor() {
 
   // Mobile: el carrusel entero se desliza desde la derecha al entrar.
   const trackX = useTransform(progress, [0, 1], [72, 0]);
-  const trackOpacity = useTransform(progress, [0, 0.6, 1], [0.2, 0.9, 1]);
+  const trackOpacity = useTransform(progress, [0, 0.6, 1], [0, 0.9, 1]);
 
   // Indicador de progreso del carrusel (mobile)
   const [barra, setBarra] = useState(1 / CAMINOS.length);
@@ -327,7 +327,7 @@ export default function CaminosValor() {
           <div className="lg:col-span-8">
             <div className="mb-3 flex items-center gap-3 lg:mb-4">
               <span className="h-px w-8 bg-[#9A783C]" />
-              <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+              <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
                 Qué hacemos
               </span>
             </div>
@@ -386,17 +386,16 @@ export default function CaminosValor() {
             />
           </div>
           <div className="mt-1 flex items-center justify-between">
-            <div className="flex" role="tablist" aria-label="Caminos">
+            <div className="flex" role="group" aria-label="Ir a un camino">
               {CAMINOS.map((c, i) => (
                 <button
                   key={c.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active === i}
+                  aria-current={active === i ? "true" : undefined}
                   onClick={() => irA(i)}
                   className={cn(
                     "min-h-11 px-2.5 font-body text-[13px] font-semibold transition-colors first:pl-0",
-                    active === i ? "text-[#161513]" : "text-[#5E584F]/70",
+                    active === i ? "text-[#161513]" : "text-[#5E584F]",
                   )}
                 >
                   {c.titulo}
@@ -406,11 +405,11 @@ export default function CaminosValor() {
             <span
               aria-hidden="true"
               className={cn(
-                "font-body text-[12px] font-medium text-[#9A783C] transition-opacity duration-500",
+                "font-body text-[12px] font-medium text-[#7D5E29] transition-opacity duration-500",
                 touched ? "opacity-0" : "opacity-100",
               )}
             >
-              Deslizá →
+              Deslizar →
             </span>
           </div>
         </div>

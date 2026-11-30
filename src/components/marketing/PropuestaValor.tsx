@@ -235,7 +235,7 @@ function PilaresScrolly() {
                       <div>
                         <span
                           className={`block font-mono text-[11px] tracking-[0.2em] mb-1.5 transition-colors duration-500 ${
-                            isActive ? "text-[#9A783C]" : "text-[#5E584F]/70"
+                            isActive ? "text-[#7D5E29]" : "text-[#5E584F]"
                           }`}
                         >
                           {pilar.num} · {pilar.eyebrow.toUpperCase()}
@@ -244,7 +244,7 @@ function PilaresScrolly() {
                           className={`font-display text-[1.6rem] leading-[1.15] transition-colors duration-500 ${
                             isActive
                               ? "text-[#161513]"
-                              : "text-[#161513]/35 group-hover:text-[#161513]/75"
+                              : "text-[#161513]/55 group-hover:text-[#161513]/80"
                           }`}
                         >
                           {pilar.titulo}
@@ -256,7 +256,7 @@ function PilaresScrolly() {
                               : "grid-rows-[0fr] opacity-0"
                           }`}
                         >
-                          <p className="overflow-hidden font-body text-[13px] font-medium uppercase tracking-[0.16em] text-[#9A783C] pt-2">
+                          <p className="overflow-hidden font-body text-[13px] font-medium uppercase tracking-[0.16em] text-[#7D5E29] pt-2">
                             ✦ {pilar.garantia}
                           </p>
                         </div>
@@ -264,8 +264,8 @@ function PilaresScrolly() {
                       <ArrowUpRight
                         className={`w-4 h-4 shrink-0 mt-1 transition-all duration-500 ${
                           isActive
-                            ? "text-[#9A783C] translate-x-0.5 -translate-y-0.5"
-                            : "text-[#161513]/20 group-hover:text-[#9A783C]"
+                            ? "text-[#7D5E29] translate-x-0.5 -translate-y-0.5"
+                            : "text-[#161513]/20 group-hover:text-[#7D5E29]"
                         }`}
                       />
                     </button>
@@ -418,8 +418,9 @@ function PilaresCarrusel() {
         onScroll={onScroll}
         role="region"
         aria-roledescription="carrusel"
+        tabIndex={0}
         aria-label="Cuatro motivos para elegir ALTUM SCI"
-        className="relative -mx-6 sm:-mx-8 px-6 sm:px-8 scroll-px-6 sm:scroll-px-8 flex gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative -mx-6 sm:-mx-8 px-6 sm:px-8 scroll-px-6 sm:scroll-px-8 flex gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain pb-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7D5E29] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {PILARES.map((pilar) => (
           <article
@@ -451,7 +452,7 @@ function PilaresCarrusel() {
               <p className="mt-2 font-body text-[15px] leading-[1.5] text-[#4E4A43]">
                 {pilar.breve}
               </p>
-              <p className="mt-3 font-body text-[13px] font-medium text-[#9A783C]">
+              <p className="mt-3 font-body text-[13px] font-medium text-[#7D5E29]">
                 ✦ {pilar.garantia}
               </p>
             </div>
@@ -528,12 +529,12 @@ function ComparativaFila({
           style={reduced ? undefined : { x, opacity }}
           className="col-span-5 font-display text-[1.45rem] leading-snug text-[#161513] flex items-center gap-3 will-change-transform"
         >
-          <span className="text-[#9A783C] text-sm">✦</span>
+          <span className="text-[#7D5E29] text-sm">✦</span>
           <span>{row.altum}</span>
         </m.div>
         <m.div
           style={reduced ? undefined : { x: xOpp, opacity }}
-          className="col-span-4 font-body text-sm text-[#5E584F]/80 line-through decoration-[#161513]/25 will-change-transform"
+          className="col-span-4 font-body text-sm text-[#5E584F] line-through decoration-[#161513]/25 will-change-transform"
         >
           {row.convencional}
         </m.div>
@@ -596,7 +597,7 @@ export default function PropuestaValor({
           <div className="lg:col-span-8">
             <div className="flex items-center gap-3 mb-3 lg:mb-4">
               <span className="h-px w-8 bg-[#9A783C]" />
-              <span className="lux-eyebrow text-[11px] text-[#9A783C]">
+              <span className="lux-eyebrow text-[11px] text-[#7D5E29]">
                 Por qué ALTUM
               </span>
             </div>
@@ -672,12 +673,12 @@ export default function PropuestaValor({
         <div className="mt-8 lg:mt-16">
           <div className="flex items-baseline justify-between gap-4 mb-2">
             <h3 className="font-display text-[1.5rem] lg:text-[2rem] leading-tight text-[#161513]">
-              ALTUM <span className="text-[#5E584F]/70">vs.</span>{" "}
-              <em className="rd-serif text-[#5E584F]/80">lo tradicional</em>
+              ALTUM <span className="text-[#5E584F]/80">vs.</span>{" "}
+              <em className="rd-serif text-[#5E584F]">lo tradicional</em>
             </h3>
             <Link
               href="/servicios"
-              className="hidden lg:inline-flex shrink-0 items-center min-h-[44px] font-body text-[12px] font-medium uppercase tracking-[0.18em] text-[#9A783C] hover:text-[#161513] transition-colors"
+              className="hidden lg:inline-flex shrink-0 items-center min-h-[44px] font-body text-[12px] font-medium uppercase tracking-[0.18em] text-[#7D5E29] hover:text-[#161513] transition-colors"
             >
               Metodología →
             </Link>
@@ -689,7 +690,7 @@ export default function PropuestaValor({
               <li key={row.eje} className="py-3">
                 <span className="sr-only">{row.eje}: </span>
                 <p className="flex gap-2 font-body text-[15px] font-medium leading-snug text-[#161513]">
-                  <span className="text-[#9A783C]" aria-hidden="true">
+                  <span className="text-[#7D5E29]" aria-hidden="true">
                     ✦
                   </span>
                   <span>
@@ -697,7 +698,7 @@ export default function PropuestaValor({
                     {row.altum}
                   </span>
                 </p>
-                <p className="mt-0.5 pl-[1.35rem] font-body text-[13.5px] leading-snug text-[#5E584F]/75 line-through decoration-[#161513]/25">
+                <p className="mt-0.5 pl-[1.35rem] font-body text-[13.5px] leading-snug text-[#5E584F] line-through decoration-[#161513]/25">
                   <span className="sr-only">Modelo tradicional: </span>
                   {row.convencional}
                 </p>
@@ -709,7 +710,7 @@ export default function PropuestaValor({
           <div className="hidden lg:block border-t border-[#161513]/[0.1]">
             <div className="grid grid-cols-12 gap-6 pt-3 pb-1 font-body text-[11px] font-medium uppercase tracking-[0.22em] text-[#5E584F]">
               <div className="col-span-3">Criterio</div>
-              <div className="col-span-5 text-[#9A783C]">ALTUM SCI</div>
+              <div className="col-span-5 text-[#7D5E29]">ALTUM SCI</div>
               <div className="col-span-4">Modelo tradicional</div>
             </div>
             {DIFERENCIAL.map((row, idx) => (

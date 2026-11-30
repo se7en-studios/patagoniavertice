@@ -443,10 +443,150 @@ input[type="range"] {
 .hero-line {
   animation: heroLine 1.15s var(--lux-ease) var(--d, 0s) both;
 }
+/* Variante sólo-transform para el encuadre fotográfico del hero: la foto (LCP)
+   nunca arranca con opacity 0, así el navegador la cuenta pintada al primer frame. */
+@keyframes heroShift {
+  from {
+    transform: translateY(var(--rise, 24px));
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-shift {
+  animation: heroShift 1.05s var(--lux-ease) var(--d, 0s) both;
+}
+/* Velo cálido que se disuelve sobre la foto ya pintada (revelado visual sin
+   ocultar el elemento LCP). */
+@keyframes heroVeil {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.hero-veil {
+  animation: heroVeil 0.9s var(--lux-ease) var(--d, 0s) both;
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
-  .hero-line {
+  .hero-line,
+  .hero-shift {
     animation: none;
+  }
+  .hero-veil {
+    display: none;
+  }
+}
+
+/* ── Cortina de intro (ArchitecturalIntroCurtain) ──
+   Se renderiza en el HTML inicial pero oculta; un script inline en <head> marca
+   <html data-altum-intro="play"> sólo en la primera visita de la sesión a "/"
+   (sin reduced motion). Es CSS puro: no espera a hidratar ni retrasa el pintado
+   del contenido de abajo, y queda inerte (visibility: hidden) a los 1,15 s. */
+.altum-intro {
+  display: none;
+}
+html[data-altum-intro="play"] .altum-intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  animation: altumIntroEnd 0.01s linear 1.15s both;
+}
+.altum-intro__shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #f7f4ee;
+  will-change: transform;
+  animation: 0.67s cubic-bezier(0.76, 0, 0.24, 1) 0.48s both;
+}
+.altum-intro__shutter--top {
+  top: 0;
+  border-bottom: 1px solid rgba(154, 120, 60, 0.2);
+  animation-name: altumIntroUp;
+}
+.altum-intro__shutter--bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(154, 120, 60, 0.2);
+  animation-name: altumIntroDown;
+}
+.altum-intro__center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: altumIntroFade 0.22s cubic-bezier(0.76, 0, 0.24, 1) 0.48s both;
+}
+.altum-intro__label {
+  animation: altumIntroLabel 0.36s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.altum-intro__line {
+  height: 1px;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(
+    to right,
+    rgba(154, 120, 60, 0.2),
+    #9a783c,
+    rgba(154, 120, 60, 0.3)
+  );
+  animation: altumIntroLine 0.44s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+@keyframes altumIntroUp {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes altumIntroDown {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes altumIntroFade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes altumIntroLabel {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes altumIntroLine {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@keyframes altumIntroEnd {
+  to {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-altum-intro="play"] .altum-intro {
+    display: none;
   }
 }
 

@@ -400,7 +400,7 @@ export default function FloatingDock() {
                   </div>
                   <div className="min-w-0">
                     <span
-                      className={`block font-body text-[9.5px] font-medium uppercase tracking-[0.24em] truncate ${"text-[#9A783C]"}`}
+                      className={`block font-body text-[9.5px] font-medium uppercase tracking-[0.24em] truncate ${"text-[#7D5E29]"}`}
                     >
                       Mat. 35 RP 2026 · Despacho Privado
                     </span>
@@ -474,7 +474,7 @@ export default function FloatingDock() {
                 {/* Editorial Context Heading */}
                 <div className="space-y-1">
                   <span
-                    className={`block font-body text-[10px] font-medium uppercase tracking-[0.24em] ${"text-[#9A783C]"}`}
+                    className={`block font-body text-[10px] font-medium uppercase tracking-[0.24em] ${"text-[#7D5E29]"}`}
                   >
                     {activeMode.eyebrow}
                   </span>
@@ -656,7 +656,7 @@ export default function FloatingDock() {
                       accion: "llamar",
                     })
                   }
-                  className={`font-body text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${"text-[#9A783C] hover:text-[#161513]"}`}
+                  className={`font-body text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${"text-[#7D5E29] hover:text-[#161513]"}`}
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>+54 9 299 609-5742</span>

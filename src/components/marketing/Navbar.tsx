@@ -75,6 +75,9 @@ export default function Navbar() {
             <img
               src={siteConfig.perfil.logoUrl || "/logo-altum-crop.png"}
               alt="ALTUM SCI — Inmobiliaria en Río Negro"
+              width={180}
+              height={211}
+              decoding="async"
               className="h-7 md:h-8 w-auto object-contain"
             />
           </div>

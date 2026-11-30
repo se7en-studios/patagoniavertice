@@ -183,7 +183,7 @@ function DesktopTerritorioSlide({
                 0{index + 1}
                 <span className="text-xs text-[#5E584F] ml-1">/ 0{total}</span>
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] font-mono text-[10px] text-[#9A783C] shadow-sm">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-[#161513]/[0.08] font-mono text-[10px] text-[#7D5E29] shadow-sm">
                 {zona.coords}
               </span>
             </div>
@@ -219,7 +219,7 @@ function DesktopTerritorioSlide({
                     key={d}
                     className="flex items-start gap-2.5 text-xs font-body text-[#161513]/85"
                   >
-                    <span className="text-[#9A783C] mt-0.5 shrink-0">✦</span>
+                    <span className="text-[#7D5E29] mt-0.5 shrink-0">✦</span>
                     <span>{d}</span>
                   </div>
                 ))}
@@ -248,7 +248,7 @@ function DesktopTerritorioSlide({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-body text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#9A783C] hover:text-[#161513] transition-colors"
+                className="font-body text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#7D5E29] hover:text-[#161513] transition-colors"
               >
                 Consulta directa →
               </a>
@@ -486,7 +486,7 @@ export default function ZonasInteractivas({
               <div>
                 <div className="flex items-center gap-3 mb-3">
                   <span className="h-px w-8 bg-[#9A783C]" />
-                  <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+                  <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
                     Plazas en Río Negro
                   </span>
                 </div>
@@ -525,8 +525,8 @@ export default function ZonasInteractivas({
 
                 <div className="flex items-center gap-3 text-[10px] font-body uppercase tracking-[0.22em] text-[#5E584F]">
                   <MoveHorizontal className="w-3.5 h-3.5 text-[#9A783C]" />
-                  <span>Scrolleá para recorrer</span>
-                  <span className="text-[#9A783C] font-mono font-medium">
+                  <span>Desplazar para recorrer</span>
+                  <span className="text-[#7D5E29] font-mono font-medium">
                     0{activeIndex + 1} / 0{zonasFiltradas.length}
                   </span>
                 </div>
@@ -568,7 +568,7 @@ export default function ZonasInteractivas({
         <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-6">
           <div className="flex items-center gap-3 mb-2">
             <span className="h-px w-8 bg-[#9A783C]" />
-            <span className="lux-eyebrow text-[10px] text-[#9A783C]">
+            <span className="lux-eyebrow text-[10px] text-[#7D5E29]">
               Plazas en Río Negro
             </span>
           </div>
@@ -584,7 +584,7 @@ export default function ZonasInteractivas({
           <div className="mt-4 flex items-center justify-between gap-4">
             <p className="inline-flex items-center gap-2 font-body text-[13px] text-[#4E4A43]">
               <MoveHorizontal className="w-4 h-4 text-[#9A783C] shrink-0" />
-              Deslizá para ver las {zonasFiltradas.length} plazas
+              Deslizar para ver las {zonasFiltradas.length} plazas
             </p>
             <span
               className="font-body text-[11px] tabular-nums tracking-[0.18em] text-[#5E584F] shrink-0"
@@ -630,7 +630,7 @@ export default function ZonasInteractivas({
 
               <div className="p-5 flex-1 flex flex-col justify-between gap-4 bg-[#FCFBF8]">
                 <div className="space-y-2">
-                  <p className="font-display italic text-[1.15rem] leading-snug text-[#9A783C]">
+                  <p className="font-display italic text-[1.15rem] leading-snug text-[#7D5E29]">
                     {zona.tagline}
                   </p>
                   <p className="font-body text-[15px] text-[#4E4A43] leading-relaxed font-normal line-clamp-3">
@@ -641,7 +641,7 @@ export default function ZonasInteractivas({
                 <div className="pt-3 border-t border-[#161513]/[0.09] flex items-center justify-between gap-2">
                   <Link
                     href={zona.enlace}
-                    aria-label={`Explorar ${zona.nombre}`}
+                    aria-label={`Explorar plaza: ${zona.nombre}`}
                     className="lux-btn lux-btn-ink !h-11 !pl-5 !pr-1.5 !text-[10px]"
                   >
                     <span>Explorar plaza</span>
@@ -655,7 +655,7 @@ export default function ZonasInteractivas({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[44px] px-1 whitespace-nowrap font-body text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#9A783C]"
+                    className="inline-flex items-center min-h-[44px] px-1 whitespace-nowrap font-body text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#7D5E29]"
                   >
                     Consultar
                   </a>

@@ -129,8 +129,9 @@ function SnapRail({
         onScroll={onScroll}
         role="region"
         aria-roledescription="carrusel"
+        tabIndex={0}
         aria-label={label}
-        className="relative -mx-6 sm:-mx-8 px-6 sm:px-8 scroll-px-6 sm:scroll-px-8 flex gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative -mx-6 sm:-mx-8 px-6 sm:px-8 scroll-px-6 sm:scroll-px-8 flex gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain pb-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7D5E29] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, i) => (
           <div
@@ -182,7 +183,7 @@ function TestimonioCard({ item }: { item: Testimonio }) {
         <p className="font-body text-[13px] font-semibold text-[#161513]">
           {item.cliente}
         </p>
-        <p className="font-body text-[11px] uppercase tracking-[0.16em] text-[#9A783C] mt-0.5">
+        <p className="font-body text-[11px] uppercase tracking-[0.16em] text-[#7D5E29] mt-0.5">
           {item.operacion}
         </p>
       </figcaption>
@@ -291,7 +292,7 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
       className="group flex w-full flex-col justify-between gap-4 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
     >
       <div>
-        <span className="font-mono text-[11px] tracking-[0.2em] text-[#9A783C] block mb-2">
+        <span className="font-mono text-[11px] tracking-[0.2em] text-[#7D5E29] block mb-2">
           {eje.num}
         </span>
         <h3 className="font-display text-[1.45rem] leading-tight text-[#161513] group-hover:text-[#9A783C] transition-colors duration-400 mb-2">
@@ -301,7 +302,7 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
           {eje.detalle}
         </p>
       </div>
-      <span className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 font-body text-[12px] lg:text-[11px] font-medium uppercase tracking-[0.2em] text-[#9A783C] group-hover:text-[#161513] transition-colors">
+      <span className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 font-body text-[12px] lg:text-[11px] font-medium uppercase tracking-[0.2em] text-[#7D5E29] group-hover:text-[#161513] transition-colors">
         <span>{eje.cta}</span>
         <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
@@ -332,7 +333,7 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
                     <span className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-[#161513]">
                       Titular
                     </span>
-                    <span className="font-mono text-[11px] text-[#9A783C] font-medium">
+                    <span className="font-mono text-[11px] text-[#7D5E29] font-medium">
                       {matriculaEstela}
                     </span>
                   </div>
@@ -349,7 +350,7 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
           >
             <div className="flex items-center gap-3 mb-2 lg:mb-3.5">
               <span className="hidden sm:block h-px w-8 bg-[#9A783C]" />
-              <span className="lux-eyebrow text-[11px] text-[#9A783C]">
+              <span className="lux-eyebrow text-[11px] text-[#7D5E29]">
                 La titular
               </span>
             </div>
@@ -437,7 +438,7 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
                   }),
                 );
               }}
-              className="inline-flex items-center justify-center px-4 sm:px-5 h-12 rounded-full border border-[#161513]/[0.16] bg-[#FCFBF8]/80 text-[#161513] hover:border-[#9A783C] hover:text-[#9A783C] font-body text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-400"
+              className="inline-flex items-center justify-center px-4 sm:px-5 h-12 rounded-full border border-[#161513]/[0.16] bg-[#FCFBF8]/80 text-[#161513] hover:border-[#9A783C] hover:text-[#7D5E29] font-body text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-400"
             >
               <span className="sm:hidden">Tasación</span>
               <span className="hidden sm:inline">Pedir tasación</span>
@@ -468,7 +469,7 @@ export default function Nosotros({ perfil }: { perfil?: PerfilProps }) {
         <div className="mt-8 pt-8 lg:mt-16 lg:pt-14 border-t border-[#161513]/[0.1]">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 lg:gap-6 mb-5 lg:mb-8">
             <div>
-              <span className="lux-eyebrow text-[11px] text-[#9A783C] block mb-2">
+              <span className="lux-eyebrow text-[11px] text-[#7D5E29] block mb-2">
                 Testimonios
               </span>
               <h3 className="font-display text-[1.75rem] sm:text-3xl leading-tight text-[#161513]">

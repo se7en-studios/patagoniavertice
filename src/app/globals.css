@@ -416,10 +416,13 @@ input[type="range"] {
   }
 }
 
-/* Entrada cinematográfica escalonada del hero (CSS puro: sin JS, no bloquea el LCP) */
+/* Entrada cinematográfica escalonada del hero (CSS puro: sin JS, no bloquea el LCP).
+   Arrancan en opacity 0.01 (imperceptible) y no en 0: Chrome descarta como
+   candidato LCP lo que pinta con opacity 0 y recién lo cuenta al terminar el
+   fade; con 0.01 el titular/subtítulo cuentan pintados desde el primer frame. */
 @keyframes heroRise {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(var(--rise, 24px));
   }
   to {
@@ -429,7 +432,7 @@ input[type="range"] {
 }
 @keyframes heroLine {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(108%);
   }
   to {

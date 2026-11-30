@@ -127,8 +127,10 @@ export default function Navbar() {
             title="Buscador rápido (⌘K)"
             className="inline-flex h-10 items-center gap-2 rounded-full border border-[#161513]/[0.12] bg-[#FCFBF8]/85 px-3.5 text-[#4E4A43] transition-colors hover:border-[#9A783C]/55 hover:text-[#161513]"
           >
-            <Search className="h-3.5 w-3.5 text-[#9A783C]" />
-            <kbd className="font-mono text-[10px] tracking-[0.12em] text-[#5E584F]">
+            <Search className="h-3.5 w-3.5 text-[#9A783C]" aria-hidden="true" />
+            <kbd
+              aria-hidden="true"
+              className="font-mono text-[10px] tracking-[0.12em] text-[#5E584F]">
               ⌘K
             </kbd>
           </button>

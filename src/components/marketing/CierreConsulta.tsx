@@ -127,8 +127,8 @@ export default function CierreConsulta() {
   });
   const xHeader = useTransform(entrada, [0, 1], [-amplitud, 0]);
   const xCard = useTransform(entrada, [0.1, 1], [amplitud, 0]);
-  const opHeader = useTransform(entrada, [0, 0.6], [0.3, 1]);
-  const opCard = useTransform(entrada, [0.15, 0.75], [0.3, 1]);
+  const opHeader = useTransform(entrada, [0, 0.6], [0, 1]);
+  const opCard = useTransform(entrada, [0.15, 0.75], [0, 1]);
   const estilo = (x: MotionValue<number>, opacity: MotionValue<number>) =>
     lateral ? { x, opacity } : undefined;
 

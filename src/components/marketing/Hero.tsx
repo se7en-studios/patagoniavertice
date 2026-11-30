@@ -91,8 +91,8 @@ const CURATED_GALLERY = [
 /* ─── Copy por defecto (el CMS lo reemplaza si trae textos propios) ─── */
 const DEFAULT_EYEBROW = "ALTUM SCI · Río Negro";
 const DEFAULT_TITLE = "Comprar, vender y tasar";
-// Espacios duros: el corte cae después de "Negro," y nunca deja "con" huérfano.
-const DEFAULT_TITLE_ITALIC = "en Río Negro, con\u00A0una\u00A0sola\u00A0firma.";
+// Espacio duro: el corte cae después de "Negro," y nunca deja "sin" huérfano.
+const DEFAULT_TITLE_ITALIC = "en Río Negro, sin\u00A0intermediarios.";
 const DEFAULT_SUBTITLE =
   "Residencias, lotes y chacras con auditoría legal previa, trato confidencial y la dirección personal de Estela Mari Rojas, martillera colegiada.";
 const DEFAULT_WA_LABEL = "Hablar con Estela por WhatsApp";
@@ -213,6 +213,9 @@ export default function Hero({
   const router = useRouter();
   const reduced = useSafeReducedMotion();
   const isDesktop = useIsDesktop();
+  // Framer no limpia un transform inline al pasar de motion value a valor fijo:
+  // remontar los nodos animados garantiza el layout estático con reduced motion.
+  const motionKey = reduced ? "static" : "motion";
 
   /* ─── Coreografía ligada al scroll ───
      · Salida: el texto se desliza a la IZQUIERDA y la fotografía a la DERECHA
@@ -351,6 +354,7 @@ export default function Hero({
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.66fr)] gap-7 lg:gap-14 items-center lg:my-auto">
           {/* ─── Columna de propuesta de valor (sale hacia la izquierda) ─── */}
           <m.div
+            key={motionKey}
             style={reduced ? STATIC_TEXT : { x: textX, opacity: textOpacity }}
             className="will-change-transform"
           >
@@ -525,6 +529,7 @@ export default function Hero({
               className="hero-rise"
             >
               <m.div
+                key={motionKey}
                 style={reduced ? STATIC_X : { x: frame.x }}
                 className="relative will-change-transform"
               >
@@ -806,6 +811,7 @@ export default function Hero({
         className="relative z-0 mt-8 lg:mt-8 select-none overflow-hidden pointer-events-none"
       >
         <m.div
+          key={motionKey}
           style={reduced ? STATIC_X : { x: giantX }}
           className="flex whitespace-nowrap font-display font-light leading-[0.86] tracking-[-0.03em] text-[19vw] lg:text-[8.5vw] will-change-transform"
         >
@@ -827,6 +833,7 @@ export default function Hero({
           ))}
         </m.div>
         <m.div
+          key={motionKey}
           style={reduced ? STATIC_X : { x: giantXReverse }}
           className="hidden lg:flex -mt-[1vw] whitespace-nowrap font-display font-light leading-[0.86] tracking-[-0.03em] text-[8.5vw] will-change-transform"
         >

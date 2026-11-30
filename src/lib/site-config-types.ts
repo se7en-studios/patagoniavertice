@@ -106,7 +106,9 @@ export interface ThemeConfig {
 }
 
 export type SectionKey =
+  | "caminos"
   | "propuesta"
+  | "galeria"
   | "propiedades"
   | "zonas"
   | "nosotros"
@@ -199,7 +201,9 @@ export const THEME_PRESETS: Record<
 };
 
 export const DEFAULT_SECCIONES: SectionOrderItem[] = [
+  { id: "caminos", label: "Tres Caminos (Vender · Comprar · Tasar)", visible: true },
   { id: "propuesta", label: "Propuesta de Valor & Estadísticas", visible: true },
+  { id: "galeria", label: "Galería en Movimiento (scroll lateral)", visible: true },
   { id: "propiedades", label: "Cartera Seleccionada", visible: true },
   { id: "zonas", label: "Territorios Rionegrinos", visible: true },
   { id: "nosotros", label: "Dirección Titular (Estela)", visible: true },
@@ -476,10 +480,7 @@ export function mergeSiteConfig(partial?: Partial<SiteConfig> | null): SiteConfi
       ...DEFAULT_SITE_CONFIG.theme,
       ...(partial.theme || {}),
     },
-    secciones:
-      Array.isArray(partial.secciones) && partial.secciones.length > 0
-        ? partial.secciones
-        : DEFAULT_SECCIONES,
+    secciones: mergeSecciones(partial.secciones),
     statsManifiesto:
       Array.isArray(partial.statsManifiesto) && partial.statsManifiesto.length > 0
         ? partial.statsManifiesto
@@ -521,4 +522,32 @@ export function buildThemeCssVars(theme: ThemeConfig): string {
   --altum-radius-card: ${radius};
   --altum-display-font: ${displayFont};
 }`;
+}
+
+/**
+ * Respeta el orden y la visibilidad guardados en el CMS, descarta claves
+ * desconocidas e inserta las secciones nuevas en su posición por defecto, para
+ * que una configuración guardada antes de agregarlas no las oculte.
+ */
+export function mergeSecciones(saved: unknown): SectionOrderItem[] {
+  if (!Array.isArray(saved) || saved.length === 0) return DEFAULT_SECCIONES;
+  const known = new Map(DEFAULT_SECCIONES.map((d) => [d.id, d]));
+  const seen = new Set<string>();
+  const result: SectionOrderItem[] = [];
+  for (const item of saved as SectionOrderItem[]) {
+    if (!item || !known.has(item.id) || seen.has(item.id)) continue;
+    seen.add(item.id);
+    result.push({ ...known.get(item.id)!, visible: item.visible !== false });
+  }
+  DEFAULT_SECCIONES.forEach((def, defIdx) => {
+    if (seen.has(def.id)) return;
+    // Ubicarla justo después de la sección que la precede en el orden por defecto
+    // (o al principio si es la primera), aunque el resto se haya reordenado.
+    const prevIds = DEFAULT_SECCIONES.slice(0, defIdx).map((d) => d.id).reverse();
+    const anchorId = prevIds.find((id) => seen.has(id));
+    const at = anchorId ? result.findIndex((r) => r.id === anchorId) + 1 : 0;
+    result.splice(at, 0, { ...def });
+    seen.add(def.id);
+  });
+  return result;
 }

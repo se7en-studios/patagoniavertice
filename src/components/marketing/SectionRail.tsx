@@ -5,10 +5,12 @@ import { m } from "framer-motion";
 
 const STOPS = [
   { id: "sec-inicio", label: "Inicio" },
+  { id: "sec-caminos", label: "Qué hacemos" },
   { id: "sec-propuesta", label: "Propuesta" },
   { id: "sec-propiedades", label: "Cartera" },
   { id: "sec-zonas", label: "Río Negro" },
   { id: "sec-nosotros", label: "Dirección" },
+  { id: "sec-hoja-ruta", label: "Método" },
   { id: "sec-tasador", label: "Tasación" },
   { id: "sec-faq", label: "FAQ" },
 ];

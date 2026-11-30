@@ -36,6 +36,12 @@ export const metadata: Metadata = {
   },
 };
 
+const CaminosValor = dynamic(
+  () => import("@/components/marketing/CaminosValor"),
+);
+const GaleriaEnMovimiento = dynamic(
+  () => import("@/components/marketing/GaleriaEnMovimiento"),
+);
 const PropuestaValor = dynamic(
   () => import("@/components/marketing/PropuestaValor"),
 );
@@ -70,6 +76,10 @@ export default async function HomePage() {
 
   const renderSection = (id: string) => {
     switch (id) {
+      case "caminos":
+        return <CaminosValor key="caminos" />;
+      case "galeria":
+        return <GaleriaEnMovimiento key="galeria" />;
       case "propuesta":
         return (
           <PropuestaValor

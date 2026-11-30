@@ -354,7 +354,7 @@ export default function Hero({
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.66fr)] gap-7 lg:gap-14 items-center lg:my-auto">
           {/* ─── Columna de propuesta de valor (sale hacia la izquierda) ─── */}
           <m.div
-            key={motionKey}
+            key={`text-${motionKey}`}
             style={reduced ? STATIC_TEXT : { x: textX, opacity: textOpacity }}
             className="will-change-transform"
           >
@@ -529,7 +529,7 @@ export default function Hero({
               className="hero-rise"
             >
               <m.div
-                key={motionKey}
+                key={`frame-${motionKey}`}
                 style={reduced ? STATIC_X : { x: frame.x }}
                 className="relative will-change-transform"
               >
@@ -811,7 +811,7 @@ export default function Hero({
         className="relative z-0 mt-8 lg:mt-8 select-none overflow-hidden pointer-events-none"
       >
         <m.div
-          key={motionKey}
+          key={`giant-a-${motionKey}`}
           style={reduced ? STATIC_X : { x: giantX }}
           className="flex whitespace-nowrap font-display font-light leading-[0.86] tracking-[-0.03em] text-[19vw] lg:text-[8.5vw] will-change-transform"
         >
@@ -833,7 +833,7 @@ export default function Hero({
           ))}
         </m.div>
         <m.div
-          key={motionKey}
+          key={`giant-b-${motionKey}`}
           style={reduced ? STATIC_X : { x: giantXReverse }}
           className="hidden lg:flex -mt-[1vw] whitespace-nowrap font-display font-light leading-[0.86] tracking-[-0.03em] text-[8.5vw] will-change-transform"
         >

@@ -114,7 +114,8 @@ export type SectionKey =
   | "nosotros"
   | "hoja_ruta"
   | "tasador"
-  | "faq";
+  | "faq"
+  | "cierre";
 
 export interface SectionOrderItem {
   id: SectionKey;
@@ -210,6 +211,7 @@ export const DEFAULT_SECCIONES: SectionOrderItem[] = [
   { id: "hoja_ruta", label: "Simulador de Hoja de Ruta", visible: true },
   { id: "tasador", label: "Tasación Pericial Express", visible: true },
   { id: "faq", label: "Preguntas Frecuentes (FAQ)", visible: true },
+  { id: "cierre", label: "Cierre · Consulta en 30 segundos", visible: true },
 ];
 
 export const DEFAULT_HERO_SLIDES: HeroSlideConfig[] = [

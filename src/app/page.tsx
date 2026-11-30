@@ -58,6 +58,9 @@ const HojaDeRutaInteractiva = dynamic(
 const TasadorExpress = dynamic(
   () => import("@/components/marketing/TasadorExpress"),
 );
+const CierreConsulta = dynamic(
+  () => import("@/components/marketing/CierreConsulta"),
+);
 const FAQ = dynamic(() => import("@/components/marketing/FAQ"));
 
 export const revalidate = 60;
@@ -111,6 +114,8 @@ export default async function HomePage() {
         return <TasadorExpress key="tasador" />;
       case "faq":
         return <FAQ key="faq" faqsCustom={siteConfig.faqs} />;
+      case "cierre":
+        return <CierreConsulta key="cierre" />;
       default:
         return null;
     }

@@ -13,6 +13,7 @@ const STOPS = [
   { id: "sec-hoja-ruta", label: "Método" },
   { id: "sec-tasador", label: "Tasación" },
   { id: "sec-faq", label: "FAQ" },
+  { id: "sec-cierre", label: "Consulta" },
 ];
 
 export default function SectionRail() {

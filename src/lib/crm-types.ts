@@ -79,7 +79,10 @@ export type TipoEvento =
   | "firma_escribania"
   | "reunion"
   | "llamada"
-  | "recordatorio";
+  | "recordatorio"
+  | "contenido";
+
+export type FormatoContenido = "carrusel" | "historia" | "reel";
 
 export type EstadoEvento =
   | "programado"
@@ -92,6 +95,7 @@ export interface EventoCalendario {
   id: string;
   titulo: string;
   tipo: TipoEvento;
+  formato?: FormatoContenido; // sólo tipo "contenido"
   estado: EstadoEvento;
   fecha: string; // YYYY-MM-DD
   hora_inicio: string; // HH:mm

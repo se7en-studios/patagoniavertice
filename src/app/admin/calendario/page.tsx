@@ -17,6 +17,7 @@ import {
   X,
   Download,
 } from "lucide-react";
+import { FORMATOS, NotasPublicacion } from "@/components/admin/ContenidoCalendario";
 import { useCRM } from "@/lib/use-crm";
 import { downloadAgendaIcs } from "@/lib/ics";
 import {
@@ -67,6 +68,12 @@ const TIPOS_EVENTO: {
     badge: "bg-[#EFEAE0] text-[#4E4A43] border-[#161513]/15",
     dot: "bg-[#5E584F]",
   },
+  {
+    id: "contenido",
+    label: "Publicaciones",
+    badge: "bg-[#8A3B2A]/[0.1] text-[#7A3022] border-[#8A3B2A]/30",
+    dot: "bg-[#8A3B2A]",
+  },
 ];
 
 const ESTADOS_EVENTO: { id: EstadoEvento; label: string; cls: string }[] = [
@@ -95,6 +102,11 @@ const MESES = [
 
 function toISODate(year: number, month: number, day: number) {
   return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function fechaLarga(iso: string, opts: Intl.DateTimeFormatOptions) {
+  const txt = new Date(`${iso}T12:00:00`).toLocaleDateString("es-AR", opts);
+  return txt.charAt(0).toUpperCase() + txt.slice(1);
 }
 
 function CalendarioCRMContent() {
@@ -298,11 +310,11 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
       </div>
 
       {/* Filtro rápido por tipo de compromiso */}
-      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] p-2.5">
+      <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#161513]/[0.09] bg-[#FCFBF8] p-2.5 [&>button]:shrink-0">
         <button
           type="button"
           onClick={() => setFiltroTipo("todos")}
-          className={`rounded-xl px-3.5 py-1.5 text-xs transition-colors ${
+          className={`-order-2 rounded-xl px-3.5 py-1.5 text-xs transition-colors ${
             filtroTipo === "todos"
               ? "bg-[#161513] text-[#F7F4EE] font-semibold"
               : "text-[#4E4A43] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
@@ -315,7 +327,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
             key={t.id}
             type="button"
             onClick={() => setFiltroTipo(t.id)}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs transition-colors ${t.id === "contenido" ? "-order-1" : ""} ${
               filtroTipo === t.id
                 ? "bg-[#161513] text-[#F7F4EE] font-semibold"
                 : "text-[#4E4A43] hover:text-[#161513] hover:bg-[#EFEAE0]/80"
@@ -330,7 +342,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
       {/* Layout Principal: Calendario Mensual (7 cols) + Agenda Lateral (5 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Columna Izquierda: Grilla Mensual */}
-        <div className="lg:col-span-7 rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-6 space-y-5">
+        <div className="lg:col-span-7 rounded-3xl border border-[#161513]/[0.09] bg-[#FCFBF8] shadow-[0_14px_38px_-28px_rgba(22,21,19,0.16)] p-3 sm:p-6 space-y-5">
           {/* Controles de Mes */}
           <div className="flex items-center justify-between">
             <div>
@@ -372,7 +384,7 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
           </div>
 
           {/* Cabecera Días */}
-          <div className="grid grid-cols-7 gap-1.5 text-center">
+          <div className="grid grid-cols-7 gap-1 sm:gap-1.5 text-center">
             {DIAS_SEMANA.map((d) => (
               <div
                 key={d}
@@ -384,13 +396,13 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
           </div>
 
           {/* Celdas del Mes */}
-          <div className="grid grid-cols-7 gap-1.5">
+          <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
             {celdasMes.map((celda, idx) => {
               if (!celda.day || !celda.iso) {
                 return (
                   <div
                     key={`empty-${idx}`}
-                    className="h-20 sm:h-24 rounded-2xl bg-[#F7F4EE]/40"
+                    className="h-20 sm:h-24 rounded-xl sm:rounded-2xl bg-[#F7F4EE]/40"
                   />
                 );
               }
@@ -403,7 +415,11 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   key={celda.iso}
                   type="button"
                   onClick={() => setFechaSeleccionada(celda.iso!)}
-                  className={`h-20 sm:h-24 rounded-2xl border p-2 flex flex-col justify-between text-left transition-all ${
+                  aria-pressed={esSeleccionado}
+                  aria-label={`${fechaLarga(celda.iso, { weekday: "long", day: "numeric", month: "long" })}${evs
+                    .map((ev) => `, ${ev.formato && ev.tipo === "contenido" ? `${FORMATOS[ev.formato].label}: ` : ""}${ev.titulo}`)
+                    .join("")}`}
+                  className={`h-20 sm:h-24 min-w-0 rounded-xl sm:rounded-2xl border p-1 sm:p-1.5 flex flex-col justify-between text-left transition-colors ${
                     esSeleccionado
                       ? "border-[#9A783C] bg-[#9A783C]/[0.12] shadow-[0_0_20px_rgba(201,168,76,0.2)]"
                       : esHoy
@@ -423,28 +439,47 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     >
                       {celda.day}
                     </span>
-                    {evs.length > 0 && (
-                      <span className="text-[10px] font-mono text-[#9A783C]">
-                        {evs.length}
+                    {evs.length > 2 && (
+                      <span className="text-[10px] tabular-nums font-semibold text-[#7D6030]">
+                        +{evs.length - 2}
                       </span>
                     )}
                   </div>
 
                   {/* Píldoras de eventos dentro de la celda */}
                   <div className="space-y-1 w-full overflow-hidden">
-                    {evs.slice(0, 2).map((ev) => {
+                    {[...evs]
+                      .sort(
+                        (a, b) =>
+                          Number(b.tipo === "contenido") -
+                          Number(a.tipo === "contenido"),
+                      )
+                      .slice(0, 2)
+                      .map((ev) => {
                       const tObj =
                         TIPOS_EVENTO.find((t) => t.id === ev.tipo) ||
                         TIPOS_EVENTO[0];
+                      const f =
+                        ev.tipo === "contenido" && ev.formato
+                          ? FORMATOS[ev.formato]
+                          : null;
                       return (
                         <div
                           key={ev.id}
-                          className="flex items-center gap-1 truncate rounded px-1 py-0.5 bg-[#EFEAE0] text-[9px] text-[#161513]"
+                          className={`flex items-center justify-center gap-1 rounded-md px-0.5 py-0.5 text-[10px] leading-4 ${
+                            f ? f.cls : "bg-[#EFEAE0] text-[#161513]"
+                          } ${ev.estado === "cancelado" ? "opacity-50 line-through" : ""}`}
                         >
-                          <span
-                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${tObj.dot}`}
-                          />
-                          <span className="truncate">{ev.hora_inicio}</span>
+                          {f ? (
+                            <f.Icon className="h-3.5 w-3.5 shrink-0 sm:hidden" />
+                          ) : (
+                            <span
+                              className={`h-1.5 w-1.5 shrink-0 rounded-full ${tObj.dot}`}
+                            />
+                          )}
+                          <span className="hidden sm:block truncate font-medium">
+                            {f ? f.label : ev.hora_inicio}
+                          </span>
                         </div>
                       );
                     })}
@@ -456,10 +491,19 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
 
           {/* Leyenda de colores */}
           <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#161513]/[0.08] text-[11px] text-[#4E4A43]">
-            {TIPOS_EVENTO.map((t) => (
+            {TIPOS_EVENTO.filter((t) => t.id !== "contenido").map((t) => (
               <span key={t.id} className="inline-flex items-center gap-1.5">
                 <span className={`h-2 w-2 rounded-full ${t.dot}`} />
                 {t.label}
+              </span>
+            ))}
+            {Object.values(FORMATOS).map((f) => (
+              <span
+                key={f.label}
+                className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-medium ${f.cls}`}
+              >
+                <f.Icon className="h-3.5 w-3.5" />
+                {f.label}
               </span>
             ))}
           </div>
@@ -475,9 +519,12 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                   Agenda del día
                 </span>
                 <h3 className="font-display text-xl font-medium text-[#161513] mt-0.5">
-                  {fechaSeleccionada === hoyISO
-                    ? `Hoy (${fechaSeleccionada})`
-                    : fechaSeleccionada}
+                  {fechaSeleccionada === hoyISO ? "Hoy, " : ""}
+                  {fechaLarga(fechaSeleccionada, {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                  })}
                 </h3>
               </div>
               <button
@@ -506,6 +553,11 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     ESTADOS_EVENTO.find((e) => e.id === ev.estado) ||
                     ESTADOS_EVENTO[0];
 
+                  const f =
+                    ev.tipo === "contenido" && ev.formato
+                      ? FORMATOS[ev.formato]
+                      : null;
+
                   return (
                     <article
                       key={ev.id}
@@ -513,11 +565,20 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span
-                            className={`rounded-md border px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider ${tipoObj.badge}`}
-                          >
-                            {tipoObj.label}
-                          </span>
+                          {f ? (
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold ${f.cls}`}
+                            >
+                              <f.Icon className="h-3.5 w-3.5" />
+                              {f.label}
+                            </span>
+                          ) : (
+                            <span
+                              className={`rounded-md border px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider ${tipoObj.badge}`}
+                            >
+                              {tipoObj.label}
+                            </span>
+                          )}
                           <span
                             className={`rounded-md px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider ${estObj.cls}`}
                           >
@@ -592,11 +653,14 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                             </p>
                           )}
                         </div>
-                        {ev.notas && (
-                          <p className="mt-2 rounded-xl bg-[#F7F4EE] p-2.5 text-xs text-[#4E4A43]">
-                            {ev.notas}
-                          </p>
-                        )}
+                        {ev.notas &&
+                          (f ? (
+                            <NotasPublicacion notas={ev.notas} />
+                          ) : (
+                            <p className="mt-2 whitespace-pre-line rounded-xl bg-[#F7F4EE] p-2.5 text-xs text-[#4E4A43]">
+                              {ev.notas}
+                            </p>
+                          ))}
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#161513]/[0.08]">
@@ -654,21 +718,40 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     className="flex items-center justify-between gap-3 rounded-2xl border border-[#161513]/[0.07] bg-[#F7F4EE] p-3 hover:border-[#9A783C]/45 cursor-pointer transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`h-2.5 w-2.5 shrink-0 rounded-full ${tObj.dot}`}
-                      />
+                      {ev.tipo === "contenido" && ev.formato ? (
+                        <span
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${FORMATOS[ev.formato].cls}`}
+                        >
+                          {(() => {
+                            const { Icon } = FORMATOS[ev.formato];
+                            return <Icon className="h-4 w-4" />;
+                          })()}
+                        </span>
+                      ) : (
+                        <span
+                          className={`h-2.5 w-2.5 shrink-0 rounded-full ${tObj.dot}`}
+                        />
+                      )}
                       <div className="min-w-0">
                         <p className="text-xs font-semibold text-[#161513] truncate">
                           {ev.titulo}
                         </p>
                         <p className="text-[11px] text-[#5E584F] truncate">
-                          {ev.cliente_nombre || ev.ubicacion || "ALTUM SCI"}
+                          {ev.tipo === "contenido" && ev.formato
+                            ? FORMATOS[ev.formato].label
+                            : ev.cliente_nombre || ev.ubicacion || "ALTUM SCI"}
                         </p>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
                       <span className="block text-[11px] font-mono text-[#9A783C]">
-                        {ev.fecha === hoyISO ? "HOY" : ev.fecha}
+                        {ev.fecha === hoyISO
+                          ? "Hoy"
+                          : fechaLarga(ev.fecha, {
+                              weekday: "short",
+                              day: "numeric",
+                              month: "short",
+                            })}
                       </span>
                       <span className="block text-[10px] text-[#5E584F]">
                         {ev.hora_inicio} hs

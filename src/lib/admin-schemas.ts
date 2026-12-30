@@ -95,3 +95,33 @@ export const leadPatchSchema = z.object({
   id: z.string().trim().min(1, "ID de lead requerido"),
   estado: z.enum(["nuevo", "contactado", "en_seguimiento", "cerrado"]),
 });
+
+// CRM: el guardado manda todo el store. Los registros viejos sólo necesitan un id usable como
+// documento (validarlos a fondo trabaría cualquier guardado); las publicaciones se validan enteras.
+const registroCRM = z.looseObject({
+  id: z.string().min(1).max(200).regex(/^[^/]+$/),
+});
+
+const contenidoSchema = z.looseObject({
+  titulo: z.string().trim().min(1).max(200),
+  formato: z.enum(["carrusel", "historia", "reel"]),
+  estado: z.enum(["programado", "confirmado", "realizado", "reprogramado", "cancelado"]),
+  fecha: z.iso.date(),
+  hora_inicio: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  notas: z.string().max(5000).optional(),
+});
+
+export const crmPayloadSchema = z.object({
+  clientes: z.array(registroCRM),
+  tareas: z.array(registroCRM),
+  eventos: z.array(
+    registroCRM.superRefine((ev, ctx) => {
+      if (ev.tipo !== "contenido") return;
+      const r = contenidoSchema.safeParse(ev);
+      for (const i of r.error?.issues ?? []) {
+        ctx.addIssue({ code: "custom", path: i.path, message: i.message });
+      }
+    }),
+  ),
+  leadsMeta: z.record(z.string(), z.looseObject({})).optional(),
+});

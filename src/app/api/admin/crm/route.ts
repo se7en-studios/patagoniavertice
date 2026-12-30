@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { crmPayloadSchema } from "@/lib/admin-schemas";
 import { CRMStoreData } from "@/lib/crm-types";
 import { readCRMStore, writeCRMStore } from "@/lib/crm-server-sync";
 
@@ -23,15 +24,12 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const { since, ...body } = (await request.json()) as CRMStoreData & {
+    const json = await request.json().catch(() => null);
+    // Se guarda el cuerpo original (no lo parseado) para no perder campos de registros viejos.
+    const { since, ...body } = (json ?? {}) as CRMStoreData & {
       since?: string;
     };
-    if (
-      !body ||
-      !Array.isArray(body.clientes) ||
-      !Array.isArray(body.tareas) ||
-      !Array.isArray(body.eventos)
-    ) {
+    if (!crmPayloadSchema.safeParse(json).success) {
       return NextResponse.json(
         { success: false, error: "Formato de datos CRM inválido" },
         { status: 400 },

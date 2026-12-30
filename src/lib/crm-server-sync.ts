@@ -9,6 +9,7 @@ import {
   TipoCliente,
   CategoriaTarea,
 } from "@/lib/crm-types";
+import { PLAN_ENERO_2027 } from "@/lib/plan-contenidos";
 
 // Firestore: un documento por registro en crm_clientes / crm_tareas / crm_eventos,
 // y crm_meta/leads { items } para leadsMeta. Solo se escriben los documentos que cambiaron.
@@ -158,7 +159,32 @@ export async function writeCRMStore(
   data: CRMStoreData,
   since?: string,
 ): Promise<CRMStoreData> {
-  return syncStore(data, await loadSnapshot(), since);
+  const snap = await loadSnapshot();
+  // La fecha de alta de una publicación la pone el servidor: con el reloj del navegador adelantado,
+  // borrarla no tendría efecto (parecería posterior a la última carga).
+  const now = new Date().toISOString();
+  const eventos = data.eventos.map((ev) =>
+    ev.tipo === "contenido"
+      ? {
+          ...ev,
+          created_at: snap.existing.eventos.get(ev.id)?.created_at || now,
+        }
+      : ev,
+  );
+  return syncStore({ ...data, eventos }, snap, since);
+}
+
+/** Agrega las publicaciones de enero que falten. No recibe datos del navegador y no borra nada. */
+export async function cargarPlanEnero(): Promise<CRMStoreData> {
+  const snap = await loadSnapshot();
+  const created_at = new Date().toISOString();
+  const nuevos = PLAN_ENERO_2027.filter(
+    (p) => !snap.existing.eventos.has(p.id),
+  ).map((p) => ({ ...p, created_at }));
+  return syncStore(
+    { ...snap.store, eventos: [...snap.store.eventos, ...nuevos] },
+    snap,
+  );
 }
 
 export interface WebLeadCRMInput {

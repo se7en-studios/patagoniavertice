@@ -42,7 +42,7 @@ export const PLAN_ENERO_2027: PiezaContenido[] = [
   pieza(2, "reel", "Quién es ALTUM SCI",
     "Presentación en primera persona.",
     "Estela a cámara, 30 segundos: quién es, matrícula, dónde trabaja y cómo atiende.",
-    "Soy Estela Mari Rojas, Martillera y Corredora Pública (Mat. 35 RP 2026). Trabajo exclusivamente en la provincia de Río Negro y habla siempre conmigo.",
+    "Soy Estela Mari Rojas, Martillera y Corredora Pública (Mat. 35 RP 2026). Trabajo exclusivamente en la provincia de Río Negro y usted habla siempre conmigo.",
     "Escríbanos por WhatsApp desde el perfil."),
   pieza(4, "historia", "Encuesta: ¿qué busca en 2027?",
     "Conocer qué le interesa a quien sigue la cuenta.",

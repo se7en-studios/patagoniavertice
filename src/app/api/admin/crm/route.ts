@@ -14,9 +14,9 @@ export async function GET() {
       serverTime: new Date().toISOString(),
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Error al cargar CRM";
+    console.error("Error al cargar CRM", err);
     return NextResponse.json(
-      { success: false, error: message },
+      { success: false, error: "Error al cargar CRM" },
       { status: 500 },
     );
   }
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     }
     const data = await writeCRMStore(
       { ...body, leadsMeta: body.leadsMeta ?? {} },
-      typeof since === "string" ? since : undefined,
+      since,
     );
     return NextResponse.json({
       success: true,
@@ -45,9 +45,9 @@ export async function POST(request: Request) {
       serverTime: new Date().toISOString(),
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Error al guardar CRM";
+    console.error("Error al guardar CRM", err);
     return NextResponse.json(
-      { success: false, error: message },
+      { success: false, error: "Error al guardar CRM" },
       { status: 500 },
     );
   }

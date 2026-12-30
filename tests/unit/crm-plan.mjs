@@ -77,6 +77,11 @@ for (const malo of [{ formato: "video" }, { formato: undefined }, { fecha: "2027
   assert.ok(!ok([{ ...manual, ...malo }]), JSON.stringify(malo));
 }
 
+// `since` decide borrados: sólo una fecha ISO
+const conSince = (since) => crmPayloadSchema.safeParse({ clientes: [], tareas: [], eventos: [], since }).success;
+assert.ok(conSince(undefined) && conSince(new Date().toISOString()));
+assert.ok(!conSince("zzz") && !conSince(5));
+
 // base vacía: se siembra el ejemplo que ya se veía en pantalla, más el plan
 docs.clear();
 await cargarPlanEnero();

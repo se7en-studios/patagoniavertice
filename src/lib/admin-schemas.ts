@@ -124,4 +124,6 @@ export const crmPayloadSchema = z.object({
     }),
   ),
   leadsMeta: z.record(z.string(), z.looseObject({})).optional(),
+  // Decide qué se borra: tiene que ser una fecha real, no cualquier texto.
+  since: z.iso.datetime().optional(),
 });

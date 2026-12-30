@@ -163,7 +163,10 @@ export default function AdminLayout({
     (t) => t.estado !== "completada",
   ).length;
   const eventosHoy = eventos.filter(
-    (e) => e.fecha === hoyISO && e.estado !== "cancelado",
+    (e) =>
+      e.tipo !== "contenido" &&
+      e.fecha === hoyISO &&
+      e.estado !== "cancelado",
   ).length;
 
   const badgeCount = (href: string): number | null => {

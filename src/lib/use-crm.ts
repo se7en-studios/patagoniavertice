@@ -12,6 +12,26 @@ import {
 } from "@/lib/crm-types";
 
 const STORAGE_KEY = "altum_crm_store_v1";
+// Marca que hay un guardado sin confirmar por el servidor
+const PENDING_KEY = "altum_crm_pending";
+
+/** Suma a `prev` los registros del servidor que no tenía, sin pisar los cambios locales. */
+function sumarNuevos(prev: CRMStoreData, server: CRMStoreData): CRMStoreData {
+  const nuevos = <T extends { id: string }>(srv: T[], loc: T[]) => {
+    const ids = new Set(loc.map((r) => r.id));
+    return srv.filter((r) => !ids.has(r.id));
+  };
+  const c = nuevos(server.clientes, prev.clientes);
+  const t = nuevos(server.tareas, prev.tareas);
+  const e = nuevos(server.eventos, prev.eventos);
+  if (!c.length && !t.length && !e.length) return prev;
+  return {
+    ...prev,
+    clientes: [...c, ...prev.clientes],
+    tareas: [...t, ...prev.tareas],
+    eventos: [...e, ...prev.eventos],
+  };
+}
 
 export function useCRM() {
   const [store, setStore] = useState<CRMStoreData>(DEFAULT_CRM_DATA);
@@ -58,7 +78,12 @@ export function useCRM() {
             const nuevasTareasServer = (serverData.tareas || []).filter(
               (t) => !localTareaIds.has(t.id),
             );
-            const localEventoIds = new Set(localData.eventos.map((e) => e.id));
+            // Publicaciones: manda el servidor (ediciones y borrados hechos en otro dispositivo),
+            // salvo que este navegador tenga un guardado sin confirmar.
+            const localEventos = localStorage.getItem(PENDING_KEY)
+              ? localData.eventos
+              : localData.eventos.filter((e) => e.tipo !== "contenido");
+            const localEventoIds = new Set(localEventos.map((e) => e.id));
             const nuevosEventosServer = (serverData.eventos || []).filter(
               (e) => !localEventoIds.has(e.id),
             );
@@ -66,7 +91,7 @@ export function useCRM() {
             const merged: CRMStoreData = {
               clientes: [...nuevosClientesServer, ...localData.clientes],
               tareas: [...nuevasTareasServer, ...localData.tareas],
-              eventos: [...nuevosEventosServer, ...localData.eventos],
+              eventos: [...nuevosEventosServer, ...localEventos],
               leadsMeta: { ...serverData.leadsMeta, ...localData.leadsMeta },
             };
             setStore(merged);
@@ -85,10 +110,12 @@ export function useCRM() {
     };
   }, []);
 
+  // Devuelve true sólo si el servidor confirmó el guardado
   const persist = useCallback(async (next: CRMStoreData) => {
     setStore(next);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(PENDING_KEY, "1");
     } catch {
       // Ignore storage quota errors
     }
@@ -103,26 +130,34 @@ export function useCRM() {
       if (json.success && json.data) {
         sinceRef.current = json.serverTime;
         // Si entró un lead web mientras el admin estaba abierto, se suma sin pisar los cambios locales
-        const server = json.data as CRMStoreData;
-        setStore((prev) => {
-          const nuevos = <T extends { id: string }>(srv: T[], loc: T[]) => {
-            const ids = new Set(loc.map((r) => r.id));
-            return srv.filter((r) => !ids.has(r.id));
-          };
-          const c = nuevos(server.clientes, prev.clientes);
-          const t = nuevos(server.tareas, prev.tareas);
-          const e = nuevos(server.eventos, prev.eventos);
-          if (!c.length && !t.length && !e.length) return prev;
-          return {
-            ...prev,
-            clientes: [...c, ...prev.clientes],
-            tareas: [...t, ...prev.tareas],
-            eventos: [...e, ...prev.eventos],
-          };
-        });
+        setStore((prev) => sumarNuevos(prev, json.data as CRMStoreData));
+        localStorage.removeItem(PENDING_KEY);
+        return true;
       }
     } catch {
       // Silencioso: ya quedó guardado en localStorage
+    } finally {
+      setSaving(false);
+    }
+    return false;
+  }, []);
+
+  /** Pide al servidor las publicaciones de enero que falten. false = no se cargó. */
+  const cargarPlanEnero = useCallback(async () => {
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/crm/plan", { method: "POST" });
+      const json = await res.json();
+      if (!json.success || !json.data) return false;
+      sinceRef.current = json.serverTime;
+      setStore((prev) => {
+        const next = sumarNuevos(prev, json.data as CRMStoreData);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        return next;
+      });
+      return true;
+    } catch {
+      return false;
     } finally {
       setSaving(false);
     }
@@ -281,7 +316,7 @@ export function useCRM() {
         nuevosEventos = [...store.eventos, nuevo];
       }
 
-      await persist({ ...store, eventos: nuevosEventos });
+      return persist({ ...store, eventos: nuevosEventos });
     },
     [store, persist],
   );
@@ -291,14 +326,14 @@ export function useCRM() {
       const nuevosEventos = store.eventos.map((ev) =>
         ev.id === id ? { ...ev, estado } : ev,
       );
-      await persist({ ...store, eventos: nuevosEventos });
+      return persist({ ...store, eventos: nuevosEventos });
     },
     [store, persist],
   );
 
   const eliminarEvento = useCallback(
     async (id: string) => {
-      await persist({
+      return persist({
         ...store,
         eventos: store.eventos.filter((ev) => ev.id !== id),
       });
@@ -336,6 +371,7 @@ export function useCRM() {
     guardarEvento,
     cambiarEstadoEvento,
     eliminarEvento,
+    cargarPlanEnero,
     guardarLeadMeta,
   };
 }

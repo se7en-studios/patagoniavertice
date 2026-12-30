@@ -139,12 +139,20 @@ export default function AdminDashboardPage() {
   );
 
   const eventosFuturos = [...eventos]
-    .filter((ev) => ev.estado !== "cancelado" && ev.fecha >= hoyISO)
+    .filter(
+      (ev) =>
+        ev.tipo !== "contenido" &&
+        ev.estado !== "cancelado" &&
+        ev.fecha >= hoyISO,
+    )
     .sort((a, b) =>
       `${a.fecha} ${a.hora_inicio}`.localeCompare(`${b.fecha} ${b.hora_inicio}`),
     );
   const eventosHoy = eventos.filter(
-    (ev) => ev.estado !== "cancelado" && ev.fecha === hoyISO,
+    (ev) =>
+      ev.tipo !== "contenido" &&
+      ev.estado !== "cancelado" &&
+      ev.fecha === hoyISO,
   );
 
   const kpis = [

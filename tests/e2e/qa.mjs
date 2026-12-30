@@ -190,11 +190,19 @@ async function run() {
         );
 
         // Verify ?zona=bariloche preselects city when catalog has listings
+        // Sin "networkidle": una precarga RSC de "/" puede quedar abierta y no dispara nunca.
         await page.goto(`${BASE}/proyectos?zona=bariloche`, {
-          waitUntil: "networkidle",
+          waitUntil: "load",
         });
         const citySelect = page.locator("#filtro-ciudad");
         if ((await citySelect.count()) > 0) {
+          await page
+            .waitForFunction(
+              () => document.querySelector("#filtro-ciudad")?.value.toLowerCase().includes("bariloche"),
+              null,
+              { timeout: 10000 },
+            )
+            .catch(() => {});
           const cityVal = await citySelect.inputValue();
           assert(
             cityVal.toLowerCase().includes("bariloche"),

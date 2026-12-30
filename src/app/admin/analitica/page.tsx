@@ -294,7 +294,7 @@ export default function AdminAnaliticaPage() {
             <CalendarDays className="h-4 w-4 text-[#9A783C]" />
           </div>
           <p className="font-display text-3xl font-semibold text-[#161513] mt-2">
-            {eventos.length}
+            {eventos.filter((e) => e.tipo !== "contenido").length}
           </p>
           <p className="text-[11px] text-[#5E584F] mt-1">
             Reuniones y recorridos coordinados

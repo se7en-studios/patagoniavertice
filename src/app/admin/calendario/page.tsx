@@ -813,7 +813,10 @@ ${ev.ubicacion ? `• Lugar: ${ev.ubicacion}` : ""}
                     }
                     className="w-full rounded-xl border border-[#161513]/[0.12] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#161513] focus:border-[#9A783C] focus:outline-none"
                   >
-                    {TIPOS_EVENTO.map((t) => (
+                    {/* sin selector de formato todavía: no se puede crear una publicación desde acá */}
+                    {TIPOS_EVENTO.filter(
+                      (t) => t.id !== "contenido" || form.tipo === "contenido",
+                    ).map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.label}
                       </option>
